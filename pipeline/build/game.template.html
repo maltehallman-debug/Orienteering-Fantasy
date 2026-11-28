@@ -3853,13 +3853,15 @@ function seasonView(){
 function lgName(code){if(code==="GLOBAL")return "Årets manager";if(code==="DEMO")return "Demoliga";return myLgn[code]||code.replace(/-[A-Z0-9]{4}$/,"").replace(/_/g," ")}
 /* open a sheet, or swap its content in place when the same sheet is already open (no replayed animation) */
 /* sheets leave the way they came (reverse of the entrance), then are removed */
-function closeModal(){const md=document.querySelector("#modal .modal");if(!md)return;
+function closeModal(fromPop){const md=document.querySelector("#modal .modal");if(!md)return;
+  if(!fromPop&&(history.state||{}).sheet){try{history.back();return}catch(e){}}
   if(RM||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
   md.classList.add("closing");const end=()=>{if(md.isConnected&&md.classList.contains("closing"))$("#modal").innerHTML=""};md.addEventListener("animationend",e=>{if(e.target===md.querySelector(".sheet"))end()});setTimeout(end,320)}
 function showSheet(key,label,inner,wide){
   if(myFlag&&key!=="rename")return renameSheet();   /* a flagged name comes first */
   const cur=document.querySelector("#modal .sheet");
   if(cur&&cur.dataset.key===key){cur.innerHTML=inner;return}
+  try{if(!(history.state||{}).sheet)history.pushState({fo:histKey(),sheet:1},"")}catch(e){}
   $("#modal").innerHTML=`<div class="modal" data-close="1"><div class="sheet" data-key="${esc(key)}" role="dialog" aria-modal="true" aria-label="${esc(label)}"${wide?' style="max-width:820px"':""}>${inner}</div></div>`;
   /* measured from layout (offsets), not getBoundingClientRect: the zoom animation has already scaled the sheet */
   const md=document.querySelector("#modal .modal"),sh=md&&md.querySelector(".sheet");
@@ -4722,8 +4724,23 @@ function morphKids(a,b){
   for(let k=0;k<nb.length;k++){if(k<na.length)morphNode(na[k],nb[k]);else a.appendChild(nb[k])}
   for(let k=nb.length;k<na.length;k++)na[k].remove();
 }
+/* browser history: every tab (and an open league) is a step in the browser's history, and an open sheet is one more,
+   so swiping back from the left edge, the back button or Android's back gesture goes back one step inside the site
+   instead of leaving it. The address stays the same. */
+let histPop=false,histCur=null;
+const histKey=()=>tab+"|"+(tab==="leagues"&&lgOpen?lgOpen:"");
+function histSync(){if(histPop)return;const k=histKey(),st=history.state||{};
+  try{
+    if(histCur===null){histCur=k;history.replaceState({fo:k},"");return}
+    if(st.sheet&&!document.querySelector("#modal .modal")){histPop=true;history.back();setTimeout(()=>{histPop=false;histSync()},60);return}  /* a sheet closed without going back */
+    if(k!==histCur){histCur=k;if(st.sheet)history.replaceState({fo:k},"");else history.pushState({fo:k},"")}
+  }catch(e){}}
+addEventListener("popstate",e=>{const st=e.state||{};
+  if(document.querySelector("#modal .modal")&&!st.sheet){closeModal(true);profileOpen=null;phForm=null;phMsg=""}
+  if(!st.fo||histPop)return;
+  if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return; /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync(); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
