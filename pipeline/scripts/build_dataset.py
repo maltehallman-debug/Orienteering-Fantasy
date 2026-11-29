@@ -623,11 +623,12 @@ def birth_year(k):
 BIRTH = {k: b for k in pool if (b := birth_year(k))}
 # How a runner did at O-Ringen, for the price of runners with little racing in the game's own classes (the youngest
 # coming up into 16 start with none). The latest O-Ringen within two years: the share of the class beaten on each stage
-# read, weighted by how strong the class is (elite classes highest, short and young classes lower).
+# read, weighted by how strong the class is (elite classes and 14-16 highest, short classes lower).
 def _or_level(cl):
     m = re.match(r"[DH](\d+)", cl or ""); a = int(m.group(1)) if m else 0
-    if "Elit" in cl: f = {21: 1.0, 20: .92, 18: .85}.get(a, .8)
-    else: f = {21: .55, 20: .6, 18: .65, 17: .65, 16: .7, 15: .66, 14: .6, 13: .5}.get(a, .35)
+    # the best in 14, 15 and 16 are among the best in 16 the year after: those classes count almost as elite classes
+    if "Elit" in cl: f = {21: 1.0, 20: .95, 18: .92}.get(a, .8)
+    else: f = {21: .55, 20: .6, 18: .68, 17: .68, 16: .92, 15: .9, 14: .82, 13: .6}.get(a, .35)
     return f * (.5 if "Kort" in cl else 1)
 def or_score(k):
     n, g = k.split("|")[0], k.rsplit("|", 1)[1]
@@ -642,7 +643,8 @@ def or_score(k):
         if p["y"] != y: continue
         beat = [1 - (pl - 1) / max(1, fin - 1) for pl, fin in p["pl"] if fin]
         if not beat: continue
-        v = _or_level(p.get("cl", "")) * (.25 + .75 * sum(beat) / len(beat))
+        b = sum(beat) / len(beat)
+        v = _or_level(p.get("cl", "")) * (.2 + .8 * b * b)   # squared: the top of a class counts far more than the middle
         best = v if best is None else max(best, v)
     return None if best is None else round(best * (1 if y >= SY - 1 else .85), 4)
 def age_class(k):
