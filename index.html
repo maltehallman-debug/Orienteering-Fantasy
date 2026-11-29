@@ -2501,6 +2501,16 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .lgt-top .lgt-sort{margin:0}
 .lgt-share{min-height:0!important;height:auto!important;padding:8px 14px!important;font-size:11.5px!important;letter-spacing:.06em!important}
 
+/* photo form: the round preview is the button that picks the photo */
+.phbox .phpick{display:flex!important;align-items:center!important;gap:14px;cursor:pointer;width:max-content;max-width:100%;-webkit-tap-highlight-color:transparent}
+.phpick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.phpick .phc{flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ds-line,#d9dfe6);color:#003c68}
+.phpick .phc img{width:100%;height:100%;object-fit:cover;display:block}
+.phpick .phc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.phpick .phl{font:700 15px/1.2 var(--font);color:#003c68}
+.phpick:active .phc{transform:scale(.97)}
+.phpick:focus-within .phc{box-shadow:0 0 0 3px rgba(0,60,104,.25)}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4770,13 +4780,15 @@ function photoSection(i){
   if(!phForm||phForm.i!==i)return `<div class="phbox"><h3>Är det här du?</h3>${list}<p class="note" style="margin:0">Lägg till ett eget foto på kortet.</p><div class="row"><button class="btn on" data-phopen="${i}">Lägg till ett foto</button></div></div>`;
   const f=phForm,youth=/16$/.test(D.runners[i].k),rel=[];
   if(!youth)rel.push(["self",D.runners[i].k.endsWith("18")?"Det här är jag och jag är 18 eller äldre":"Det här är jag"]);
-  rel.push(["guardian","Jag är löparens förälder eller vårdnadshavare"]);
+  rel.push(["guardian","Jag är förälder eller vårdnadshavare"]);
   if(adminOn())rel.push(["admin","Admin: jag har löparens tillstånd"]);
-  return `<div class="phbox"><h3>Lägg till ett foto av ${esc(nameOf(i))}</h3>
-   <div class="phprev">${f.url?`<img src="${f.url}" alt="Förhandsvisning">`:`<div class="ph0"></div>`}<div><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><p class="note" style="margin:6px 0 0">Ett tydligt foto av ansiktet fungerar bäst. Det beskärs till en kvadrat och platsdata tas bort.</p></div></div>
-   <div style="display:grid;gap:8px">${rel.map(([k,l])=>`<label><input type="radio" name="phRel" value="${k}" ${f.rel===k?"checked":""}> ${l}</label>`).join("")}</div>
-   <label><input type="checkbox" id="phConsent" ${f.consent?"checked":""}> Jag har rätt att dela fotot och godkänner att det visas offentligt på Fantasy Orientering. Det kan tas bort när som helst.</label>
-   <div class="row"><button class="btn on" id="phSend" ${phBusy||!f.blob||!f.rel||!f.consent?"disabled":""}>${phBusy?"Skickar…":"Skicka för godkännande"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
+  if(rel.length===1&&!f.rel)f.rel=rel[0][0];   /* only one way it can be: already chosen */
+  const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
+  return `<div class="phbox"><h3>Lägg till foto</h3>
+   <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url?`<img src="${f.url}" alt="Förhandsvisning">`:CAM}</span><span class="phl">${f.url?"Byt foto":"Välj foto"}</span></label>
+   ${rel.length>1?`<div style="display:grid;gap:8px">${rel.map(([k,l])=>`<label><input type="radio" name="phRel" value="${k}" ${f.rel===k?"checked":""}> ${l}</label>`).join("")}</div>`:""}
+   <label><input type="checkbox" id="phConsent" ${f.consent?"checked":""}> ${rel.length===1&&f.rel==="guardian"?"Jag är förälder eller vårdnadshavare och godkänner att fotot visas på sidan":"Jag har rätt att dela fotot och godkänner att det visas på sidan"}</label>
+   <div class="row"><button class="btn on" id="phSend" ${phBusy||!f.blob||!f.rel||!f.consent?"disabled":""}>${phBusy?"Skickar…":"Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
    ${phMsg?`<p class="note" style="margin:0">${esc(phMsg)}</p>`:""}${list}</div>`;
 }
 /* square crop and re-encode in the browser: small upload, no EXIF or GPS data */
