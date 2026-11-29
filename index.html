@@ -2756,6 +2756,9 @@ html.cfg-picking *{cursor:crosshair!important}
 body>.container{display:flex;flex-direction:column;min-height:calc(100dvh - var(--fill-off,170px))}
 body>.container>*{flex-shrink:0}
 body>.container>.bigpills{margin-top:auto!important}
+/* room between the end of the page and the footer buttons, on every page */
+body>.container>:has(+.bigpills){margin-bottom:56px!important}
+@media (max-width:640px){body>.container>:has(+.bigpills){margin-bottom:44px!important}}
 @media (min-width:1100px){
   /* the hero as on the phone: the photo across the page, the round's name at the bottom of it */
   .hm-hero{display:block!important;min-height:0!important}
