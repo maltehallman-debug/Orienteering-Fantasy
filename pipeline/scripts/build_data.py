@@ -116,8 +116,8 @@ def _idle_mult(idle):
     return max(0.5, 0.6 - 0.1 * (idle - 10) / 6)
 # O-Ringen: a runner with few weeks of racing in the game's classes is priced largely from how they did at the latest
 # O-Ringen (scripts/oringen_ages.py, build_dataset.py "orsc"): ranked on that score and priced on the same curve. The
-# O-Ringen price counts for 3/(3 + weeks raced in the last year): all of it with no racing (a 15-year-old coming up into
-# 16 no longer starts at 2.5k), half after three weeks, little once a runner has raced a season. It only ever lifts a
+# O-Ringen price counts for 8/(8 + weeks raced in the last year), in every class: all of it with no racing (a 15-year-old
+# coming up into 16 no longer starts at 2.5k), half after eight weeks, about a quarter after a full season. It only ever lifts a
 # price: a runner whose racing in the game's classes says more keeps that price.
 _orsc = D.get("orsc") or {}
 _or_price = {}
@@ -127,7 +127,7 @@ if _orsc:
     for rank, i in enumerate(_or_ix):
         _or_price[i] = min(21.0, 2.5 + 19.5 * _m.exp(-(rank / _or_tau) ** P_BETA))
 print("price: runners with an O-Ringen result", len(_or_price))
-OR_W = 3
+OR_W = 8
 def model_prices(rn):
     cut = _dt.date.fromisoformat(out_rounds[rn]["start"]); lo = (cut - _dt.timedelta(days=365)).isoformat()
     played = [q for q in range(rn) if not out_rounds[q].get("skip") and out_rounds[q]["start"] >= lo]
