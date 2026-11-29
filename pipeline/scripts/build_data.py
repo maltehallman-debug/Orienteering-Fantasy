@@ -144,9 +144,11 @@ for rn in range(len(prices)):
     if rn == 0 or fresh: prices[rn] = new; _pf += 1; continue
     a, b = out_rounds[rn - 1]["start"], out_rounds[rn]["start"]
     raced = {row[0] for ei in out_rounds[rn - 1]["ev"] for row in res[ei]}
+    skipwk = bool(out_rounds[rn].get("skip") or out_rounds[rn - 1].get("skip"))
     for i in range(len(pool)):
         prev, want = prices[rn - 1][i], new[i]
         if prev <= PRICE_MIN: prices[rn][i] = want; continue
+        if skipwk and want < prev: prices[rn][i] = prev; _pk += 1; continue   # a skipped week never lowers a price
         if i not in raced and idle_of.get(i, 99) <= IDLE_FREE and want < prev: prices[rn][i] = prev; _pk += 1; continue
         if want > prev + PRICE_UP: prices[rn][i] = prev + PRICE_UP; _pu += 1; continue
         prices[rn][i] = want
