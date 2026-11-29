@@ -930,8 +930,8 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   .rc.boosted::after{content:"";position:absolute;inset:-40% auto -40% 0;width:45%;will-change:transform;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translate3d(-170%,0,0) skewX(-18deg);animation:sweep 5.5s var(--ease-io) 1s infinite;pointer-events:none}
   [data-theme="dark"] .rc.boosted::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent)}
   @keyframes sweep{0%{transform:translate3d(-170%,0,0) skewX(-18deg)}38%,100%{transform:translate3d(430%,0,0) skewX(-18deg)}}
-  /* scroll reveals: things below the fold fade up once as they come into view, then stay put. No blur, no tilt and
-     nothing moves again on the way back up: motion while you scroll reads as the page jumping. */
+  /* scroll reveals (the runner list only): rows fade up as they come into view and sink out again at the bottom
+     when you scroll back up. No blur, no tilt. */
   .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .45s var(--ease-out),transform .5s var(--ease-out);transition-delay:var(--rd,0s)}
   .rv.rv-in{opacity:1;transform:none}
   tr.rv{transform:translate3d(0,10px,0)}
@@ -2470,6 +2470,15 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .lg-foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0}
 .lg-foot2 .btn.danger,#delAcc.btn.danger{border-color:#d6261c!important;box-shadow:none!important}
 
+/* My team: rings behind each team, like the board on the points page. They start at the bottom middle, reach about
+   halfway up the top row of cards and fade the further out they go */
+.squadwrap .squad.ab{position:relative;isolation:isolate}
+.squadwrap .squad.ab::before{content:"";position:absolute;inset:-14px -18px -6px;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 100%,transparent 0 22px,rgba(0,60,104,.1) 22px 23.5px);
+  -webkit-mask:radial-gradient(ellipse 64% 94% at 50% 100%,#000 0,rgba(0,0,0,.65) 45%,transparent 100%);
+          mask:radial-gradient(ellipse 64% 94% at 50% 100%,#000 0,rgba(0,0,0,.65) 45%,transparent 100%)}
+[data-theme="dark"] .squadwrap .squad.ab::before{background:repeating-radial-gradient(circle at 50% 100%,transparent 0 22px,rgba(255,255,255,.05) 22px 23.5px)}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -3271,8 +3280,11 @@ const revealIO=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(
   es.slice().sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(e=>{const el=e.target;
     if(e.isIntersecting){if(el.classList.contains("rv-in"))return;
       /* things that arrive together come in one after another, top first */
-      el.style.setProperty("--rd",Math.min(k++*.07,.49).toFixed(2)+"s");el.classList.add("rv-in");revealIO.unobserve(el);
+      el.style.setProperty("--rd",Math.min(k++*.07,.49).toFixed(2)+"s");el.classList.add("rv-in");
       clearTimeout(el._rv);el._rv=setTimeout(()=>{el.classList.add("settled");el.style.removeProperty("--rd")},1700)}
+    /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
+    else if(el.classList.contains("rv-in")&&e.boundingClientRect.top>=(e.rootBounds?e.rootBounds.bottom:innerHeight)-2){
+      clearTimeout(el._rv);el.style.setProperty("--rd","0s");el.classList.remove("rv-in","settled")}
 
   });
 },{rootMargin:"-3% 0px -6% 0px"}):null;
@@ -3282,9 +3294,9 @@ const REVEAL="#mrows tr";
 function armReveals(){
   if(!revealIO)return;revealIO.disconnect();const root=document.documentElement;root.classList.add("rv-arm");
   document.querySelectorAll(REVEAL).forEach(el=>{
-    if(el.classList.contains("rv-in"))return;
-    const r=el.getBoundingClientRect(),seen=r.top<innerHeight*.94&&r.bottom>0;
-    el.classList.add("rv");if(seen)el.classList.add("rv-in","settled");else revealIO.observe(el)});
+    if(!el.classList.contains("rv-in")){const r=el.getBoundingClientRect(),seen=r.top<innerHeight*.94&&r.bottom>0;
+      el.classList.add("rv");if(seen)el.classList.add("rv-in","settled")}
+    revealIO.observe(el)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("rv-arm")));
 }
 /* tier cards lean towards the pointer and catch the light where it is */
