@@ -2819,6 +2819,11 @@ body>.container>.bigpills{margin-top:auto!important}
 #view .pf-hero~.kv b{font:800 20px/1.1 var(--font)!important;color:var(--ds-navy,#003c68)!important;margin-top:4px!important}
 @media (min-width:1100px){.pf-hero~.kv{grid-template-columns:repeat(4,minmax(150px,190px))!important;justify-content:start}}
 @media (max-width:699px){.pf-hero h2{font-size:30px!important}}
+
+.pf-hero{margin:6px 0 16px}.pf-hero .pf-txt{display:grid;gap:10px}
+.pf-hero .hm-k{font:800 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ds-navy,#003c68)}
+.pf-hero h2{font:900 clamp(30px,5vw,44px)/1.05 var(--font)!important;letter-spacing:-.03em;color:var(--ds-ink,#0b0f14)}
+@media (min-width:1100px){.pf-hero{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -4008,8 +4013,8 @@ function profileView(){
   /* weeks without play do not count as rounds played */
   const L=state.log.filter(l=>!D.rounds[l.round].skip),best=L.slice().sort((a,b)=>b.total-a.total)[0];
   const live=isLive();
-  return `<section class="hm-hero lag-hero pf-hero" aria-labelledby="pfT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async"></picture>
-   <div class="hm-txt"><span class="hm-k">Profil</span><div class="pf-id">${mgrDot(me,1)}<div><h2 id="pfT">${esc(myTeam||me.name)}</h2><div class="sub">${[myTeam?esc(me.name):"",esc(cloud.email||"")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+  return `<section class="pf-hero" aria-labelledby="pfT">
+   <div class="pf-txt"><span class="hm-k">Profil</span><div class="pf-id">${mgrDot(me,1)}<div><h2 id="pfT">${esc(myTeam||me.name)}</h2><div class="sub">${[myTeam?esc(me.name):"",esc(cloud.email||"")].filter(Boolean).join(" · ")}</div></div></div></div></section>
   ${myBadges.length?`<div class="bdg-head"><button class="btn" id="medalsOpen">${medal(myBadges.find(b=>b.featured)||myBadges[0]).replace('class="md','class="md btn-md')}Medaljer</button></div>`:""}
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin?`<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin?"checked":""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin?"Visas":"Dolda"}</span></span></label>`:""}
