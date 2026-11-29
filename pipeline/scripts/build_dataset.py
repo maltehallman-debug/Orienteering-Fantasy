@@ -606,6 +606,12 @@ HIDE = {o["ref"] for o in OVR if o["kind"] == "runner_hide"}
 # name and sex (and club, when the name is shared) gets an exact age class; a club O-Ringen knows the country of is
 # Swedish or foreign by that, before the hand-kept list below.
 _OR = _j("oringen_people.json", []) or []
+# O-Ringen sometimes writes å, ä and ö as a letter plus a combining mark: written the way the result lists write them,
+# or a runner matches nobody (and came in a second time from O-Ringen)
+import unicodedata as _ud
+for _p in _OR:
+    for _f in ("n", "c"):
+        if isinstance(_p.get(_f), str): _p[_f] = _ud.normalize("NFC", _p[_f])
 _or_by = collections.defaultdict(list)
 CLUB_CC = collections.defaultdict(collections.Counter)
 for _p in _OR:
