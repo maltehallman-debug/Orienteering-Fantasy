@@ -2487,6 +2487,9 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .rail,.hm-rail{-webkit-overflow-scrolling:touch}
 @media (hover:none){.rail .lgl-r:active,.hm-rail .lgl-r:active{transform:none!important}.rail .lgl-r,.hm-rail .lgl-r{transition:background-color .15s ease!important}}
 
+/* the rings stay inside the team box */
+.squad-panel{overflow:clip}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4327,7 +4330,7 @@ function h2h(me,m,r){
   while(r>=LIVE&&(D.rounds[r].skip||!me.by[r]||!m.by[r]))r--;if(r<LIVE)return "";
   const a=me.by[r],b=m.by[r],both=new Set(a.squad.filter(i=>b.squad.includes(i)));
   const side=(x,cls)=>x.squad.map((i,k)=>{const mu=multOf(i,x.squad,x.chip,x.capLive),ran=E.starts[r][i]>0,p=E.pts[r][i]*mu;
-    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i===x.captain?'<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}</span><small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
+    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i===x.captain?'<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}</span><small>${esc(clubOf(i))}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
   const ta=a.total,tb=b.total;
   const riv=rivalId()===m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
