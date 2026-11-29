@@ -2491,6 +2491,11 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 /* the rings stay inside the team box */
 .squad-panel{overflow:clip}
 
+/* league page: Dela ligan in the left corner of the card's top row, the sort button on the right */
+.lgt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.lgt-top .lgt-sort{margin:0}
+.lgt-share{min-height:0!important;height:auto!important;padding:8px 14px!important;font-size:11.5px!important;letter-spacing:.06em!important}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4369,7 +4374,7 @@ function standings(code){
   rows.sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name,"sv"));
   return {rows,rs,cur,prev};
 }
-function leagueTable(code,top){
+function leagueTable(code,top,corner){
   const st=standings(code),{cur,prev}=st;let rows=st.rows;
   const byWk=!top&&cur!==undefined&&lgSort==="w",wp=m=>ptsOf(m,cur);
   if(byWk)rows=rows.slice().sort((a,b)=>(wp(b)??-1e9)-(wp(a)??-1e9)||a.rank-b.rank);
@@ -4387,7 +4392,8 @@ function leagueTable(code,top){
   const live=open&&!isFinal(cur),wk=st.rows.filter(m=>ptsOf(m,cur)!==null).sort((a,b)=>ptsOf(b,cur)-ptsOf(a,cur)),wrank={};
   wk.forEach((m,k)=>{wrank[m.id]=k>0&&ptsOf(wk[k-1],cur)===ptsOf(m,cur)?wrank[wk[k-1].id]:k+1});
   const sortBtn=!top&&open&&code!=="GLOBAL"?`<div class="lgt-sort" role="group" aria-label="Sortera"><button class="${byWk?"":"on"}" data-lgsort="t" aria-pressed="${!byWk}">Totalt</button><button class="${byWk?"on":""}" data-lgsort="w" aria-pressed="${byWk}">Vecka</button></div>`:"";
-  return `${sortBtn}<div class="lgl ${byWk?"bywk":""}" role="table" aria-label="Tabell" style="--plw:${plW(rows.map(m=>[byWk?wrank[m.id]||"–":m.rank]))}px">
+  const head=sortBtn||corner?`<div class="lgt-top">${corner||"<span></span>"}${sortBtn||""}</div>`:"";
+  return `${head}<div class="lgl ${byWk?"bywk":""}" role="table" aria-label="Tabell" style="--plw:${plW(rows.map(m=>[byWk?wrank[m.id]||"–":m.rank]))}px">
    <div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
    ${rows.map((m,k)=>`${code==="GLOBAL"&&k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="${esc(code)}|${esc(m.id)}" tabindex="0">
      <span class="pl" role="cell">${byWk?wrank[m.id]||"–":m.rank}${byWk?"":m.move>0?`<i class="mv up" title="Upp ${m.move} plats${m.move>1?"er":""}" aria-label="upp ${m.move}">▲</i>`:m.move<0?`<i class="mv dn" title="Ner ${-m.move} plats${m.move<-1?"er":""}" aria-label="ner ${-m.move}">▼</i>`:""}</span>
@@ -4426,8 +4432,10 @@ function leagueDetail(code){
    ${code==="DEMO"?`<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length-1]].end)}. Syns bara för dig och sparas inte.</p>`:code==="GLOBAL"?`${(leagueRows.GLOBAL||[]).length?`<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>`:""}`:""}
    ${dbOk&&!myTeam?`<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>`:""}
 </div>`;
-  const foot=code==="GLOBAL"||code==="DEMO"?"":`<div class="lg-foot2"><button class="btn on" data-sharesheet="${esc(code)}">Dela ligan</button><button class="btn danger" data-leave="${esc(code)}">Lämna ligan</button></div>`;
-  return head+`<div class="card">${leagueTable(code)}</div>`+foot;
+  const priv=code!=="GLOBAL"&&code!=="DEMO";
+  const share=priv?`<button class="btn on lgt-share" data-sharesheet="${esc(code)}">Dela ligan</button>`:"";
+  const foot=priv?`<div class="lg-foot2"><span></span><button class="btn danger" data-leave="${esc(code)}">Lämna ligan</button></div>`:"";
+  return head+`<div class="card">${leagueTable(code,0,share)}</div>`+foot;
 }
 function teamCard(code,m,r,k){
   const x=m.by[r];
