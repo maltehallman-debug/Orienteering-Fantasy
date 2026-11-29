@@ -2555,7 +2555,7 @@ html.cfg-picking *{cursor:crosshair!important}
 
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
-  #mgr .nm{display:none!important}#mgr{padding:5px!important;gap:0!important}
+  #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
   .topbar{font-size:10px!important;letter-spacing:.03em!important}.topbar .sect{padding:0 10px!important;white-space:nowrap}.topbar .tb-r{white-space:nowrap;gap:8px!important}
   .lag-hero .hm-txt h2{font-size:30px!important;overflow-wrap:anywhere}
   .facts{gap:5px!important}.facts>div{padding-left:6px!important;padding-right:6px!important}
@@ -2611,6 +2611,49 @@ html.cfg-picking *{cursor:crosshair!important}
 .coin{min-height:96px}
 .coin.on{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(0,30,60,.7)!important}
 @media (max-width:420px){.coin{min-height:86px}}
+
+/* ---------- header: team and manager name beside the photo, no button look, and a menu with every page ---------- */
+.hdr-r{position:relative;gap:6px!important}
+#mgr.acct{background:none!important;box-shadow:none!important;border-radius:14px!important;padding:4px 4px 4px 6px!important;gap:10px!important;color:#fff!important}
+#mgr.acct .who{display:grid;justify-items:end;text-align:right;line-height:1.15;min-width:0}
+#mgr.acct .who b{font:700 15px/1.15 var(--font);color:#fff;max-width:20ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mgr.acct .who small{font:500 12.5px/1.2 var(--font);color:#cfe0ef;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mgr.acct .dot{width:40px!important;height:40px!important;font-size:16px!important;background:#ffe74d!important;color:#003c68!important;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#mgr.acct .nm{display:none!important}
+@media (hover:hover) and (pointer:fine){#mgr.acct:hover{background:rgba(255,255,255,.08)!important}}
+#hmenu{width:42px;height:42px;display:grid;place-items:center;border:0;background:none;border-radius:12px;color:#fff;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#hmenu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#hmenu:active{transform:scale(.94)}#hmenu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
+@media (hover:hover) and (pointer:fine){#hmenu:hover{background:rgba(255,255,255,.1)}}
+#hmenuPop{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ds-ink,#0b0f14);border-radius:20px;padding:8px;z-index:60;
+  box-shadow:0 24px 50px -18px rgba(0,30,60,.5),0 0 0 1px rgba(0,40,71,.08);transform-origin:top right;animation:hmIn .18s cubic-bezier(.23,1,.32,1)}
+#hmenuPop[hidden]{display:none}
+@keyframes hmIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#hmenuPop{animation:none}}
+#hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:12px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer}
+#hmenuPop button svg{width:20px;height:20px;flex:none;color:var(--ds-navy,#003c68)}
+#hmenuPop button[aria-current="page"]{background:var(--ds-tint,rgba(0,60,104,.06));font-weight:800}
+#hmenuPop button[aria-current="page"]::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ds-yellow,#ffe74d);box-shadow:0 0 0 2px var(--ds-navy,#003c68)}
+@media (hover:hover) and (pointer:fine){#hmenuPop button:hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
+#hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 8px}
+#hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}
+
+
+
+
+/* phones: the logo keeps its size, so the header shows a smaller photo and menu button, and the names move to the top
+   of the menu; from 480 px the names sit beside the photo */
+@media (max-width:479px){
+  #mgr.acct .who{display:none}#mgr.acct{padding:2px!important;gap:0!important}
+  #mgr.acct .dot{width:32px!important;height:32px!important;font-size:14px!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+  .hdr-r{gap:2px!important}#hmenu{width:34px;height:34px}#hmenu svg{width:22px;height:22px}
+  #mgr.out{padding:8px 12px!important;font-size:11.5px!important}
+}
+#hmenuPop .hm-who{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;margin-bottom:4px;border-bottom:1px solid var(--ds-line,#e3e7ec)}
+#hmenuPop .hm-who .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--font);background:#ffe74d;color:#003c68;flex:none;overflow:hidden}
+#hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}
+#hmenuPop .hm-who b{display:block;font:800 15px/1.2 var(--font)}#hmenuPop .hm-who small{display:block;font:500 12.5px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
+@media (min-width:480px){#hmenuPop .hm-who{display:none}}
 </style>
 </head>
 <body>
@@ -2641,7 +2684,7 @@ html.cfg-picking *{cursor:crosshair!important}
     <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
     <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
   <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
-  <div class="hdr-r"><button id="mgr" type="button"></button></div>
+  <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
 <div class="launchbar" id="launchbar" role="timer" aria-live="off" hidden></div>
@@ -3024,8 +3067,9 @@ const revealIO=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(
 
   });
 },{rootMargin:"-3% 0px -6% 0px"}):null;
-/* every page, and every redraw of it: what is already on screen stays as it is, everything below waits to be revealed */
-const REVEAL="#view h2,#view .card,#view .rc:not(.slot),#view .filters,#view .hl,#view .two>aside,#view .next,#view .kv>div,#view tbody tr,#view .lgi,#view .teamhead,#view .rnav,#view .chips,#view .lghead";
+/* the runner list, on every redraw: rows already on screen stay as they are, the ones below wait to be revealed */
+/* only the runner list fades in as you scroll; everything else is simply there */
+const REVEAL="#mrows tr";
 function armReveals(){
   if(!revealIO)return;revealIO.disconnect();const root=document.documentElement;root.classList.add("rv-arm");
   document.querySelectorAll(REVEAL).forEach(el=>{
@@ -3301,7 +3345,7 @@ function renderTabs(){
     el.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute("aria-selected",on);b.setAttribute("aria-current",on?"page":"false")})});
   placeInd();
   const m=$("#mgr");
-  if(dbOk){const nm=mgrName||cloud.email.split("@")[0]||"Konto";m.className="";setHTML(m,`${myAv?`<span class="dot ph"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc(nm.slice(0,1).toUpperCase())}</span>`}<span class="nm">${esc(nm)}</span>${adminOn()&&pendingPhotos.length?`<span class="badge" title="Foton som väntar på godkännande">${pendingPhotos.length}</span>`:""}`);m.title="Din profil";m.setAttribute("aria-label","Konto: "+nm)}
+  if(dbOk){const nm=mgrName||cloud.email.split("@")[0]||"Konto",tm=myTeam||"";m.className="acct";setHTML(m,`<span class="who"><b>${esc(tm||nm)}</b>${tm?`<small>${esc(nm)}</small>`:""}</span>${myAv?`<span class="dot ph"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm).slice(0,1).toUpperCase())}</span>`}${adminOn()&&pendingPhotos.length?`<span class="badge" title="Foton som väntar på godkännande">${pendingPhotos.length}</span>`:""}`);m.title="Din profil";m.setAttribute("aria-label","Din profil: "+(tm?tm+", ":"")+nm)}
   else{m.className="out";setHTML(m,"Logga in");m.title="Logga in eller skapa ett konto";m.setAttribute("aria-label","Logga in eller skapa ett konto")}
 }
 function renderFacts(){
@@ -4024,13 +4068,15 @@ function seasonView(){
 function lgName(code){if(code==="GLOBAL")return "Årets manager";if(code==="DEMO")return "Demoliga";return myLgn[code]||code.replace(/-[A-Z0-9]{4}$/,"").replace(/_/g," ")}
 /* open a sheet, or swap its content in place when the same sheet is already open (no replayed animation) */
 /* sheets leave the way they came (reverse of the entrance), then are removed */
-function closeModal(){const md=document.querySelector("#modal .modal");if(!md)return;
+function closeModal(fromPop){const md=document.querySelector("#modal .modal");if(!md)return;
+  if(!fromPop&&(history.state||{}).sheet){try{history.back();return}catch(e){}}
   if(RM||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
   md.classList.add("closing");const end=()=>{if(md.isConnected&&md.classList.contains("closing"))$("#modal").innerHTML=""};md.addEventListener("animationend",e=>{if(e.target===md.querySelector(".sheet"))end()});setTimeout(end,320)}
 function showSheet(key,label,inner,wide){
   if(myFlag&&key!=="rename")return renameSheet();   /* a flagged name comes first */
   const cur=document.querySelector("#modal .sheet");
   if(cur&&cur.dataset.key===key){cur.innerHTML=inner;return}
+  try{if(!(history.state||{}).sheet)history.pushState({fo:histKey(),sheet:1},"")}catch(e){}
   $("#modal").innerHTML=`<div class="modal" data-close="1"><div class="sheet" data-key="${esc(key)}" role="dialog" aria-modal="true" aria-label="${esc(label)}"${wide?' style="max-width:820px"':""}>${inner}</div></div>`;
   /* measured from layout (offsets), not getBoundingClientRect: the zoom animation has already scaled the sheet */
   const md=document.querySelector("#modal .modal"),sh=md&&md.querySelector(".sheet");
@@ -4893,8 +4939,23 @@ function morphKids(a,b){
   for(let k=0;k<nb.length;k++){if(k<na.length)morphNode(na[k],nb[k]);else a.appendChild(nb[k])}
   for(let k=nb.length;k<na.length;k++)na[k].remove();
 }
+/* browser history: every tab (and an open league) is a step in the browser's history, and an open sheet is one more,
+   so swiping back from the left edge, the back button or Android's back gesture goes back one step inside the site
+   instead of leaving it. The address stays the same. */
+let histPop=false,histCur=null;
+const histKey=()=>tab+"|"+(tab==="leagues"&&lgOpen?lgOpen:"");
+function histSync(){if(histPop)return;const k=histKey(),st=history.state||{};
+  try{
+    if(histCur===null){histCur=k;history.replaceState({fo:k},"");return}
+    if(st.sheet&&!document.querySelector("#modal .modal")){histPop=true;history.back();setTimeout(()=>{histPop=false;histSync()},60);return}  /* a sheet closed without going back */
+    if(k!==histCur){histCur=k;if(st.sheet)history.replaceState({fo:k},"");else history.pushState({fo:k},"")}
+  }catch(e){}}
+addEventListener("popstate",e=>{const st=e.state||{};
+  if(document.querySelector("#modal .modal")&&!st.sheet){closeModal(true);profileOpen=null;phForm=null;phMsg=""}
+  if(!st.fo||histPop)return;
+  if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return; /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync(); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
@@ -5072,6 +5133,23 @@ const egg=(()=>{let el=null,t=null;
     setTimeout(()=>{n.classList.remove("on");setTimeout(()=>{n.remove();nightOn=false},600)},4300)};
   return {toast,night};
 })();
+
+/* the header menu: every page, then rules and contact */
+const HM_ITEMS=[["home","Hem"],["team","Lag"],["rounds","Poäng"],["leagues","Ligor"],["profile","Profil"]];
+const HM_ICON={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',team:'<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/>',rounds:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',leagues:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',profile:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>',rules:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',contact:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'};
+const hmSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
+function hmOpen(open){const b=$("#hmenu"),p=$("#hmenuPop");if(!b||!p)return;
+  if(open){const nm=mgrName||(cloud.email||"").split("@")[0]||"",tm=myTeam||"";
+    p.innerHTML=(dbOk?`<div class="hm-who">${myAv?`<span class="dot"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm||"?").slice(0,1).toUpperCase())}</span>`}<span><b>${esc(tm||nm)}</b>${tm?`<small>${esc(nm)}</small>`:""}</span></div>`:"")+HM_ITEMS.map(([k,l])=>`<button type="button" role="menuitem" data-hmtab="${k}" aria-current="${tab===k?"page":"false"}">${hmSvg(k)}${l}</button>`).join("")+
+    `<hr><button type="button" role="menuitem" class="hm-sub" data-hminfo="menu">${hmSvg("rules")}Regler och villkor</button><button type="button" role="menuitem" class="hm-sub" data-hminfo="contact">${hmSvg("contact")}Kontakt</button>`}
+  p.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false")}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("#hmenu");if(b){hmOpen($("#hmenuPop").hidden);return}
+  const it=e.target.closest&&e.target.closest("#hmenuPop button");
+  if(it){hmOpen(false);if(it.dataset.hmtab){const k=it.dataset.hmtab;if(k==="profile"&&!dbOk)authMode=authMode||"in";if(tab!==k)nav(()=>{tab=k;if(k==="leagues")lgOpen=null});else toTop()}
+    else if(it.dataset.hminfo==="menu")infoMenu();else infoSheet("contact");return}
+  if(!e.target.closest||!e.target.closest("#hmenuPop"))hmOpen(false)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hmenuPop")&&!$("#hmenuPop").hidden){hmOpen(false);$("#hmenu").focus()}});
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-ctrl]");
