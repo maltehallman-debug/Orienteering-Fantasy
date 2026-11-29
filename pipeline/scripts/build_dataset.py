@@ -759,7 +759,7 @@ for a, k in _dist_alias.items():
 ALIAS = {a: k for a, k in ALIAS.items() if a not in pool}
 print("old keys kept as aliases", len(ALIAS))
 print("district results placed on a runner by class", sum(_dist_moved.values()), _dist_moved.most_common(6))
-_moved = [(names[k].most_common(1)[0][0], clsc[k].most_common(1)[0][0], CLS[k]) for k in pool if CLS[k] != clsc[k].most_common(1)[0][0]]
+_moved = [(names[k].most_common(1)[0][0], clsc[k].most_common(1)[0][0], CLS[k]) for k in pool if clsc[k] and CLS[k] != clsc[k].most_common(1)[0][0]]
 print("runners in a younger class than their most common one", len(_moved), _moved[:12], "seen in youth classes", len(_young))
 W0, DECAY = 2.0, 0.9
 allpts = [s["pts"] for e in events for s in e["scores"].values()]
