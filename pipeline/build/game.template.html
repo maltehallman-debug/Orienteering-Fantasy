@@ -2446,26 +2446,14 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 }
 @media (prefers-reduced-motion:reduce){.hm-dots i{transition:none}}
 
-/* league tables: the same rows as the home top lists, with the week and the total side by side */
+/* league table: the sort button (total or week) at the top right */
 .lgt-sort{display:flex;gap:2px;width:max-content;margin:0 0 8px auto;padding:3px;border-radius:999px;background:var(--ds-line,#e9edf1)}
 .lgt-sort button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lgt-sort button.on{background:#fff;color:#003c68;box-shadow:0 1px 3px rgba(0,30,60,.15)}
 .lgt-sort button:active{transform:scale(.96)}
-.lgt-h{display:flex;justify-content:flex-end;gap:0;font:700 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);padding:0 0 4px}
-.lgt-h span{width:62px;text-align:right;white-space:nowrap}.lgt-h .lgl-live{display:inline-block!important;vertical-align:middle;margin:0 4px 0 0!important;position:static!important}
-.lgt li{cursor:pointer;border-radius:0}
-.lgt li.in .who{color:#003c68}
-.lgt .mdot{width:34px;height:34px}
-.lgt .hm-n{display:grid;justify-items:center;line-height:1.1;width:22px}
-.lgt .hm-n .mv{font-size:8px;font-style:normal;line-height:1}.lgt .hm-n .mv.up{color:var(--ds-good,#16a34a)}.lgt .hm-n .mv.dn{color:var(--ds-bad,#dc2626)}
-.lgt .who{font:700 15px/1.25 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;min-width:0}
-.lgt .who .nmt{overflow:hidden;text-overflow:ellipsis}
-.lgt .hm-p{width:62px;text-align:right;flex:none}
-.lgt .lgt-w{font-size:18px;color:var(--text-3)}
-.lgt.bywk .lgt-w{font-size:22px;color:var(--text,#0b0f14)}.lgt.bywk .lgt-t{font-size:18px;color:var(--text-3)}
-.lgt .lgl-gap{justify-content:center;color:var(--text-3);padding:2px 0}
-@media (hover:hover) and (pointer:fine){.lgt li:hover .who{text-decoration:underline}}
-@media (max-width:420px){.lgt-h span,.lgt .hm-p{width:52px}.lgt .lgt-w{font-size:16px}.lgt.bywk .lgt-w{font-size:19px}.lgt.bywk .lgt-t{font-size:16px}}
+/* head to head: one line per runner name, so both teams' rows stay level */
+.h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}.h2h-nm>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.h2h-nm .h2h-b{flex:none}
+.h2h-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
@@ -4168,28 +4156,30 @@ function standings(code){
   return {rows,rs,cur,prev};
 }
 function leagueTable(code,top){
-  const st=standings(code),{cur}=st,open=cur!==undefined,live=open&&!isFinal(cur);
-  /* placing overall or in the week (the button at the top right); both scores are always shown */
-  const byWk=!top&&open&&lgSort==="w",wp=m=>open?ptsOf(m,cur):null;
-  const wk=st.rows.slice().sort((a,b)=>(wp(b)??-1e9)-(wp(a)??-1e9)||a.rank-b.rank),wrank={};
-  wk.forEach((m,k)=>{wrank[m.id]=k>0&&wp(wk[k-1])===wp(m)?wrank[wk[k-1].id]:k+1});
-  let rows=byWk?wk:st.rows;
+  const st=standings(code),{cur,prev}=st;let rows=st.rows;
+  const byWk=!top&&cur!==undefined&&lgSort==="w",wp=m=>ptsOf(m,cur);
+  if(byWk)rows=rows.slice().sort((a,b)=>(wp(b)??-1e9)-(wp(a)??-1e9)||a.rank-b.rank);
   if(top)rows=rows.slice(0,top);
   else if(code==="GLOBAL"){
     if(!leagueRows.GLOBAL)return `<p class="note">Laddar topplistan…</p>`;
-    if(!open||!rows.length)return `<p class="note" style="margin:6px 0 0">Alla som spelar är med. Tabellen fylls när ${rdThe(D.rounds[LIVE])} låses ${lockText(LIVE)}.</p>`;
+    if(cur===undefined||!rows.length)return `<p class="note" style="margin:6px 0 0">Alla som spelar är med. Tabellen fylls när ${rdThe(D.rounds[LIVE])} låses ${lockText(LIVE)}.</p>`;
     const me=rows.find(m=>m.id===cloud.uid);rows=rows.slice(0,20);if(me&&!rows.includes(me))rows=rows.concat([me]);
   }
   if(!rows.length)return `<p class="note">Laddar medlemmar…</p>`;
   /* before the first week the table looks the same, everyone on 0. A manager's squad can always be opened, but it shows
      only squads from weeks that have locked, never changes made for the coming week */
+  const open=cur!==undefined;
+  /* placing overall, and in the week in brackets; the week's points, then the total */
+  const live=open&&!isFinal(cur),wk=st.rows.filter(m=>ptsOf(m,cur)!==null).sort((a,b)=>ptsOf(b,cur)-ptsOf(a,cur)),wrank={};
+  wk.forEach((m,k)=>{wrank[m.id]=k>0&&ptsOf(wk[k-1],cur)===ptsOf(m,cur)?wrank[wk[k-1].id]:k+1});
   const sortBtn=!top&&open?`<div class="lgt-sort" role="group" aria-label="Sortera"><button class="${byWk?"":"on"}" data-lgsort="t" aria-pressed="${!byWk}">Totalt</button><button class="${byWk?"on":""}" data-lgsort="w" aria-pressed="${byWk}">Vecka</button></div>`:"";
-  return `${sortBtn}<div class="lgt-h" aria-hidden="true"><span>${live?'<i class="lgl-live" title="Live"></i>':""}Vecka</span><span>Totalt</span></div>
-  <ol class="hm-top lgt ${byWk?"bywk":""}" aria-label="Tabell">${rows.map((m,k)=>{const n=byWk?wrank[m.id]:m.rank,w=wp(m);
-   return `${code==="GLOBAL"&&k===20?'<li class="lgl-gap" aria-hidden="true">⋯</li>':""}<li class="${m.id===cloud.uid?"in":""}" data-mgr="${esc(code)}|${esc(m.id)}" tabindex="0" role="button">
-    <span class="hm-n">${n}${!byWk&&m.move>0?`<i class="mv up" title="Upp ${m.move} plats${m.move>1?"er":""}" aria-label="upp ${m.move}">▲</i>`:!byWk&&m.move<0?`<i class="mv dn" title="Ner ${-m.move} plats${m.move<-1?"er":""}" aria-label="ner ${-m.move}">▼</i>`:""}</span>${mgrDot(m)}
-    <span class="hm-who"><b class="who nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b><span class="sub">${m.team&&m.mgr!==m.name?esc(m.mgr)+(m.id===cloud.uid?" · du":""):m.id===cloud.uid?"du":"&nbsp;"}</span></span>
-    <b class="hm-p lgt-w" aria-label="vecka">${w!==null&&w!==undefined?fp(w)+"<small>p</small>":"–"}</b><b class="hm-p lgt-t" aria-label="totalt">${fp(m.t)}<small>p</small></b></li>`}).join("")}</ol>`;
+  return `${sortBtn}<div class="lgl ${byWk?"bywk":""}" role="table" aria-label="Tabell" style="--plw:${plW(rows.map(m=>[byWk?wrank[m.id]||"–":m.rank]))}px">
+   <div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
+   ${rows.map((m,k)=>`${code==="GLOBAL"&&k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="${esc(code)}|${esc(m.id)}" tabindex="0">
+     <span class="pl" role="cell">${byWk?wrank[m.id]||"–":m.rank}${byWk?"":m.move>0?`<i class="mv up" title="Upp ${m.move} plats${m.move>1?"er":""}" aria-label="upp ${m.move}">▲</i>`:m.move<0?`<i class="mv dn" title="Ner ${-m.move} plats${m.move<-1?"er":""}" aria-label="ner ${-m.move}">▼</i>`:""}</span>
+     <span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}${m.id===cloud.uid?" · du":""}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span>
+     <span class="n" role="cell">${open&&ptsOf(m,cur)!==null?fp(ptsOf(m,cur))+"p":"–"}</span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}
+  </div>`;
 }
 function chipTags(m){const c=m.sim.state.chips,u=E.CHIPS.filter(k=>c[k]);return u.length?u.map(k=>CHIPINFO[k][0]).join(", ")+" använt":"Alla chips kvar"}
 function lgStats(code,r){
@@ -4215,25 +4205,12 @@ function shareSheet(code){
 }
 function leagueDetail(code){
   const st=standings(code),{rows,rs,cur}=st;
-  const sub=(k,l)=>`<button class="btn ${lgSub===k?"on":""}" data-lgsub="${k}">${l}</button>`;
   const head=`<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
    <div class="lgtitle"><h2 style="margin:0">${esc(lgName(code))}</h2>${myOwn[code]?`<span class="host">Du är värd</span>`:""}</div>
    ${code==="DEMO"?`<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length-1]].end)}. Syns bara för dig och sparas inte.</p>`:code==="GLOBAL"?`${(leagueRows.GLOBAL||[]).length?`<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>`:""}`:`<div class="lg-actions"><button class="btn on" data-sharesheet="${esc(code)}">Dela ligan</button></div>`}
    ${dbOk&&!myTeam?`<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>`:""}
-   ${cur!==undefined?`<div class="chips" style="margin-top:12px">${sub("table","Tabell")}${sub("round","Omgång")}${sub("teams","Lag")}</div>`:""}</div>`;
-  if(cur===undefined||lgSub==="table")return head+`<div class="card">${leagueTable(code)}</div>`;
-  const r=lgRound!==null&&rs.includes(lgRound)?lgRound:cur,ix=rs.indexOf(r),S=lgStats(code,r),live=!isFinal(r);
-  const nav=`<div class="rnav"><button class="btn" data-lground="${rs[ix-1]}" ${ix<=0?"disabled":""}>Föregående</button><b>${rdName(D.rounds[r])} <span class="sub">${dshort(D.rounds[r].start)}–${dshort(D.rounds[r].end)}</span>${live?' <span class="livedot">Live</span>':""}</b><button class="btn" data-lground="${rs[ix+1]}" ${ix>=rs.length-1?"disabled":""}>Nästa</button></div>`;
-  if(lgSub==="teams")return head+nav+`<div class="grid2">${S.rows.slice().sort((a,b)=>b.by[r].total-a.by[r].total).slice(0,code==="GLOBAL"?20:1e9).map((m,k)=>teamCard(code,m,r,k)).join("")||'<div class="card">Ingen hade en trupp den här omgången.</div>'}</div>`;
-  const ranked=S.rows.slice().sort((a,b)=>b.by[r].total-a.by[r].total).slice(0,code==="GLOBAL"?20:1e9);
-  const hl=(k,v,s2)=>`<div class="hl"><span>${k}</span><b>${v}</b><span class="sub">${s2}</span></div>`;
-  const hlsHtml=`
-    ${S.best&&S.best.by[r].total>0?hl("Omgångens manager",esc(S.best.name),fp(S.best.by[r].total)+" poäng"):""}
-    ${S.topRunner&&S.topRunner.p>0?hl("Bästa valda löpare",esc(nameOf(S.topRunner.i)),sg(S.topRunner.p)+", i "+S.topRunner.n+" av "+S.rows.length+" lag"):""}
-    ${S.diff&&S.diff.p>0&&(!S.topRunner||S.diff.i!==S.topRunner.i||S.rows.length>2)?hl("Bästa unika val",esc(nameOf(S.diff.i)),sg(S.diff.p)+", bara "+esc(S.diffOwner.name)):""}
-    ${S.mb&&S.mb[1]>1?hl("Mest boostad",esc(nameOf(S.mb[0])),S.mb[1]+" av "+S.rows.length+" managers"):""}`;
-  return head+nav+(hlsHtml.trim()?`<div class="hls">${hlsHtml}</div>`:"")+`   <div class="grid2"><div class="card"><h3>Omgångens ranking</h3>${ranked.map((m,k)=>{const x=m.by[r];return `<div class="ev" data-mgr="${esc(code)}|${esc(m.id)}" style="cursor:pointer;flex-wrap:nowrap;align-items:center;gap:10px"><span style="display:flex;gap:10px;align-items:center;min-width:0;flex:1">${k+1}. ${mgrDot(m)}<span><b>${esc(m.name)}</b>${subName(m)}<span class="sub" style="display:block">Boost ${esc(nameOf(x.captain))}${x.capLive===null?" (sprang inte)":" "+sg(x.capExtra)}${x.chip?", "+CHIPINFO[x.chip][0]:""}${x.penalty?", -"+fp(x.penalty)+" för byten":""}${x.carried?", förra truppen spelade":""}</span></span></span><b>${fp(x.total)}</b></div>`}).join("")}</div>
-   <div class="card"><h3>Vem valde vem</h3>${S.pick.slice(0,12).map(x=>`<div class="ev"><span style="display:flex;gap:10px;align-items:center">${avatar(x.i,"sm")}<span><button class="who" style="font-size:14.5px" data-prof="${x.i}">${esc(nameOf(x.i))}</button><span class="sub" style="display:block">${Math.round(x.n/S.rows.length*100)}% av lagen${x.started?"":", sprang inte"}</span></span></span><b class="${x.p<0?"neg":x.p>0?"pos":""}">${sg(x.p)}</b></div>`).join("")}</div></div>`;
+</div>`;
+  return head+`<div class="card">${leagueTable(code)}</div>`;
 }
 function teamCard(code,m,r,k){
   const x=m.by[r];
@@ -4309,7 +4286,7 @@ function h2h(me,m,r){
   while(r>=LIVE&&(D.rounds[r].skip||!me.by[r]||!m.by[r]))r--;if(r<LIVE)return "";
   const a=me.by[r],b=m.by[r],both=new Set(a.squad.filter(i=>b.squad.includes(i)));
   const side=(x,cls)=>x.squad.map((i,k)=>{const mu=multOf(i,x.squad,x.chip,x.capLive),ran=E.starts[r][i]>0,p=E.pts[r][i]*mu;
-    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n">${esc(nameOf(i))}${i===x.captain?' <i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}<small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
+    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i===x.captain?'<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}</span><small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
   const ta=a.total,tb=b.total,diff=(l,o)=>l.squad.filter(i=>!both.has(i)).reduce((s2,i)=>s2+E.pts[r][i]*multOf(i,l.squad,l.chip,l.capLive),0);
   const riv=rivalId()===m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
@@ -4369,13 +4346,12 @@ function managerSheet(code,id,view){
   mgrOpen={code,id,view:view==null||isNaN(view)?null:view};
   const src={m,view:mgrOpen.view,rs:code==="DEMO"?demoRs:null},b=boardData(src),st=standings(code),row=st.rows.find(y=>y.id===id),me=(leagueRows[code]||[]).find(x=>x.id===cloud.uid);
   const x=b&&b.x,r=b&&b.r;
-  const extra=!x?"":`${x.in&&x.in.length?`<p class="note" style="margin:14px 0 0"><b style="color:var(--good)">In:</b> ${x.in.map(i=>esc(nameOf(i))).join(", ")} &nbsp; <b style="color:var(--bad)">Ut:</b> ${x.out.map(i=>esc(nameOf(i))).join(", ")}</p>`:""}
-   ${me&&me.id!==id&&me.by[r]?h2h(me,m,r):""}`;
+  const extra=!x?"":`${me&&me.id!==id&&me.by[r]?h2h(me,m,r):""}`;
   if(!(id in userBadges)&&code!=="DEMO"){userBadges[id]=[];loadBadges(id).then(L=>{if(L.length&&mgrOpen&&mgrOpen.id===id)managerSheet(mgrOpen.code,id,mgrOpen.view)})}
   const nx=openRound();
   showSheet("mgr|"+code+"|"+id,m.name,`
    ${badgeRow(userBadges[id],id)}${badgeAdmin(id)}
-   <div class="mgr-top"><span>${row?`<b>Plats ${row.rank}</b> av ${st.rows.length} · ${fp(m.total)} poäng totalt`:`${fp(m.total)} poäng totalt`}${id===cloud.uid?" · ditt lag":""}</span><button class="btn" data-close="1">Stäng</button></div>
+   <div class="mgr-top"><span></span><button class="btn" data-close="1">Stäng</button></div>
    ${b?weekBoard(src):`<p class="note">${esc(m.name)} har inget låst lag än.</p>`}
    ${extra}
    ${nx<E.R&&id!==cloud.uid&&code!=="DEMO"?`<p class="note" style="margin-top:12px">Trupperna för ${rdThe(D.rounds[nx])} syns när den låses ${lockText(nx)}.</p>`:""}`,true);
