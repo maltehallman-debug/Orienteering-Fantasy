@@ -2765,6 +2765,20 @@ body>.container>.bigpills{margin-top:auto!important}
 }
 @keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,90,79,.55)}80%,100%{box-shadow:0 0 0 9px rgba(255,90,79,0)}}
 @media (prefers-reduced-motion:reduce){.sb-live .sb-lv-k i{animation:none}}
+
+/* the live card on the home page, compact: one line per runner, the five best first */
+.lv2{padding:16px 18px 10px!important}
+.lv2 .lv-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lv2 .lv-t{display:flex;align-items:center;gap:8px;min-width:0}.lv2 .lv-t b{font:800 16px/1.2 var(--font)}
+.lv2 .lc-tot{font:900 30px/1 var(--font)!important;letter-spacing:-.03em}.lv2 .lc-tot small{font-size:13px;font-weight:800;margin-left:2px;color:var(--ds-ink-3,#8a96a3)}
+.lv2 .lv-sub{font:500 12px/1.3 var(--font);color:var(--ds-ink-3,#8a96a3);margin:2px 0 8px}
+.lv2 .lv-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
+.lv2 .lv-m{display:grid;gap:2px;min-width:0;flex:1}
+.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lv2 .lv-d{font:500 12px/1.3 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
+.lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
+.lv2 .lv-more{display:block;width:100%;margin-top:2px;padding:10px 0 4px;border:0;border-top:1px solid var(--ds-line,#e3e7ec);background:none;font:700 13px/1 var(--font);color:var(--ds-navy,#003c68);cursor:pointer}
 </style>
 </head>
 <body>
@@ -4229,12 +4243,16 @@ function liveCard(){
   const rows=p.squad.map((i,k)=>{const mu=multOf(i,p.squad,p.chip,cap),runs=E.hist[i].filter(h=>evs.has(h.ev)),wait=entOf(i,r).filter(u=>u.date>=TODAY&&!runs.some(h=>D.events[h.ev].date===u.date));
     return {i,k,mu,runs,wait,pts:runs.reduce((a,h)=>a+h.pts,0)*mu}}).sort((a,b)=>b.pts-a.pts||a.k-b.k);
   const tot=rows.reduce((a,x)=>a+x.pts,0),done=rows.filter(x=>x.runs.length).length;
-  return `<div class="card livecard"><div class="h2h-hd"><span><span class="livedot">Live</span> <b>${esc(rdName(D.rounds[r]))}</b></span><span class="lc-tot num">${fp(tot)}<small> p</small></span></div>
-   <p class="note" style="margin:4px 0 10px">${done} av ${rows.length} löpare har sprungit. Uppdateras när nya resultat kommer in.</p>
-   ${rows.map(x=>`<div class="lv-r"><div class="lv-who"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?' <i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}<small>${D.runners[x.i].k} · ×${x.mu}</small></div>
-     <div class="lv-races">${x.runs.map(h=>`<span class="lv-c ${h.pts<0?"neg":""}">${esc(raceShort(D.events[h.ev].name))}<b>${h.rank?h.rank+":a":"ej godkänd"} · ${sg(h.pts*x.mu)}</b></span>`).join("")}${x.wait.map(u=>`<span class="lv-c wait">${dayName(u.date).slice(0,3)} · ${esc(raceShort(u.name))}</span>`).join("")}${!x.runs.length&&!x.wait.length?'<span class="sub">Inga lopp den här veckan än</span>':""}</div>
-     <b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`).join("")}</div>`;
+  const BOLT='<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
+  const show=liveAll?rows:rows.slice(0,5);
+  return `<div class="card livecard lv2"><div class="lv-hd"><span class="lv-t"><span class="livedot">Live</span><b>${esc(rdName(D.rounds[r]))}</b></span><span class="lc-tot num">${fp(tot)}<small>p</small></span></div>
+   <div class="lv-sub">${done} av ${rows.length} har sprungit · uppdateras när resultat kommer in</div>
+   <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?h.rank+":a":"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
+     return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?BOLT:""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}${races.length?" · "+races.join(" · "):" · inga lopp än"}</span></div><b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`}).join("")}</div>
+   ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget ("+rows.length+")"}</button>`:""}</div>`;
 }
+let liveAll=false;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-liveall]")){liveAll=!liveAll;render()}});
 /* the week in short, for a week after a round has finished: your points, your best and worst pick, where you placed
    among everyone that round, and a picture to share */
 function recapCard(){
