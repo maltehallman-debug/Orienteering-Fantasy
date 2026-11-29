@@ -2458,6 +2458,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 /* invite sheet: the code and the link, each with a small copy button; the share button by the link */
 .shr .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .shr .eyebrow{display:block;margin:0 0 6px}
+.shr-t{display:flex;align-items:center;gap:10px;min-width:0}.shr-t h2{min-width:0;overflow-wrap:anywhere}
 .shr-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}.shr-row>div{flex:1;min-width:0}
 .shr-ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--surface-2,#f1f3f5);color:#003c68;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s}
 .shr-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -4380,9 +4381,9 @@ function shareSheet(code){
     SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A2.5 2.5 0 0 0 4 13.5v5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-5a2.5 2.5 0 0 0-2.5-2.5H16"/></svg>';
   const cc=copied==="code:"+code,cl=copied===code;
   showSheet("share|"+code,"Bjud in till "+lgName(code),`<div class="shr">
-    <div class="hd"><h2 style="margin:0">${esc(lgName(code))}</h2><button class="btn" data-close="1">Stäng</button></div>
+    <div class="hd"><div class="shr-t"><h2 style="margin:0">${esc(lgName(code))}</h2>${navigator.share?`<button class="shr-ic" data-share="${esc(code)}" aria-label="Dela">${SH}</button>`:""}</div><button class="btn" data-close="1">Stäng</button></div>
     <span class="eyebrow">Kod</span><div class="shr-row"><div class="shr-code">${esc(code)}</div><button class="shr-ic ${cc?"ok":""}" data-copycode="${esc(code)}" aria-label="${cc?"Koden kopierad":"Kopiera kod"}">${cc?OK:CP}</button></div>
-    <span class="eyebrow">Länk</span><div class="shr-row"><div class="shr-link">${esc(u)}</div><button class="shr-ic ${cl?"ok":""}" data-copy="${esc(code)}" aria-label="${cl?"Länken kopierad":"Kopiera länk"}">${cl?OK:CP}</button>${navigator.share?`<button class="shr-ic" data-share="${esc(code)}" aria-label="Dela">${SH}</button>`:""}</div>
+    <span class="eyebrow">Länk</span><div class="shr-row"><div class="shr-link">${esc(u)}</div><button class="shr-ic ${cl?"ok":""}" data-copy="${esc(code)}" aria-label="${cl?"Länken kopierad":"Kopiera länk"}">${cl?OK:CP}</button></div>
   </div>`);
 }
 function leagueDetail(code){
