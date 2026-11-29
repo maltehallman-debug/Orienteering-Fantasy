@@ -3785,7 +3785,7 @@ function nextPlayed(r){for(let q=r+1;q<D.rounds.length;q++){const x=D.rounds[q];
 function homeView(){
   const r=R(),last=lastScoredRound(),wk=last>=0?E.roundBest(last,5):[],yr=seasonTop(5);
   if(cloud.uid&&!leagueRows.GLOBAL&&!homeView.asked){homeView.asked=true;fetchGlobal().then(()=>{if(tab==="home")render()})}
-  const st=leagueRows.GLOBAL&&leagueRows.GLOBAL.length?standings("GLOBAL"):null,top=st?st.rows.slice().sort((a,b)=>a.rank-b.rank).slice(0,5):[];
+  const st=leagueRows.GLOBAL&&leagueRows.GLOBAL.length?standings("GLOBAL"):null,top=st?(()=>{const all=st.rows.slice().sort((a,b)=>a.rank-b.rank),t=all.slice(0,5),me=all.find(m=>m.id===cloud.uid);return me&&!t.includes(me)?t.concat([me]):t})():[];
   const greet=dbOk&&mgrName?`Hej ${esc(mgrName.split(" ")[0])}!`:"Hem";
   const longDate=d=>{const x=new Date(d+"T12:00:00");return x.getDate()+" "+["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"][x.getMonth()]+" "+x.getFullYear()};
   const first=(mgrName||"").trim().split(/\s+/)[0],rd=D.rounds[r],n=plan.squad.length,saved=lock&&lock.round===r;
@@ -4202,7 +4202,7 @@ function leagueTable(code,top){
   const st=standings(code),{cur,prev}=st;let rows=st.rows;
   const byWk=!top&&cur!==undefined&&lgSort==="w",wp=m=>ptsOf(m,cur);
   if(byWk)rows=rows.slice().sort((a,b)=>(wp(b)??-1e9)-(wp(a)??-1e9)||a.rank-b.rank);
-  if(top)rows=rows.slice(0,top);
+  if(top){const me=rows.find(m=>m.id===cloud.uid);rows=rows.slice(0,top);if(me&&!rows.includes(me))rows=rows.concat([me])}
   else if(code==="GLOBAL"){
     if(!leagueRows.GLOBAL)return `<p class="note">Laddar topplistan…</p>`;
     if(cur===undefined||!rows.length)return `<p class="note" style="margin:6px 0 0">Alla som spelar är med. Tabellen fylls när ${rdThe(D.rounds[LIVE])} låses ${lockText(LIVE)}.</p>`;
@@ -4412,7 +4412,7 @@ function weekCard(){
   const r=st.cur,live=!isFinal(r);
   const all=st.rows.filter(m=>ptsOf(m,r)!==null).map(m=>({m,p:ptsOf(m,r)})).sort((a,b)=>b.p-a.p||a.m.name.localeCompare(b.m.name,"sv"));
   all.forEach((x,k)=>{x.rank=k>0&&all[k-1].p===x.p?all[k-1].rank:k+1});
-  const me=all.find(x=>x.m.id===cloud.uid);let rows=all.slice(0,5);
+  const me=all.find(x=>x.m.id===cloud.uid);let rows=all.slice(0,5);if(me&&!rows.includes(me))rows=rows.concat([me]);
   return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">Topp 5 · ${esc(rdName(D.rounds[r]))}</span><h3 style="margin:2px 0 0">Veckans manager</h3></div>${all.length?`<button class="btn more" data-lgopen="GLOBAL" data-lgsortw="1">Hela tabellen →</button>`:""}</div>
     ${all.length?`<div class="lgl" role="table" aria-label="Veckans manager" style="--plw:${plW(rows.map(x=>[x.rank]))}px"><div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
     ${rows.map((x,k)=>`${k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${x.m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(x.m.id)}" tabindex="0">
