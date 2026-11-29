@@ -3791,8 +3791,8 @@ function marketHtml(){
 const compName=n=>n.replace(/ \([DH]\d+[A-Z]*\)$/,"").replace(/\s*\((lokal kopia|local copy)[^)]*\)?\s*$/i,"").trim();
 function comps(r){
   if(D.rounds[r]&&D.rounds[r].skip)return [];
-  const m=new Map(),add=(name,date,tier,lr,eo,big)=>{const n=compName(name),k=n.toLowerCase()+"|"+date;const o=m.get(k);if(!o)m.set(k,{n,date,tier,lr:lr||0,eo:eo||0,big:big||0});else{o.tier=Math.max(o.tier,tier);if(!o.lr&&lr)o.lr=lr;if(!o.eo&&eo)o.eo=eo;o.big=o.big||big||0}};
-  D.rounds[r].ev.forEach(ei=>{const e=D.events[ei];add(e.name,e.date,e.tier,e.lr,e.eo)});
+  const m=new Map(),add=(name,date,tier,lr,eo,big,sz)=>{const n=compName(name),k=n.toLowerCase()+"|"+date;const o=m.get(k);if(!o)m.set(k,{n,date,tier,lr:lr||0,eo:eo||0,big:big||0,sz:sz||0});else{o.tier=Math.max(o.tier,tier);if(!o.lr&&lr)o.lr=lr;if(!o.eo&&eo)o.eo=eo;o.big=o.big||big||0;o.sz=Math.max(o.sz,sz||0)}};
+  D.rounds[r].ev.forEach(ei=>{const e=D.events[ei];add(e.name,e.date,e.tier,e.lr,e.eo,0,e.n||0)});
   sched(r).forEach(u=>add(u.name,u.date,1,u.lr,u.eo,u.big));
   return [...m.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.n.localeCompare(b.n,"sv"));
 }
@@ -3941,7 +3941,22 @@ function weekSheet(r){
 function raceTags(r){
   if(D.rounds[r].skip)return `<span class="note">Ingen spelvecka, inga lopp räknas.</span>`;
   const c=comps(r);
-  return c.length?c.slice(0,6).map(x=>`<span class="tag ${x.tier>1?"w":""}"><span class="fx-n">${esc(x.n)}${x.tier>1?`<i class="fx-x">×${x.tier}</i>`:""}</span><span class="fx-d">${(d=>d.charAt(0).toUpperCase()+d.slice(1,3))(dayName(x.date))} ${dshort(x.date)}</span></span>`).join("")+`<button class="btn quiet wkbtn" data-week="${r}">${c.length>6?"Se alla "+c.length+" lopp":"Veckokalender"} →</button>`:`<button class="btn quiet wkbtn" data-week="${r}">Veckokalender →</button>`+`<span class="note">Inga lopp listade än. De dyker upp på liveresultat några dagar innan.</span>`;
+  if(!c.length)return `<button class="btn quiet wkbtn" data-week="${r}">Veckokalender →</button>`+`<span class="note">Inga lopp listade än. De dyker upp på liveresultat några dagar innan.</span>`;
+  /* stages of one competition (O-Event dag 1, 2, 3; Kapr 52 - E1, E2; Novembertävlingarna, medel and lång) become one
+     row: the part before ", " or " - " when two or more races of the week share it */
+  const base=n=>{const m=n.match(/^(.+?)(?:,\s| - )/);return m?m[1].trim():n};
+  const cnt={};c.forEach(x=>{const k=base(x.n).toLowerCase();cnt[k]=(cnt[k]||0)+1});
+  const g=new Map();
+  c.forEach(x=>{const k=cnt[base(x.n).toLowerCase()]>1?base(x.n):x.n,o=g.get(k.toLowerCase());
+    const sz=x.sz||(x.big?400:0);
+    if(!o)g.set(k.toLowerCase(),{n:k,d0:x.date,d1:x.date,tier:x.tier,sz});
+    else{if(x.date<o.d0)o.d0=x.date;if(x.date>o.d1)o.d1=x.date;o.tier=Math.max(o.tier,x.tier);o.sz=Math.max(o.sz,sz)}});
+  /* the five biggest (by field size; a race not run yet counts as big when it is), shown in date order */
+  const all=[...g.values()],top=all.slice().sort((a,b)=>b.sz-a.sz||b.tier-a.tier).slice(0,5);
+  const day=d=>{const n=dayName(d);return n.charAt(0).toUpperCase()+n.slice(1,3)};
+  const when=x=>x.d0===x.d1?`${day(x.d0)} ${dshort(x.d0)}`:`${day(x.d0)} ${+x.d0.slice(8)}–${day(x.d1).toLowerCase()} ${dshort(x.d1)}`;
+  return all.filter(x=>top.includes(x)).map(x=>`<span class="tag ${x.tier>1?"w":""}"><span class="fx-n">${esc(x.n)}${x.tier>1?`<i class="fx-x">×${x.tier}</i>`:""}</span><span class="fx-d">${when(x)}</span></span>`).join("")
+    +`<button class="btn quiet wkbtn" data-week="${r}">${all.length>5?"Se alla "+c.length+" lopp":"Veckokalender"} →</button>`;
 }
 function liveNow(){
   if(!isLive())return "";const L=state.log[state.log.length-1];
