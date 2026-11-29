@@ -2752,6 +2752,34 @@ body>.container>.bigpills{margin-top:auto!important}
 .demobar{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px max(16px,env(safe-area-inset-left));background:#ffe74d;color:#002847;font:500 13px/1.3 var(--font)}
 .demobar b{font-weight:800}.demobar a{margin-left:auto;font-weight:800;color:#003c68}
 @media (min-width:1100px){.demobar{margin-left:0}}
+
+.h2h-b{display:inline-grid!important;place-items:center;width:18px;height:18px;padding:0!important;border-radius:50%!important;background:#ffe74d!important;color:#003c68!important;vertical-align:-3px;margin-left:4px}
+.h2h-b svg{width:11px;height:11px;fill:currentColor}
+.sb-live{display:none}
+@media (min-width:1100px){
+  header.nav .sb-live:not([hidden]){order:9;margin-top:auto;display:grid;gap:6px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:rgba(0,0,0,.28);color:#fff;text-align:left;cursor:pointer}
+  .sb-live .sb-lv-k{display:flex;align-items:center;gap:8px;font:800 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#ffb3ab}
+  .sb-live .sb-lv-k i{width:8px;height:8px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 0 rgba(255,90,79,.6);animation:sbPulse 1.6s ease-out infinite}
+  .sb-live b{font:900 34px/1 var(--font);letter-spacing:-.02em}.sb-live b small{font-size:15px;font-weight:800;margin-left:3px;color:#cfe0ef}
+  @media (hover:hover) and (pointer:fine){.sb-live:hover{background:rgba(0,0,0,.36)}}
+}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,90,79,.55)}80%,100%{box-shadow:0 0 0 9px rgba(255,90,79,0)}}
+@media (prefers-reduced-motion:reduce){.sb-live .sb-lv-k i{animation:none}}
+
+/* the live card on the home page, compact: one line per runner, the five best first */
+.lv2{padding:16px 18px 10px!important}
+.lv2 .lv-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:6px}
+.lv2 .lv-live{justify-self:center}.lv2 .lc-tot{justify-self:end}
+.lv2 .lv-t{font:800 16px/1.2 var(--font);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv2 .lc-tot{font:900 30px/1 var(--font)!important;letter-spacing:-.03em}.lv2 .lc-tot small{font-size:13px;font-weight:800;margin-left:2px;color:var(--ds-ink-3,#8a96a3)}
+.lv2 .lv-sub{font:500 12px/1.3 var(--font);color:var(--ds-ink-3,#8a96a3);margin:2px 0 8px}
+.lv2 .lv-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
+.lv2 .lv-m{display:grid;gap:2px;min-width:0;flex:1}
+.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lv2 .lv-d{font:500 12px/1.3 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
+.lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
+.lv2 .lv-more{display:block;width:100%;margin-top:2px;padding:10px 0 4px;border:0;border-top:1px solid var(--ds-line,#e3e7ec);background:none;font:700 13px/1 var(--font);color:var(--ds-navy,#003c68);cursor:pointer}
 </style>
 </head>
 <body>
@@ -2783,6 +2811,7 @@ body>.container>.bigpills{margin-top:auto!important}
     <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
   <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
   <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
+  <button type="button" class="sb-live" id="sbLive" data-tab="rounds" hidden></button>
   <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
@@ -3440,6 +3469,10 @@ try{document.fonts.ready.then(()=>placeInd())}catch(e){}
 function renderTabs(){
   const t=[["home","Hem"],["team","Lag"],["rounds","Poäng"],["leagues","Ligor"],["profile","Profil"]],I={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',team:'<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/><circle cx="5.4" cy="7" r="2.4"/><path d="M1.6 16.4c0-2.6 1.7-4.3 3.9-4.3 1 0 1.9.3 2.6.9"/><circle cx="18.6" cy="7" r="2.4"/><path d="M22.4 16.4c0-2.6-1.7-4.3-3.9-4.3-1 0-1.9.3-2.6.9"/>',rounds:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',leagues:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',rules:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',profile:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>'};
   const html=t.map(([k,l])=>`<button aria-current="${tab===k?"page":"false"}" aria-selected="${tab===k}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`).join("");
+  /* the sidebar's live points during a round (desktop) */
+  const sv=$("#sbLive");if(sv){let r=-1;if(isLive())for(let q=LIVE;q<E.R;q++)if(hasStarted(q)&&!isFinal(q)&&!D.rounds[q].skip)r=q;
+    const e=r>=0?state.log.find(l=>l.round===r):null;sv.hidden=!e;
+    const h=e?`<span class="sb-lv-k"><i aria-hidden="true"></i>Live · ${esc(rdName(D.rounds[r]))}</span><b>${fp(e.total)}<small>p</small></b>`:"";if(sv.innerHTML!==h)sv.innerHTML=h}
   /* the sidebar's list of my leagues (desktop) */
   const sl=$("#sbLeagues");if(sl){const L=dbOk?myLeagues.filter(c=>c!=="DEMO"):[];sl.hidden=!L.length;
     const h=L.length?`<span class="sb-h">Dina ligor</span>`+L.map(c=>`<button type="button" data-sblg="${esc(c)}" aria-current="${tab==="leagues"&&lgOpen===c?"page":"false"}"><i aria-hidden="true">${esc(lgName(c).slice(0,1).toUpperCase())}</i><span>${esc(lgName(c))}</span></button>`).join(""):"";
@@ -4363,7 +4396,7 @@ function h2h(me,m,r){
   while(r>=LIVE&&(D.rounds[r].skip||!me.by[r]||!m.by[r]))r--;if(r<LIVE)return "";
   const a=me.by[r],b=m.by[r],both=new Set(a.squad.filter(i=>b.squad.includes(i)));
   const side=(x,cls)=>x.squad.map((i,k)=>{const mu=multOf(i,x.squad,x.chip,x.capLive),ran=E.starts[r][i]>0,p=E.pts[r][i]*mu;
-    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n">${esc(nameOf(i))}${i===x.captain?' <i class="h2h-b">boost</i>':""}<small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
+    return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n">${esc(nameOf(i))}${i===x.captain?' <i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}<small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
   const ta=a.total,tb=b.total,diff=(l,o)=>l.squad.filter(i=>!both.has(i)).reduce((s2,i)=>s2+E.pts[r][i]*multOf(i,l.squad,l.chip,l.capLive),0);
   const riv=rivalId()===m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
@@ -4382,12 +4415,22 @@ function liveCard(){
   const rows=p.squad.map((i,k)=>{const mu=multOf(i,p.squad,p.chip,cap),runs=E.hist[i].filter(h=>evs.has(h.ev)),wait=entOf(i,r).filter(u=>u.date>=TODAY&&!runs.some(h=>D.events[h.ev].date===u.date));
     return {i,k,mu,runs,wait,pts:runs.reduce((a,h)=>a+h.pts,0)*mu}}).sort((a,b)=>b.pts-a.pts||a.k-b.k);
   const tot=rows.reduce((a,x)=>a+x.pts,0),done=rows.filter(x=>x.runs.length).length;
-  return `<div class="card livecard"><div class="h2h-hd"><span><span class="livedot">Live</span> <b>${esc(rdName(D.rounds[r]))}</b></span><span class="lc-tot num">${fp(tot)}<small> p</small></span></div>
-   <p class="note" style="margin:4px 0 10px">${done} av ${rows.length} löpare har sprungit. Uppdateras när nya resultat kommer in.</p>
-   ${rows.map(x=>`<div class="lv-r"><div class="lv-who"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?' <i class="h2h-b">boost</i>':""}<small>${D.runners[x.i].k} · ×${x.mu}</small></div>
-     <div class="lv-races">${x.runs.map(h=>`<span class="lv-c ${h.pts<0?"neg":""}">${esc(raceShort(D.events[h.ev].name))}<b>${h.rank?h.rank+":a":"ej godkänd"} · ${sg(h.pts*x.mu)}</b></span>`).join("")}${x.wait.map(u=>`<span class="lv-c wait">${dayName(u.date).slice(0,3)} · ${esc(raceShort(u.name))}</span>`).join("")}${!x.runs.length&&!x.wait.length?'<span class="sub">Inga lopp den här veckan än</span>':""}</div>
-     <b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`).join("")}</div>`;
+  const BOLT='<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
+  const show=liveAll?rows:rows.slice(0,5);
+  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot/10)}"><span class="lc-n">${liveCounted?fp(tot):0}</span><small>p</small></span></div>
+   <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?h.rank+":a":"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
+     return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?BOLT:""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`}).join("")}</div>
+   ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget ("+rows.length+")"}</button>`:""}</div>`;
 }
+let liveAll=false,liveCounted=false;
+/* the live total counts up once when the page opens: fast at first, slowing to the end (ease-out); the element is looked
+   up on every frame so a redraw during the count does not stop it */
+function liveCount(){if(liveCounted)return;const first=document.querySelector(".lv2 .lc-tot");if(!first)return;liveCounted=true;
+  const to=+first.dataset.livetot||0;if(RM||to<=0){first.querySelector(".lc-n").textContent=to;return}
+  const t0=performance.now(),dur=1400;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,4),el=document.querySelector(".lv2 .lc-tot .lc-n");
+    if(el)el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-liveall]")){liveAll=!liveAll;render()}});
 /* the week in short, for a week after a round has finished: your points, your best and worst pick, where you placed
    among everyone that round, and a picture to share */
 function recapCard(){
@@ -5058,7 +5101,7 @@ addEventListener("popstate",e=>{const st=e.state||{};
   if(!st.fo||histPop)return;
   if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return;histSync();fitFooter(); /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync();fitFooter();setTimeout(liveCount,0); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
