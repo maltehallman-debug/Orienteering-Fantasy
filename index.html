@@ -4458,11 +4458,10 @@ function h2h(me,m,r){
   const a=me.by[r],b=m.by[r],both=new Set(a.squad.filter(i=>b.squad.includes(i)));
   const side=(x,cls)=>x.squad.map((i,k)=>{const mu=multOf(i,x.squad,x.chip,x.capLive),ran=E.starts[r][i]>0,p=E.pts[r][i]*mu;
     return `${k===AS?'<div class="h2h-sep">B-lag</div>':""}<div class="h2h-r ${both.has(i)?"same":""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i===x.captain?'<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>':""}</span><small>${both.has(i)?"i båda lagen · ":""}×${mu}</small></span><b class="${ran?(p<0?"neg":"pos"):"sub"}">${ran?sg(p):"–"}</b></div>`}).join("");
-  const ta=a.total,tb=b.total,diff=(l,o)=>l.squad.filter(i=>!both.has(i)).reduce((s2,i)=>s2+E.pts[r][i]*multOf(i,l.squad,l.chip,l.capLive),0);
+  const ta=a.total,tb=b.total;
   const riv=rivalId()===m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
    <div class="h2h-score"><div class="${ta>=tb?"win":""}"><span>Du</span><b class="num">${fp(ta)}</b></div><i>–</i><div class="${tb>ta?"win":""}"><span>${esc(m.name)}</span><b class="num">${fp(tb)}</b></div></div>
-   <p class="note" style="margin:6px 0 12px">${both.size} löpare i båda lagen. Dina egna val gav ${sg(diff(a))}, deras ${sg(diff(b))}.</p>
    <div class="h2h-cols"><div><div class="h2h-sep">A-lag</div>${side(a)}</div><div><div class="h2h-sep">A-lag</div>${side(b)}</div></div>
    <button class="btn ${riv?"":"on"}" data-rival="${riv?"":esc(m.id)}" style="margin-top:12px">${riv?"Sluta följa som rival":"Följ som rival på Hem"}</button></div>`;
 }
