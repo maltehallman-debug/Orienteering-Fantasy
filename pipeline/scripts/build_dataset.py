@@ -621,6 +621,30 @@ def birth_year(k):
     allb = {p["b"] for p in cand}
     return allb.pop() if len(allb) == 1 else None
 BIRTH = {k: b for k in pool if (b := birth_year(k))}
+# How a runner did at O-Ringen, for the price of runners with little racing in the game's own classes (the youngest
+# coming up into 16 start with none). The latest O-Ringen within two years: the share of the class beaten on each stage
+# read, weighted by how strong the class is (elite classes highest, short and young classes lower).
+def _or_level(cl):
+    m = re.match(r"[DH](\d+)", cl or ""); a = int(m.group(1)) if m else 0
+    if "Elit" in cl: f = {21: 1.0, 20: .92, 18: .85}.get(a, .8)
+    else: f = {21: .55, 20: .6, 18: .65, 17: .65, 16: .7, 15: .66, 14: .6, 13: .5}.get(a, .35)
+    return f * (.5 if "Kort" in cl else 1)
+def or_score(k):
+    n, g = k.split("|")[0], k.rsplit("|", 1)[1]
+    cand = [p for p in _or_by.get((n, g), []) if p.get("pl") and p.get("y", 0) >= SY - 2]
+    if not cand: return None
+    mine = {nclub(c) for c in clubs[k]} | {k.split("|")[1]}
+    if len({p["b"] for p in cand}) > 1:   # a shared name: only the one from the runner's club
+        cand = [p for p in cand if nclub(p.get("c", "")) in mine]
+        if len({p["b"] for p in cand}) != 1: return None
+    y = max(p["y"] for p in cand); best = None
+    for p in cand:
+        if p["y"] != y: continue
+        beat = [1 - (pl - 1) / max(1, fin - 1) for pl, fin in p["pl"] if fin]
+        if not beat: continue
+        v = _or_level(p.get("cl", "")) * (.25 + .75 * sum(beat) / len(beat))
+        best = v if best is None else max(best, v)
+    return None if best is None else round(best * (1 if y >= SY - 1 else .85), 4)
 def age_class(k):
     b = BIRTH.get(k)
     if not b: return None
@@ -803,7 +827,8 @@ json.dump({"entered": entered, "upcoming": upcoming, "events": [{k: v for k, v i
            "clubs": {k: pick_club(clubs[k]) for k in pool},
            "cls": CLS, "alias": ALIAS, "distMerged": sorted(k for k in _dist_keys if k in set(pool)),
            "starts": {k: starts[k] for k in pool}, "strength": {k: round(STR.get(k, 0.05), 3) for k in pool},
-           "prices": price_by_round, "raceDates": {k: ser_dates[k] for k in pool}}, open(f"{S}/data/dataset_full.json", "w"), ensure_ascii=False)
+           "prices": price_by_round, "raceDates": {k: ser_dates[k] for k in pool},
+           "orsc": {k: v for k in pool if (v := or_score(k)) is not None}}, open(f"{S}/data/dataset_full.json", "w"), ensure_ascii=False)
 pset = set(pool)
 tot = collections.Counter()
 for r in rounds:

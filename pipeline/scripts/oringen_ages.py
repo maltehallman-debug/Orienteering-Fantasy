@@ -4,7 +4,10 @@ O-Ringen lists every runner's birth year and their club's country. That settles 
 cannot: a junior's exact age class (D16 is 15 and 16, so only the 16-year-olds move up at new year) and whether a club
 is outside Sweden. One request per stage and year, for the game's classes only; finished years are kept and never
 asked for again, this year's copy is refreshed at most once a week.
-Writes data/oringen_people.json: [{"n": name, "g": "D"/"H", "c": club, "b": birth year, "cc": club country, "y": year}]
+Also the placing on each of the two stages read, against how many finished the class that day: the game prices runners
+who have little or no racing in its own classes yet (the youngest, coming up into 16) from how they did at O-Ringen.
+Writes data/oringen_people.json: [{"n": name, "g": "D"/"H", "c": club, "b": birth year, "cc": club country,
+"cl": class, "y": year, "pl": [[place, finishers], ...]}]
 """
 import json, os, re, sys, time, urllib.request, datetime as dt
 
@@ -28,26 +31,39 @@ people = []
 for y in YEARS:
     path = f"{C}/{y}.json"
     fresh = os.path.exists(path) and (y < dt.date.today().year or time.time() - os.path.getmtime(path) < 7 * 86400)
-    if fresh:
-        rows = json.load(open(path))
-    else:
+    rows = json.load(open(path)) if fresh else None
+    if rows and not any("pl" in r for r in rows): rows = None   # saved before placings were kept: read the year again
+    if not rows:
         ev = get(f"{API}/events/slugs/{y}")
         if not ev or not ev.get("c"): print("oringen: no event for", y); continue
         cls = [c for c in ev["c"] if WANT.match(c.get("n", ""))]
-        rows, seen = [], set()
+        rows, seen = [], {}
         for race in sorted(ev.get("r", []), key=lambda r: r.get("rn", 0))[:2]:   # the first two stages cover nearly everyone
             ids = [str(c["i"]) for c in cls if any(cr.get("r") == race["i"] for cr in c.get("r", []))]
             for i in range(0, len(ids), 25):
                 res = get(f"{API}/races/{race['i']}/classes/results/json?classIds={','.join(ids[i:i + 25])}") or []
                 cname = {c["i"]: c["n"] for c in cls}
+                # the stage placing ("ct" 2, "a" 0 is the stage result) and how many have one in that class
+                def place(x):
+                    for sp in x.get("s") or []:
+                        if sp.get("ct") == 2 and sp.get("a") == 0 and sp.get("p"): return sp["p"]
+                    return None
+                fin = {}
+                for x in res:
+                    if place(x): ci = (x.get("c") or {}).get("i"); fin[ci] = fin.get(ci, 0) + 1
                 for x in res:
                     p, o = x.get("p") or {}, x.get("o") or {}
                     n = f"{p.get('f', '')} {p.get('l', '')}".strip(); b = p.get("b")
-                    cn = cname.get((x.get("c") or {}).get("i"), "")
+                    ci = (x.get("c") or {}).get("i"); cn = cname.get(ci, "")
                     if not n or not b or not cn: continue
                     key = (n.lower(), cn[0], o.get("n", ""))
-                    if key in seen: continue
-                    seen.add(key); rows.append({"n": n, "g": cn[0], "c": o.get("n", ""), "b": int(b), "cc": o.get("c", ""), "cl": cn, "y": y})
+                    pl = place(x)
+                    if key in seen:
+                        if pl: seen[key].setdefault("pl", []).append([pl, fin.get(ci, 0)])
+                        continue
+                    row = {"n": n, "g": cn[0], "c": o.get("n", ""), "b": int(b), "cc": o.get("c", ""), "cl": cn, "y": y}
+                    if pl: row["pl"] = [[pl, fin.get(ci, 0)]]
+                    seen[key] = row; rows.append(row)
                 time.sleep(1)
         if rows: json.dump(rows, open(path, "w"), ensure_ascii=False)
     people += rows

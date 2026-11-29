@@ -114,23 +114,38 @@ def _idle_mult(idle):
     if idle <= IDLE_FREE: return 1.0
     if idle <= 10: return 1 - 0.4 * (idle - IDLE_FREE) / (10 - IDLE_FREE)
     return max(0.5, 0.6 - 0.1 * (idle - 10) / 6)
+# O-Ringen: a runner with few weeks of racing in the game's classes is priced largely from how they did at the latest
+# O-Ringen (scripts/oringen_ages.py, build_dataset.py "orsc"): ranked on that score and priced on the same curve. The
+# O-Ringen price counts for 3/(3 + weeks raced in the last year): all of it with no racing (a 15-year-old coming up into
+# 16 no longer starts at 2.5k), half after three weeks, little once a runner has raced a season.
+_orsc = D.get("orsc") or {}
+_or_price = {}
+if _orsc:
+    _or_ix = sorted((ridx[k] for k in _orsc if k in ridx), key=lambda i: (-_orsc[pool[i]], i))
+    _or_tau = P_TAU * len(_or_ix) / max(1, len(pool))
+    for rank, i in enumerate(_or_ix):
+        _or_price[i] = min(18.0, 2.5 + 19.5 * _m.exp(-(rank / _or_tau) ** P_BETA))
+print("price: runners with an O-Ringen result", len(_or_price))
+OR_W = 3
 def model_prices(rn):
     cut = _dt.date.fromisoformat(out_rounds[rn]["start"]); lo = (cut - _dt.timedelta(days=365)).isoformat()
     played = [q for q in range(rn) if not out_rounds[q].get("skip") and out_rounds[q]["start"] >= lo]
     tot, wk, last = {}, {}, {}
     for q in played:
         for i, v in _wp[q].items(): tot[i] = tot.get(i, 0) + v; wk[i] = wk.get(i, 0) + 1; last[i] = q
-    if not tot: return [PRICE_MIN] * len(pool), {}
+    if not tot: return [max(PRICE_MIN, int(round(_or_price.get(i, 0) * 10))) for i in range(len(pool))], {}
     mean = sum(tot.values()) / sum(wk.values())
     per = {i: (tot[i] + P_SHRINK * mean) / (wk[i] + P_SHRINK) for i in tot}
     t_ref = sorted(tot.values())[int(len(tot) * .98)] or 1
     regular = sorted(per[i] for i in tot if wk[i] >= 3) or sorted(per.values()); p_ref = regular[int(len(regular) * .98)] or 1
     score = {i: .5 * min(1.3, max(0, tot[i]) / t_ref) + .5 * min(1.3, max(0, per[i]) / p_ref) for i in tot}
-    out = [PRICE_MIN] * len(pool); idle_of = {}
+    out = [max(PRICE_MIN, int(round(_or_price.get(i, 0) * 10))) for i in range(len(pool))]; idle_of = {}
     for rank, i in enumerate(sorted(score, key=lambda i: (-score[i], i))):
         base = 2.5 + 19.5 * _m.exp(-(rank / P_TAU) ** P_BETA)
         idle = sum(1 for q in played if q > last[i]); idle_of[i] = idle
-        out[i] = max(PRICE_MIN, int(round((2.5 + (base - 2.5) * _idle_mult(idle)) * 10)))
+        v = 2.5 + (base - 2.5) * _idle_mult(idle)
+        if i in _or_price: w = OR_W / (OR_W + wk[i]); v = w * _or_price[i] + (1 - w) * v
+        out[i] = max(PRICE_MIN, int(round(v * 10)))
     return out, idle_of
 _locked_p = set()
 if _prev:
