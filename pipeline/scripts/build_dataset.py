@@ -689,8 +689,15 @@ for _en in _j("eventor_entries.json", []) or []:
         if len(_m) != 1: continue
         _k = _m[0]
     _entcls[_k][_c[0] + {"15": "16", "17": "18", "19": "20"}.get(_c[1:3], _c[1:3])] += 1
+# an admin can put a runner in a class by hand (game_overrides "runner_class", ref "runner key=H18"): that decides
+CLS_SET = {}
+for o in OVR:
+    if o["kind"] == "runner_class" and "=" in o["ref"]:
+        _k, _c = o["ref"].rsplit("=", 1)
+        if re.fullmatch(r"[DH](16|18|20|21)", _c): CLS_SET[_k] = _c
 def class_of(k):
     g = k.rsplit("|", 1)[1]
+    if k in CLS_SET and CLS_SET[k][0] == g: return CLS_SET[k]
     ac = age_class(k)
     if ac: return ac   # an exact age from O-Ringen decides
     yb = youth_bound(k)
