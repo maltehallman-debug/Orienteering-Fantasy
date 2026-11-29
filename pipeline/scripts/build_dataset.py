@@ -624,8 +624,9 @@ BIRTH = {k: b for k in pool if (b := birth_year(k))}
 # How a runner did at O-Ringen, for the price of runners with little racing in the game's own classes (the youngest
 # coming up into 16 start with none). The latest O-Ringen within two years: the share of the class beaten on each stage
 # read, weighted by how strong the class is (elite classes and 14-16 highest, short classes lower).
-def _or_level(cl):
+def _or_level(cl, shift=0):
     m = re.match(r"[DH](\d+)", cl or ""); a = int(m.group(1)) if m else 0
+    if a <= 16 and "Elit" not in cl: a = min(16, a + shift)   # an older result: as if it were in last summer's class
     # a year on, 15 is the oldest year in 16 and 14 the youngest: the best in 15 are the best in 16 now, so 15 counts as
     # an elite class, 14 and 16 (now the youngest in 18) nearly so
     if "Elit" in cl: f = {21: 1.0, 20: .95, 18: .92}.get(a, .8)
@@ -633,7 +634,7 @@ def _or_level(cl):
     return f * (.5 if "Kort" in cl else 1)
 def or_score(k):
     n, g = k.split("|")[0], k.rsplit("|", 1)[1]
-    cand = [p for p in _or_by.get((n, g), []) if p.get("pl") and p.get("y", 0) >= SY - 2]
+    cand = [p for p in _or_by.get((n, g), []) if p.get("pl") and p.get("y", 0) >= SY - 3]
     if not cand: return None
     mine = {nclub(c) for c in clubs[k]} | {k.split("|")[1]}
     if len({p["b"] for p in cand}) > 1:   # a shared name: only the one from the runner's club
@@ -645,9 +646,9 @@ def or_score(k):
         beat = [1 - (pl - 1) / max(1, fin - 1) for pl, fin in p["pl"] if fin]
         if not beat: continue
         b = sum(beat) / len(beat)
-        v = _or_level(p.get("cl", "")) * (.2 + .8 * b * b)   # squared: the top of a class counts far more than the middle
+        v = _or_level(p.get("cl", ""), SY - 1 - y) * (.2 + .8 * b * b)   # squared: the top of a class counts far more than the middle
         best = v if best is None else max(best, v)
-    return None if best is None else round(best * (1 if y >= SY - 1 else .85), 4)
+    return None if best is None else round(best * {SY - 1: 1, SY: 1, SY - 2: .9}.get(y, .8), 4)
 def age_class(k):
     b = BIRTH.get(k)
     if not b: return None
@@ -670,6 +671,37 @@ _foreign = {k for k in pool if foreign_runner(k)}
 pool = [k for k in pool if k not in _under and k not in HIDE and k not in _foreign]
 print("left out: under 15", len(_under), sorted(names[k].most_common(1)[0][0] for k in _under)[:15], "hidden by an admin", len(HIDE),
       "foreign clubs", len(_foreign), collections.Counter(pick_club(clubs[k]) for k in _foreign).most_common(8))
+# The youngest coming up into 16 (15 or 16 this season) have few or no results in the game's classes yet: they come in
+# from O-Ringen, any of the last three years (one who ran 13 two summers ago and skipped last summer is still there),
+# Swedish clubs, regular classes (not the short ones). A runner already in the results with too few races is taken in
+# under that key; anyone else gets a key of their own (name, club, sex), priced from O-Ringen alone until they race.
+_pset = set(pool); _known = collections.defaultdict(list)
+for _k in names: _known[(_k.split("|")[0], _k.rsplit("|", 1)[1])].append(_k)
+_or_young = {}
+for _p in _OR:
+    _a = SY - _p.get("b", 0)
+    if not (15 <= _a <= 16) or _p.get("y", 0) < SY - 3 or _p.get("cc") != "SWE" or "Kort" in _p.get("cl", ""): continue
+    _id = (_p["n"].strip().lower(), _p["g"], _p["b"])
+    if _id not in _or_young or _p["y"] > _or_young[_id]["y"]: _or_young[_id] = _p
+_or_added = _or_taken = 0; _or_alias = {}
+for (_n, _g, _b), _p in _or_young.items():
+    _same = [k for k in _known.get((_n, _g), [])]
+    _ok = f"{_n}|{nclub(_p.get('c', ''))}|{_g}"
+    _inp = [k for k in _same if k in _pset]
+    if _inp:   # racing in the game now: a squad that picked them from O-Ringen keeps them
+        if len(_inp) == 1 and _ok != _inp[0]: _or_alias[_ok] = _inp[0]
+        continue
+    if len({_q["b"] for _q in _or_by.get((_n, _g), [])}) > 1 and len(_same) != 1: continue   # a shared name, unclear who
+    if len(_same) == 1:
+        k = _same[0]; _or_taken += 1
+        if k != _ok: _or_alias[_ok] = k
+    elif not _same:
+        k = f"{_n}|{nclub(_p.get('c', ''))}|{_g}"; names[k][_p["n"].strip()] += 1; clubs[k][(_p.get("c") or "").strip()] += 1; starts[k] = 0
+        _or_added += 1
+    else: continue
+    if k in HIDE or k in _pset: continue
+    BIRTH[k] = _b; pool.append(k); _pset.add(k)
+print("from O-Ringen, coming up into 16: in the results with too few races", _or_taken, "new", _or_added)
 # This year's class: juniors move up a class at new year, but only half of a class does (D16 is 15 and 16, so the
 # 16-year-olds become D18 and the 15-year-olds stay) and the results carry no birth years. So the class comes from
 # what the runner does this year: the classes they have raced this year, else the classes they have entered for
@@ -710,7 +742,7 @@ def class_of(k):
 CLS = {k: class_of(k) for k in pool}
 print("season year", SY, "class from O-Ringen birth year", sum(1 for k in pool if age_class(k)), "| class from the season year: raced", sum(1 for k in pool if clsy[k].get(SY)), "entered only", sum(1 for k in pool if not clsy[k].get(SY) and _entcls.get(k)), "the year before or earlier", sum(1 for k in pool if not clsy[k].get(SY) and not _entcls.get(k)))
 # saved squads name runners by key; keys made from a joint relay club before it stopped counting as a club still work
-ALIAS = {}
+ALIAS = dict(_or_alias)
 for k in pool:
     n, g = k.split("|")[0], k.rsplit("|", 1)[1]
     for c in clubs[k]:
