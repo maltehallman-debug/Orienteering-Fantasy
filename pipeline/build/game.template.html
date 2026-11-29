@@ -3984,7 +3984,7 @@ function roundsView(){
   if(viewRound>=state.log.length||D.rounds[rd].skip)return board;
   /* the board shows the week; only a note when the squad from the week before played, and the way to the next week */
   return `${board}${L.carried?`<p class="note" style="margin:12px 0 0">Förra omgångens trupp spelade.</p>`:""}
-  ${!done()&&li===state.log.length-1?`<p><button class="btn on" data-tab="team" id="next">Planera nästa omgång</button></p>`:""}`;
+  `;
 }
 
 /* ---------- profile ---------- */
