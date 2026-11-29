@@ -32,5 +32,6 @@ for b in "${DATA_BRANCH:-data}" data; do
 done
 python3 "$S/scripts/build_data.py" "$S"
 python3 "$S/scripts/sync_locks.py" "$S"
+if [ "${LIVE:-}" != "1" ]; then node "$S/scripts/award_week1.js" "$S" || echo "week 1 medal skipped"; fi
 (cd "$S" && python3 scripts/assemble.py)
 cp "$S/build/index.html" "$ROOT/index.html"
