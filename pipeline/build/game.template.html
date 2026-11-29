@@ -2853,8 +2853,9 @@ const revealIO=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(
 
   });
 },{rootMargin:"-3% 0px -6% 0px"}):null;
-/* every page, and every redraw of it: what is already on screen stays as it is, everything below waits to be revealed */
-const REVEAL="#view h2,#view .card,#view .rc:not(.slot),#view .filters,#view .hl,#view .two>aside,#view .next,#view .kv>div,#view tbody tr,#view .lgi,#view .teamhead,#view .rnav,#view .chips,#view .lghead";
+/* the runner list, on every redraw: rows already on screen stay as they are, the ones below wait to be revealed */
+/* only the runner list fades in as you scroll; everything else is simply there */
+const REVEAL="#mrows tr";
 function armReveals(){
   if(!revealIO)return;revealIO.disconnect();const root=document.documentElement;root.classList.add("rv-arm");
   document.querySelectorAll(REVEAL).forEach(el=>{
