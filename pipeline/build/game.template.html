@@ -2174,7 +2174,8 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .mkt th.mk-who{white-space:nowrap}.mkt th.mk-who button{display:inline!important;white-space:nowrap!important}
 /* the runner list: the phone layout at every width */
 @media all{
-  .tbl.mkt{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  /* no rubber-band at the ends: the bounce moved the whole table, the name and the button with it */
+  .tbl.mkt{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:none!important;-webkit-overflow-scrolling:touch}
   .mkt table{table-layout:auto!important;width:max-content!important;min-width:100%!important}
   .mkt th,.mkt td{display:table-cell!important;width:auto!important;white-space:nowrap}
   .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:10px!important;padding-right:10px!important;text-align:center}
