@@ -2942,7 +2942,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  <svg class="g-logo" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
  <span class="g-k">Sluten beta</span>
  <h1 id="gateT">Fantasy Orientering</h1>
- <p id="gLead">Spelet är just nu bara öppet för betatestare. Logga in med ditt konto för att fortsätta.</p>
+ <p id="gLead">Spelet öppnar för alla 1 mars. Fram till dess är det bara öppet för betatestare. Logga in med ditt konto för att fortsätta.</p>
  <form id="gateForm" autocomplete="on" novalidate>
   <div class="g-up">
    <label for="gCode">Inbjudningskod</label><input id="gCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" maxlength="9">
@@ -3648,6 +3648,8 @@ const CONTROLLER="Fantasy Orientering drivs av Malte Hallman som privatperson, o
 /* the official launch: the round of Sverigepremiären. The countdown runs to its start (Monday, when squads lock) */
 const launchDates=()=>{const ds=(D.launch&&D.launch.dates)||[];if(!ds.length)return "";const a=ds[0],b=ds[ds.length-1],[,ma]=a.split("-"),[,mb]=b.split("-");
   return a===b?dshort(a):ma===mb?(+a.split("-")[2])+"–"+dshort(b):dshort(a)+" – "+dshort(b)};
+/* the day the game opens to everyone (until then: the closed beta) */
+const PUBLIC_AT="2027-03-01",PUBLIC_MS=Date.parse(PUBLIC_AT+"T00:00:00+01:00");
 function launchTick(){
   /* the time left until the squads lock for the next round that is played, as a small clock with a lock in the top
      bar (6d 02:37:37); the hours only when there is less than a day left */
@@ -3655,6 +3657,12 @@ function launchTick(){
   const now=Date.now();let ms=0;
   let nr=-1;for(let i=0;i<D.rounds.length;i++){const rd=D.rounds[i];if(rd.skip||rd.wait)continue;const at=lockAt(i);if(at>now){ms=at-now;nr=i;break}}
   const lb=document.getElementById("tbLabel");
+  /* before the public opening the clock counts to it */
+  if(now<PUBLIC_MS&&!/[?&]demo=live/.test(location.search)){ms=PUBLIC_MS-now;if(lb&&lb.textContent!=="Spelet öppnar om")lb.textContent="Spelet öppnar om";
+    const d=Math.floor(ms/864e5),p=n=>String(n).padStart(2,"0"),txt=d?`${d}d ${p(Math.floor(ms/36e5)%24)}:${p(Math.floor(ms/6e4)%60)}:${p(Math.floor(ms/1e3)%60)}`:`${p(Math.floor(ms/36e5)%24)}:${p(Math.floor(ms/6e4)%60)}:${p(Math.floor(ms/1e3)%60)}`;
+    if(!el.firstChild)el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
+    const s=el.querySelector("span");if(s.textContent!==txt)s.textContent=txt;
+    el.setAttribute("aria-label",`${d} dagar tills spelet öppnar för alla den 1 mars`);el.title="Tid kvar tills spelet öppnar för alla";el.hidden=false;return}
   if(ms<=0){el.hidden=true;if(lb)lb.textContent="Fantasy Orientering";return}
   /* the label says what the clock counts to: the season's first round, or the next round's lock */
   if(lb){const played=nr>LIVE&&D.rounds.slice(LIVE,nr).some(x=>!x.skip&&!x.wait&&!x.beta);const t=nr>=LIVE&&!played?"Säsongen startar om":"Laget låses om";if(lb.textContent!==t)lb.textContent=t}
@@ -3762,7 +3770,7 @@ const entOf=(i,r)=>{const rd=D.rounds[r];return rd?(ENT[i]||[]).map(k=>D.upcomin
 const _entN=new Map();Object.values(ENT).forEach(a=>a.forEach(k=>_entN.set(k,(_entN.get(k)||0)+1)));
 const entCount=x=>{let n=0;D.upcoming.forEach((u,k)=>{if(u.date===x.date&&compName(u.name).toLowerCase()===x.n.toLowerCase())n+=_entN.get(k)||0});return n};
 const entTag=i=>{const r=R(),e=r<E.R&&!isFinal(r)?entOf(i,r):[];if(!e.length)return "";const t="Anmäld: "+e.map(u=>compName(u.name)+" ("+dshort(u.date)+")").join(", ");return `<span class="entered" title="${esc(t)}" aria-label="${esc(t)}" role="img">✓</span>`};
-const skipNote=r=>{const rd=D.rounds[r];if(rd&&rd.wait)return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan på O-Event vilar spelet över vintern. Nästa omgång är Sverigepremiären${D.launch&&D.launch.dates?" "+launchDates():""}. Inga poäng räknas och byten är fria fram till dess.</div>`;if(rd&&rd.pending&&!rd.skip&&rd.big>=2)return `<div class="skipnote ${rd.big>=2?"ok":""}"><b>${rd.big>=2?"Spelvecka":"Kan hoppas över"}</b> · ${rd.big||0} stor${rd.big===1?"":"a"} tävling${rd.big===1?"":"ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;return rd&&rd.skip?`<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big?"bara en stor tävling":"inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`:""};
+const skipNote=r=>{const rd=D.rounds[r];if(rd&&rd.wait)return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan på O-Event vilar spelet över vintern. Spelet öppnar för alla 1 mars, och nästa omgång är Sverigepremiären${D.launch&&D.launch.dates?" "+launchDates():""}. Inga poäng räknas och byten är fria fram till dess.</div>`;if(rd&&rd.pending&&!rd.skip&&rd.big>=2)return `<div class="skipnote ${rd.big>=2?"ok":""}"><b>${rd.big>=2?"Spelvecka":"Kan hoppas över"}</b> · ${rd.big||0} stor${rd.big===1?"":"a"} tävling${rd.big===1?"":"ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;return rd&&rd.skip?`<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big?"bara en stor tävling":"inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`:""};
 function weekList(r){
   const c=comps(r),by={};c.forEach(x=>{(by[x.date]=by[x.date]||[]).push(x)});
   const rd=D.rounds[r],days=[];for(let t=Date.parse(rd.start+"T12:00:00Z");t<=Date.parse(rd.end+"T12:00:00Z");t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
@@ -5725,7 +5733,7 @@ function setGateUp(on){gateUp=on;gateForgot=false;const g=document.getElementByI
   ["gPw","gPwL"].forEach(id=>document.getElementById(id).style.display="");document.getElementById("gForgot").textContent="Glömt lösenordet?";
   document.getElementById("gGo").textContent=on?"Skapa konto":"Logga in";document.getElementById("gInvite").textContent=on?"Har du redan ett konto? Logga in":"Har du en inbjudningskod? Skapa konto";
   document.getElementById("gPw").autocomplete=on?"new-password":"current-password";document.getElementById("gPwL").textContent=on?"Lösenord (minst 8 tecken)":"Lösenord";
-  document.getElementById("gLead").textContent=on?"Skapa ditt konto med inbjudningskoden du har fått.":"Spelet är just nu bara öppet för betatestare. Logga in med ditt konto för att fortsätta.";gateMsg("")}
+  document.getElementById("gLead").textContent=on?"Skapa ditt konto med inbjudningskoden du har fått.":"Spelet öppnar för alla 1 mars. Fram till dess är det bara öppet för betatestare. Logga in med ditt konto för att fortsätta.";gateMsg("")}
 document.getElementById("gInvite").addEventListener("click",()=>setGateUp(!gateUp));
 {const m=/[?&]invite=([A-Za-z0-9-]{4,12})/.exec(location.search);if(m){document.getElementById("gCode").value=m[1].toUpperCase();setGateUp(true)}}
 const normCode=c=>{c=c.toUpperCase().replace(/[^A-Z0-9]/g,"");return c.length===8?c.slice(0,4)+"-"+c.slice(4):c};
