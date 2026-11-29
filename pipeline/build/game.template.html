@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <script>/* admin dashboard preview: ?sandbox=1 runs the site on a throwaway in-memory storage (no saved game, no login), so
    nothing a test in the dashboard does can touch a real account or the game saved in this browser */
-(function(){if(!/[?&]sandbox=1/.test(location.search))return;var m={};
+(function(){var demo=/[?&]demo=live/.test(location.search);if(!/[?&]sandbox=1/.test(location.search)&&!demo)return;var m={};
   var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};
   try{Object.defineProperty(window,"localStorage",{value:s,configurable:true});Object.defineProperty(window,"sessionStorage",{value:s,configurable:true})}catch(e){}
-  window.__SANDBOX=true})();
+  window.__SANDBOX=true;
+  /* ?demo=live: a preview of a live week for looking around. The clock is set to a Saturday evening mid-round and the
+     page runs on a demo copy of the data; nothing is signed in and nothing is saved anywhere */
+  if(demo){window.__DEMO=1;var RD=Date,off=Date.parse("2026-11-07T17:30:00+01:00")-RD.now();
+    var DD=function(){var a=[].slice.call(arguments);if(!(this instanceof DD))return new RD(RD.now()+off).toString();return a.length?new (Function.prototype.bind.apply(RD,[null].concat(a)))():new RD(RD.now()+off)};
+    DD.prototype=RD.prototype;DD.now=function(){return RD.now()+off};DD.parse=RD.parse;DD.UTC=RD.UTC;window.Date=DD}})();
 </script>
 <script>/* the game has moved to Vercel. The old GitHub Pages address sends everyone on, invite links and login links
    included; a player's game saved in this browser (team, squads, settings, never the login) travels along in the
@@ -207,7 +212,8 @@ window.__Dp=(function(){
   var REPO="maltehallman-debug/Orienteering-Fantasy",v=Math.floor(Date.now()/120000),q=/[?&]data=([^&#]+)/.exec(location.search),own=q&&decodeURIComponent(q[1]);
   if(own&&(/^[a-z]+:|^\/\//i.test(own)))own=null;
   if(!own&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))own="pipeline/build/data.json";
-  var urls=own?[own]:["https://raw.githubusercontent.com/"+REPO+"/data/game.json?v="+v,"https://cdn.jsdelivr.net/gh/"+REPO+"@data/game.json"];
+  if(window.__DEMO){own=null}
+  var urls=window.__DEMO?["https://raw.githubusercontent.com/"+REPO+"/demo/live.json?v="+v,"https://cdn.jsdelivr.net/gh/"+REPO+"@demo/live.json"]:own?[own]:["https://raw.githubusercontent.com/"+REPO+"/data/game.json?v="+v,"https://cdn.jsdelivr.net/gh/"+REPO+"@data/game.json"];
   function get(k){if(k>=urls.length)return Promise.reject(new Error("no data"));
     var c=typeof AbortController!=="undefined"?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},12000);
     return fetch(urls[k],c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
@@ -215,7 +221,7 @@ window.__Dp=(function(){
   return get(0)})();</script>
 <script>/* closed beta: only people with an account get in. Gate from the first paint unless this browser holds a saved login;
    the real check is the session from Supabase (onSession), which opens or closes the gate */
-try{var _sk=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(!_sk&&!/access_token|type=recovery/.test(location.href))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
+try{var _sk=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(!_sk&&!window.__DEMO&&!/access_token|type=recovery/.test(location.href))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <style>
 html.gated body>*:not(#gate):not(#modal){display:none!important}html.gated #modal .modal{z-index:1001}html.gated::after{display:none!important}html.gated{overflow:hidden}
 #gate{display:none}
@@ -2742,6 +2748,10 @@ body>.container>.bigpills{margin-top:auto!important}
   body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
     padding-left:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important;padding-right:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important}
 }
+
+.demobar{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px max(16px,env(safe-area-inset-left));background:#ffe74d;color:#002847;font:500 13px/1.3 var(--font)}
+.demobar b{font-weight:800}.demobar a{margin-left:auto;font-weight:800;color:#003c68}
+@media (min-width:1100px){.demobar{margin-left:0}}
 </style>
 </head>
 <body>
@@ -5081,6 +5091,19 @@ function fitFooter(){const c=document.querySelector("body>.container"),n=documen
   const side=matchMedia("(min-width:1100px)").matches,hh=side?0:n.offsetHeight,pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
   c.style.setProperty("--fill-off",Math.round(hh+pb)+"px")}
 addEventListener("resize",fitFooter,{passive:true});
+
+/* ?demo=live: a made-up team and league on a live round, a bar on top that says so, nothing saved */
+function demoLive(){
+  dbOk=true;cloud.uid="me";mgrName="Du";myTeam="Ditt lag";
+  const r=LIVE,raced=[...Array(E.N).keys()].filter(i=>D.runners[i].p&&E.starts[r][i]>0).sort((a,b)=>E.pts[r][b]-E.pts[r][a]);
+  const team=seed=>{const sq=[],cc={};let cost=0;const pool=raced.slice(seed*3).concat([...Array(E.N).keys()].filter(i=>D.runners[i].p));
+    for(const i of pool){if(sq.length>=D.squad)break;if(sq.includes(i))continue;const c=D.runners[i].c;if((cc[c]||0)>=D.clubMax)continue;const p=E.price(i,r);if(cost+p>D.budget-(D.squad-1-sq.length)*25)continue;sq.push(i);cc[c]=(cc[c]||0)+1;cost+=p}return sq};
+  const mine=team(1);picks={};picks[r]={squad:mine,captain:mine[0],chip:null};state=E.newState(LIVE);liveSync();
+  const people=[["me","Ditt lag","Du",1,null],["b","Kurvlinjen FC","Ella",0,null],["c","Vägvalet","Hugo",3,"tc"],["d","Höjdkurvan","Saga",5,null],["e","Felstämplarna","Oskar",8,null]];
+  const rows=people.map(([id,tm,mgr,seed,chip])=>{const sq=id==="me"?mine:team(seed),pk={};pk[r]={squad:sq,captain:sq[0],chip};const sim=E.season(pk,LIVE,r),by={};sim.rounds.forEach(x=>by[x.round]=x);return {id,name:tm,mgr,team:tm,av:null,sim,by,total:sim.state.total}});
+  myLeagues=["DEMO-LIGA"];myLgn={"DEMO-LIGA":"Demoligan"};leagueRows["DEMO-LIGA"]=rows;leagueRows.GLOBAL=rows.slice();
+  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><a href="/">Avsluta</a>';
+  document.body.prepend(bar);render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-ctrl]");
@@ -5628,7 +5651,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   if(t.id==="authOut"){cloud.ready=false;resetLocal();sqStore={};sqMem={};pfCache.clear();try{localStorage.removeItem(SQK)}catch(e){}localUid=null;try{localStorage.removeItem(KEY)}catch(e){}tab="profile";cloud.sb.auth.signOut().then(()=>{leagueRows={};render()})}
 });
 
-render();launchTick();initCloud();
+render();launchTick();if(window.__DEMO)demoLive();else initCloud();
 /* the deadline reminders are gone: drop the service worker they used */
 try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(l=>l.forEach(x=>x.unregister())).catch(()=>{})}catch(e){}
 if(AUTH_BACK.err){welcomed=true;welcomeSheet("err")}

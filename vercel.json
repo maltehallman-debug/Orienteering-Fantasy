@@ -55,7 +55,8 @@
     "deploymentEnabled": {
       "claude/**": false,
       "data": false,
-      "data-preview": false
+      "data-preview": false,
+      "demo": false
     }
   }
 }
