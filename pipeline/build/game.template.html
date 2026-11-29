@@ -2688,11 +2688,10 @@ html.cfg-picking *{cursor:crosshair!important}
   header.nav .topbar .hclock{font-size:20px!important;letter-spacing:.02em}
   #tabbar{display:none!important}
   .factsmini{left:var(--sbw)!important;padding-top:10px!important;padding-bottom:12px!important;background:linear-gradient(rgba(245,247,249,.96) 75%,rgba(245,247,249,0))}
-  .bigpills{display:grid!important;grid-template-columns:1fr 1fr!important}
+
   .container{max-width:1240px;padding-left:44px!important;padding-right:44px!important}
   .hm-txt{padding-left:44px!important;padding-right:44px!important}
   .hm-hero{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important}
-  .bigpills .bp-wide{display:none!important}
 }
 
 .sb-lg{display:none}
@@ -2710,6 +2709,38 @@ html.cfg-picking *{cursor:crosshair!important}
 @media (min-width:700px){
   .hm-hero{min-height:0!important;align-items:flex-end}
   .hm-txt{padding-top:64px!important;padding-bottom:28px!important}
+}
+
+/* ---------- the footer buttons always sit at the bottom of the screen, however little the page shows ---------- */
+body>.container{display:flex;flex-direction:column;min-height:calc(100dvh - var(--fill-off,170px))}
+body>.container>*{flex-shrink:0}
+body>.container>.bigpills{margin-top:auto!important}
+@media (min-width:1100px){
+  /* the hero as on the phone: the photo across the page, the round's name at the bottom of it */
+  .hm-hero{display:block!important;min-height:0!important}
+  #view>.hm-hero{margin-top:-32px!important}
+  .facts>div,.facts>div+div{background:#fff!important;box-shadow:0 1px 0 rgba(0,40,71,.04),inset 0 0 0 1px var(--ds-line,#e3e7ec)!important;border:0!important}
+  .hm-img{position:relative!important;inset:auto!important;height:380px!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+  .hm-img img{object-position:60% 70%!important;transform:none!important}
+  .lag-hero .hm-img{height:360px!important}
+  .hm-txt{margin-top:-60px!important;padding-top:0!important;padding-bottom:24px!important;max-width:none!important}
+  .hm-hero{background:linear-gradient(180deg,#fff 0%,#fff 82%,rgba(255,255,255,0) 100%)!important}
+  /* numbers: compact tiles on the left */
+  .facts{grid-template-columns:repeat(4,minmax(150px,190px))!important;justify-content:start!important}
+  /* the team page: one column, the A and B teams side by side, each in the phone's card grid */
+  .two{grid-template-columns:minmax(0,1fr)!important}
+  .squadwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;column-gap:44px;align-items:start}
+  .squadwrap>.teamhead{grid-row:1;margin-top:0!important}.squadwrap>.squad{grid-row:2}
+  .squadwrap .squad.ab{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px 10px!important;max-width:520px!important;width:100%;margin-inline:auto}
+  .squadwrap .squad.ab>*{grid-column:span 2!important}.squadwrap .squad.ab>:nth-child(4){grid-column:2/4!important}
+  .squadwrap .squad.ab>:nth-child(n+6){grid-column:span 2!important}
+  .two>aside.side{position:static!important}
+  .two>aside .sd-tiles{max-width:420px}
+  body{padding-bottom:0!important}
+  /* the footer band runs the full width beside the sidebar; its buttons stay in line with the page */
+  body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
+    padding-left:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important;padding-right:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important}
 }
 </style>
 </head>
@@ -4846,7 +4877,7 @@ addEventListener("popstate",e=>{const st=e.state||{};
   if(!st.fo||histPop)return;
   if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return;histSync(); /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync();fitFooter(); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
@@ -5043,6 +5074,13 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sblg]");if(!b)return;const c=b.dataset.sblg;
   if(tab==="leagues"&&lgOpen===c){toTop();return}nav(()=>{tab="leagues";lgOpen=c;lgSub="table";lgRound=null});if(typeof watchLeague==="function")try{watchLeague(c)}catch(e){}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hmenuPop")&&!$("#hmenuPop").hidden){hmOpen(false);$("#hmenu").focus()}});
+
+/* the footer buttons sit at the bottom of the screen: the page area is at least the screen minus the header above it
+   (none beside the desktop sidebar) and the room kept for the bottom menu */
+function fitFooter(){const c=document.querySelector("body>.container"),n=document.querySelector("header.nav");if(!c||!n)return;
+  const side=matchMedia("(min-width:1100px)").matches,hh=side?0:n.offsetHeight,pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+  c.style.setProperty("--fill-off",Math.round(hh+pb)+"px")}
+addEventListener("resize",fitFooter,{passive:true});
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-ctrl]");
