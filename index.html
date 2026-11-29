@@ -2172,7 +2172,8 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .mkt .who{font-size:14px!important;font-weight:700}
 .mkt td .sub{font-size:12px}.mkt td .sub .mk-p{font-weight:800;color:var(--text,#0b0f14)}
 .mkt th.mk-who{white-space:nowrap}.mkt th.mk-who button{display:inline!important;white-space:nowrap!important}
-@media (max-width:899px){
+/* the runner list: the phone layout at every width */
+@media all{
   .tbl.mkt{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   .mkt table{table-layout:auto!important;width:max-content!important;min-width:100%!important}
   .mkt th,.mkt td{display:table-cell!important;width:auto!important;white-space:nowrap}
@@ -2473,7 +2474,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .factsmini b.dn{color:var(--ds-bad)!important}
 /* the runner list sits inside the Löpare box under the search field, the whole list scaled down a little so it keeps its
    own proportions (same margins, same columns, the name and the button still stay put while the stats scroll) */
-@media (max-width:899px){
+@media all{
   .tbl.mkt{width:auto!important;max-width:none!important;margin:0!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1px var(--ds-line)!important;zoom:.86}
   .mkt td:first-child,.mkt th:first-child{padding-left:12px!important}
   .mkt td:last-child,.mkt th:last-child{padding-right:10px!important}
@@ -2786,6 +2787,13 @@ body>.container>.bigpills{margin-top:auto!important}
 /* the number tiles: all four with the same outline */
 #facts>div,#facts>div+div{box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec)!important}
 @media (min-width:1100px){#facts>div,#facts>div+div{box-shadow:0 1px 0 rgba(0,40,71,.04),inset 0 0 0 1px var(--ds-line,#e3e7ec)!important}}
+
+@media (min-width:900px){
+  .tbl.mkt{width:fit-content!important;max-width:100%!important}
+  .mkt table{min-width:0!important}
+  .mkt td:first-child,.mkt th:first-child{width:200px!important;min-width:200px!important}
+  .mkt .who-wrap>div{max-width:166px!important}
+}
 </style>
 </head>
 <body>
