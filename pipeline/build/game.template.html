@@ -3716,10 +3716,11 @@ function weekList(r){
 }
 let weekR=null;
 function weekSheet(r){
-  if(r===undefined||r===null)r=R();r=Math.max(0,Math.min(E.R-1,r));weekR=r;
+  /* only this week and the ones ahead: weeks that are over are not shown */
+  const lo=Math.min(R(),E.R-1);if(r===undefined||r===null)r=R();r=Math.max(lo,Math.min(E.R-1,r));weekR=r;
   const rd=D.rounds[r],n=comps(r).length;
   showSheet("week","Lopp i "+rdThe(rd),`<div class="hd"><div><span class="eyebrow">${rdName(rd)}</span><h2 style="margin:4px 0 0">${n?n+" lopp":rd.launch?"Sverigepremiären":"Inga lopp listade än"}</h2><div class="sub">${n||!rd.launch||!D.launch?dshort(rd.start)+" – "+dshort(rd.end):esc(launchDates())+" · loppen listas när de är inlagda"}</div></div><button class="btn" data-close="1">Stäng</button></div>
-   <div class="rnav" style="margin:14px 0"><button class="btn" data-week="${r-1}" ${r<=0?"disabled":""}>Förra veckan</button><b>${r===R()?"Den här omgången":r===R()+1?"Nästa omgång":rdName(rd)}</b><button class="btn" data-week="${r+1}" ${r>=E.R-1?"disabled":""}>Nästa vecka</button></div>
+   <div class="rnav" style="margin:14px 0"><button class="btn" data-week="${r-1}" ${r<=lo?"disabled":""}>Förra veckan</button><b>${r===R()?"Den här omgången":r===R()+1?"Nästa omgång":rdName(rd)}</b><button class="btn" data-week="${r+1}" ${r>=E.R-1?"disabled":""}>Nästa vecka</button></div>
    ${weekList(r)}
 `);
 }
