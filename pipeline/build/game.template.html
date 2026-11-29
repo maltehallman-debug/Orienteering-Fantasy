@@ -2686,7 +2686,6 @@ html.cfg-picking *{cursor:crosshair!important}
 #hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:12px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer}
 #hmenuPop button svg{width:20px;height:20px;flex:none;color:var(--ds-navy,#003c68)}
 #hmenuPop button[aria-current="page"]{background:var(--ds-tint,rgba(0,60,104,.06));font-weight:800}
-#hmenuPop button[aria-current="page"]::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ds-yellow,#ffe74d);box-shadow:0 0 0 2px var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){#hmenuPop button:hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
 #hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 8px}
 #hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}
@@ -4384,13 +4383,12 @@ function managerSheet(code,id,view){
   const x=b&&b.x,r=b&&b.r;
   const extra=!x?"":`${me&&me.id!==id&&me.by[r]?h2h(me,m,r):""}`;
   if(!(id in userBadges)&&code!=="DEMO"){userBadges[id]=[];loadBadges(id).then(L=>{if(L.length&&mgrOpen&&mgrOpen.id===id)managerSheet(mgrOpen.code,id,mgrOpen.view)})}
-  const nx=openRound();
   showSheet("mgr|"+code+"|"+id,m.name,`
    ${badgeRow(userBadges[id],id)}${badgeAdmin(id)}
    <div class="mgr-top"><span></span><button class="btn" data-close="1">Stäng</button></div>
    ${b?weekBoard(src):`<p class="note">${esc(m.name)} har inget låst lag än.</p>`}
    ${extra}
-   ${nx<E.R&&id!==cloud.uid&&code!=="DEMO"?`<p class="note" style="margin-top:12px">Trupperna för ${rdThe(D.rounds[nx])} syns när den låses ${lockText(nx)}.</p>`:""}`,true);
+`,true);
 }
 function inviteBanner(){
   return pendingJoin&&!myLeagues.includes(pendingJoin)?`<div class="invite"><span class="next-k">Du är inbjuden</span><b>${esc(lgName(pendingJoin))}</b><span class="note">${dbOk?"Går med i ligan…":"Skapa ett konto eller logga in, så går du med i ligan automatiskt."}</span></div>`:"";
