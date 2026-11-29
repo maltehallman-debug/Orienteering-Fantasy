@@ -4246,12 +4246,19 @@ function liveCard(){
   const tot=rows.reduce((a,x)=>a+x.pts,0),done=rows.filter(x=>x.runs.length).length;
   const BOLT='<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show=liveAll?rows:rows.slice(0,5);
-  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num">${fp(tot)}<small>p</small></span></div>
+  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot/10)}"><span class="lc-n">${liveCounted?fp(tot):0}</span><small>p</small></span></div>
    <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?h.rank+":a":"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
      return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?BOLT:""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`}).join("")}</div>
    ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget ("+rows.length+")"}</button>`:""}</div>`;
 }
-let liveAll=false;
+let liveAll=false,liveCounted=false;
+/* the live total counts up once when the page opens: fast at first, slowing to the end (ease-out); the element is looked
+   up on every frame so a redraw during the count does not stop it */
+function liveCount(){if(liveCounted)return;const first=document.querySelector(".lv2 .lc-tot");if(!first)return;liveCounted=true;
+  const to=+first.dataset.livetot||0;if(RM||to<=0){first.querySelector(".lc-n").textContent=to;return}
+  const t0=performance.now(),dur=1400;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,4),el=document.querySelector(".lv2 .lc-tot .lc-n");
+    if(el)el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-liveall]")){liveAll=!liveAll;render()}});
 /* the week in short, for a week after a round has finished: your points, your best and worst pick, where you placed
    among everyone that round, and a picture to share */
@@ -4923,7 +4930,7 @@ addEventListener("popstate",e=>{const st=e.state||{};
   if(!st.fo||histPop)return;
   if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return;histSync();fitFooter(); /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync();fitFooter();setTimeout(liveCount,0); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
