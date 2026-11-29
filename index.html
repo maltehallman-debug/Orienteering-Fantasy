@@ -2544,6 +2544,61 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .sd2>div.dn{background:#fff5f5!important;box-shadow:inset 0 0 0 1.5px #f3c7c7!important}
 #view .side .sd2>div.dn b{color:#d23b3b!important}
 
+/* transfers and chips on one row: two small tiles stacked on the left, the five chips beside them */
+#view .side .sd-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px;align-items:stretch}
+@media (min-width:700px){#view .side .sd-row{grid-template-columns:104px minmax(0,1fr);gap:8px}}
+#view .side .sd-row .sd2{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;max-width:none!important;margin:0!important}
+#view .side .sd-row .sd2>div{display:flex!important;flex-direction:column;justify-content:center;gap:3px!important;padding:7px 9px!important;border-radius:12px!important}
+#view .side .sd-row .sd2>div>span:first-child{font-size:9px!important;letter-spacing:.1em!important}
+#view .side .sd-row .sd2 b{font-size:18px!important}
+#view .side .sd-row .sd2 b small{font-size:11px}
+#view .side .sd-row .chipset{margin:0;align-self:stretch}
+#view .side .sd-row .coins{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;height:100%}
+#view .side .sd-row .coin{min-height:0!important;padding:8px 1px 7px!important;gap:3px!important;border-radius:12px!important;align-content:center}
+#view .side .sd-row .coin .disc{width:28px!important;height:28px!important;border-radius:9px!important}
+#view .side .sd-row .coin .disc svg{width:16px!important;height:16px!important}
+#view .side .sd-row .coin b{font-size:9px!important;letter-spacing:-.02em!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none}
+@media (max-width:380px){#view .side .sd-row .coin b{font-size:8px!important}#view .side .sd-row .coin .disc{width:24px!important;height:24px!important}}
+@media (min-width:700px){#view .side .sd-row .coin b{font-size:11px!important}#view .side .sd-row .coin .disc{width:32px!important;height:32px!important}}
+#view .side .sd-row .coin small{display:none!important}
+#view .side .sd-row .coin.on::after{top:-6px!important;right:-2px!important;font-size:7.5px!important;padding:2px 4px!important}
+
+/* transfers, points off and the chip: one row of three small tiles; the chip one is a button to the chips menu */
+#view .side .sd3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#view .side .sd3>div,#view .side .sd3>.sd-chip{padding:10px 11px!important;gap:5px!important;border-radius:14px!important}
+#view .side .sd3 b{font-size:20px!important}
+#view .side .sd-chip{position:relative;display:grid;align-content:start;text-align:left;border:0;cursor:pointer;font:inherit;background:#fff;
+  box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec);color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#view .side .sd-chip>span{font:800 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)}
+#view .side .sd-chip b{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
+#view .side .sd-chip .cdot{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#ffe74d;color:#003c68}
+#view .side .sd-chip .cdot svg{width:13px;height:13px}
+#view .side .sd-chip .chev{position:absolute;right:8px;top:9px;width:14px;height:14px;fill:none;stroke:var(--ds-ink-3,#8a96a3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#view .side .sd-chip.on{background:#003c68;box-shadow:none}
+#view .side .sd-chip.on>span{color:#cfe0ef!important}
+#view .side .sd-chip b .sd-pick{font:800 18px/1 var(--font)!important;color:#003c68!important;letter-spacing:-.01em!important;text-transform:none!important}#view .side .sd-chip.on b{color:#fff!important;font-size:15px!important}#view .side .sd-chip.on .chev{stroke:#cfe0ef}
+#view .side .sd-chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){#view .side .sd-chip:not(.on):hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
+/* the chips menu */
+.chm{display:grid;gap:8px;margin-top:14px}
+.chm-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 14px;
+  background:var(--ds-tint,rgba(0,60,104,.06));color:var(--ds-ink,#0b0f14);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s}
+.chm-r .disc{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#003c68;box-shadow:inset 0 0 0 1px rgba(0,60,104,.12)}
+.chm-r .disc svg{width:20px;height:20px}
+.chm-t{display:grid;gap:2px;min-width:0}.chm-t b{font:800 15px/1.2 var(--font)}.chm-t span{font:500 13px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
+.chm-s{font:800 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#003c68}
+.chm-r.on{background:#003c68;color:#fff}.chm-r.on .disc{background:#ffe74d;box-shadow:none}.chm-r.on .chm-t span{color:#cfe0ef}.chm-r.on .chm-s{color:#ffe74d}
+.chm-r.used{background:none;box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec)}.chm-r.used .chm-t b{text-decoration:line-through;color:var(--ds-ink-3,#8a96a3)}.chm-r.used .chm-s{color:var(--ds-ink-3,#8a96a3)}
+.chm-r:disabled{cursor:default}.chm-r:disabled:not(.used):not(.on){opacity:.5}
+.chm-r:active:not(:disabled){transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.chm-r:not(:disabled):not(.on):hover{background:var(--ds-tint-2,rgba(0,60,104,.12))}}
+
+/* no chip chosen: the tile is a yellow button that plainly opens the menu */
+#view .side .sd-chip:not(.on){background:#ffe74d;box-shadow:0 6px 14px -10px rgba(120,95,0,.55)}
+#view .side .sd-chip:not(.on)>span{color:#5a4a00!important}
+#view .side .sd-chip:not(.on) .chev{stroke:#003c68;width:16px;height:16px;top:50%;margin-top:-8px;right:9px;stroke-width:2.8}
+@media (hover:hover) and (pointer:fine){#view .side .sd-chip:not(.on):hover{background:#ffde1a}}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4090,9 +4145,6 @@ function teamView(){
   const saved=isLive()&&isSaved(),cd=dshort(rd.start);
   const lead=locked?(frozen?"Låst. Poängen kommer in i takt med resultaten.":"Låst för "+rdThe(rd)+"."):
      (!state.squad.length?"Välj "+D.squad+" löpare för "+fm(state.bank)+", högst "+D.clubMax+" per klubb.":D.freeTransfers+" fria byten den här omgången.");
-  const chipsHtml=`<div class="chipset"><div class="coins">${E.CHIPS.map(c=>{const used=state.chips[c],on=plan.chip===c,off=locked||used||rd.skip||(c==="wc"&&!state.squad.length);
-      return `<button class="coin c-${c} ${on?"on":""} ${used?"used":""}" data-chip="${on?"":c}" aria-pressed="${on}" ${off?"disabled":""} title="${esc(CHIPINFO[c][0]+": "+CHIPINFO[c][1]+(on&&!locked?". Tryck igen för att ta bort":""))}" aria-label="${esc(CHIPINFO[c][0]+", "+CHIPINFO[c][1]+(used?", använt":on?", valt":""))}"><span class="disc">${chipSvg(c)}</span><b>${CHIPSHORT[c]}</b><small>${used?"Använt":CHIPFX[c]}</small></button>`}).join("")}</div>
-    </div>`;
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
    ${!locked&&plan.squad.length<D.squad?`<div class="autofill"><button class="btn go" data-autofill="1">${plan.squad.length?"Fyll resten automatiskt":"Fyll laget automatiskt"}</button></div>`:""}
@@ -4106,11 +4158,12 @@ function teamView(){
   </div>
   <aside class="side">
    ${(()=>{const c=comps(r);return c.length&&!rd.skip?`<div class="sd-blk"><span class="sd-l">Lopp</span><div class="fixtures">${raceTags(r)}</div></div>`:""})()}
-   ${(()=>{/* transfers against the free ones, and the points they cost */
-     const free=!state.squad.length||rd.skip||plan.chip==="wc",F=D.freeTransfers;
-     return `<div class="sd-tiles sd2"><div class="${free?"free":""}"><span>Byten</span><b>${free?"Fria":`${t.n}<small>/${F}</small>`}</b></div>
-       <div class="${pen?"dn":""}"><span>Avdrag</span><b>${pen?"−"+fp(pen):"0"}<small>p</small></b></div></div>`})()}
-   <div class="sd-blk"><div class="sd-lrow"><span class="sd-l">Chips</span><span class="sd-n">${plan.chip&&!locked?"Tryck igen för att ta bort":E.CHIPS.filter(c=>!state.chips[c]).length+" av "+E.CHIPS.length+" kvar"}</span></div>${chipsHtml}</div>
+   ${(()=>{/* transfers against the free ones, the points they cost, and the chip: one row of three; the chip
+     tile opens the chips menu */
+     const free=!state.squad.length||rd.skip||plan.chip==="wc",F=D.freeTransfers,left=E.CHIPS.filter(c=>!state.chips[c]).length;
+     return `<div class="sd-tiles sd2 sd3"><div class="${free?"free":""}"><span>Byten</span><b>${free?"Fria":`${t.n}<small>/${F}</small>`}</b></div>
+       <div class="${pen?"dn":""}"><span>Avdrag</span><b>${pen?"−"+fp(pen):"0"}<small>p</small></b></div>
+       <button type="button" class="sd-chip ${plan.chip?"on":""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip?`<i class="cdot">${chipSvg(plan.chip)}</i>${CHIPSHORT[plan.chip]}`:`<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`})()}
    ${(()=>{/* the first problem shows in the save box below when there is one, so the list holds only the rest */
      const box=isLive()&&!saved&&errs.length&&plan.squad.length===D.squad,rest=box?errs.slice(1):errs;
      return rest.length&&!locked&&plan.squad.length===D.squad?`<ul class="errs">${rest.map(x=>`<li>${esc(errTxt(x))}</li>`).join("")}</ul>`:""})()}
@@ -4393,6 +4446,14 @@ function closeModal(fromPop){const md=document.querySelector("#modal .modal");if
   if(!fromPop&&(history.state||{}).sheet){try{history.back();return}catch(e){}}
   if(RM||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
   md.classList.add("closing");const end=()=>{if(md.isConnected&&md.classList.contains("closing"))$("#modal").innerHTML=""};md.addEventListener("animationend",e=>{if(e.target===md.querySelector(".sheet"))end()});setTimeout(end,320)}
+/* the chips menu: every chip with what it does; one per round, each once a season */
+function chipSheet(){
+  const r=R(),rd=D.rounds[r],locked=!isLive()&&lock&&lock.round===r;
+  showSheet("chips","Chips",`<div class="hd"><div><span class="eyebrow">${E.CHIPS.filter(c=>!state.chips[c]).length} av ${E.CHIPS.length} kvar</span><h2 style="margin:4px 0 0">Chips</h2></div><button class="btn" data-close="1">Stäng</button></div>
+   <div class="chm">${E.CHIPS.map(c=>{const used=state.chips[c],on=plan.chip===c,off=locked||used||rd.skip||(c==="wc"&&!state.squad.length);
+     return `<button class="chm-r c-${c} ${on?"on":""} ${used?"used":""}" data-chip="${on?"":c}" aria-pressed="${on}" ${off?"disabled":""}><span class="disc">${chipSvg(c)}</span><span class="chm-t"><b>${CHIPINFO[c][0]}</b><span>${CHIPINFO[c][1]}</span></span><span class="chm-s">${used?"Använt":on?"Vald":off?"":"Välj"}</span></button>`}).join("")}</div>`);
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-chipmenu]"))chipSheet()});
 function showSheet(key,label,inner,wide){
   if(myFlag&&key!=="rename")return renameSheet();   /* a flagged name comes first */
   const cur=document.querySelector("#modal .sheet");
@@ -5556,7 +5617,7 @@ document.addEventListener("click",ev=>{
   if(d.swapwith!==undefined){const j=+d.swapwith,i=swapSel;buzz("ok");swapSel=null;if(i!==null&&i!==j){const ia=plan.a.includes(i),ja=plan.a.includes(j);if(ia!==ja){if(ia)plan.a[plan.a.indexOf(i)]=j;else plan.a[plan.a.indexOf(j)]=i;justSwapped=[i,j];save()}}render();return}
   if(d.moveto){const i=swapSel;buzz("ok");swapSel=null;if(i!==null){if(d.moveto==="A"&&!plan.a.includes(i)&&plan.a.length<AS)plan.a.push(i);else if(d.moveto==="B"&&plan.a.includes(i)&&plan.squad.length-plan.a.length<D.squad-AS)plan.a=plan.a.filter(x=>x!==i);justSwapped=[i];fixLeaders();save()}render();return}
   if(d.boost!==undefined){const i=+d.boost;if(!isLive()&&lock&&lock.round===R())return;if(plan.squad.includes(i)&&plan.captain!==i){buzz("big");plan.captain=i;plan.vice=null;justBoosted=i;save();const [x,y]=centerOf(t);burst(x,y,30)}render();return}
-  if(d.chip!==undefined){const c=d.chip||null;if(c!==plan.chip){buzz(c?"big":"tap");plan.chip=c;justChip=c;save()}render();if(c){const dc=document.querySelector(`.coin.c-${c} .disc`);const [x,y]=centerOf(dc||t);burst(x,dc?y-3:y)}return}
+  if(d.chip!==undefined){const c=d.chip||null;if(t.closest(".chm"))$("#modal").innerHTML="";if(c!==plan.chip){buzz(c?"big":"tap");plan.chip=c;justChip=c;save()}render();if(c){const dc=document.querySelector(".sd-chip .cdot");if(dc){const [x,y]=centerOf(dc);burst(x,y)}}return}
   if(d.sort){if(!sortChosen){sortChosen=true;sortKey=curSort()}if(sortKey===d.sort)sortDir=-sortDir;else{sortKey=d.sort;sortDir=d.sort==="name"?1:-1}render();return}
   if(d.round!==undefined){viewRound=+d.round;render();return}
   if(d.lteam){lpTeam=d.lteam;render();if(mgrOpen&&document.querySelector("#modal .sheet"))managerSheet(mgrOpen.code,mgrOpen.id,mgrOpen.view);return}
