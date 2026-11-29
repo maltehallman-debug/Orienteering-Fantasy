@@ -4214,7 +4214,7 @@ function leagueTable(code,top){
   /* placing overall, and in the week in brackets; the week's points, then the total */
   const live=open&&!isFinal(cur),wk=st.rows.filter(m=>ptsOf(m,cur)!==null).sort((a,b)=>ptsOf(b,cur)-ptsOf(a,cur)),wrank={};
   wk.forEach((m,k)=>{wrank[m.id]=k>0&&ptsOf(wk[k-1],cur)===ptsOf(m,cur)?wrank[wk[k-1].id]:k+1});
-  const sortBtn=!top&&open?`<div class="lgt-sort" role="group" aria-label="Sortera"><button class="${byWk?"":"on"}" data-lgsort="t" aria-pressed="${!byWk}">Totalt</button><button class="${byWk?"on":""}" data-lgsort="w" aria-pressed="${byWk}">Vecka</button></div>`:"";
+  const sortBtn=!top&&open&&code!=="GLOBAL"?`<div class="lgt-sort" role="group" aria-label="Sortera"><button class="${byWk?"":"on"}" data-lgsort="t" aria-pressed="${!byWk}">Totalt</button><button class="${byWk?"on":""}" data-lgsort="w" aria-pressed="${byWk}">Vecka</button></div>`:"";
   return `${sortBtn}<div class="lgl ${byWk?"bywk":""}" role="table" aria-label="Tabell" style="--plw:${plW(rows.map(m=>[byWk?wrank[m.id]||"–":m.rank]))}px">
    <div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
    ${rows.map((m,k)=>`${code==="GLOBAL"&&k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="${esc(code)}|${esc(m.id)}" tabindex="0">
@@ -4250,7 +4250,7 @@ function shareSheet(code){
 function leagueDetail(code){
   const st=standings(code),{rows,rs,cur}=st;
   const head=`<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
-   <div class="lgtitle"><h2 style="margin:0">${esc(lgName(code))}</h2>${myOwn[code]?`<span class="host">Du är värd</span>`:""}</div>
+   <div class="lgtitle"><h2 style="margin:0">${code==="GLOBAL"&&lgSort==="w"?"Veckans manager":esc(lgName(code))}</h2>${myOwn[code]?`<span class="host">Du är värd</span>`:""}</div>
    ${code==="DEMO"?`<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length-1]].end)}. Syns bara för dig och sparas inte.</p>`:code==="GLOBAL"?`${(leagueRows.GLOBAL||[]).length?`<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>`:""}`:""}
    ${dbOk&&!myTeam?`<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>`:""}
 </div>`;
