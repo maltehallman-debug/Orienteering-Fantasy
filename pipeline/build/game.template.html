@@ -4249,7 +4249,7 @@ function liveCard(){
   return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot/10)}"><span class="lc-n">${liveCounted?fp(tot):0}</span><small>p</small></span></div>
    <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?h.rank+":a":"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
      return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?BOLT:""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`}).join("")}</div>
-   ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget ("+rows.length+")"}</button>`:""}</div>`;
+   ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget"}</button>`:""}</div>`;
 }
 let liveAll=false,liveCounted=false;
 /* the live total counts up once when the page opens: fast at first, slowing to the end (ease-out); the element is looked
