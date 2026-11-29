@@ -2465,6 +2465,11 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .shr-ic:active{transform:scale(.94)}.shr-ic.ok{background:#e6f6ec;color:var(--ds-good,#16a34a)}
 @media (hover:hover) and (pointer:fine){.shr-ic:hover{background:#e6ebf0}}
 
+/* league cards: share bottom left, leave bottom right; on a league page both sit under the table */
+.lg-card .lg-actions.lg-foot{justify-content:space-between}
+.lg-foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0}
+.lg-foot2 .btn.danger,#delAcc.btn.danger{border-color:#d6261c!important;box-shadow:none!important}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4237,7 +4242,7 @@ function profileView(){
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard(){
   return `<div class="card" style="margin-top:12px"><h3>Integritet</h3>
-   <div class="row"><button class="btn" data-info="privacy">Integritet och borttagning</button>${dbOk&&!delAsk?`<button class="btn quiet" id="delAcc">Radera mitt konto</button>`:""}</div>
+   <div class="row"><button class="btn" data-info="privacy">Integritet och borttagning</button>${dbOk&&!delAsk?`<button class="btn danger" id="delAcc">Radera mitt konto</button>`:""}</div>
    ${dbOk&&delAsk?`<div class="delbox"><p style="margin:0 0 10px"><b>Radera ditt konto för gott?</b> Dina trupper, poäng, ligor du startat och din bild raderas. Det går inte att ångra.</p>
      <div class="row"><button class="btn danger" id="delYes" ${delBusy?"disabled":""}>${delBusy?"Raderar…":"Radera för gott"}</button><button class="btn" id="delNo" ${delBusy?"disabled":""}>Behåll det</button></div></div>`:""}
    ${delMsg?`<p class="note" style="margin:10px 0 0;color:${dbOk?"var(--warn)":"var(--good)"}">${esc(delMsg)}</p>`:""}</div>`;
@@ -4390,10 +4395,11 @@ function leagueDetail(code){
   const st=standings(code),{rows,rs,cur}=st;
   const head=`<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
    <div class="lgtitle"><h2 style="margin:0">${esc(lgName(code))}</h2>${myOwn[code]?`<span class="host">Du är värd</span>`:""}</div>
-   ${code==="DEMO"?`<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length-1]].end)}. Syns bara för dig och sparas inte.</p>`:code==="GLOBAL"?`${(leagueRows.GLOBAL||[]).length?`<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>`:""}`:`<div class="lg-actions"><button class="btn on" data-sharesheet="${esc(code)}">Dela ligan</button></div>`}
+   ${code==="DEMO"?`<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length-1]].end)}. Syns bara för dig och sparas inte.</p>`:code==="GLOBAL"?`${(leagueRows.GLOBAL||[]).length?`<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>`:""}`:""}
    ${dbOk&&!myTeam?`<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>`:""}
 </div>`;
-  return head+`<div class="card">${leagueTable(code)}</div>`;
+  const foot=code==="GLOBAL"||code==="DEMO"?"":`<div class="lg-foot2"><button class="btn on" data-sharesheet="${esc(code)}">Dela ligan</button><button class="btn danger" data-leave="${esc(code)}">Lämna ligan</button></div>`;
+  return head+`<div class="card">${leagueTable(code)}</div>`+foot;
 }
 function teamCard(code,m,r,k){
   const x=m.by[r];
@@ -4551,8 +4557,8 @@ function weekCard(){
   const r=st.cur,live=!isFinal(r);
   const all=st.rows.filter(m=>ptsOf(m,r)!==null).map(m=>({m,p:ptsOf(m,r)})).sort((a,b)=>b.p-a.p||a.m.name.localeCompare(b.m.name,"sv"));
   all.forEach((x,k)=>{x.rank=k>0&&all[k-1].p===x.p?all[k-1].rank:k+1});
-  const me=all.find(x=>x.m.id===cloud.uid);let rows=all.slice(0,wmAll?20:5);if(wmAll&&me&&!rows.includes(me))rows=rows.concat([me]);
-  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">Topp ${wmAll?20:5} · ${esc(rdName(D.rounds[r]))}</span><h3 style="margin:2px 0 0">Veckans manager</h3></div>${all.length>5?`<button class="btn more" data-wmall="1">${wmAll?"Topp 5":"Topp 20 →"}</button>`:""}</div>
+  const me=all.find(x=>x.m.id===cloud.uid);let rows=all.slice(0,5);
+  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">Topp 5 · ${esc(rdName(D.rounds[r]))}</span><h3 style="margin:2px 0 0">Veckans manager</h3></div>${all.length?`<button class="btn more" data-lgopen="GLOBAL" data-lgsortw="1">Hela tabellen →</button>`:""}</div>
     ${all.length?`<div class="lgl" role="table" aria-label="Veckans manager" style="--plw:${plW(rows.map(x=>[x.rank]))}px"><div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
     ${rows.map((x,k)=>`${k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${x.m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(x.m.id)}" tabindex="0">
       <span class="pl" role="cell">${x.rank}</span>
@@ -4572,8 +4578,8 @@ function leaguesView(){
   ${isLive()?`<section class="rail" aria-label="Topplistor">${weekCard()}${globalCard()}</section>`:""}
   <h3 class="rail-h">Dina ligor</h3>
   <section class="rail" aria-label="Dina ligor">
-  ${myLeagues.map(c=>`<div class="card lg-card"><div class="lg-card-head"><h3>${esc(lgName(c))}</h3>${myOwn[c]?`<span class="host">Värd</span>`:""}</div>
-    ${leagueTable(c,5)}<div class="lg-actions"><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`).join("")}
+  ${myLeagues.map(c=>{const n=(leagueRows[c]||[]).length;return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${n?n+" spelare":"Liga"}${myOwn[c]?" · du är värd":""}</span><h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+    ${leagueTable(c,5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`}).join("")}
    <div class="card lg-new"><h3>${myLeagues.length?"Ny liga":"Starta din första liga"}</h3>
     <div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
     <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Kod, t.ex. NAMN-1A2B" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
@@ -5481,7 +5487,7 @@ document.addEventListener("click",ev=>{
   if(d.phdel){if(confirm("Ta bort fotot?"))dropPhoto(d.phdel,false);return}
   if(d.phok){approvePhoto(d.phok);return}
   if(d.phno){if(confirm("Neka och radera fotot?"))dropPhoto(d.phno,true);return}
-  if(d.lgopen){const c=d.lgopen;fetchLeague(c);nav(()=>{tab="leagues";lgOpen=c;lgSub="table";lgRound=null});return}
+  if(d.lgopen){const c=d.lgopen;lgSort=d.lgsortw?"w":"t";fetchLeague(c);nav(()=>{tab="leagues";lgOpen=c;lgSub="table";lgRound=null});return}
   if(d.lgback){nav(()=>{lgOpen=null});return}
   if(d.lgsort){lgSort=d.lgsort==="w"?"w":"t";render();return}
   if(d.lgsub){lgSub=d.lgsub;render();return}
