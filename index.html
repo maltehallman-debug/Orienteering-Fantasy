@@ -2474,11 +2474,13 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 /* My team: rings behind each team, like the board on the points page. They start at the bottom middle, reach about
    halfway up the top row of cards and fade the further out they go */
 .squadwrap .squad.ab{position:relative;isolation:isolate}
-.squadwrap .squad.ab::before{content:"";position:absolute;inset:-14px -18px -6px;z-index:-1;pointer-events:none;
-  background:repeating-radial-gradient(circle at 50% 100%,transparent 0 22px,rgba(0,60,104,.1) 22px 23.5px);
-  -webkit-mask:radial-gradient(ellipse 64% 94% at 50% 100%,#000 0,rgba(0,0,0,.65) 45%,transparent 100%);
-          mask:radial-gradient(ellipse 64% 94% at 50% 100%,#000 0,rgba(0,0,0,.65) 45%,transparent 100%)}
-[data-theme="dark"] .squadwrap .squad.ab::before{background:repeating-radial-gradient(circle at 50% 100%,transparent 0 22px,rgba(255,255,255,.05) 22px 23.5px)}
+.squadwrap .squad.ab::before{content:"";position:absolute;inset:-14px -18px -54px;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% calc(100% - 48px),transparent 0 22px,rgba(0,60,104,.1) 22px 23.5px);
+  /* fade out with distance, and below the cards over a short stretch instead of stopping dead */
+  -webkit-mask:radial-gradient(ellipse 64% 82% at 50% calc(100% - 48px),#000 0,rgba(0,0,0,.65) 45%,transparent 100%),linear-gradient(#000 calc(100% - 60px),transparent);
+  -webkit-mask-composite:source-in;
+          mask:radial-gradient(ellipse 64% 82% at 50% calc(100% - 48px),#000 0,rgba(0,0,0,.65) 45%,transparent 100%) intersect,linear-gradient(#000 calc(100% - 60px),transparent)}
+[data-theme="dark"] .squadwrap .squad.ab::before{background:repeating-radial-gradient(circle at 50% calc(100% - 48px),transparent 0 22px,rgba(255,255,255,.05) 22px 23.5px)}
 
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
@@ -2799,6 +2801,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 
 .demobar{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px max(16px,env(safe-area-inset-left));background:#ffe74d;color:#002847;font:500 13px/1.3 var(--font)}
 .demobar b{font-weight:800}.demobar a{margin-left:auto;font-weight:800;color:#003c68}
+.demobar-x{flex:none;width:32px;height:32px;margin:-6px -8px -6px 0;border:0;background:none;color:#003c68;font:400 24px/1 var(--font);cursor:pointer;border-radius:8px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.demobar-x:active{transform:scale(.92)}
 @media (min-width:1100px){.demobar{margin-left:0}}
 
 .h2h-b{display:inline-grid!important;place-items:center;width:18px;height:18px;padding:0!important;border-radius:50%!important;background:#ffe74d!important;color:#003c68!important;vertical-align:-3px;margin-left:4px}
@@ -5409,7 +5412,7 @@ function demoLive(){
   const people=[["me","Ditt lag","Du",1,null],["b","Kurvlinjen FC","Ella",0,null],["c","Vägvalet","Hugo",3,"tc"],["d","Höjdkurvan","Saga",5,null],["e","Felstämplarna","Oskar",8,null]];
   const rows=people.map(([id,tm,mgr,seed,chip])=>{const sq=id==="me"?mine:team(seed),pk={};pk[r]={squad:sq,captain:sq[0],chip};const sim=E.season(pk,LIVE,r),by={};sim.rounds.forEach(x=>by[x.round]=x);return {id,name:tm,mgr,team:tm,av:null,sim,by,total:sim.state.total}});
   myLeagues=["DEMO-LIGA"];myLgn={"DEMO-LIGA":"Demoligan"};leagueRows["DEMO-LIGA"]=rows;leagueRows.GLOBAL=rows.slice();
-  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><a href="/">Avsluta</a>';
+  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
   document.body.prepend(bar);render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
