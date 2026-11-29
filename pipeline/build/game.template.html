@@ -2436,6 +2436,16 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
   .hm-rail>.hm-card{flex:0 0 calc(100vw - 32px)!important;scroll-snap-align:center!important}
 }
 
+/* home lists on phones: dots under the swipeable cards show there is more to the side */
+.hm-dots{display:none}
+@media (max-width:699px){
+  .hm-rail>.hm-card{flex:0 0 calc(100vw - 52px)!important;scroll-snap-align:start!important}
+  .hm-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+  .hm-dots i{width:6px;height:6px;border-radius:3px;background:var(--line-2,#cfd6df);transition:width .2s cubic-bezier(.23,1,.32,1),background-color .2s}
+  .hm-dots i.on{width:16px;background:#003c68}
+}
+@media (prefers-reduced-motion:reduce){.hm-dots i{transition:none}}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -3750,7 +3760,7 @@ function homeView(){
     const li=L=>`<ol class="hm-top">${L.map(([i,v],k)=>`<li><span class="hm-n">${k+1}</span>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span><b class="hm-p">${Math.round(100*v/d.n)}<small>%</small></b></li>`).join("")}</ol>`;
     return `<div class="hm-card"><span class="eyebrow">${esc(rdName(D.rounds[d.r]))} · ${d.n} lag</span><h3>Mest valda löpare</h3>${li(top(d.own,5))}</div>
       <div class="hm-card"><span class="eyebrow">${esc(rdName(D.rounds[d.r]))} · ${d.n} lag</span><h3>Mest boostade</h3>${li(top(d.boost,5))}</div>`})()}
-  </section>
+  </section><div class="hm-dots" aria-hidden="true"></div>
 `;
 }
 let newsAll=false;
@@ -4243,6 +4253,13 @@ document.addEventListener("click",e=>{if(e.target.closest("#medalsOpen"))medalSh
 async function featureBadge(bid){const r=await cloud.sb.rpc("set_featured_badge",{p_badge:bid});if(r.error)return;
   myBadges.forEach(b=>{b.featured=b.id===bid});const b=myBadges.find(x=>x.id===bid);if(b)featB[cloud.uid]=b;else delete featB[cloud.uid];if(document.querySelector('#modal .sheet[data-key="medals"]'))medalSheet();render()}
 /* the medal for winning the first real game week: a yellow disc with a big 1 and a control flag, "VECKA 1" below */
+/* dots under the home lists rail: one per card, the one in view marked */
+function railDots(){document.querySelectorAll(".hm-rail").forEach(r=>{const d=r.nextElementSibling;if(!d||!d.classList.contains("hm-dots"))return;
+  const n=r.children.length;if(d.children.length!==n)d.innerHTML=n>1?"<i></i>".repeat(n):"";
+  const w=r.children[0]?r.children[0].getBoundingClientRect().width+10:1,k=Math.min(n-1,Math.round(r.scrollLeft/w));
+  [...d.children].forEach((x,i)=>x.classList.toggle("on",i===k))})}
+document.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("hm-rail"))railDots()},{capture:true,passive:true});
+new MutationObserver(()=>railDots()).observe(document.getElementById("view")||document.body,{childList:true,subtree:false});
 function medal(b){if(b.icon==="beta")return compassMedal(false);const t=BDG_TIER[b.tier]||BDG_TIER.navy,id="bg"+Math.random().toString(36).slice(2,8),ic=(BDG_ICON[b.icon]||BDG_ICON.star)(t[2]);
   return `<svg class="md" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs>
    <path d="M20 44 14 60l8-3 4 7 6-16zM44 44l6 16-8-3-4 7-6-16z" fill="${t[1]}" opacity=".85"/><circle cx="32" cy="32" r="22" fill="url(#${id})"/><circle cx="32" cy="32" r="18" fill="none" stroke="${t[2]}" stroke-opacity=".35" stroke-width="1.5"/>${ic}</svg>`}
