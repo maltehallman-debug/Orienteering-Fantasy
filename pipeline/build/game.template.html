@@ -2455,6 +2455,15 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}.h2h-nm>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.h2h-nm .h2h-b{flex:none}
 .h2h-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* invite sheet: the code and the link, each with a small copy button; the share button by the link */
+.shr .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.shr .eyebrow{display:block;margin:0 0 6px}
+.shr-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}.shr-row>div{flex:1;min-width:0}
+.shr-ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--surface-2,#f1f3f5);color:#003c68;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s}
+.shr-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shr-ic:active{transform:scale(.94)}.shr-ic.ok{background:#e6f6ec;color:var(--ds-good,#16a34a)}
+@media (hover:hover) and (pointer:fine){.shr-ic:hover{background:#e6ebf0}}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -4195,12 +4204,14 @@ function lgStats(code,r){
 /* sharing a league: its code and invite link, to copy or send */
 function shareSheet(code){
   const u=inviteUrl(code);
+  const CP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',
+    OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A2.5 2.5 0 0 0 4 13.5v5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-5a2.5 2.5 0 0 0-2.5-2.5H16"/></svg>';
+  const cc=copied==="code:"+code,cl=copied===code;
   showSheet("share|"+code,"Bjud in till "+lgName(code),`<div class="shr">
-    <div class="hd"><div><span class="eyebrow">Bjud in</span><h2 style="margin:2px 0 0">${esc(lgName(code))}</h2></div><button class="btn" data-close="1">Stäng</button></div>
-    <p class="note" style="margin:6px 0 14px">Skicka länken, så går dina kompisar med när de öppnar den. Eller ge dem koden att skriva in under Gå med via kod.</p>
-    <span class="eyebrow">Kod</span><div class="shr-code">${esc(code)}</div>
-    <span class="eyebrow">Länk</span><div class="shr-link">${esc(u)}</div>
-    <div class="lg-actions" style="margin-top:14px"><button class="btn on" data-copy="${esc(code)}">${copied===code?"Länken kopierad ✓":"Kopiera länk"}</button><button class="btn" data-copycode="${esc(code)}">${copied==="code:"+code?"Koden kopierad ✓":"Kopiera kod"}</button>${navigator.share?`<button class="btn" data-share="${esc(code)}">Dela via …</button>`:""}</div>
+    <div class="hd"><h2 style="margin:0">${esc(lgName(code))}</h2><button class="btn" data-close="1">Stäng</button></div>
+    <span class="eyebrow">Kod</span><div class="shr-row"><div class="shr-code">${esc(code)}</div><button class="shr-ic ${cc?"ok":""}" data-copycode="${esc(code)}" aria-label="${cc?"Koden kopierad":"Kopiera kod"}">${cc?OK:CP}</button></div>
+    <span class="eyebrow">Länk</span><div class="shr-row"><div class="shr-link">${esc(u)}</div><button class="shr-ic ${cl?"ok":""}" data-copy="${esc(code)}" aria-label="${cl?"Länken kopierad":"Kopiera länk"}">${cl?OK:CP}</button>${navigator.share?`<button class="shr-ic" data-share="${esc(code)}" aria-label="Dela">${SH}</button>`:""}</div>
   </div>`);
 }
 function leagueDetail(code){
