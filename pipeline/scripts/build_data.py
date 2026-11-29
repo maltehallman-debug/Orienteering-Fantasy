@@ -125,7 +125,7 @@ if _orsc:
     _or_ix = sorted((ridx[k] for k in _orsc if k in ridx), key=lambda i: (-_orsc[pool[i]], i))
     _or_tau = P_TAU * len(_or_ix) / max(1, len(pool))
     for rank, i in enumerate(_or_ix):
-        _or_price[i] = min(18.0, 2.5 + 19.5 * _m.exp(-(rank / _or_tau) ** P_BETA))
+        _or_price[i] = min(21.0, 2.5 + 19.5 * _m.exp(-(rank / _or_tau) ** P_BETA))
 print("price: runners with an O-Ringen result", len(_or_price))
 OR_W = 3
 def model_prices(rn):

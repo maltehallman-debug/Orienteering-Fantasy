@@ -626,9 +626,10 @@ BIRTH = {k: b for k in pool if (b := birth_year(k))}
 # read, weighted by how strong the class is (elite classes and 14-16 highest, short classes lower).
 def _or_level(cl):
     m = re.match(r"[DH](\d+)", cl or ""); a = int(m.group(1)) if m else 0
-    # the best in 14, 15 and 16 are among the best in 16 the year after: those classes count almost as elite classes
+    # a year on, 15 is the oldest year in 16 and 14 the youngest: the best in 15 are the best in 16 now, so 15 counts as
+    # an elite class, 14 and 16 (now the youngest in 18) nearly so
     if "Elit" in cl: f = {21: 1.0, 20: .95, 18: .92}.get(a, .8)
-    else: f = {21: .55, 20: .6, 18: .68, 17: .68, 16: .92, 15: .9, 14: .82, 13: .6}.get(a, .35)
+    else: f = {21: .55, 20: .6, 18: .68, 17: .68, 16: .9, 15: 1.0, 14: .9, 13: .6}.get(a, .35)
     return f * (.5 if "Kort" in cl else 1)
 def or_score(k):
     n, g = k.split("|")[0], k.rsplit("|", 1)[1]
