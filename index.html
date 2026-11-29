@@ -2780,6 +2780,8 @@ body>.container>.bigpills{margin-top:auto!important}
 .lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
 .lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
 .lv2 .lv-more{display:block;width:100%;margin-top:2px;padding:10px 0 4px;border:0;border-top:1px solid var(--ds-line,#e3e7ec);background:none;font:700 13px/1 var(--font);color:var(--ds-navy,#003c68);cursor:pointer}
+
+.rp-kpi .rp-dp{font-style:normal;font-size:12px;margin-left:4px;vertical-align:3px}.rp-kpi .rp-dp.up{color:#0d7a37}.rp-kpi .rp-dp.dn{color:#b42318}
 </style>
 </head>
 <body>
@@ -4634,7 +4636,7 @@ function profile(i){
      <div class="rp-tags"><span class="rp-tier">${tier[1]}</span>${k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Sprang inte förra veckan"}</span>`:""}</div></div>
    </header>
    <div class="rp-kpi">
-    <div><span>Pris</span><b>${ru.p?fm(p):"–"}</b>${dp?`<small class="${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))}</small>`:""}</div>
+    <div><span>Pris</span><b>${ru.p?fm(p):"–"}${dp?`<i class="rp-dp ${dp>0?"up":"dn"}" title="${dp>0?"Upp":"Ner"} ${fm(Math.abs(dp))} sedan förra omgången" aria-label="${dp>0?"upp":"ner"} ${fm(Math.abs(dp))}">${dp>0?"▲":"▼"}</i>`:""}</b></div>
     <div><span>Poäng</span><b>${fp(s.total)}</b></div>
     <div><span>Per vecka</span><b>${fp(s.weeks?s.perWeek:0)}</b></div>
     <div><span>Starter</span><b>${s.starts}</b></div>
