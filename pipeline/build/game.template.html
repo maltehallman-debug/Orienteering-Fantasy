@@ -2533,6 +2533,22 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .sd-tiles>div{padding:12px 14px!important;gap:6px!important}
 #view .side .sd-tiles b{font-size:22px!important}
 
+/* transfers and points off: a number with what it means under it */
+#view .side .sd-tiles.sd2{gap:10px}
+#view .side .sd2>div{position:relative;display:grid!important;align-content:start;gap:6px!important;padding:13px 14px 12px!important;
+  border-radius:16px!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec)!important}
+#view .side .sd2>div>span:first-child{font:800 10.5px/1 var(--font)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)!important}
+#view .side .sd2 b{display:flex;align-items:baseline;gap:2px;font:800 26px/1 var(--font)!important;color:#003c68!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#view .side .sd2 b small{font:700 14px/1 var(--font);color:var(--ds-ink-3,#8a96a3);letter-spacing:0}
+#view .side .sd2 .sd-sub{display:flex;align-items:center;gap:8px;font:600 11.5px/1.25 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ds-ink-2,#5b6773)!important}
+#view .side .sd-dots{display:inline-flex;align-items:center;gap:4px}
+#view .side .sd-dots i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #003c68}
+#view .side .sd-dots i.on{background:#003c68}
+#view .side .sd-dots em{font:800 11px/1 var(--font);font-style:normal;color:#d23b3b}
+#view .side .sd2>div.free{background:color-mix(in srgb,#ffe74d 35%,#fff)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#ffe74d 80%,#e3c400)!important}
+#view .side .sd2>div.dn{background:#fff5f5!important;box-shadow:inset 0 0 0 1.5px #f3c7c7!important}
+#view .side .sd2>div.dn b{color:#d23b3b!important}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -3916,8 +3932,12 @@ function teamView(){
   </div>
   <aside class="side">
    ${(()=>{const c=comps(r);return c.length&&!rd.skip?`<div class="sd-blk"><span class="sd-l">Lopp</span><div class="fixtures">${raceTags(r)}</div></div>`:""})()}
-   <div class="sd-tiles"><div><span>Byten</span><b>${!state.squad.length||rd.skip?"Fria":t.n+"/"+D.freeTransfers}</b></div><div class="${pen?"dn":""}"><span>Avdrag</span><b>${pen?"-"+fp(pen):"0"}</b></div></div>
-   <div class="sd-blk"><div class="sd-lrow"><span class="sd-l">Chips</span><span class="sd-n">${plan.chip&&!locked?"Tryck igen för att ta bort":E.CHIPS.filter(c=>!state.chips[c]).length+" av "+E.CHIPS.length+" kvar · ett per omgång"}</span></div>${chipsHtml}</div>
+   ${(()=>{/* transfers: used against the free ones as dots, and what the extra ones cost */
+     const free=!state.squad.length||rd.skip||plan.chip==="wc",F=D.freeTransfers,ex=Math.max(0,t.n-F);
+     const dots=Array.from({length:F},(_,k)=>`<i class="${k<t.n?"on":""}"></i>`).join("")+(ex?`<em>+${ex}</em>`:"");
+     return `<div class="sd-tiles sd2"><div class="${free?"free":""}"><span>Byten</span><b>${free?"Fria":`${t.n}<small>/${F}</small>`}</b><span class="sd-sub">${free?"Byt hur mycket du vill":`<span class="sd-dots">${dots}</span>${t.n>=F?"Inga fria kvar":(F-t.n)+" fria kvar"}`}</span></div>
+       <div class="${pen?"dn":""}"><span>Avdrag</span><b>${pen?"−"+fp(pen):"0"}<small>p</small></b><span class="sd-sub">${pen?"För "+ex+" extra byte"+(ex>1?"n":""):free?"Inga avdrag den här veckan":D.penalty/10+" p per extra byte"}</span></div></div>`})()}
+   <div class="sd-blk"><div class="sd-lrow"><span class="sd-l">Chips</span><span class="sd-n">${plan.chip&&!locked?"Tryck igen för att ta bort":E.CHIPS.filter(c=>!state.chips[c]).length+" av "+E.CHIPS.length+" kvar"}</span></div>${chipsHtml}</div>
    ${(()=>{/* the first problem shows in the save box below when there is one, so the list holds only the rest */
      const box=isLive()&&!saved&&errs.length&&plan.squad.length===D.squad,rest=box?errs.slice(1):errs;
      return rest.length&&!locked&&plan.squad.length===D.squad?`<ul class="errs">${rest.map(x=>`<li>${esc(errTxt(x))}</li>`).join("")}</ul>`:""})()}
