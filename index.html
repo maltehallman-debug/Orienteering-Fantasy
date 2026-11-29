@@ -2654,6 +2654,94 @@ html.cfg-picking *{cursor:crosshair!important}
 #hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}
 #hmenuPop .hm-who b{display:block;font:800 15px/1.2 var(--font)}#hmenuPop .hm-who small{display:block;font:500 12.5px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 @media (min-width:480px){#hmenuPop .hm-who{display:none}}
+
+/* ---------- desktop (1100 px and wider): the header becomes a navy sidebar on the left; the page uses the rest ---------- */
+@media (min-width:1100px){
+  :root{--sbw:272px}
+  body{padding-left:var(--sbw)}
+  header.nav{position:fixed!important;left:0;top:0!important;bottom:0;width:var(--sbw);display:flex;flex-direction:column;padding:24px 16px 20px!important;
+    background:#003c68!important;box-shadow:1px 0 0 rgba(0,0,0,.08),12px 0 30px -24px rgba(0,30,60,.6)!important;overflow-y:auto;z-index:50}
+  header.nav .nav-inner{order:1;display:flex!important;flex-direction:column;align-items:stretch;gap:22px;flex:1;max-width:none;padding:0!important;min-height:0!important;height:auto!important}
+  header.nav .logo{padding:0 6px;justify-content:flex-start;gap:9px!important;flex-wrap:wrap;row-gap:8px}
+  header.nav .logo .mark{width:38px!important;height:30px!important}
+  header.nav .logo b{font-size:17px!important}
+  header.nav .logo .beta{display:inline-block!important;font-size:10px!important;padding:4px 7px 3px!important;transform:rotate(-3deg);margin-left:0}
+  header.nav nav.tabs{display:flex!important;flex-direction:column;gap:3px}
+  header.nav nav.tabs .ind{display:none!important}
+  header.nav nav.tabs{gap:6px!important}
+  header.nav nav.tabs button{display:flex;align-items:center;gap:15px;width:100%;padding:16px 16px!important;border-radius:16px;font:600 17px/1.2 var(--font)!important;color:rgba(255,255,255,.72)!important;text-align:left}
+  header.nav nav.tabs svg{display:block!important;width:25px;height:25px;flex:none}
+  header.nav nav.tabs button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff!important;font-weight:800!important}
+  header.nav nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#ffe74d}
+  @media (hover:hover) and (pointer:fine){header.nav nav.tabs button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.06);color:#fff!important}}
+  header.nav .logo{order:1}header.nav .hdr-r{order:2;margin:0!important;flex-direction:column;align-items:stretch;gap:10px!important}header.nav nav.tabs{order:3}
+  header.nav #hmenu,header.nav #hmenuPop{display:none!important}
+  header.nav #mgr.acct{flex-direction:row-reverse;justify-content:flex-end;width:100%;padding:10px!important;border-radius:16px!important;background:rgba(255,255,255,.08)!important}
+  header.nav #mgr.acct .who{display:grid!important;justify-items:start;text-align:left}
+  header.nav #mgr.acct .who b{max-width:15ch}header.nav #mgr.acct .who small{max-width:17ch}
+  header.nav #mgr.out{width:100%;justify-content:center;padding:12px 16px!important}
+  header.nav .topbar{display:none!important}
+  header.nav .topbar .container{display:grid!important;gap:8px;padding:14px!important;min-height:0!important;border-radius:16px;background:rgba(0,0,0,.28)}
+  header.nav .topbar .sect{background:none!important;color:#ffe74d!important;padding:0!important;font-size:11px!important;letter-spacing:.1em}
+  header.nav .topbar .tb-r{display:grid!important;gap:4px}
+  header.nav .topbar .tb-season{display:block!important;font-size:11px;opacity:.7;order:2}
+  header.nav .topbar .hclock{font-size:20px!important;letter-spacing:.02em}
+  #tabbar{display:none!important}
+  .factsmini{left:var(--sbw)!important;padding-top:10px!important;padding-bottom:12px!important;background:linear-gradient(rgba(245,247,249,.96) 75%,rgba(245,247,249,0))}
+
+  .container{max-width:1240px;padding-left:44px!important;padding-right:44px!important}
+  .hm-txt{padding-left:44px!important;padding-right:44px!important}
+  .hm-hero{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important}
+}
+
+.sb-lg{display:none}
+@media (min-width:1100px){
+  header.nav .sb-lg:not([hidden]){order:4;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;margin-top:-4px}
+  .sb-lg .sb-h{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:0 16px 8px}
+  .sb-lg button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-radius:14px;background:none;color:rgba(255,255,255,.8);font:600 15px/1.2 var(--font);text-align:left;cursor:pointer}
+  .sb-lg button i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;font:800 13px/1 var(--font);font-style:normal;background:rgba(255,255,255,.12);color:#fff}
+  .sb-lg button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-lg button[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff;font-weight:800}
+  .sb-lg button[aria-current="page"] i{background:#ffe74d;color:#003c68}
+  @media (hover:hover) and (pointer:fine){.sb-lg button:not([aria-current="page"]):hover{background:rgba(255,255,255,.06);color:#fff}}
+}
+/* desktop and tablet: the hero is as tall as its text, no empty band under the buttons */
+@media (min-width:700px){
+  .hm-hero{min-height:0!important;align-items:flex-end}
+  .hm-txt{padding-top:64px!important;padding-bottom:28px!important}
+}
+
+/* ---------- the footer buttons always sit at the bottom of the screen, however little the page shows ---------- */
+body>.container{display:flex;flex-direction:column;min-height:calc(100dvh - var(--fill-off,170px))}
+body>.container>*{flex-shrink:0}
+body>.container>.bigpills{margin-top:auto!important}
+@media (min-width:1100px){
+  /* the hero as on the phone: the photo across the page, the round's name at the bottom of it */
+  .hm-hero{display:block!important;min-height:0!important}
+  #view>.hm-hero{margin-top:-32px!important}
+  .facts>div,.facts>div+div{background:#fff!important;box-shadow:0 1px 0 rgba(0,40,71,.04),inset 0 0 0 1px var(--ds-line,#e3e7ec)!important;border:0!important}
+  .hm-img{position:relative!important;inset:auto!important;height:380px!important;
+    -webkit-mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.5) 68%,transparent 90%)!important;mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,.5) 68%,transparent 90%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+  .hm-img img{object-position:60% 70%!important;transform:none!important}
+  .lag-hero .hm-img{height:360px!important}
+  .hm-txt{margin-top:-24px!important;padding-top:0!important;padding-bottom:24px!important;max-width:none!important}
+  .hm-hero{background:linear-gradient(180deg,#fff 0%,#fff 82%,rgba(255,255,255,0) 100%)!important}
+  /* numbers: compact tiles on the left */
+  .facts{grid-template-columns:repeat(4,minmax(150px,190px))!important;justify-content:start!important}
+  /* the team page: one column, the A and B teams side by side, each in the phone's card grid */
+  .two{grid-template-columns:minmax(0,1fr)!important}
+  .squadwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;column-gap:44px;align-items:start}
+  .squadwrap>.teamhead{grid-row:1;margin-top:0!important}.squadwrap>.squad{grid-row:2}
+  .squadwrap .squad.ab{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px 10px!important;max-width:520px!important;width:100%;margin-inline:auto}
+  .squadwrap .squad.ab>*{grid-column:span 2!important}.squadwrap .squad.ab>:nth-child(4){grid-column:2/4!important}
+  .squadwrap .squad.ab>:nth-child(n+6){grid-column:span 2!important}
+  .two>aside.side{position:static!important}
+  .two>aside .sd-tiles{max-width:420px}
+  body{padding-bottom:0!important}
+  /* the footer band runs the full width beside the sidebar; its buttons stay in line with the page */
+  body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
+    padding-left:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important;padding-right:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))!important}
+}
 </style>
 </head>
 <body>
@@ -2684,6 +2772,7 @@ html.cfg-picking *{cursor:crosshair!important}
     <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
     <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
   <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
+  <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
   <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
@@ -3341,6 +3430,10 @@ try{document.fonts.ready.then(()=>placeInd())}catch(e){}
 function renderTabs(){
   const t=[["home","Hem"],["team","Lag"],["rounds","Poäng"],["leagues","Ligor"],["profile","Profil"]],I={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',team:'<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/><circle cx="5.4" cy="7" r="2.4"/><path d="M1.6 16.4c0-2.6 1.7-4.3 3.9-4.3 1 0 1.9.3 2.6.9"/><circle cx="18.6" cy="7" r="2.4"/><path d="M22.4 16.4c0-2.6-1.7-4.3-3.9-4.3-1 0-1.9.3-2.6.9"/>',rounds:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',leagues:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',rules:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',profile:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>'};
   const html=t.map(([k,l])=>`<button aria-current="${tab===k?"page":"false"}" aria-selected="${tab===k}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`).join("");
+  /* the sidebar's list of my leagues (desktop) */
+  const sl=$("#sbLeagues");if(sl){const L=dbOk?myLeagues.filter(c=>c!=="DEMO"):[];sl.hidden=!L.length;
+    const h=L.length?`<span class="sb-h">Dina ligor</span>`+L.map(c=>`<button type="button" data-sblg="${esc(c)}" aria-current="${tab==="leagues"&&lgOpen===c?"page":"false"}"><i aria-hidden="true">${esc(lgName(c).slice(0,1).toUpperCase())}</i><span>${esc(lgName(c))}</span></button>`).join(""):"";
+    if(sl.innerHTML!==h)sl.innerHTML=h}
   ["#tabs","#tabbar"].forEach(sel=>{const el=$(sel);if(!el.querySelector("[data-tab]"))el.innerHTML=html+'<i class="ind" aria-hidden="true"></i>';
     el.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute("aria-selected",on);b.setAttribute("aria-current",on?"page":"false")})});
   placeInd();
@@ -3366,7 +3459,7 @@ function renderFacts(){
    under the menu and stays there; it goes again when the strip comes back into view */
 function miniFacts(){
   const m=$("#factsMini"),f=$("#facts"),n=document.querySelector("header.nav");if(!m||!n)return;
-  const nb=Math.max(0,n.getBoundingClientRect().bottom);
+  const nb=matchMedia("(min-width:1100px)").matches?0:Math.max(0,n.getBoundingClientRect().bottom);  /* the sidebar has no bottom edge over the page */
   const show=tab==="team"&&!!(f&&f.firstChild)&&f.getBoundingClientRect().bottom<nb+4;
   if(show)m.style.top=nb+"px";
   m.classList.toggle("show",show);
@@ -4955,7 +5048,7 @@ addEventListener("popstate",e=>{const st=e.state||{};
   if(!st.fo||histPop)return;
   if(st.fo!==histKey()){const [t,l]=st.fo.split("|");histPop=true;histCur=st.fo;try{nav(()=>{tab=t;lgOpen=l||null})}finally{histPop=false}}else histCur=st.fo});
 function render(){
-  if(leaving)return;histSync(); /* the page change will draw the latest state when it lands */
+  if(leaving)return;histSync();fitFooter(); /* the page change will draw the latest state when it lands */
   flipCapture();
   const now=performance.now();
   const opening=animNext&&!RM;
@@ -5149,7 +5242,16 @@ document.addEventListener("click",e=>{
   if(it){hmOpen(false);if(it.dataset.hmtab){const k=it.dataset.hmtab;if(k==="profile"&&!dbOk)authMode=authMode||"in";if(tab!==k)nav(()=>{tab=k;if(k==="leagues")lgOpen=null});else toTop()}
     else if(it.dataset.hminfo==="menu")infoMenu();else infoSheet("contact");return}
   if(!e.target.closest||!e.target.closest("#hmenuPop"))hmOpen(false)},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sblg]");if(!b)return;const c=b.dataset.sblg;
+  if(tab==="leagues"&&lgOpen===c){toTop();return}nav(()=>{tab="leagues";lgOpen=c;lgSub="table";lgRound=null});if(typeof watchLeague==="function")try{watchLeague(c)}catch(e){}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hmenuPop")&&!$("#hmenuPop").hidden){hmOpen(false);$("#hmenu").focus()}});
+
+/* the footer buttons sit at the bottom of the screen: the page area is at least the screen minus the header above it
+   (none beside the desktop sidebar) and the room kept for the bottom menu */
+function fitFooter(){const c=document.querySelector("body>.container"),n=document.querySelector("header.nav");if(!c||!n)return;
+  const side=matchMedia("(min-width:1100px)").matches,hh=side?0:n.offsetHeight,pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+  c.style.setProperty("--fill-off",Math.round(hh+pb)+"px")}
+addEventListener("resize",fitFooter,{passive:true});
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-ctrl]");
