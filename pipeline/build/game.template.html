@@ -2794,6 +2794,18 @@ body>.container>.bigpills{margin-top:auto!important}
   .mkt td:first-child,.mkt th:first-child{width:200px!important;min-width:200px!important}
   .mkt .who-wrap>div{max-width:166px!important}
 }
+
+/* the runner list on desktop: the compact rows, but the stats at a readable size and centred under their headings */
+@media (min-width:900px){
+  .tbl.mkt{zoom:1!important}
+  .mkt td,.mkt th{padding-top:8px!important;padding-bottom:8px!important}
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){text-align:center!important;vertical-align:middle}
+  .mkt td:not(:first-child):not(:last-child){font:700 16px/1.2 var(--font)!important;font-variant-numeric:tabular-nums}
+  .mkt td .spark{display:inline-block!important;vertical-align:middle;transform:scale(1.35);transform-origin:center}
+  .mkt .who{font-size:14px!important}.mkt td .sub{font-size:12px!important}
+  .mkt .who-wrap>.av{width:30px!important;height:30px!important}
+  .mkt td:last-child .btn{padding:8px 14px!important;font-size:12.5px!important}
+}
 </style>
 </head>
 <body>
