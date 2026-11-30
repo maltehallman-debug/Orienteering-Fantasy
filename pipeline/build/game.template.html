@@ -2600,6 +2600,24 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .sd-chip:not(.on) .chev{stroke:#003c68;width:16px;height:16px;top:50%;margin-top:-8px;right:9px;stroke-width:2.8}
 @media (hover:hover) and (pointer:fine){#view .side .sd-chip:not(.on):hover{background:#ffde1a}}
 
+/* team intro headline: a little more room between words and lines */
+.intro h1{line-height:1!important;word-spacing:.12em}
+/* leagues when signed out: the leagues blurred behind a lock */
+.lg-locked{position:relative;margin-top:12px;border-radius:24px;overflow:hidden}
+.lg-blur{display:grid;gap:12px;filter:blur(5px) saturate(.9);opacity:.75;pointer-events:none;user-select:none;-webkit-user-select:none}
+@media (min-width:900px){.lg-blur{grid-template-columns:1fr 1fr}}
+.lg-lock{position:absolute;inset:0;display:grid;place-items:start center;padding:48px 16px 16px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.75))}
+.lg-lock-in{max-width:360px;text-align:center;display:grid;justify-items:center;gap:10px;background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 20px 40px -20px rgba(0,30,60,.45),0 0 0 1px rgba(0,40,71,.06)}
+.lg-lock-in h3{margin:4px 0 0!important}
+.lg-lock-in p{margin:0;color:var(--ds-ink-2,#5b6773);font-size:14.5px;line-height:1.45}
+.lg-lock-in .row{justify-content:center;margin-top:6px}
+.lg-lock-ic{width:48px;height:48px;border-radius:14px;background:#003c68;display:grid;place-items:center}
+.lg-lock-ic svg{width:24px;height:24px;fill:none;stroke:#ffe74d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-lock-ic svg rect{fill:#ffe74d}
+/* sign in: creating an account as its own clear choice */
+.auth-new{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,#e3e7ec)}
+.auth-new span{font:600 14px/1.3 var(--font);color:var(--ds-ink,#0b0f14)}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -3932,7 +3950,7 @@ function homeView(){
     :`Ditt lag är fullt men inte sparat än. Det låses ${esc(lockText(r))}.`;
   return `<section class="hm-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
    <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2026/27":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?"Hej "+esc(first)+"!":"Välkommen!"}</h2>
-    <div class="hm-cta"><button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button></div></div></section>
+    <div class="hm-cta">${dbOk?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><span class="eyebrow">Nytt i spelet</span><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
   ${rivalCard()}
@@ -4198,7 +4216,8 @@ function authCard(){
    <div class="field"><label for="authEmail">E-post</label><input class="name" id="authEmail" type="email" value="${esc(authEmail)}" autocomplete="email" autocapitalize="none" autocorrect="off" inputmode="email"></div>
    <div class="field"><label for="authPw">Lösenord${authMode==="up"?" (minst 8 tecken)":""}</label><input class="name" id="authPw" type="password" value="${esc(authPw)}" autocomplete="${authMode==="up"?"new-password":"current-password"}" enterkeyhint="go"></div>
    ${authMode==="up"?"":`<button class="linkish" id="authForgot" type="button">Glömt lösenordet?</button>`}
-   <div class="row" style="margin-top:6px"><button class="btn light" id="${authMode==="up"?"authUp":"authIn"}" ${authBusy?"disabled":""}>${authBusy?"Ett ögonblick…":authMode==="up"?"Skapa konto":"Logga in"}</button><button class="btn quiet" id="authSwap">${authMode==="up"?"Jag har redan ett konto":"Ny här? Skapa ett konto"}</button></div>
+   <div class="row" style="margin-top:6px"><button class="btn light" id="${authMode==="up"?"authUp":"authIn"}" ${authBusy?"disabled":""}>${authBusy?"Ett ögonblick…":authMode==="up"?"Skapa konto":"Logga in"}</button>${authMode==="up"?`<button class="btn quiet" id="authSwap">Jag har redan ett konto</button>`:""}</div>
+   ${authMode==="up"?"":`<div class="auth-new"><span>Ny på Fantasy Orientering?</span><button class="btn" id="authSwap">Skapa ett konto</button></div>`}
    ${authMsg?`<p class="note" style="margin:12px 0 0;color:${authOk?"var(--good)":"var(--warn)"}">${esc(authMsg)}</p>`:""}</div>`;
 }
 function profileView(){
@@ -4573,7 +4592,14 @@ function globalCard(){
 }
 function leaguesView(){
   if(dbOk&&lgOpen&&(myLeagues.includes(lgOpen)||lgOpen==="GLOBAL"||lgOpen==="DEMO"&&adminOn()&&leagueRows.DEMO))return leagueDetail(lgOpen);
-  if(!dbOk)return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}<div class="grid2"><div class="promo"><span class="pimg" style="background:${omapVar("ligor",700,420)}"></span><div class="pbody"><h3>Spela mot dina kompisar</h3><p>Starta en liga och se vem som väljer bäst varje vecka.</p><button class="btn" data-tab="profile">Logga in eller skapa ett konto</button></div></div></div>`;
+  if(!dbOk){
+    /* signed out: a look at what the leagues hold, blurred and locked until you sign in */
+    const fake=[["Kurvlinjen FC","Ella",209,209],["Vägvalet","Hugo",190,190],["Höjdkurvan","Saga",160,160],["Felstämplarna","Oskar",146,146],["Stigfinnarna","Elsa",131,131]];
+    const tbl=(h,e,rows)=>`<div class="card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${e}</span><h3 style="margin:2px 0 0">${h}</h3></div><span class="btn more">Hela tabellen →</span></div>
+      <div class="lgl"><div class="lgl-h"><span>#</span><span>Lag</span><span>Vecka</span><span>Total</span></div>${rows.map(([t,m,w,tot],k)=>`<div class="lgl-r"><span class="pl">${k+1}</span><span class="tm"><span class="mdot t${k%4}">${t[0]}</span><span><b class="nmb"><span class="nmt">${t}</span></b><span class="sub">${m}</span></span></span><span class="n">${w}p</span><span class="n"><b>${tot}p</b></span></div>`).join("")}</div></div>`;
+    return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}<div class="lg-locked"><div class="lg-blur" aria-hidden="true">${tbl("Veckans manager","Topp 5 · Omgång 1",fake)}${tbl("Demoligan","5 spelare",fake.slice().reverse().map((x,k,a)=>[x[0],x[1],a[a.length-1-k][2],a[a.length-1-k][3]]))}</div>
+      <div class="lg-lock"><div class="lg-lock-in"><span class="lg-lock-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span><h3>Spela mot dina kompisar</h3><p>Logga in för att se ligorna, starta en egen och bjuda in kompisarna.</p><div class="row"><button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button></div></div></div></div>`;
+  }
   return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}
   ${isLive()?"":`<p class="note" style="margin:0 0 12px;color:var(--warn)">Du är i en övningsomgång. Ligor räknar bara säsongen.</p>`}
   ${isLive()?`<section class="rail" aria-label="Topplistor">${weekCard()}${globalCard()}</section>`:""}
@@ -5104,9 +5130,9 @@ function renderHero(){
   const show=tab==="team"&&!dbOk&&!state.squad.length&&!plan.squad.length&&isLive();
   const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
   if(!show&&tab==="team"&&!done()){setHTML($("#hero"),teamHero());return}
-  setHTML($("#hero"),show?`<div class="intro"><div><span class="eyebrow">Fantasy Orientering · D/H 16–21</span><h1 style="margin-top:14px">${w("Välj tio.",0)}<br>${w("Dubbla ditt A-lag.",2)}<br><em>${w("Slå alla.",6)}</em></h1>
+  setHTML($("#hero"),show?`<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.",0)}<br>${w("Dubbla ditt A-lag.",2)}<br><em>${w("Slå alla.",6)}</em></h1>
    <p>Riktiga resultat, varje vecka till oktober 2027.</p>
-   <div class="row"><button class="btn go" style="width:auto" data-jump="market">Välj din trupp</button><button class="btn" data-tab="profile">Skapa ett konto</button></div></div>${introCourse()}</div>`:"");
+   <div class="row"><button class="btn go" style="width:auto" data-jump="market">Välj din trupp</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>`:"");
 }
 
 
@@ -5430,7 +5456,7 @@ document.addEventListener("click",ev=>{
   if(t.id==="delNo"){delAsk=false;render();return}
   if(t.id==="delYes"){deleteAccount();return}
   if(t.id==="ovrAddBtn"){const v=($("#ovrAdd")||{}).value||"";const m=v.match(/(?:eventId=|Show\/|^\s*)(\d{3,7})/i);if(!m){ovrMsg="Klistra in en tävlingslänk eller tävlingens nummer.";render();return}ovrAdd="";setOvr("race_add",m[1],"Tävling "+m[1],true);return}
-  if(d.tab){const nt=d.tab;if(nt!==tab)buzz("tap");if(d.focus)setTimeout(()=>{const f=document.getElementById(d.focus);if(f)f.focus()},700);if(d.round!==undefined)viewRound=+d.round;confirmAuto=confirmReset=confirmMode=false;if(nt!==tab)nav(()=>{tab=nt});else{render();toTop()}return}
+  if(d.tab){const nt=d.tab;if(d.authmode)authMode=d.authmode;if(nt!==tab)buzz("tap");if(d.focus)setTimeout(()=>{const f=document.getElementById(d.focus);if(f)f.focus()},700);if(d.round!==undefined)viewRound=+d.round;confirmAuto=confirmReset=confirmMode=false;if(nt!==tab)nav(()=>{tab=nt});else{render();toTop()}return}
   if(d.recapshare){const k=state.log.findIndex(l=>l.round===+d.recapshare);if(k>=0){viewRound=k;shareBoard()}return}
   if(d.rival!==undefined){try{d.rival?localStorage.setItem(RIVK,d.rival):localStorage.removeItem(RIVK)}catch(err){}if(mgrOpen)managerSheet(mgrOpen.code,mgrOpen.id,mgrOpen.view);render();return}
   /* from a runner card: the contact form, filled in for that runner */
