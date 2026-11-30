@@ -248,7 +248,8 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 #gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}
 </style>
 <script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
-try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
+try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
+  if(_rs!==_rd&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
 <style>html.reel-pre::after{content:"";position:fixed;inset:0;z-index:99;background:#003c68}</style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
@@ -3300,14 +3301,16 @@ function drawTerrain(){
   el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.innerHTML=out;
 }
 drawTerrain();
-/* opening titles: on every page load (a reload too), never when arriving from an email or invite link, never with
-   reduced motion. A tap, scroll or key press sends them off early. */
+/* opening titles: the first time the page is opened each day (not on a reload or a later visit that day), never when
+   arriving from an email or invite link, never with reduced motion. A tap, scroll or key press sends them off early. */
 let reelEnd=0;
 /* the opening: a compass on the terrain, the needle swings once to north, the name, then the compass flies straight
    into the compass O of "Orientering" in the header while the blue closes in around it. 1.9 s; any tap or key skips it */
 (function reel(){
   const unc=()=>document.documentElement.classList.remove("reel-pre");
-  if(RM||/access_token|error=|join=|sandbox=1|edit=1/.test(location.href)){unc();return}
+  const today=new Date().toISOString().slice(0,10);let seen=null;try{seen=localStorage.getItem("of-reel")}catch(e){}
+  if(seen===today||RM||/access_token|error=|join=|sandbox=1|edit=1/.test(location.href)){unc();return}
+  try{localStorage.setItem("of-reel",today)}catch(e){}
   const cv=document.createElement("canvas");cv.id="reel";cv.setAttribute("aria-hidden","true");
   const g=cv.getContext("2d");if(!g){unc();return}
   let W=innerWidth,H=innerHeight;const dpr=Math.min(2,devicePixelRatio||1);
