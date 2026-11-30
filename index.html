@@ -3818,7 +3818,7 @@ function marketRows(){
     if(terms.length&&!terms.every(t=>HAY[i].includes(t)))continue;
     if(tierF&&TIERS[tierOf(i,r)][0]!==tierF)continue;
     if(clubF&&clubOf(i)!==clubF)continue;
-    if(clsF&&(clsF.length===1?D.runners[i].k[0]!==clsF:D.runners[i].k!==clsF))continue;
+    if(clsF&&!clsF.split(",").some(c=>c.length===1?D.runners[i].k[0]===c:D.runners[i].k===c))continue;
     const s=E.stats(i,r,LIVE),p=E.price(i,r);
     if(afford&&!plan.squad.includes(i)&&E.bankAfter(state,[...plan.squad,i])<0)continue;
     if(entF&&!entOf(i,R()).length)continue;
@@ -3863,7 +3863,7 @@ function marketHtml(){
     <button type="button" class="mk-fbtn ${mkOpen||nF?"on":""}" id="mkFilter" aria-expanded="${mkOpen}" aria-controls="mkPanel" aria-label="Filtrera${nF?", "+nF+" aktiva":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${nF?`<b>${nF}</b>`:""}</button></div>
     <div class="mk-panel" id="mkPanel" ${mkOpen?"":"hidden"}>
      <div class="mk-row"><span class="mk-l">Nivå</span><div class="mk-chips">${chip("data-ftier","",tierF,"Alla")}${TIERS.map(([k,l])=>chip("data-ftier",k,tierF,l)).join("")}</div></div>
-     <div class="mk-row"><span class="mk-l">Klass</span><div class="mk-chips">${chip("data-fcls","",clsF,"Alla")}${["D","H","D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>chip("data-fcls",c,clsF,c==="D"?"Damer":c==="H"?"Herrar":c)).join("")}</div></div>
+     <div class="mk-row"><span class="mk-l">Klass</span><div class="mk-chips">${chip("data-fcls","",clsF,"Alla")}${(()=>{const sel=clsF?clsF.split(","):[];return ["D","H","D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>`<button type="button" class="mk-chip ${sel.includes(c)?"on":""}" data-fcls="${c}" aria-pressed="${sel.includes(c)}">${c==="D"?"Damer":c==="H"?"Herrar":c}</button>`).join("")})()}</div></div>
      <div class="mk-row"><span class="mk-l">Klubb</span><select id="clubF" aria-label="Klubb"><option value="">Alla klubbar</option>${clubs.map(c=>`<option value="${esc(c)}" ${c===clubF?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
      <div class="mk-row mk-sw"><label><input type="checkbox" id="afford" ${afford?"checked":""}> Bara de jag har råd med</label>${Object.keys(ENT).length?`<label><input type="checkbox" id="entF" ${entF?"checked":""}> Anmälda den här veckan</label>`:""}</div>
      ${nF?`<button type="button" class="btn more" id="mkClear">Rensa filter</button>`:""}
@@ -5640,7 +5640,7 @@ document.addEventListener("click",ev=>{
   if(t.id==="mkFilter"){mkOpen=!mkOpen;render();return}
   if(t.id==="mkClear"){tierF="";clsF="";clubF="";afford=false;entF=false;shown=12;render();return}
   if(d.ftier!==undefined){tierF=d.ftier;shown=12;render();return}
-  if(d.fcls!==undefined){clsF=d.fcls;shown=12;render();return}
+  if(d.fcls!==undefined){const c=d.fcls;if(!c)clsF="";else{const sel=clsF?clsF.split(","):[];clsF=(sel.includes(c)?sel.filter(x=>x!==c):sel.concat([c])).join(",")}shown=12;render();return}
   if(d.infomenu){infoMenu();return}
   if(d.gorules){closeModal();if(tab!=="rules")nav(()=>{tab="rules"});else render();return}
   if(d.autofill){const n=autoFill();buzz(n?"ok":"warn");if(n)save();render();return}
