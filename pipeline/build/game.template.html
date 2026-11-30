@@ -2936,6 +2936,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 
 .demobar{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px max(16px,env(safe-area-inset-left));background:#ffe74d;color:#002847;font:500 13px/1.3 var(--font)}
 .demobar b{font-weight:800}.demobar a{margin-left:auto;font-weight:800;color:#003c68}
+.demobar-out{flex:none;border:0;background:#003c68;color:#fff;font:800 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;cursor:pointer;margin-left:auto}.demobar-out+a{margin-left:0!important}
 .demobar-x{flex:none;width:32px;height:32px;margin:-6px -8px -6px 0;border:0;background:none;color:#003c68;font:400 24px/1 var(--font);cursor:pointer;border-radius:8px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.demobar-x:active{transform:scale(.92)}
 @media (min-width:1100px){.demobar{margin-left:0}}
 
@@ -5424,7 +5425,12 @@ function demoLive(){
   const people=[["me","Ditt lag","Du",1,null],["b","Kurvlinjen FC","Ella",0,null],["c","Vägvalet","Hugo",3,"tc"],["d","Höjdkurvan","Saga",5,null],["e","Felstämplarna","Oskar",8,null]];
   const rows=people.map(([id,tm,mgr,seed,chip])=>{const sq=id==="me"?mine:team(seed),pk={};pk[r]={squad:sq,captain:sq[0],chip};const sim=E.season(pk,LIVE,r),by={};sim.rounds.forEach(x=>by[x.round]=x);return {id,name:tm,mgr,team:tm,av:null,sim,by,total:sim.state.total}});
   myLeagues=["DEMO-LIGA"];myLgn={"DEMO-LIGA":"Demoligan"};leagueRows["DEMO-LIGA"]=rows;leagueRows.GLOBAL=rows.slice();
-  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
+  const old=document.querySelector(".demobar");if(old)old.remove();
+  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><button type="button" class="demobar-out">Logga ut</button><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
+  /* see the live week as a visitor who is not signed in, and back */
+  bar.querySelector(".demobar-out").onclick=e=>{const b=e.currentTarget;
+    if(dbOk){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;b.textContent="Logga in igen";document.documentElement.classList.remove("gated");render()}
+    else demoLive()};
   document.body.prepend(bar);render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
