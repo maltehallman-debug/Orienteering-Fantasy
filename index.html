@@ -2618,6 +2618,9 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .auth-new{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,#e3e7ec)}
 .auth-new span{font:600 14px/1.3 var(--font);color:var(--ds-ink,#0b0f14)}
 
+/* the top lists beside the team panel: only on wide screens */
+.side2{display:none}
+
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 .seasondash,.season-dashes,.seas{display:none!important}
 /* the numbers: white tiles with a hairline, the label small, the number navy */
@@ -2927,7 +2930,11 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .squadwrap .squad.ab>*{grid-column:span 2!important}.squadwrap .squad.ab>:nth-child(4){grid-column:2/4!important}
   .squadwrap .squad.ab>:nth-child(n+6){grid-column:span 2!important}
   .two>aside.side{position:static!important}
-  .two>aside .sd-tiles{max-width:420px}
+  /* below the squad: the panel phone-sized on the left, the top lists beside it */
+  .two{grid-template-columns:minmax(360px,420px) minmax(0,1fr)!important}
+  .two>.squad-panel{grid-column:1/-1}
+  .two>aside.side{grid-column:1}
+  .two>.side2{grid-column:2;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   body{padding-bottom:0!important}
   /* the footer band runs the full width beside the sidebar; its buttons stay in line with the page */
   body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
@@ -4191,7 +4198,10 @@ function teamView(){
    ${isLive()?(!saved&&errs.length&&plan.squad.length===D.squad?`<div class="savest warn" id="savest"><i>!</i><span>Inte sparad<small>${esc(errTxt(errs[0]))}${picks[r]||state.squad.length?". Din senast sparade trupp gäller tills du rättat det":""}</small></span></div>`:"")
      :`<button class="btn go" id="play" ${errs.length||hasStarted(r)&&!fin?"disabled":""}>Spela ${rdThe(rd)}</button>`}
    ${isLive()&&syncMsg?`<p class="note" style="margin:0;color:var(--warn)">${esc(syncMsg)}</p>`:""}
-  </aside></div>
+  </aside>${(()=>{/* wide screens: beside the narrow panel, who scored most last week and this season */
+    const last=lastScoredRound(),wk=last>=0?E.roundBest(last,5):[],yr=seasonTop(5);
+    return `<div class="side2"><div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
+      <div class="hm-card"><span class="eyebrow">Säsongen 2026/27</span><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div></div>`})()}</div>
   ${locked?"":marketHtml()}`;
 }
 
