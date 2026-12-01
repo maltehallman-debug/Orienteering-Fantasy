@@ -2935,6 +2935,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .two>.squad-panel{grid-column:1/-1}
   .two>aside.side{grid-column:1}
   .two>.side2{grid-column:2;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  /* tablets and narrower desktops: only the week's top scorers, so the list keeps its room */
+  @media (max-width:1499px){.two>.side2{grid-template-columns:minmax(0,1fr)}.two>.side2>.hm-card:nth-child(2){display:none}}
   body{padding-bottom:0!important}
   /* the footer band runs the full width beside the sidebar; its buttons stay in line with the page */
   body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
