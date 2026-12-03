@@ -20,6 +20,8 @@ const H = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "
   const pool = ids.map((i, n) => ({ k: D.runners[i].id, r: n < P.legendarisk ? "legendarisk" : n < P.legendarisk + P.episk ? "episk" : n < P.legendarisk + P.episk + P.sallsynt ? "sallsynt" : "vanlig" }));
   // the rounds that count: live, finished, not skipped
   const done = D.rounds.map((r, i) => i >= L0 && r.final && !r.skip && r.ev.length > 0);
+  // periods count played rounds only: a skipped week is not part of any period, so there is no clock to beat
+  const played = D.rounds.map((r, i) => i).filter(i => i >= L0 && !D.rounds[i].skip), pos = new Map(played.map((r, k) => [r, k]));
   const best = Array.from({ length: E.R }, () => new Map());
   D.rounds.forEach((rd, r) => rd.ev.forEach(e => D.res[e].forEach(x => { if (x[2] === 1) best[r].set(x[0], (best[r].get(x[0]) || 0) + 1) })));
   const RI = new Map(D.runners.map((r, i) => [r.id, i])); Object.entries(D.alias || {}).forEach(([k, i]) => { if (!RI.has(k)) RI.set(k, i) });
@@ -51,7 +53,7 @@ const H = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "
     }
     for (const c of C.challenges) {
       const per = new Map();
-      for (const [r, w] of wk) { const p = Math.floor((r - L0) / c.weeks); if (!per.has(p)) per.set(p, []); per.get(p).push([r, w]) }
+      for (const [r, w] of wk) { if (!pos.has(r)) continue; const p = Math.floor(pos.get(r) / c.weeks); if (!per.has(p)) per.set(p, []); per.get(p).push([r, w]) }
       for (const [p, l] of per) {
         l.sort((a, b) => a[0] - b[0]); let v = 0, g = c.goal;
         if (c.kind === "team") v = Math.max(...l.map(([, w]) => w.team));
@@ -60,10 +62,9 @@ const H = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "
         else if (c.kind === "wins") v = l.reduce((a, [, w]) => a + w.wins, 0);
         else if (c.kind === "total") v = l.reduce((a, [, w]) => a + w.team, 0);
         else if (c.kind === "allscore") v = Math.max(...l.map(([, w]) => w.allscore));
-        else if (c.kind === "streak") {   // rounds in a row from the period's first, each with at least goal points
-          g = c.weeks; const first = L0 + p * c.weeks;
-          for (let r = first; r < first + c.weeks; r++) { const w = wk.get(r); if (D.rounds[r] && D.rounds[r].skip) continue; if (!w || w.team < c.goal) break; v++ }
-          g = Array.from({ length: c.weeks }, (_, k) => first + k).filter(r => D.rounds[r] && !D.rounds[r].skip).length || c.weeks;
+        else if (c.kind === "streak") {   // played rounds in a row from the period's first, each with at least goal points
+          g = c.weeks;
+          for (const r of played.slice(p * c.weeks, (p + 1) * c.weeks)) { const w = wk.get(r); if (!w || w.team < c.goal) break; v++ }
         }
         progress.push({ u: uid, c: c.id, p, v: Math.round(v * 10) / 10, g });
       }
