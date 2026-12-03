@@ -4181,7 +4181,7 @@ function homeView(){
     :saved?`Ditt lag är klart för ${esc(rdThe(rd))}. Det låses ${esc(lockText(r))}, fram till dess kan du byta.`
     :`Ditt lag är fullt men inte sparat än. Det låses ${esc(lockText(r))}.`;
   return `<section class="hm-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
-   <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?"Hej "+esc(first)+"!":"Välkommen!"}</h2>
+   <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
     <div class="hm-cta">${dbOk?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><span class="eyebrow">Nytt i spelet</span><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
@@ -4425,6 +4425,8 @@ async function shareBoard(src){
   }catch(e){shareMsg="Kunde inte skapa bilden. Försök igen."}
   shareBusy=false;redraw();
 }
+/* the greeting follows the clock: good morning 05–10, good evening 18–23, otherwise a plain hello */
+function hiWord(){const h=new Date().getHours();return h>=5&&h<10?"God morgon":h>=18?"God kväll":"Hej"}
 function roundsView(){
   const board=weekBoard();
   if(!state.log.length)return board||`<div class="card">Inga spelade omgångar än.</div>`;
