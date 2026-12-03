@@ -3072,9 +3072,45 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-mp:nth-child(2){transform:rotate(-8deg) translateX(-6px)}.px-mp:nth-child(3){transform:rotate(8deg) translateX(6px)}
 .px-sn{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}.px-sn b{font:800 34px/1 var(--font);font-variant-numeric:tabular-nums}.px-sn span{font:600 14px/1.2 var(--font);opacity:.8}
 .px-shelf .btn.on:disabled{opacity:.4}
+/* the album: a navy binding, paper pages, nine places a page; two pages side by side on a wide screen */
+.px-sort{display:flex;gap:8px;max-width:940px;margin-left:auto!important;margin-right:auto!important;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px}.px-sort::-webkit-scrollbar{display:none}
+.px-sort .btn{flex:none;padding:9px 14px!important;font-size:11.5px!important}
+.px-sort .btn[aria-pressed=true]{background:var(--ds-navy)!important;color:#fff!important}
+.px-book{position:relative;display:grid;padding:10px;border-radius:18px;perspective:2000px;
+  background:linear-gradient(135deg,#0d5a94,#003c68 50%,#06223a);box-shadow:0 24px 50px -24px rgba(0,30,60,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+.px-book.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:940px;margin:0 auto}
+.px-leaf{position:relative;min-width:0}
+.px-pp{position:relative;height:100%;box-sizing:border-box;padding:14px 12px 30px;border-radius:10px;background:#fbfaf6;
+  background-image:radial-gradient(120% 90% at 100% 0%,rgba(0,60,104,.05),transparent 60%),repeating-radial-gradient(circle at 18% 112%,transparent 0 22px,rgba(0,60,104,.045) 23px,transparent 24px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.px-book.two .px-leaf.l .px-pp{border-radius:10px 2px 2px 10px;box-shadow:inset -18px 0 22px -16px rgba(0,0,0,.28)}
+.px-book.two .px-leaf.r .px-pp{border-radius:2px 10px 10px 2px;box-shadow:inset 18px 0 22px -16px rgba(0,0,0,.28)}
+.px-pp.blank{background:#fbfaf6;min-height:100%}
+.px-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.px-slot{position:relative;min-width:0}
+.px-slot.e{aspect-ratio:.72;clip-path:polygon(0 7%,13% 1.5%,33% 3%,50% 0,67% 3%,87% 1.5%,100% 7%,100% 84%,50% 100%,0 84%);background:rgba(0,60,104,.13);display:grid;place-items:center}
+.px-slot.e::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:#f1efe8}
+.px-slot.e span{position:relative;font:800 14px/1 var(--display);color:rgba(0,60,104,.3);font-variant-numeric:tabular-nums}
+.px-slot .px-cw .lc{filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}.px-slot .cnt{font-size:10px;padding:4px 6px;right:-3px}
+.px-no{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:700 11px/1 var(--font);color:rgba(0,60,104,.45);letter-spacing:.08em}
+.px-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 4px;font:700 13px/1 var(--font);color:var(--text-2)}
+.px-ib.dk{background:var(--ds-tint);color:var(--ds-navy)}.px-ib.dk:disabled{opacity:.35;cursor:default}
+/* the turning page */
+.px-flip{position:absolute;top:10px;bottom:10px;z-index:3;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.645,.045,.355,1)}
+.px-flip>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.px-flip>.b{transform:rotateY(180deg)}
+.px-flip>div>.px-pp{box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.px-book:not(.two) .px-flip{left:10px;right:10px;transform-origin:left center}
+.px-book:not(.two) .px-flip.fwd.go{transform:rotateY(-180deg)}
+.px-book:not(.two) .px-flip.fwd{transition:transform .7s cubic-bezier(.645,.045,.355,1),opacity .25s .45s}.px-book:not(.two) .px-flip.fwd.go{opacity:0}
+.px-book:not(.two) .px-flip.bwd{transform:rotateY(-180deg);opacity:0;transition:transform .7s cubic-bezier(.645,.045,.355,1),opacity .2s}.px-book:not(.two) .px-flip.bwd.go{transform:none;opacity:1}
+.px-book.two .px-flip.fwd{left:50%;right:10px;transform-origin:left center}.px-book.two .px-flip.fwd.go{transform:rotateY(-180deg)}
+.px-book.two .px-flip.bwd{left:10px;right:50%;transform-origin:right center}.px-book.two .px-flip.bwd.go{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:no-preference){.px-slot.new .px-cw{animation:pxNew 1.4s cubic-bezier(.23,1,.32,1) .2s both}
+ @keyframes pxNew{0%{transform:translateY(-14px) scale(1.15);opacity:0}40%{opacity:1}100%{transform:none}}}
+.px-slot.new::after{content:"";position:absolute;inset:-6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,231,77,.55),transparent)}
 .px-test{display:grid;gap:10px}.px-test>div{display:flex;flex-wrap:wrap;gap:8px}
 .px-rars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
-@media (max-width:560px){.px-rars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.px-rars{gap:6px}.px-rars>span{padding:9px 8px;font-size:8.5px;letter-spacing:.02em}.px-rars b{font-size:16px}.px-rars small{font-size:9.5px}}
 .px-rars>span{display:grid;gap:4px;background:var(--surface);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 1px var(--line);font:700 11px/1.1 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);min-width:0}
 .px-rars b{font:800 20px/1 var(--font);color:var(--text);text-transform:none;letter-spacing:0}.px-rars small{font-size:11px;color:var(--text-3)}
 .px-tiers{display:grid;gap:12px;margin-bottom:12px}
@@ -4576,7 +4612,7 @@ const PX_RAR=["vanlig","sallsynt","episk","legendarisk"];
 const PX_LOOK={vanlig:"bronze",sallsynt:"silver",episk:"gold",legendarisk:"gold"};
 const pxSvg=(p,w=1.9,c="")=>`<svg ${c?`class="${c}"`:""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const PX_LOGO=`<svg viewBox="2.6 2.6 29.6 23.5" aria-hidden="true">${(document.querySelector("#gate .g-logo")||{innerHTML:""}).innerHTML}</svg>`;
-let px={own:{},packs:1,got:{},newIds:[]},pxSub="ch";
+let px={own:{},order:[],packs:1,got:{},newIds:[]},pxSub="ch",pxSort="ord",pxPage=0;
 /* the rarity pool, the same split as the server's: everyone in the game by price, the dearest rarest */
 let pxPools=null;
 function pxPool(){if(pxPools)return pxPools;const P=PXCFG.pool,last=D.prices[D.prices.length-1];
@@ -4616,13 +4652,57 @@ function challengesView(){const own=Object.keys(px.own).length,C=PXCFG.challenge
     <div class="px-sn"><b>${n}</b><span>${n===1?"pack att öppna":"pack att öppna"}</span></div>
     <button class="btn on" type="button" data-pxopen="1" ${n?"":"disabled"}>Öppna</button></div>`}`;
   if(!col){
-    if(PX_TEST)h+=`<div class="card px-test"><span class="eyebrow">Testa öppningen</span><div>${PX_RAR.map(r=>`<button class="btn" type="button" data-pxtest="${r}">${PXCFG.rarities[r]}</button>`).join("")}</div></div>`;
+    if(PX_TEST)h+=`<div class="card px-test"><span class="eyebrow">Testa öppningen</span><div>${PX_RAR.map(r=>`<button class="btn" type="button" data-pxtest="${r}">${PXCFG.rarities[r]}</button>`).join("")}<button class="btn" type="button" data-pxfill="1">Fyll albumet</button></div></div>`;
     const tier=t=>{const l=C.filter(c=>c.tier===t);return l.length?`<div class="card hm-news px-tier"><span class="eyebrow">${esc(PX_SPAN[l[0].weeks]||l[0].weeks+" spelade omgångar")}</span><h3>${esc(PXCFG.tiers[t])}</h3>${l.map(pxRow).join("")}</div>`:""};
     h+=`<div class="px-tiers">${tier("svar")}${tier("extrem")}${tier("legendarisk")}</div>`}
-  else{const P=pxPool(),L=Object.keys(px.own).map(Number).sort((a,b)=>PX_RAR.indexOf(pxRarOf(b))-PX_RAR.indexOf(pxRarOf(a))||E.price(b,pr())-E.price(a,pr()));
+  else{const P=pxPool(),L=px.order;
     h+=`<div class="px-rars">${PX_RAR.slice().reverse().map(r=>`<span><b>${L.filter(i=>pxRarOf(i)===r).length}<small>/${P[r].length}</small></b>${PXCFG.rarities[r]}</span>`).join("")}</div>`;
-    h+=L.length?`<div class="px-grid">${L.map(i=>pxCard(i,{btn:1,cnt:1})).join("")}</div>`:`<p class="note">Inga kort än.</p>`}
+    h+=pxBook()}
   return h}
+/* ===== the album: pages of nine places, filled in the order the cards came; two pages side by side on a wide
+   screen. Sorting fills the same pages in another order. A page turns around the spine like a real one. ===== */
+const PX_PER=9;
+const pxTwoUp=()=>innerWidth>=900;
+function pxList(){const L=px.order.slice(),pos=new Map(px.order.map((i,k)=>[i,k]));
+  if(pxSort==="rar")L.sort((a,b)=>PX_RAR.indexOf(pxRarOf(b))-PX_RAR.indexOf(pxRarOf(a))||pos.get(a)-pos.get(b));
+  else if(pxSort==="pris")L.sort((a,b)=>E.price(b,pr())-E.price(a,pr()));
+  else if(pxSort==="namn")L.sort((a,b)=>surname(nameOf(a)).localeCompare(surname(nameOf(b)),"sv"));
+  else if(pxSort==="klubb")L.sort((a,b)=>clubOf(a).localeCompare(clubOf(b),"sv")||surname(nameOf(a)).localeCompare(surname(nameOf(b)),"sv"));
+  return L}
+function pxPages(n){const two=pxTwoUp();let P=Math.max(1,Math.ceil((n+1)/PX_PER));if(two&&P%2)P++;return P}
+function pxPageHtml(k,L){if(k<0||k>=pxPages(L.length))return '<div class="px-pp blank"></div>';let s="";
+  for(let x=k*PX_PER;x<(k+1)*PX_PER;x++){const i=L[x];
+    s+=i===undefined?`<div class="px-slot e" aria-hidden="true"><span>${pxSort==="ord"?x+1:""}</span></div>`:`<div class="px-slot ${px.newIds.includes(i)?"new":""}">${pxCard(i,{btn:1,cnt:1})}</div>`}
+  return `<div class="px-pp"><div class="px-slots">${s}</div><span class="px-no">${k+1}</span></div>`}
+function pxBook(){const L=pxList(),two=pxTwoUp(),P=pxPages(L.length),st=two?2:1;
+  if(pxPage<0){const k=Math.floor(Math.max(0,px.order.length-1)/PX_PER);pxPage=two?k-k%2:k}   // straight to the newest card
+  pxPage=Math.max(0,Math.min(pxPage,P-st));if(two)pxPage-=pxPage%2;
+  const S=[["ord","I ordning"],["rar","Sällsynthet"],["pris","Pris"],["namn","Namn"],["klubb","Klubb"]];
+  return `<div class="px-sort" role="group" aria-label="Sortera">${S.map(([k,v])=>`<button class="btn" type="button" data-pxsort="${k}" aria-pressed="${pxSort===k}">${v}</button>`).join("")}</div>
+   <div class="px-book ${two?"two":""}" id="pxBook"><div class="px-leaf l">${pxPageHtml(pxPage,L)}</div>${two?`<div class="px-leaf r">${pxPageHtml(pxPage+1,L)}</div>`:""}</div>
+   <div class="px-nav"><button class="px-ib dk" type="button" data-pxturn="-1" aria-label="Föregående sida" ${pxPage?"":"disabled"}>${pxSvg('<path d="M15 6l-6 6 6 6"/>',2.4)}</button>
+    <span>${two?`Sida ${pxPage+1}–${pxPage+2}`:`Sida ${pxPage+1}`} av ${P}</span>
+    <button class="px-ib dk" type="button" data-pxturn="1" aria-label="Nästa sida" ${pxPage+st<P?"":"disabled"}>${pxSvg('<path d="M9 6l6 6-6 6"/>',2.4)}</button></div>`}
+let pxTurning=false;
+function pxTurn(dir){const bk=document.getElementById("pxBook");if(!bk||pxTurning)return;const L=pxList(),two=pxTwoUp(),st=two?2:1,P=pxPages(L.length),np=pxPage+dir*st;
+  if(np<0||np+st>P)return;const old=pxPage;pxPage=np;buzz("tap");
+  const done=()=>{pxTurning=false;const y=scrollY;render();scrollTo(0,y)};
+  if(RM){done();return}pxTurning=true;
+  const lf=bk.querySelector(".px-leaf.l"),rt=bk.querySelector(".px-leaf.r"),fl=document.createElement("div");fl.className="px-flip "+(dir>0?"fwd":"bwd");
+  if(two){
+    // forward: the right page turns over to the left, its back is the new left page; backward: the other way round
+    if(dir>0){fl.innerHTML=`<div class="f">${pxPageHtml(old+1,L)}</div><div class="b">${pxPageHtml(np,L)}</div>`;rt.innerHTML=pxPageHtml(np+1,L)}
+    else{fl.innerHTML=`<div class="f">${pxPageHtml(old,L)}</div><div class="b">${pxPageHtml(np+1,L)}</div>`;lf.innerHTML=pxPageHtml(np,L)}
+  }else{
+    // one page: forward, the old page turns away to the left over the new one; backward, the new page turns in from the left
+    if(dir>0){fl.innerHTML=`<div class="f">${pxPageHtml(old,L)}</div><div class="b"><div class="px-pp blank"></div></div>`;lf.innerHTML=pxPageHtml(np,L)}
+    else{fl.className="px-flip bwd one";fl.innerHTML=`<div class="f">${pxPageHtml(np,L)}</div><div class="b"><div class="px-pp blank"></div></div>`}
+  }
+  bk.appendChild(fl);fl.getBoundingClientRect();fl.classList.add("go");
+  let fin=false;const end=()=>{if(fin)return;fin=true;done()};fl.addEventListener("transitionend",end);setTimeout(end,900)}
+/* swipe to turn */
+document.addEventListener("pointerdown",e=>{const bk=e.target.closest&&e.target.closest("#pxBook");if(!bk||e.pointerType==="mouse")return;const x0=e.clientX,y0=e.clientY;
+  const up=f=>{removeEventListener("pointerup",up);const dx=f.clientX-x0,dy=f.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)pxTurn(dx<0?1:-1)};addEventListener("pointerup",up)});
 function pxBadge(){if(!PACKS_ON)return;const n=px.packs;document.querySelectorAll('[data-tab="ch"]').forEach(b=>{b.classList.add("px-tb");let s=b.querySelector(".px-bd");
   if(!n){if(s)s.remove();return}if(!s){s=document.createElement("span");s.className="px-bd";b.appendChild(s)}s.textContent=n})}
 /* the demo's draw (the real one is the database's): the odds from the config, then a runner of that rarity */
@@ -4705,7 +4785,7 @@ function pxPlay(draw,onDone){
 /* opening one pack: the demo draws here; the real site would ask the database (px_open) */
 function pxOpen(force){if(!force){if(!px.packs)return;px.packs--}
   const d=pxDraw(force),isNew=!force&&!px.own[d.i];
-  if(!force){px.own[d.i]=(px.own[d.i]||0)+1;px.newIds=isNew?[d.i]:[]}
+  if(!force){px.own[d.i]=(px.own[d.i]||0)+1;if(isNew)px.order.push(d.i);px.newIds=[d.i];pxSort="ord";pxPage=-1}
   pxBadge();
   pxPlay(d,(ov,close,flip)=>{const f=ov.querySelector(".px-foot"),k=ov.querySelector(".px-end .hm-k");
     if(!force)k.textContent+=isNew?" · Nytt kort":" · Dubblett";
@@ -4719,12 +4799,17 @@ function pxView(i){const v=document.createElement("div");v.className="px-view";v
     cd.style.transform=`rotateY(${(x*16).toFixed(1)}deg) rotateX(${(-y*16).toFixed(1)}deg)`;cd.style.setProperty("--hx",(x*100+50)+"%");cd.style.setProperty("--hy",(y*100+50)+"%")};
   v.onclick=e=>{if(cd.contains(e.target))fi.classList.toggle("back");else v.remove()}}
 if(PACKS_ON){
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pxsub],[data-pxclaim],[data-pxopen],[data-pxtest],[data-pxcard]");if(!b)return;const d=b.dataset;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pxsub],[data-pxclaim],[data-pxopen],[data-pxtest],[data-pxcard],[data-pxsort],[data-pxturn],[data-pxfill]");if(!b)return;const d=b.dataset;
     if(d.pxsub){pxSub=d.pxsub;render()}
     else if(d.pxclaim){if(!px.got[d.pxclaim]){px.got[d.pxclaim]=1;px.packs++;buzz("success")}render()}
     else if(d.pxopen)pxOpen();
     else if(d.pxtest)pxOpen(d.pxtest);
-    else if(d.pxcard)pxView(+d.pxcard)},true);
+    else if(d.pxcard)pxView(+d.pxcard)
+    else if(d.pxsort){pxSort=d.pxsort;pxPage=0;render()}
+    else if(d.pxturn)pxTurn(+d.pxturn)
+    else if(d.pxfill){const P=pxPool();for(let k=0;k<23;k++){const {i}=pxDraw();px.own[i]=(px.own[i]||0)+1;if(px.own[i]===1)px.order.push(i)}pxSub="col";pxPage=0;render()}},true);
+  document.addEventListener("keydown",e=>{if(pxSub!=="col"||tab!=="ch"||document.querySelector(".px-ov,.px-view")||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;if(e.key==="ArrowRight")pxTurn(1);else if(e.key==="ArrowLeft")pxTurn(-1)});
+  let pxTwo=null;addEventListener("resize",()=>{const t2=innerWidth>=900;if(pxTwo!==null&&t2!==pxTwo&&pxSub==="col"&&tab==="ch")render();pxTwo=t2});
   document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const v=document.querySelector(".px-view");if(v)v.remove()});
 }
 /* ---------- profile ---------- */
