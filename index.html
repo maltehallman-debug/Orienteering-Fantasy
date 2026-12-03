@@ -247,7 +247,26 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 #gate .g-link{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 #gate .g-msg{min-height:20px;font:600 14px/1.4 Montserrat,sans-serif;color:#ffe74d}
 #gate .g-agree{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 Montserrat,sans-serif;color:#cfe0ee;text-transform:none;letter-spacing:0}#gate .g-agree input{width:20px;height:20px;flex:none;margin-top:1px;padding:0}#gate .g-agree button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
-#gate .g-up{display:none}#gate.up .g-up{display:grid;gap:10px}#gate.up .g-in-only{display:none}
+#gate.up{color:#fff!important}#gate .g-up{display:none}#gate.up .g-up{display:grid;gap:16px}#gate.up .g-in-only{display:none}
+/* the form sits on a white card: the Google button, a line with "eller", labelled fields, the agreement and one dark button */
+#gate .g-card{background:#fff;color:#0b1b3b;border-radius:18px;padding:22px 20px;display:grid;gap:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+#gate .g-card form{gap:16px;margin:0}
+#gate .g-card .g-goog{border-radius:10px;border-color:#d5dbe3;font-weight:600;padding:14px 16px}
+#gate .g-card .g-or{color:#6b7686;text-transform:none;letter-spacing:0;font:500 14px/1 Montserrat,sans-serif;opacity:1}.g-card .g-or::before,.g-card .g-or::after{opacity:1;background:#d5dbe3}
+#gate .g-f{display:grid;gap:8px}
+#gate .g-card label{font:700 15px/1.2 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#0b1b3b}#gate .g-card label i{font-style:normal}
+#gate .g-card input:not([type=checkbox]){font:500 16px Montserrat,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid #d5dbe3;background:#fff;color:#0b1b3b;transition:border-color .15s,box-shadow .15s}
+#gate .g-card input::placeholder{color:#8a94a3;opacity:1}
+#gate .g-card input:focus{outline:0;border-color:#003c68;box-shadow:0 0 0 3px rgba(0,60,104,.15)}
+#gate .g-pw{position:relative}#gate .g-pw input{padding-right:50px!important}
+#gate .g-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#5b6675;cursor:pointer;touch-action:manipulation}
+#gate .g-eye .g-slash{display:none}#gate .g-eye:not(.on) .g-slash{display:inline}
+#gate:not(.up) .g-card .g-agree{display:none}#gate .g-card .g-agree{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Montserrat,sans-serif;color:#0b1b3b}
+#gate .g-card .g-agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0b1b3b}
+#gate .g-card .g-agree button{color:#1f6fd6;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
+#gate .g-card button.g-go{background:#0b1b3b;color:#fff;border-radius:10px;text-transform:none;letter-spacing:0;font:700 16px Montserrat,sans-serif;padding:16px;margin-top:2px;transition:transform .12s}#gate .g-card button.g-go:active{transform:scale(.98)}
+#gate .g-card .g-link{color:#0b1b3b;justify-self:center}
+#gate .g-card .g-msg{color:#b42318;min-height:0}#gate .g-card .g-msg:empty{display:none}#gate .g-card .g-msg.ok{color:#067647}
 #gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}
 </style>
 <script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
@@ -3037,22 +3056,24 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  <span class="g-k">Sluten beta</span>
  <h1 id="gateT">Fantasy Orientering</h1>
  <p id="gLead">Spelet öppnar för alla 1 mars. Fram till dess är det bara öppet för betatestare. Logga in med ditt konto för att fortsätta.</p>
- <button class="g-goog g-in-only" id="gGoogle" type="button"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Fortsätt med Google</button>
- <div class="g-or g-in-only">eller</div>
+ <div class="g-card">
+ <button class="g-goog" id="gGoogle" type="button"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gGoogleT">Fortsätt med Google</span></button>
+ <div class="g-or">eller</div>
  <form id="gateForm" autocomplete="on" novalidate>
   <div class="g-up">
-   <label for="gCode">Inbjudningskod</label><input id="gCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" maxlength="9">
-   <label for="gName">Managernamn</label><input id="gName" maxlength="24" autocomplete="nickname" autocapitalize="words">
-   <label for="gTeam">Lagnamn</label><input id="gTeam" maxlength="30" autocapitalize="words">
+   <div class="g-f"><label for="gCode">Inbjudningskod <i aria-hidden="true">*</i></label><input id="gCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ange inbjudningskod" maxlength="9"></div>
+   <div class="g-f"><label for="gName">Lagledarens namn <i aria-hidden="true">*</i></label><input id="gName" maxlength="24" autocomplete="nickname" autocapitalize="words" placeholder="Ange lagledarens namn"></div>
+   <div class="g-f"><label for="gTeam">Lagets namn <i aria-hidden="true">*</i></label><input id="gTeam" maxlength="30" autocapitalize="words" placeholder="Ange lagets namn"></div>
   </div>
-  <label for="gEmail">E-post</label><input id="gEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required>
-  <label for="gPw" id="gPwL">Lösenord</label><input id="gPw" type="password" autocomplete="current-password" required>
-  <label class="g-agree g-up"><span style="display:flex;gap:10px"><input type="checkbox" id="gAgree"><span>Jag är minst 13 år och godkänner <button type="button" data-info="terms">villkoren</button>.</span></span></label>
+  <div class="g-f"><label for="gEmail">E-postadress <i aria-hidden="true">*</i></label><input id="gEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" placeholder="Ange din e-postadress" required></div>
+  <div class="g-f" id="gPwF"><label for="gPw" id="gPwL">Lösenord <i aria-hidden="true">*</i></label><div class="g-pw"><input id="gPw" type="password" autocomplete="current-password" placeholder="Ange lösenord" required><button type="button" id="gEye" class="g-eye" aria-label="Visa lösenordet" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="g-slash" d="M4 4l16 16"/></svg></button></div></div>
+  <label class="g-agree g-up"><input type="checkbox" id="gAgree"><span>Jag är minst 13 år, godkänner <button type="button" data-info="terms">villkoren</button> och att mina personuppgifter sparas enligt vår <button type="button" data-info="privacy">integritetspolicy</button>.</span></label>
   <button class="g-go" id="gGo" type="submit">Logga in</button>
+  <button class="g-link g-in-only" id="gForgot" type="button">Glömt lösenordet?</button>
  </form>
- <button class="g-link g-in-only" id="gForgot" type="button">Glömt lösenordet?</button>
- <button class="g-link" id="gInvite" type="button">Har du en inbjudningskod? Skapa konto</button>
  <div class="g-msg" id="gMsg" role="status" aria-live="polite"></div>
+ </div>
+ <button class="g-link" id="gInvite" type="button">Har du en inbjudningskod? Skapa konto</button>
  <p class="g-foot">Fristående ideellt projekt · ingen koppling till Svensk Orientering (SOFT)</p>
 </div></div>
 <div class="terrain" aria-hidden="true"><div class="par" id="par"><svg id="terrain" preserveAspectRatio="xMidYMid slice"></svg></div></div>
@@ -6050,7 +6071,8 @@ async function onSession(session){
   if(pendingJoin){const c=pendingJoin;if(myLeagues.includes(c)){clearPending();leagueMsg="Du är redan med i "+lgName(c)+"."}
     else{const ok=await joinLeague(c,"");if(ok||/No league has that code|look right/.test(leagueMsg))clearPending()}tab="leagues"}
   render();
-  if(googleNew(session.user)){googleSheet();return}
+  if(googleNew(session.user)){let pre=null;try{pre=JSON.parse(sessionStorage.getItem("of-gsignup")||"null");sessionStorage.removeItem("of-gsignup")}catch(e){}
+    googleSheet();if(pre&&pre.name&&pre.team){$("#gsName").value=pre.name;$("#gsTeam").value=pre.team;$("#gsAgree").checked=true;saveGoogleSheet()}return}
   if(myFlag){renameSheet();return}
   if(!myTeam.trim()){teamSheet();return}
   let oa=false,lk=false;try{const v=sessionStorage.getItem("of-oauth");oa=!!v;lk=v==="link";sessionStorage.removeItem("of-oauth")}catch(e){}
@@ -6072,27 +6094,44 @@ async function initCloud(){
 }
 /* closed-beta gate: sign in only, no new accounts */
 let gateForgot=false;
-function gateMsg(t){const m=document.getElementById("gMsg");if(m)m.textContent=t}
-document.getElementById("gForgot").addEventListener("click",()=>{gateForgot=!gateForgot;document.getElementById("gPw").style.display=gateForgot?"none":"";document.getElementById("gPwL").style.display=gateForgot?"none":"";
+function gateMsg(t){const m=document.getElementById("gMsg");if(m){m.textContent=t;m.classList.toggle("ok",/^(Klart|Om det finns)/.test(t))}}
+document.getElementById("gForgot").addEventListener("click",()=>{gateForgot=!gateForgot;document.getElementById("gPwF").style.display=gateForgot?"none":"";
   document.getElementById("gGo").textContent=gateForgot?"Skicka länk":"Logga in";document.getElementById("gForgot").textContent=gateForgot?"Tillbaka till inloggningen":"Glömt lösenordet?";gateMsg("")});
 /* invite mode: a code from an admin lets a new player create an account during the closed beta */
 let gateUp=false;
 function setGateUp(on){gateUp=on;gateForgot=false;const g=document.getElementById("gate");g.classList.toggle("up",on);
-  ["gPw","gPwL"].forEach(id=>document.getElementById(id).style.display="");document.getElementById("gForgot").textContent="Glömt lösenordet?";
-  document.getElementById("gGo").textContent=on?"Skapa konto":"Logga in";document.getElementById("gInvite").textContent=on?"Har du redan ett konto? Logga in":"Har du en inbjudningskod? Skapa konto";
-  document.getElementById("gPw").autocomplete=on?"new-password":"current-password";document.getElementById("gPwL").textContent=on?"Lösenord (minst 8 tecken)":"Lösenord";
+  document.getElementById("gPwF").style.display="";document.getElementById("gForgot").textContent="Glömt lösenordet?";
+  document.getElementById("gGo").textContent=on?"Skapa konto":"Logga in";document.getElementById("gGoogleT").textContent=on?"Skapa konto med Google":"Fortsätt med Google";document.getElementById("gInvite").textContent=on?"Har du redan ett konto? Logga in":"Har du en inbjudningskod? Skapa konto";
+  document.getElementById("gPw").autocomplete=on?"new-password":"current-password";document.getElementById("gPw").placeholder=on?"Minst 8 tecken":"Ange lösenord";
   document.getElementById("gLead").textContent=on?"Skapa ditt konto med inbjudningskoden du har fått.":"Spelet öppnar för alla 1 mars. Fram till dess är det bara öppet för betatestare. Logga in med ditt konto för att fortsätta.";gateMsg("")}
 document.getElementById("gInvite").addEventListener("click",()=>setGateUp(!gateUp));
+document.getElementById("gEye").addEventListener("click",e=>{const i=document.getElementById("gPw"),on=i.type==="password";i.type=on?"text":"password";e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.setAttribute("aria-label",on?"Dölj lösenordet":"Visa lösenordet");e.currentTarget.classList.toggle("on",on)});
 {const m=/[?&]invite=([A-Za-z0-9-]{4,12})/.exec(location.search);if(m){document.getElementById("gCode").value=m[1].toUpperCase();setGateUp(true)}}
 const normCode=c=>{c=c.toUpperCase().replace(/[^A-Z0-9]/g,"");return c.length===8?c.slice(0,4)+"-"+c.slice(4):c};
-async function gateSignUp(email,pw,b){
+/* the fields both ways of signing up need: code, names and the agreement. Returns them, or null after a message */
+function gateUpFields(){
+  const fx=id=>{const e=document.getElementById(id);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",behavior:"smooth"})}};
   const code=normCode(document.getElementById("gCode").value),name=document.getElementById("gName").value.trim(),team=document.getElementById("gTeam").value.trim();
-  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){gateMsg("Skriv inbjudningskoden, till exempel ABCD-1234.");return}
-  if(!name){gateMsg("Välj ett managernamn.");return}
-  if(!team){gateMsg("Välj ett lagnamn. Det syns i ligorna.");return}
-  if(!nameOk(name)||!nameOk(team)){gateMsg("Det namnet är inte tillåtet. Välj ett annat.");return}
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){gateMsg("Skriv inbjudningskoden, till exempel ABCD-1234.");fx("gCode");return null}
+  if(!name){gateMsg("Skriv lagledarens namn.");fx("gName");return null}
+  if(!team){gateMsg("Skriv lagets namn. Det syns i ligorna.");fx("gTeam");return null}
+  if(!nameOk(name)||!nameOk(team)){gateMsg("Det namnet är inte tillåtet. Välj ett annat.");fx("gName");return null}
+  if(!document.getElementById("gAgree").checked){gateMsg("Kryssa i rutan för att godkänna villkoren och integritetspolicyn.");fx("gAgree");return null}
+  return {code,name,team}}
+/* sign up with Google: the code is held for ten minutes while the player is at Google, and the names wait here */
+async function gateGoogleUp(){
+  if(!cloud.sb){gateMsg("Inloggningen laddas fortfarande. Försök igen om en stund.");return}
+  const f=gateUpFields();if(!f)return;
+  const b=document.getElementById("gGoogle");b.disabled=true;
+  try{const r=await cloud.sb.rpc("hold_invite",{p_code:f.code});
+    if(r.error||r.data!==true){gateMsg("Koden finns inte eller är redan använd.");b.disabled=false;return}
+    try{sessionStorage.setItem("of-gsignup",JSON.stringify({name:f.name.slice(0,24),team:f.team.slice(0,30)}))}catch(e){}
+    await googleIn(gateMsg)}
+  catch(e){gateMsg("Något gick fel. Försök igen.")}
+  b.disabled=false}
+async function gateSignUp(email,pw,b){
+  const f=gateUpFields();if(!f)return;const {code,name,team}=f;
   if(pw.length<8){gateMsg("Lösenordet behöver minst 8 tecken.");return}
-  if(!document.getElementById("gAgree").checked){gateMsg("Bekräfta att du är minst 13 år och godkänner villkoren.");return}
   const ok=await cloud.sb.rpc("check_invite",{p_code:code});
   if(ok.error||ok.data!==true){gateMsg("Koden finns inte eller är redan använd.");return}
   const r=await cloud.sb.auth.signUp({email,password:pw,options:{data:{name:name.slice(0,24),team:team.slice(0,30),invite:code},emailRedirectTo:location.origin+location.pathname}});
@@ -6128,7 +6167,7 @@ async function googleLink(){if(!cloud.sb||!cloud.uid){glMsg="Logga in först.";r
   try{sessionStorage.setItem("of-oauth","link")}catch(e){}
   const r=await cloud.sb.auth.linkIdentity({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
   if(r.error){glMsg=/manual linking/i.test(r.error.message)?"Det går inte att koppla Google just nu.":"Kunde inte öppna Google. Försök igen.";render()}}
-document.getElementById("gGoogle").addEventListener("click",()=>googleIn(gateMsg));
+document.getElementById("gGoogle").addEventListener("click",()=>gateUp?gateGoogleUp():googleIn(gateMsg));
 /* the new-password sheet, opened by the link in the reset email (which also signs the player in) */
 let pwOpen=false,pwMsg="",pwBusy=false;
 /* tips from managers: a bug, an idea or anything else; only admins read them */
@@ -6252,7 +6291,9 @@ try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().t
 if(AUTH_BACK.err&&lk){welcomed=true;try{sessionStorage.removeItem("of-oauth")}catch(e){}tab="profile";
   glMsg=/already|linked to another/i.test(AUTH_BACK.err)?"Det Google-kontot hör redan till ett annat konto i spelet.":/manual linking/i.test(AUTH_BACK.err)?"Det går inte att koppla Google just nu.":"Kopplingen avbröts. Försök igen."}
 else if(AUTH_BACK.err&&oa){welcomed=true;try{sessionStorage.removeItem("of-oauth")}catch(e){}
-  const m=/Database error|closed_beta/i.test(AUTH_BACK.err)?"Det finns inget betakonto med det Google-kontot. Logga in med e-post och lösenord, eller skapa ett konto med en inbjudningskod.":"Google-inloggningen avbröts. Försök igen.";
+  let up=false;try{up=!!sessionStorage.getItem("of-gsignup");sessionStorage.removeItem("of-gsignup")}catch(e){}
+  if(up)setGateUp(true);
+  const m=up&&/Database error|closed_beta/i.test(AUTH_BACK.err)?"Kunde inte skapa kontot. Inbjudningskoden hann gå ut eller användes redan. Försök igen.":/Database error|closed_beta/i.test(AUTH_BACK.err)?"Det finns inget betakonto med det Google-kontot. Logga in med e-post och lösenord, eller skapa ett konto med en inbjudningskod.":"Google-inloggningen avbröts. Försök igen.";
   gateMsg(m);authMsg=m}
 else if(AUTH_BACK.err){welcomed=true;welcomeSheet("err")}}
 /* links straight to a text: /?info=terms, privacy or contact (the /villkor and /integritet pages link here) */
