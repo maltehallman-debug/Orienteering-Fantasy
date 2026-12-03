@@ -4847,7 +4847,9 @@ function lgName(code){if(code==="GLOBAL")return "Årets manager";if(code==="DEMO
 /* open a sheet, or swap its content in place when the same sheet is already open (no replayed animation) */
 /* sheets leave the way they came (reverse of the entrance), then are removed */
 function closeModal(fromPop){const md=document.querySelector("#modal .modal");if(!md)return;
-  if(!fromPop&&(history.state||{}).sheet){try{history.back();return}catch(e){}}
+  /* closing steps back in the history; some phones scroll the page on that step, so the page is held where it was */
+  if(!fromPop&&(history.state||{}).sheet){const y=scrollY,keep=()=>{if(Math.abs(scrollY-y)>2)window.scrollTo(0,y)};
+    addEventListener("popstate",()=>{keep();requestAnimationFrame(keep);setTimeout(keep,120);setTimeout(keep,350)},{once:true});try{history.back();return}catch(e){}}
   if(RM||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
   md.classList.add("closing");const end=()=>{if(md.isConnected&&md.classList.contains("closing"))$("#modal").innerHTML=""};md.addEventListener("animationend",e=>{if(e.target===md.querySelector(".sheet"))end()});setTimeout(end,320)}
 /* the chips menu: every chip with what it does; one per round, each once a season */
