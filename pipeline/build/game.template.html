@@ -14,11 +14,11 @@
     var DD=function(){var a=[].slice.call(arguments);if(!(this instanceof DD))return new RD(RD.now()+off).toString();return a.length?new (Function.prototype.bind.apply(RD,[null].concat(a)))():new RD(RD.now()+off)};
     DD.prototype=RD.prototype;DD.now=function(){return RD.now()+off};DD.parse=RD.parse;DD.UTC=RD.UTC;window.Date=DD}})();
 </script>
-<script>/* the game has moved to Vercel. The old GitHub Pages address sends everyone on, invite links and login links
+<script>/* the game lives at www.fantasyorientering.se. The old GitHub Pages and vercel.app addresses send everyone on, invite links and login links
    included; a player's game saved in this browser (team, squads, settings, never the login) travels along in the
    address's #fragment, which is not sent to any server, and is put back on the new site if it has none there */
-(function(){var NEW="https://fantasyorientering.vercel.app/";
-  if(/\.github\.io$/.test(location.hostname)){var h=location.hash;
+(function(){var NEW="https://www.fantasyorientering.se/";
+  if(/\.github\.io$/.test(location.hostname)||location.hostname==="fantasyorientering.vercel.app"){var h=location.hash;
     if(!h){try{var o={},n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(orienteering-fantasy|of-)/.test(k)){o[k]=localStorage.getItem(k);n++}}
       var j=JSON.stringify(o);if(n&&j.length<40000)h="#flytt="+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){}}
     location.replace(NEW+location.search+h);return}
