@@ -325,9 +325,6 @@ p{text-wrap:pretty}
 .terrain path.ix{stroke-width:2}
 .terrain .veg{fill:var(--contour);opacity:.05;stroke:none}
 .terrain .lake{fill:var(--c2);opacity:.06;stroke:none}
-/* like the shirt: dashed paths through the terrain, a few controls (circles), start triangles and a finish */
-.terrain .trl{stroke-dasharray:8 6;stroke-width:1.6;stroke-linecap:round}
-.terrain .ctl{fill:none;stroke:var(--contour);stroke-width:2;vector-effect:non-scaling-stroke}
 @media (prefers-reduced-motion:no-preference){
   .terrain svg{animation:drift 140s ease-in-out infinite alternate}
   @keyframes drift{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-4%,3%,0) rotate(2.5deg)}}
@@ -3342,23 +3339,6 @@ function drawTerrain(){
     }
     if(d)out+=`<path class="${L%5===0?"ix":""}" d="${d}"/>`;
   }
-  /* paths: gentle dashed lines wandering across the map, with controls and a start or finish placed on them */
-  const sm=pts=>{let d="M"+pts[0][0].toFixed(1)+" "+pts[0][1].toFixed(1);for(let q=1;q<pts.length-1;q++){const m0=(pts[q][0]+pts[q+1][0])/2,m1=(pts[q][1]+pts[q+1][1])/2;d+="Q"+pts[q][0].toFixed(1)+" "+pts[q][1].toFixed(1)+" "+m0.toFixed(1)+" "+m1.toFixed(1)}const l=pts[pts.length-1];return d+"L"+l[0].toFixed(1)+" "+l[1].toFixed(1)};
-  /* only part of the map shows (it is cropped to the screen's shape), so the paths and symbols go in that part */
-  const sc=Math.max(1.2*innerWidth/W,1.2*innerHeight/H),bw=Math.min(W,1.2*innerWidth/sc),bh=Math.min(H,1.2*innerHeight/sc),bx=(W-bw)/2,by=(H-bh)/2,st=Math.max(bw,bh)/18;
-  const sym=[],gap=Math.min(bw,bh)/5,far=(x,y)=>x>bx+30&&x<bx+bw-30&&y>by+30&&y<by+bh-30&&sym.every(o=>Math.hypot(o[0]-x,o[1]-y)>gap);
-  const C=(x,y,r)=>`<circle class="ctl" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
-  const put=(pts,draw)=>{for(let k=0;k<12;k++){const p=pts[Math.floor(rnd()*pts.length)];if(far(p[0],p[1])){sym.push(p);out+=draw(p[0],p[1]);return}}};
-  const tri=(x,y)=>{const a=rnd()*6.28,R=27,p=[0,1,2].map(k=>[x+R*Math.cos(a+k*2.0944),y+R*Math.sin(a+k*2.0944)]);return `<path class="ctl" d="M${p.map(v=>v[0].toFixed(1)+" "+v[1].toFixed(1)).join("L")}Z"/>`};
-  const all=[];
-  for(let t=0;t<4;t++){
-    const e=Math.floor(rnd()*4);let x=e===0?bx-40:e===1?bx+bw+40:bx+rnd()*bw,y=e===2?by-40:e===3?by+bh+40:by+rnd()*bh;
-    let a=Math.atan2(by+bh/2-y,bx+bw/2-x)+(rnd()-.5)*1.1;const pts=[[x,y]];
-    for(let q=0;q<40&&(q<3||(x>bx-60&&x<bx+bw+60&&y>by-60&&y<by+bh+60));q++){a+=(rnd()-.5)*.6;x+=Math.cos(a)*st;y+=Math.sin(a)*st;pts.push([x,y])}
-    out+=`<path class="trl" d="${sm(pts)}"/>`;all.push(...pts);
-    put(pts,t<2?tri:t===2?(x,y)=>C(x,y,16)+C(x,y,24):(x,y)=>C(x,y,21));
-  }
-  for(let k=0;k<5;k++)put(all,(x,y)=>C(x+(rnd()-.5)*24,y+(rnd()-.5)*24,21));
   el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.innerHTML=out;
 }
 drawTerrain();
@@ -3377,7 +3357,7 @@ let reelEnd=0;
   let W=innerWidth,H=innerHeight;const dpr=Math.min(2,devicePixelRatio||1);
   document.body.appendChild(cv);document.body.classList.add("reel-hold");document.documentElement.classList.remove("reel-pre");
   const T=document.getElementById("terrain"),vb=(T&&T.getAttribute("viewBox")||"0 0 1600 1000").split(" ").map(Number);
-  const TP=T?[...T.querySelectorAll("path")].filter(p=>!/veg|lake|trl|ctl/.test(p.getAttribute("class")||"")).map(p=>({p:new Path2D(p.getAttribute("d")),ix:/ix/.test(p.getAttribute("class")||"")})):[];
+  const TP=T?[...T.querySelectorAll("path")].filter(p=>!/veg|lake/.test(p.getAttribute("class")||"")).map(p=>({p:new Path2D(p.getAttribute("d")),ix:/ix/.test(p.getAttribute("class")||"")})):[];
   const NAVY="#003c68",YEL="#ffe74d",DUR=2100,EX=1450;
   const cl=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))),eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   /* the drawing follows the canvas's real size on screen: Safari on a phone can report a window height that differs
@@ -4355,7 +4335,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 async function terrainImg(w,h){
   try{const sv=document.getElementById("terrain");if(!sv||!sv.firstChild)return null;const cl=sv.cloneNode(true),vb=sv.getAttribute("viewBox");
     cl.setAttribute("xmlns","http://www.w3.org/2000/svg");cl.setAttribute("width",w);cl.setAttribute("height",h);cl.setAttribute("preserveAspectRatio","xMidYMid slice");if(!vb)return null;
-    const st=document.createElementNS("http://www.w3.org/2000/svg","style");st.textContent=`path,circle{fill:none;stroke:${css("--contour")};stroke-width:1.6}path.ix{stroke-width:3}path.trl{stroke-dasharray:8 6}`;cl.insertBefore(st,cl.firstChild);
+    const st=document.createElementNS("http://www.w3.org/2000/svg","style");st.textContent=`path{fill:none;stroke:${css("--contour")};stroke-width:1.6}path.ix{stroke-width:3}`;cl.insertBefore(st,cl.firstChild);
     return await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(cl)))}catch(e){return null}
 }
 /* the share picture (1080 wide, as tall as it needs): the board as it looks on screen, its header, round, team switch and the cards in the
