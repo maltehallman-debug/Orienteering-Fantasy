@@ -5225,7 +5225,12 @@ function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&
 let blinkQ=0;
 function syncBlink(){try{document.getAnimations().forEach(a=>{if(a.animationName==="blink"&&a.startTime!==0)a.startTime=0})}catch(e){}}
 try{new MutationObserver(()=>{if(!blinkQ){blinkQ=1;requestAnimationFrame(()=>{blinkQ=0;syncBlink()})}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
-function signOutAll(){if(!cloud.sb)return;cloud.ready=false;resetLocal();sqStore={};sqMem={};pfCache.clear();try{localStorage.removeItem(SQK)}catch(e){}localUid=null;try{localStorage.removeItem(KEY)}catch(e){}tab="profile";cloud.sb.auth.signOut().then(()=>{leagueRows={};render()})}
+function signOutAll(){if(!cloud.sb)return;cloud.ready=false;resetLocal();sqStore={};sqMem={};pfCache.clear();try{localStorage.removeItem(SQK)}catch(e){}localUid=null;try{localStorage.removeItem(KEY)}catch(e){}tab="profile";
+  /* never wait on Supabase alone: in some browsers signOut can hang on its storage lock. Give it a moment, then drop the
+     saved session ourselves and start the page afresh (signed out, so the beta gate shows) */
+  const done=()=>{try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    location.replace(location.origin+location.pathname)};
+  Promise.race([cloud.sb.auth.signOut({scope:"local"}).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]).then(done,done)}
 let navved=false; /* the player has moved between pages since the start */
 function nav(apply){navved=true;
   /* the old page stays on screen while the new one is built (no fade-out, so never a blank screen), then the new one
