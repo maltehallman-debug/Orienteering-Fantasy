@@ -2336,6 +2336,45 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-sw{display:flex;flex-wrap:wrap;gap:8px 16px}.mk-sw label{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--font)}
 @media (hover:hover) and (pointer:fine){.mk-chip:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 13%,transparent)}.mk-fbtn:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}}
 .mk-row select{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}.mk-panel{min-width:0;overflow:hidden}
+/* the filter menu, take two: a line under the search with the count, the sort and each active filter as a pill;
+   the panel sorts and filters, wraps its chips (nothing hidden off to the side), has switches and a footer */
+.mk-search{margin-bottom:8px!important}
+.mk-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.mk-bar::-webkit-scrollbar{display:none}
+.mk-n{flex:none;font:600 12px/1 var(--font);color:var(--text-2,#5b6773);margin-right:4px;font-variant-numeric:tabular-nums}.mk-n b{font-weight:800;color:var(--text,#0b0f14)}
+.mk-pill{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;height:28px;padding:0 11px;border-radius:999px;font:700 12px/1 var(--font);white-space:nowrap;
+  background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1.5px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease-out,background-color .15s ease}
+.mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:8px}
+.mk-pill i{font-style:normal;font-size:15px;line-height:1;opacity:.75;margin-top:-1px}
+.mk-pill:active{transform:scale(.96)}
+.mk-srt::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat}
+.mk-panel{gap:16px!important;padding:16px!important;border-radius:20px!important}
+.mk-chips{flex-wrap:wrap;overflow:visible!important;gap:6px}
+.mk-chip{height:34px;padding:0 13px!important;font-size:13px!important;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease,color .15s ease,transform .12s ease-out!important}
+.mk-chip:active{transform:scale(.96)}
+.mk-chip .mk-ar{font-weight:800}
+.mk-sex+.mk-chip:not(.mk-sex){margin-left:6px}
+.mk-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mk-dot.gold{background:linear-gradient(135deg,#ffe27a,#e5a400)}.mk-dot.silver{background:linear-gradient(135deg,#f4f6f8,#a3adb8)}.mk-dot.bronze{background:linear-gradient(135deg,#f3b27a,#b85c1d)}
+.mk-sel{position:relative;display:block}
+.mk-sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--navy,#003c68);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.mk-sel select{-webkit-appearance:none;appearance:none;padding-right:40px!important;cursor:pointer;height:44px!important;font-weight:600!important}
+.mk-tgs{display:grid;gap:0;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee);overflow:hidden}
+.mk-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;min-height:48px;cursor:pointer;font:600 14px/1.25 var(--font);color:var(--text,#0b0f14)}
+.mk-tg+.mk-tg{border-top:1px solid var(--line,#e5e9ee)}
+.mk-tg input{position:absolute;opacity:0;width:1px;height:1px}
+.mk-tg i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#cfd6de;transition:background-color .2s ease}
+.mk-tg i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform .22s cubic-bezier(.23,1,.32,1)}
+.mk-tg input:checked+i{background:var(--navy,#003c68)}
+.mk-tg input:checked+i::after{transform:translateX(18px)}
+.mk-tg input:focus-visible+i{outline:2px solid var(--navy,#003c68);outline-offset:2px}
+.mk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:2px}
+.mk-clr{border:0;background:none;cursor:pointer;font:700 14px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:12px 2px;touch-action:manipulation}
+.mk-done{border:0;cursor:pointer;height:44px;padding:0 20px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
+.mk-done:active{transform:scale(.97)}
+@media (max-width:560px){.mk-done{flex:1}.mk-panel{padding:14px!important}.mk-chip{padding:0 11px!important}.mk-chips{gap:5px}}
+@media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}}
+@media (prefers-reduced-motion:no-preference){.mk-panel.mk-in{animation:mkIn .26s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}}
 
 /* ===== The box under the team, in the style of the runner list ===== */
 #view .side{background:var(--surface,#fff)!important;background-image:none!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee)!important;padding:14px!important;display:grid;gap:14px}
@@ -3857,7 +3896,7 @@ function canAddReason(i){
 /* search ignores case and accents (öberg finds Öberg, oberg too) and keeps exactly what was typed in the box */
 const fold=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
 const HAY=D.runners.map(r=>fold(r.n+" "+r.c));
-let qRaw="",tierF="",mkOpen=false;
+let qRaw="",tierF="",mkOpen=false,mkJust=false;
 function marketRows(){
   const r=pr();let rows=[];const qq=fold(qRaw),terms=qq?qq.split(" "):[];
   for(let i=0;i<E.N;i++){if(!D.runners[i].p)continue;
@@ -3902,21 +3941,28 @@ let vRaf=0;addEventListener("scroll",()=>{if(!vRaf)vRaf=requestAnimationFrame(()
 addEventListener("resize",()=>vDraw(),{passive:true});
 function vInit(){vDraw(true)}
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
-function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit()}
+function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit();const c=document.querySelector("#mkCount b");if(c)c.textContent=rows.length;const dn=document.getElementById("mkDone");if(dn)dn.textContent="Visa "+rows.length+" löpare"}
 function marketHtml(){
   const rows=marketRows();const clubs=[...new Set(D.runners.filter(x=>x.p&&x.c).map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"sv"));
   const th=(k,l,t)=>`<th class="c-${k}"${t?` title="${t}"`:""}><button data-sort="${k}">${l}${curSort()===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`;
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
-  ${(()=>{const nF=[tierF,clsF,clubF].filter(Boolean).length+(afford?1:0)+(entF?1:0);
-    const chip=(attr,v,cur,l)=>`<button type="button" class="mk-chip ${cur===v?"on":""}" ${attr}="${esc(v)}" aria-pressed="${cur===v}">${l}</button>`;
+  ${(()=>{const nF=[tierF,clubF].filter(Boolean).length+(clsF?clsF.split(",").length:0)+(afford?1:0)+(entF?1:0);
+    const chip=(attr,v,cur,l,x)=>`<button type="button" class="mk-chip ${cur===v?"on":""}" ${attr}="${esc(v)}" aria-pressed="${cur===v}">${x||""}${l}</button>`;
+    const SORTS=[["total","Poäng"],["price","Pris"],["form","Form"],["avg","Per vecka"],["starts","Starter"],["name","Namn"]],cs=curSort(),arw=sortDir<0?"↓":"↑";
+    const clsL=c=>c==="D"?"Damer":c==="H"?"Herrar":c;
+    /* what is filtered, as pills that each take one filter away; always in view, also with the panel closed */
+    const pills=[...(tierF?[["tier",TIERS.find(t=>t[0]===tierF)[1]]]:[]),...(clsF?clsF.split(",").map(c=>["cls:"+c,clsL(c)]):[]),...(clubF?[["club",clubF]]:[]),...(afford?[["afford","Har råd"]]:[]),...(entF?[["ent","Anmälda"]]:[])];
+    const sw=(id,on,l)=>`<label class="mk-tg"><span>${l}</span><input type="checkbox" role="switch" id="${id}" ${on?"checked":""}><i aria-hidden="true"></i></label>`;
     return `<div class="mk-search"><label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Sök löpare eller klubb" value="${esc(qRaw)}" aria-label="Sök löpare" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
-    <button type="button" class="mk-fbtn ${mkOpen||nF?"on":""}" id="mkFilter" aria-expanded="${mkOpen}" aria-controls="mkPanel" aria-label="Filtrera${nF?", "+nF+" aktiva":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${nF?`<b>${nF}</b>`:""}</button></div>
-    <div class="mk-panel" id="mkPanel" ${mkOpen?"":"hidden"}>
-     <div class="mk-row"><span class="mk-l">Nivå</span><div class="mk-chips">${chip("data-ftier","",tierF,"Alla")}${TIERS.map(([k,l])=>chip("data-ftier",k,tierF,l)).join("")}</div></div>
-     <div class="mk-row"><span class="mk-l">Klass</span><div class="mk-chips">${chip("data-fcls","",clsF,"Alla")}${(()=>{const sel=clsF?clsF.split(","):[];return ["D","H","D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>`<button type="button" class="mk-chip ${sel.includes(c)?"on":""}" data-fcls="${c}" aria-pressed="${sel.includes(c)}">${c==="D"?"Damer":c==="H"?"Herrar":c}</button>`).join("")})()}</div></div>
-     <div class="mk-row"><span class="mk-l">Klubb</span><select id="clubF" aria-label="Klubb"><option value="">Alla klubbar</option>${clubs.map(c=>`<option value="${esc(c)}" ${c===clubF?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-     <div class="mk-row mk-sw"><label><input type="checkbox" id="afford" ${afford?"checked":""}> Bara de jag har råd med</label>${Object.keys(ENT).length?`<label><input type="checkbox" id="entF" ${entF?"checked":""}> Anmälda den här veckan</label>`:""}</div>
-     ${nF?`<button type="button" class="btn more" id="mkClear">Rensa filter</button>`:""}
+    <button type="button" class="mk-fbtn ${mkOpen||nF?"on":""}" id="mkFilter" aria-expanded="${mkOpen}" aria-controls="mkPanel" aria-label="Filtrera och sortera${nF?", "+nF+" filter aktiva":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>${nF?`<b>${nF}</b>`:""}</button></div>
+    <div class="mk-bar"><span class="mk-n" id="mkCount"><b>${rows.length}</b> löpare</span><button type="button" class="mk-pill mk-srt" id="mkSortP" aria-label="Sortera, nu ${SORTS.find(x=>x[0]===cs)[1]}">${SORTS.find(x=>x[0]===cs)[1]} ${arw}</button>${pills.map(([k,l])=>`<button type="button" class="mk-pill on" data-fx="${esc(k)}" aria-label="Ta bort filtret ${esc(l)}">${esc(l)}<i aria-hidden="true">×</i></button>`).join("")}</div>
+    <div class="mk-panel ${mkJust?"mk-in":""}" id="mkPanel" ${mkOpen?"":"hidden"}>
+     <div class="mk-row"><span class="mk-l">Sortera</span><div class="mk-chips">${SORTS.map(([k,l])=>`<button type="button" class="mk-chip ${cs===k?"on":""}" data-sort="${k}" aria-pressed="${cs===k}">${l}${cs===k?` <span class="mk-ar">${arw}</span>`:""}</button>`).join("")}</div></div>
+     <div class="mk-row"><span class="mk-l">Nivå</span><div class="mk-chips">${chip("data-ftier","",tierF,"Alla")}${TIERS.map(([k,l])=>chip("data-ftier",k,tierF,l,`<i class="mk-dot ${k}" aria-hidden="true"></i>`)).join("")}</div></div>
+     <div class="mk-row"><span class="mk-l">Klass</span><div class="mk-chips">${chip("data-fcls","",clsF,"Alla")}${(()=>{const sel=clsF?clsF.split(","):[];return ["D","H","D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>`<button type="button" class="mk-chip ${sel.includes(c)?"on":""} ${c.length===1?"mk-sex":""}" data-fcls="${c}" aria-pressed="${sel.includes(c)}">${clsL(c)}</button>`).join("")})()}</div></div>
+     <div class="mk-row"><span class="mk-l">Klubb</span><span class="mk-sel"><select id="clubF" aria-label="Klubb"><option value="">Alla klubbar</option>${clubs.map(c=>`<option value="${esc(c)}" ${c===clubF?"selected":""}>${esc(c)}</option>`).join("")}</select></span></div>
+     <div class="mk-row mk-tgs">${sw("afford",afford,"Bara de jag har råd med")}${Object.keys(ENT).length?sw("entF",entF,"Anmälda den här veckan"):""}</div>
+     <div class="mk-foot">${nF?`<button type="button" class="mk-clr" id="mkClear">Rensa alla</button>`:"<span></span>"}<button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button></div>
     </div>`})()}
 
   <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey==="name"?(sortDir<0?" ↓":" ↑"):""}</button><span aria-hidden="true"> · </span><button data-sort="price">Pris${curSort()==="price"?(sortDir<0?" ↓":" ↑"):""}</button></th><th>Nivå</th>${th("total","Poäng")}<th>Ändring</th>${th("form","Form","Snitt de senaste 3 tävlingsveckorna")}<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>${th("avg","Per vecka","Snitt de senaste 5 tävlingsveckorna")}${th("starts","Starter")}<th></th></tr></thead><tbody id="mrows">
@@ -5927,7 +5973,9 @@ document.addEventListener("click",ev=>{
   /* from a runner card: the contact form, filled in for that runner */
   if(d.rmfor){const i=+d.rmfor;rmF={kind:"runner",runner:nameOf(i)+", "+clubOf(i)+" ("+D.runners[i].k+")",msg:"",contact:""};rmStat="";infoSheet("contact");return}
   if(d.newsall){newsAll=!newsAll;render();return}
-  if(t.id==="mkFilter"){mkOpen=!mkOpen;render();return}
+  if(t.id==="mkFilter"||t.id==="mkSortP"){mkOpen=t.id==="mkSortP"?true:!mkOpen;mkJust=mkOpen;render();mkJust=false;if(mkOpen){const pn=document.getElementById("mkPanel");if(pn&&pn.getBoundingClientRect().bottom>innerHeight)pn.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}
+  if(t.id==="mkDone"){mkOpen=false;render();const m=document.getElementById("market");if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:"start"});return}
+  if(d.fx!==undefined){const k=d.fx;if(k==="tier")tierF="";else if(k==="club")clubF="";else if(k==="afford")afford=false;else if(k==="ent")entF=false;else if(k.startsWith("cls:"))clsF=clsF.split(",").filter(c=>c!==k.slice(4)).join(",");shown=12;render();return}
   if(t.id==="mkClear"){tierF="";clsF="";clubF="";afford=false;entF=false;shown=12;render();return}
   if(d.ftier!==undefined){tierF=d.ftier;shown=12;render();return}
   if(d.fcls!==undefined){const c=d.fcls;if(!c)clsF="";else{const sel=clsF?clsF.split(","):[];clsF=(sel.includes(c)?sel.filter(x=>x!==c):sel.concat([c])).join(",")}shown=12;render();return}
