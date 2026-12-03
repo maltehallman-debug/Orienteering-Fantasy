@@ -1,0 +1,93 @@
+{
+  "enabled": false,
+  "cardsPerPack": 1,
+  "odds": {
+    "vanlig": 70,
+    "sallsynt": 22,
+    "episk": 7,
+    "legendarisk": 1
+  },
+  "pool": {
+    "legendarisk": 30,
+    "episk": 120,
+    "sallsynt": 400
+  },
+  "challenges": [
+    {
+      "id": "storvecka",
+      "tier": "svar",
+      "kind": "team",
+      "goal": 140,
+      "weeks": 1,
+      "title": "Storvecka",
+      "text": "Ta minst 140 lagpoäng på en omgång."
+    },
+    {
+      "id": "fyndet",
+      "tier": "svar",
+      "kind": "bargain",
+      "goal": 9,
+      "weeks": 1,
+      "maxPrice": 60,
+      "title": "Fyndet",
+      "text": "En löpare som kostar högst 6,0k tar minst 9 poäng på en omgång."
+    },
+    {
+      "id": "kaptensdrom",
+      "tier": "svar",
+      "kind": "captain",
+      "goal": 11,
+      "weeks": 1,
+      "title": "Kaptensdrömmen",
+      "text": "Din kapten tar minst 11 poäng (före dubblingen) på en omgång."
+    },
+    {
+      "id": "segerraden",
+      "tier": "extrem",
+      "kind": "wins",
+      "goal": 11,
+      "weeks": 3,
+      "title": "Segerraden",
+      "text": "Dina löpare vinner minst 11 lopp under tre omgångar."
+    },
+    {
+      "id": "formtopp",
+      "tier": "extrem",
+      "kind": "total",
+      "goal": 400,
+      "weeks": 3,
+      "title": "Formtoppen",
+      "text": "Ta minst 400 lagpoäng sammanlagt under tre omgångar."
+    },
+    {
+      "id": "helalaget",
+      "tier": "legendarisk",
+      "kind": "allscore",
+      "goal": 9,
+      "weeks": 6,
+      "title": "Hela laget levererar",
+      "text": "Minst nio av dina tio löpare tar 5 poäng eller mer på samma omgång."
+    },
+    {
+      "id": "jarnform",
+      "tier": "legendarisk",
+      "kind": "streak",
+      "goal": 70,
+      "weeks": 6,
+      "title": "Järnformen",
+      "text": "Ta minst 70 lagpoäng sex omgångar i rad."
+    }
+  ],
+  "note": "Allt om utmaningar och pack. Poäng i hela poäng (som på sidan). weeks = periodens längd i omgångar; perioder räknas från omgång 1. Ett pack per utmaning och period, aldrig mer. Kalibrerat mot säsongen 2026: en mycket aktiv spelare får i snitt ungefär 1 pack per vecka.",
+  "tiers": {
+    "svar": "Svår",
+    "extrem": "Extrem",
+    "legendarisk": "Legendarisk"
+  },
+  "rarities": {
+    "vanlig": "Vanlig",
+    "sallsynt": "Sällsynt",
+    "episk": "Episk",
+    "legendarisk": "Legendarisk"
+  }
+}

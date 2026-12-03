@@ -33,5 +33,7 @@ done
 python3 "$S/scripts/build_data.py" "$S"
 python3 "$S/scripts/sync_locks.py" "$S"
 if [ "${LIVE:-}" != "1" ]; then node "$S/scripts/award_week1.js" "$S" || echo "week 1 medal skipped"; fi
+# challenges and packs (config/packs.json; packs are only handed out while "enabled" is true there)
+if [ "${LIVE:-}" != "1" ]; then node "$S/scripts/sync_packs.js" "$S" || echo "packs skipped"; fi
 (cd "$S" && python3 scripts/assemble.py)
 cp "$S/build/index.html" "$ROOT/index.html"

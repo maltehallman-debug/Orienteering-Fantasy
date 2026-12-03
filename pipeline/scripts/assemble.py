@@ -5,6 +5,11 @@ e=open(b+'engine.js').read()
 # the data is published on its own (build/data.json, as game.json on the data branch); only the engine goes in the page
 assert t.count('/*ENGINE*/')==1
 t=t.replace('/*ENGINE*/',e.replace('</script','<\\/script'))
+# challenges and packs: every requirement and percentage lives in config/packs.json (the server reads the same file)
+import json as _j
+if '/*PXCFG*/' in t:
+    _c=_j.load(open('config/packs.json'))
+    t=t.replace('/*PXCFG*/null',_j.dumps(_c,ensure_ascii=False).replace('</','<\\/'))
 open(b+'index.html','w').write(t)
 print(len(t))
 
