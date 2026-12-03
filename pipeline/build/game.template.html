@@ -242,6 +242,7 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 #gate button.g-go{font:800 15px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:16px;border:0;border-radius:999px;background:#ffe74d;color:#000;cursor:pointer;margin-top:4px}
 #gate button.g-go:disabled{opacity:.6}
 .g-goog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:700 15px Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.g-goog:active{transform:scale(.98)}.g-goog:disabled{opacity:.6}.g-goog .g-ico{flex:none}
+.g-link-row{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ds-line,#e3e7ec)}.g-link-row .g-goog{border-color:var(--ds-line,#dadce0)}.g-linked{display:flex;align-items:center;gap:10px}.g-linked b{display:block;font-size:14px}.g-linked small{display:block;font-size:12px;opacity:.7}
 .g-or{display:flex;align-items:center;gap:12px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 #gate .g-link{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 #gate .g-msg{min-height:20px;font:600 14px/1.4 Montserrat,sans-serif;color:#ffe74d}
@@ -4264,6 +4265,7 @@ function profileView(){
     <div class="field"><label for="mgrName">Managernamn</label><input class="name" id="mgrName" maxlength="24" value="${esc(mgrName)}" autocapitalize="words" enterkeyhint="done"></div>
     <p class="note" id="nameMsg" style="margin:6px 0 0;color:var(--warn)">${nameOk(mgrName)&&nameOk(myTeam)?"":"Det namnet är inte tillåtet. Välj ett annat: alla i spelet ser det."}</p>
     <p class="note" id="cloudstat" style="margin:10px 0 0">${esc(cloudMsg||"")}</p>
+    <div class="g-link-row">${cloud.google?`<span class="g-linked"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span><b>Google kopplat</b><small>${esc(cloud.google)}</small></span></span>`:`<button class="g-goog" type="button" data-glink="1"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Koppla till Google</button><small class="note">Logga in med Google i stället för lösenord.</small>`}${glMsg?`<p class="note" style="margin:6px 0 0;color:var(--warn)">${esc(glMsg)}</p>`:""}</div>
     <div class="row" style="margin-top:12px"><button class="btn" id="authOut">Logga ut</button></div></div>
    <div class="card"><h3>Dina ligor</h3>${myLeagues.length?`<div class="lglist">${myLeagues.map(c=>`<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}${myOwn[c]?'<span class="host">Värd</span>':""}</span><span class="sub">Öppna →</span></button>`).join("")}</div>`:`<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>
   </div>
@@ -5477,6 +5479,7 @@ document.addEventListener("click",ev=>{
   if(t.id==="rnSave"){saveRename();return}
   if(t.id==="tsSave"){saveTeamSheet();return}
   if(t.id==="gsSave"){saveGoogleSheet();return}
+  if(t.dataset&&t.dataset.glink){glMsg="";googleLink();return}
   if(t.dataset&&t.dataset.google){googleIn(m=>{authMsg=m;render()});return}
   if(t.id==="delAcc"){delAsk=true;delMsg="";render();return}
   if(t.id==="delNo"){delAsk=false;render();return}
@@ -5813,7 +5816,7 @@ async function onSession(session){
   cloud.ready=false;
   const mine=localUid===session.user.id;
   if(localUid&&!mine)resetLocal(); /* this device's game belongs to another account */
-  cloud.uid=session.user.id;cloud.email=session.user.email||"";dbOk=true;cloud.canWrite=true;localUid=cloud.uid;
+  cloud.uid=session.user.id;cloud.email=session.user.email||"";{const gi=(session.user.identities||[]).find(i=>i.provider==="google");cloud.google=gi?((gi.identity_data||{}).email||"ditt Google-konto"):""}dbOk=true;cloud.canWrite=true;localUid=cloud.uid;
   let loaded=false;
   try{
     const [sv,pf,mb]=await Promise.all([cloud.sb.from("saves").select("state").eq("user_id",cloud.uid).maybeSingle(),cloud.sb.from("profiles").select("name,team,avatar,name_flag").eq("id",cloud.uid).maybeSingle(),cloud.sb.from("league_members").select("code").eq("user_id",cloud.uid)]);
@@ -5847,7 +5850,8 @@ async function onSession(session){
   if(googleNew(session.user)){googleSheet();return}
   if(myFlag){renameSheet();return}
   if(!myTeam.trim()){teamSheet();return}
-  let oa=false;try{oa=sessionStorage.getItem("of-oauth")==="1";sessionStorage.removeItem("of-oauth")}catch(e){}
+  let oa=false,lk=false;try{const v=sessionStorage.getItem("of-oauth");oa=!!v;lk=v==="link";sessionStorage.removeItem("of-oauth")}catch(e){}
+  if(lk&&AUTH_BACK.ok){glMsg="";if(tab!=="profile")nav(()=>{tab="profile"})}
   if(AUTH_BACK.ok&&!welcomed&&!oa){welcomed=true;if(AUTH_BACK.type==="recovery")pwSheet();else welcomeSheet("ok")}
 }
 async function initCloud(){
@@ -5914,6 +5918,12 @@ async function googleIn(msg){if(!cloud.sb){msg("Inloggningen laddas fortfarande.
   try{sessionStorage.setItem("of-oauth","1")}catch(e){}
   const r=await cloud.sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
   if(r.error)msg("Kunde inte öppna Google-inloggningen. Försök igen.")}
+/* an account made with email and password can add Google as a second way in (Supabase: manual linking) */
+let glMsg="";
+async function googleLink(){if(!cloud.sb||!cloud.uid){glMsg="Logga in först.";return render()}
+  try{sessionStorage.setItem("of-oauth","link")}catch(e){}
+  const r=await cloud.sb.auth.linkIdentity({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
+  if(r.error){glMsg=/manual linking/i.test(r.error.message)?"Det går inte att koppla Google just nu.":"Kunde inte öppna Google. Försök igen.";render()}}
 document.getElementById("gGoogle").addEventListener("click",()=>googleIn(gateMsg));
 /* the new-password sheet, opened by the link in the reset email (which also signs the player in) */
 let pwOpen=false,pwMsg="",pwBusy=false;
@@ -6034,8 +6044,10 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 render();launchTick();if(window.__DEMO)demoLive();else initCloud();
 /* the deadline reminders are gone: drop the service worker they used */
 try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(l=>l.forEach(x=>x.unregister())).catch(()=>{})}catch(e){}
-{let oa=false;try{oa=sessionStorage.getItem("of-oauth")==="1"}catch(e){}
-if(AUTH_BACK.err&&oa){welcomed=true;try{sessionStorage.removeItem("of-oauth")}catch(e){}
+{let oa=false,lk=false;try{const v=sessionStorage.getItem("of-oauth");oa=v==="1";lk=v==="link"}catch(e){}
+if(AUTH_BACK.err&&lk){welcomed=true;try{sessionStorage.removeItem("of-oauth")}catch(e){}tab="profile";
+  glMsg=/already|linked to another/i.test(AUTH_BACK.err)?"Det Google-kontot hör redan till ett annat konto i spelet.":/manual linking/i.test(AUTH_BACK.err)?"Det går inte att koppla Google just nu.":"Kopplingen avbröts. Försök igen."}
+else if(AUTH_BACK.err&&oa){welcomed=true;try{sessionStorage.removeItem("of-oauth")}catch(e){}
   const m=/Database error|closed_beta/i.test(AUTH_BACK.err)?"Det finns inget betakonto med det Google-kontot. Logga in med e-post och lösenord, eller skapa ett konto med en inbjudningskod.":"Google-inloggningen avbröts. Försök igen.";
   gateMsg(m);authMsg=m}
 else if(AUTH_BACK.err){welcomed=true;welcomeSheet("err")}}
