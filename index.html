@@ -3022,10 +3022,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .pf-hero .hm-k{font:800 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--ds-navy,#003c68)}
 .pf-hero h2{font:900 clamp(30px,5vw,44px)/1.05 var(--font)!important;letter-spacing:-.03em;color:var(--ds-ink,#0b0f14)}
 @media (min-width:1100px){.pf-hero{margin-top:18px}}
-/* the runner list scrolls in its own box, and only the rows in view are drawn (see vDraw): long lists stay smooth on phones */
-#view .tbl.mkt{max-height:min(68dvh,700px);overflow:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch}
-#view .mkt thead th{position:sticky!important;top:0!important;z-index:3;background:var(--surface,#fff)}
-#view .mkt thead th:first-child,#view .mkt thead th:last-child{z-index:4}
+/* the runner list draws only the rows near the screen (see vDraw): long lists stay smooth on phones */
 #mrows .nm,#mrows .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mrows tr.vsp td{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 </style>
@@ -3852,31 +3849,32 @@ function marketRows(){
   return rows;
 }
 function marketBody(rows){mRows=rows;
-  /* a new search, filter or sort starts the box from the top */
-  const k=[qRaw,tierF,clsF,clubF,afford,entF,sortKey,sortDir].join("|");if(k!==mkKey){mkKey=k;mkTop=0;const box=document.querySelector("#view .tbl.mkt");if(box)box.scrollTop=0}
-  if(rows.length){[vA,vB]=vWin();return vHtml()}
+    if(rows.length){[vA,vB]=vWin();return vHtml()}
   return (`<tr><td colspan="10" class="note">Inga löpare matchar. Rensa sökningen eller ett filter.</td></tr>`);
 }
 function rowHtml(x){const inS=plan.squad.includes(x.i),why=inS?"":canAddReason(x.i);
    return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap">${avatar(x.i,"sm")}<div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
    <td><span class="mk-act"><span class="mk-mark">${idleTag(x.i)}${entTag(x.i)}</span>${inS?`<button class="btn" data-sell="${x.i}">Sälj</button>`:`<button class="btn" data-add="${x.i}" ${why?"disabled":""} title="${esc(why)}">Köp</button>`}</span></td></tr>`}
-/* the runner list scrolls inside its own box and draws only the rows in view, plus a few above and below. Spacer rows
-   keep the box's full height, so the scrollbar and the position stay right; the drawn rows change as the box scrolls. */
-let mRows=[],vA=0,vB=0,vH=0,mkTop=0,mkKey="";
+/* the runner list is as long as all its runners, but only the rows near the screen are drawn, plus some above and
+   below. Spacer rows keep the full height, so the page scrolls as if every row were there; the drawn rows follow the
+   scroll. Rows are one height (names and clubs never wrap), measured from the drawn rows. */
+let mRows=[],vA=0,vB=0,vH=0,vHv=0,mkKey="";
 const moreBtn=()=>"";
-const VO=10;
-function vWin(){const box=document.querySelector("#view .tbl.mkt"),h=vH||62,top=box?box.scrollTop:mkTop,vis=box&&box.clientHeight||700;
-  let a=Math.max(0,Math.floor(top/h)-VO);a-=a%5;return [a,Math.min(mRows.length,a+Math.ceil(vis/h)+2*VO+5)]}
-const vSp=n=>n>0?`<tr class="vsp" aria-hidden="true"><td colspan="10" style="height:${(n*(vH||62)).toFixed(0)}px"></td></tr>`:"";
+const VO=12;
+function vWin(){const t=document.getElementById("mrows"),h=vHv||vH||62;let top=0;
+  if(t){const r=t.getBoundingClientRect();top=Math.max(0,-r.top)}
+  let a=Math.max(0,Math.floor(top/h)-VO);a-=a%6;return [a,Math.min(mRows.length,a+Math.ceil(innerHeight/h)+2*VO+6)]}
+const vSp=n=>n>0?`<tr class="vsp" aria-hidden="true"><td colspan="10" style="height:${(n*(vH||62)).toFixed(1)}px"></td></tr>`:"";
 function vHtml(){return vSp(vA)+mRows.slice(vA,vB).map(rowHtml).join("")+vSp(mRows.length-vB)}
 function vDraw(force){const t=document.getElementById("mrows");if(!t||!mRows.length)return;
   const [a,b]=vWin();if(!force&&a===vA&&b===vB)return;vA=a;vB=b;t.innerHTML=vHtml();vMeasure()}
-/* rows are one height (names and clubs never wrap); measure it from the drawn rows, in the box's own units */
-function vMeasure(){const r=[...document.querySelectorAll("#mrows tr:not(.vsp)")];if(r.length<3)return;
-  const h=(r[r.length-1].offsetTop-r[0].offsetTop)/(r.length-1);if(h>20&&Math.abs(h-vH)>.5){vH=h;vDraw(true)}}
-function vInit(){const box=document.querySelector("#view .tbl.mkt");if(!box)return;
-  if(!box._v){box._v=1;let raf=0;box.addEventListener("scroll",()=>{mkTop=box.scrollTop;if(!raf)raf=requestAnimationFrame(()=>{raf=0;vDraw()})},{passive:true})}
-  if(Math.abs(box.scrollTop-mkTop)>1)box.scrollTop=mkTop;vDraw(true)}
+/* the height in the table's own units (the spacers) and on screen (the scroll maths): the list is drawn a little smaller */
+function vMeasure(){const r=[...document.querySelectorAll("#mrows tr:not(.vsp)")];if(r.length<3)return;const n=r.length-1;
+  const h=(r[n].offsetTop-r[0].offsetTop)/n,hv=(r[n].getBoundingClientRect().top-r[0].getBoundingClientRect().top)/n;
+  if(h>20&&(Math.abs(h-vH)>.3||Math.abs(hv-vHv)>.3)){vH=h;vHv=hv;vDraw(true)}}
+let vRaf=0;addEventListener("scroll",()=>{if(!vRaf)vRaf=requestAnimationFrame(()=>{vRaf=0;vDraw()})},{passive:true});
+addEventListener("resize",()=>vDraw(),{passive:true});
+function vInit(){vDraw(true)}
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
 function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit()}
 function marketHtml(){
