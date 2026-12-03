@@ -3514,7 +3514,7 @@ const adminOn=()=>cloud.admin&&showAdmin;
 /* before the season has any points the list starts sorted by price (all points are 0), until a column is chosen */
 const curSort=()=>sortKey==="total"&&!sortChosen&&lastScoredRound()<LIVE?"price":sortKey;
 /* signed-out visitors start on the team page (once the beta gate is gone; while it stands they only see the gate) */
-function startTab(){try{const h=document.documentElement;if(h.classList.contains("gated")||window.__DEMO)return "home";
+function startTab(){try{const h=document.documentElement;if(h.classList.contains("gated")||window.__DEMO||/access_token|[?&]code=|type=recovery/.test(location.href))return "home";
   return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))?"home":"team"}catch(e){return "home"}}
 let sortChosen=false,lock=null,tab=startTab(),viewRound=0,sortKey="total",sortDir=-1,q="",clubF="",clsF="",afford=false,entF=false,shown=12,confirmAuto=false,lgSort="t",confirmReset=false,confirmMode=false,mgrName="",myTeam="",myAv=null,avBusy=false,avMsg="",dbOk=false,drawn=false,localTs=0,cloudTimer=null,cloudMsg="",leagueRows={},leagueUnsubs={},leagueMsg="",newLeague="",joinCode="";
 let cloud={sb:null,uid:null,email:"",canWrite:false,ready:false};
@@ -5359,7 +5359,8 @@ function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&
 let blinkQ=0;
 function syncBlink(){try{document.getAnimations().forEach(a=>{if(a.animationName==="blink"&&a.startTime!==0)a.startTime=0})}catch(e){}}
 try{new MutationObserver(()=>{if(!blinkQ){blinkQ=1;requestAnimationFrame(()=>{blinkQ=0;syncBlink()})}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
-function nav(apply){
+let navved=false; /* the player has moved between pages since the start */
+function nav(apply){navved=true;
   /* the old page stays on screen while the new one is built (no fade-out, so never a blank screen), then the new one
      is swapped in and fades up as one block */
   apply();animNext=true;navNext=!RM;try{window.scrollTo(0,0)}catch(e){}render();
@@ -5628,8 +5629,8 @@ function demoLive(){
   const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><button type="button" class="demobar-out">Logga ut</button><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
   /* see the live week as a visitor who is not signed in, and back */
   bar.querySelector(".demobar-out").onclick=e=>{const b=e.currentTarget;
-    if(dbOk){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;b.textContent="Logga in igen";document.documentElement.classList.remove("gated");render()}
-    else demoLive()};
+    if(dbOk){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;b.textContent="Logga in igen";document.documentElement.classList.remove("gated");if(tab!=="team")nav(()=>{tab="team"});else render()}
+    else{demoLive();if(tab!=="home")nav(()=>{tab="home"})}};
   document.body.prepend(bar);render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
@@ -5987,10 +5988,13 @@ function watchLeague(code){
   const iv=setInterval(()=>{if(!document.hidden)fetchLeague(code)},300000);
   leagueUnsubs[code]=()=>clearInterval(iv);
 }
+let startSet=false;
 async function onSession(session){
   if(session&&session.user&&cloud.ready&&cloud.uid===session.user.id){render();return} /* token refresh: same account, already loaded */
   Object.keys(leagueUnsubs).forEach(c=>{try{leagueUnsubs[c]()}catch(e){}delete leagueUnsubs[c]});
   document.documentElement.classList.toggle("gated",!(session&&session.user));if(session&&session.user)document.documentElement.classList.remove("reel-pre");
+  if(!startSet){startSet=true;const want=session&&session.user?"home":document.documentElement.classList.contains("gated")?null:"team";
+    if(want&&!navved&&!pendingJoin&&tab!==want&&(tab==="home"||tab==="team"))tab=want}
   if(!session||!session.user){myBadges=[];userBadges={};cloud.uid=null;cloud.email="";cloud.canWrite=false;cloud.ready=false;cloud.admin=false;dbOk=false;myPhotos=[];pendingPhotos=[];phForm=null;loadPhotos();render();return}
   cloud.ready=false;
   const mine=localUid===session.user.id;
