@@ -5654,7 +5654,7 @@ document.addEventListener("click",ev=>{
   if(d.ftier!==undefined){tierF=d.ftier;shown=12;render();return}
   if(d.fcls!==undefined){const c=d.fcls;if(!c)clsF="";else{const sel=clsF?clsF.split(","):[];clsF=(sel.includes(c)?sel.filter(x=>x!==c):sel.concat([c])).join(",")}shown=12;render();return}
   if(d.infomenu){infoMenu();return}
-  if(d.gorules){closeModal();if(tab!=="rules")nav(()=>{tab="rules"});else render();return}
+  if(d.gorules){const go=()=>{if(tab!=="rules")nav(()=>{tab="rules"});else render()};if((history.state||{}).sheet){addEventListener("popstate",()=>setTimeout(go,0),{once:true});closeModal()}else{closeModal();go()}return}
   if(d.autofill){const n=autoFill();buzz(n?"ok":"warn");if(n)save();render();return}
   if(d.add!==undefined){const i=+d.add;buzz(canAddReason(i)?"warn":"ok");if(!canAddReason(i)){plan.squad.push(i);if(!Array.isArray(plan.a))plan.a=[];if(plan.a.length<AS)plan.a.push(i);fixLeaders();justAdded=i;save();const [x,y]=centerOf(t);burst(x,y,14)}render();return}
   if(d.sell!==undefined){const i=+d.sell;buzz("tap");plan.squad=plan.squad.filter(j=>j!==i);plan.a=(plan.a||[]).filter(j=>j!==i);if(swapSel===i)swapSel=null;fixLeaders();save();render();return}
