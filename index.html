@@ -3064,6 +3064,19 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-ok{display:inline-flex;align-items:center;gap:4px;font:700 12px/1 var(--font);color:var(--ds-good)}.px-ok svg{width:16px;height:16px}
 .px-ni.got .px-tx{opacity:.55}
 .px-tier{margin-top:0}
+.px-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}.px-hd h2{margin:0}
+/* the packs waiting: small foil packs, the count, the button */
+#view .card.px-shelf:not(#_),.px-shelf{display:flex;align-items:center;gap:16px;background:var(--ds-navy)!important;background-image:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.12),transparent 60%)!important;color:#fff;box-shadow:none!important;border-radius:20px!important}
+.px-mini{position:relative;flex:none;width:44px;height:58px}.px-mini.none{opacity:.35;filter:grayscale(1)}
+.px-mp{position:absolute;inset:0;border-radius:5px;overflow:hidden;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.px-mp:nth-child(2){transform:rotate(-8deg) translateX(-6px)}.px-mp:nth-child(3){transform:rotate(8deg) translateX(6px)}
+.px-sn{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}.px-sn b{font:800 34px/1 var(--font);font-variant-numeric:tabular-nums}.px-sn span{font:600 14px/1.2 var(--font);opacity:.8}
+.px-shelf .btn.on:disabled{opacity:.4}
+.px-test{display:grid;gap:10px}.px-test>div{display:flex;flex-wrap:wrap;gap:8px}
+.px-rars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+@media (max-width:560px){.px-rars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.px-rars>span{display:grid;gap:4px;background:var(--surface);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 1px var(--line);font:700 11px/1.1 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);min-width:0}
+.px-rars b{font:800 20px/1 var(--font);color:var(--text);text-transform:none;letter-spacing:0}.px-rars small{font-size:11px;color:var(--text-3)}
 .px-tiers{display:grid;gap:12px;margin-bottom:12px}
 @media (min-width:1000px){.px-tiers{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
 .px-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 12px;margin-top:4px}
@@ -3072,7 +3085,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-cw .holo{position:absolute;inset:0;z-index:3;clip-path:var(--sh);pointer-events:none;mix-blend-mode:color-dodge;opacity:.4;background:linear-gradient(115deg,transparent 25%,rgba(255,120,200,.7) 38%,rgba(120,220,255,.7) 48%,rgba(255,240,120,.7) 58%,transparent 70%);background-size:220% 220%;background-position:var(--hx,50%) var(--hy,50%)}
 /* legendary: the one new card look, a rainbow frame behind the gold card */
 .px-leg::before{content:"";position:absolute;inset:-4%;z-index:0;clip-path:polygon(0 7%,13% 1.5%,33% 3%,50% 0,67% 3%,87% 1.5%,100% 7%,100% 84%,50% 100%,0 84%);background:conic-gradient(from var(--pxa,0deg),#ff7ac8,#ffe74d,#78dcff,#b48cff,#ff7ac8);filter:blur(1px)}
-.px-leg .lc,.px-leg .px-fi{z-index:1}.px-leg .holo{opacity:.6}
+.px-leg .lc,.px-leg .px-fi{z-index:1}.px-leg .holo{opacity:.45}
 @property --pxa{syntax:"<angle>";inherits:false;initial-value:0deg}
 /* the back of a card: the runner's season in numbers, in the card's own metal */
 .px-fl{perspective:1000px}
@@ -3108,8 +3121,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .px-top{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:10px}
 .px-ib{min-width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .12s}
-.px-ib svg{width:22px;height:22px}.px-ib.wide{padding:0 16px;font:700 14px/1 var(--font)}.px-ib:active{transform:scale(.96)}
-.px-ov{--pw:min(70vw,300px,calc(52vh/1.4))}
+.px-ib[hidden]{display:none}.px-ib svg{width:22px;height:22px}.px-ib.wide{padding:0 16px;font:700 14px/1 var(--font)}.px-ib:active{transform:scale(.96)}
+.px-ov{--pw:min(74vw,320px,calc(54vh/1.4))}
 .px-stage{position:absolute;left:50%;top:46%;width:var(--pw);aspect-ratio:1/1.4;container-type:inline-size;z-index:2;touch-action:none;
   transform:translate(-50%,-50%) translateY(100vh) rotate(-8deg);transition:transform .9s cubic-bezier(.16,1,.3,1)}
 .px-ov.up .px-stage{transform:translate(-50%,-50%)}
@@ -3138,19 +3151,21 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-card{position:absolute;left:8%;width:84%;top:13%;z-index:2;transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .px-card::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:0;transition:opacity .8s;z-index:-1}
 .px-ov.rise .px-card{transform:translateY(-56%)}
-.px-ov.out .px-card{z-index:4;transform:translateY(-6%) scale(1.08);transition-duration:.9s}
+.px-ov.out .px-card{z-index:4;transform:translateY(-4%);transition-duration:.9s}
 .px-ov.out .px-card::before{opacity:.5}.px-ov.out[data-rar=vanlig] .px-card::before{opacity:.2}
 .px-ov.done .px-card{cursor:pointer}
 .px-ov.out .px-pkb,.px-ov.out .px-pkf,.px-ov.out .px-in{transform:translateY(80vh) rotate(10deg);opacity:0}
 .px-card .lc::after{animation:pxSheen 1.6s cubic-bezier(.23,1,.32,1) 1.6s 1 both}
 @keyframes pxSheen{from{background-position:120% 0}to{background-position:-60% 0}}
-.px-hint{position:absolute;z-index:6;left:0;right:0;top:calc(46% + var(--pw)*.7 + 26px);text-align:center;font:600 15px/1.3 var(--font);color:rgba(255,255,255,.75);opacity:0;transition:opacity .4s;margin:0;pointer-events:none}
+.px-hint{position:absolute;z-index:6;left:0;right:0;top:calc(46% + var(--pw)*.7 + 28px);text-align:center;font:600 15px/1.3 var(--font);color:rgba(255,255,255,.75);opacity:0;transition:opacity .4s;margin:0;pointer-events:none}
 .px-hint.on{opacity:1}
-.px-ov.done .px-hint{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 170px)}
+ /* a dot that runs along the top, showing which way to drag */
+.px-swp{position:absolute;left:8%;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.3);opacity:0}
+.px-ov.torn .px-swp{display:none}
 .px-end{position:absolute;z-index:6;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-left,0px));text-align:center;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.23,1,.32,1);pointer-events:none}
 .px-ov.done .px-end{opacity:1;transform:none;pointer-events:auto}
-.px-end .hm-k{color:#ffe74d;margin-bottom:6px}.px-end h2{margin:0;color:#fff;font-size:24px}.px-end .note{color:rgba(255,255,255,.7);margin:4px 0 12px}
-.px-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.px-foot .note{flex-basis:100%;margin:0 0 4px}
+.px-end .hm-k{color:#ffe74d;margin-bottom:6px}.px-end h2{margin:0 0 16px;color:#fff;font-size:24px;line-height:1.15}
+.px-foot{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.px-foot .px-ib{width:44px}
 .px-ov .btn:not(.on){background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)!important}
 .px-ov.now,.px-ov.now *,.px-ov.now *::before,.px-ov.now *::after{transition:none!important}
 @media (prefers-reduced-motion:no-preference){
@@ -3158,7 +3173,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  @keyframes pxDrift{to{transform:translate(8vmax,-6vmax) scale(1.12)}}
  .px-foil{animation:pxFoil 7s ease-in-out infinite alternate}@keyframes pxFoil{to{background-position:0 0,0 0,80% 70%}}
  .px-foil::after{animation:pxShine 3.4s ease-in-out infinite}@keyframes pxShine{to{background-position:-130% 0}}
- .px-strip.nudge{animation:pxNudge 2.2s cubic-bezier(.23,1,.32,1) .4s infinite}@keyframes pxNudge{0%,60%,100%{transform:none}70%{transform:rotate(-3deg) translateY(-3px)}80%{transform:rotate(1deg)}}}
+ .px-strip.nudge .px-swp{animation:pxSwipe 2.2s cubic-bezier(.65,0,.35,1) .4s infinite}@keyframes pxSwipe{0%{opacity:0;transform:none}15%{opacity:1}70%{opacity:1;transform:translateX(calc(var(--pw)*.72))}85%,100%{opacity:0;transform:translateX(calc(var(--pw)*.72))}}
+ .px-strip.nudge{animation:pxNudge 2.2s cubic-bezier(.23,1,.32,1) .4s infinite}@keyframes pxNudge{0%,60%,100%{transform:none}70%{transform:rotate(-1.2deg) translateY(-1px)}80%{transform:rotate(.4deg)}}}
 @media (prefers-reduced-motion:reduce){.px-stage{transform:translate(-50%,-50%)!important;opacity:0;transition:opacity .4s}.px-ov.up .px-stage{opacity:1}
  .px-card,.px-strip,.px-pkf,.px-pkb,.px-in{transition-property:opacity!important}.px-ov.rise .px-card{transform:none;opacity:0}.px-ov.out .px-card{transform:none;opacity:1}
  .px-ov.torn .px-strip{transform:none!important}.px-card .lc::after{animation:none}.px-fi{transition:none}}
@@ -4594,19 +4610,18 @@ function pxRow(c){const h=pxHave(c),g=pxGoal(c),done=h>=g,got=px.got[c.id];
   return `<div class="hm-ni px-ni ${got?"got":""}"><div class="px-tx"><b>${esc(c.title)}</b><p>${esc(c.text)}</p>
    <div class="px-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(h,g)}" aria-label="${esc(c.title)}"><i style="width:${Math.min(100,Math.round(h/g*100))}%"></i></div></div>
    <div class="px-rt">${got?`<span class="px-ok">${pxSvg('<path d="M5 12l5 5 9-10"/>',2.6)}Hämtad</span>`:done?`<button class="btn on" type="button" data-pxclaim="${c.id}">Hämta</button>`:`<b>${Math.min(h,g)}<small>/${g} ${pxUnit(c)}</small></b>`}</div></div>`}
-function challengesView(){const own=Object.keys(px.own).length,C=PXCFG.challenges,col=pxSub==="col";
-  let h=`<span class="hm-k">${PX_TEST?"Testläge · inga riktiga kort":"Demo · inget sparas"}</span><h2 style="margin-top:0">${col?"Din samling":"Utmaningar"}</h2>
-   <p class="note" style="margin:-4px 0 14px">${col?`${own} av ${pxAll()} löparkort`:`${px.packs?px.packs===1?"Ett pack väntar":px.packs+" pack väntar":"Klara en utmaning för att få ett pack"} · ${own} kort samlade`}</p>
-   <div class="hm-cta" style="margin:0 0 18px"><button class="btn on" type="button" data-pxopen="1" ${px.packs?"":"disabled"}>Öppna pack${px.packs?` (${px.packs})`:""}</button><button class="btn" type="button" data-pxsub="${col?"ch":"col"}">${col?"Utmaningar":"Samling"}</button></div>`;
+function challengesView(){const own=Object.keys(px.own).length,C=PXCFG.challenges,col=pxSub==="col",n=px.packs;
+  let h=`<div class="px-hd"><h2>${col?"Samling":"Utmaningar"}</h2><button class="btn more" type="button" data-pxsub="${col?"ch":"col"}">${col?"← Utmaningar":`Samling · ${own} →`}</button></div>
+   ${col&&!n?"":`<div class="card px-shelf"><div class="px-mini ${n?"":"none"}" aria-hidden="true">${Array.from({length:Math.max(1,Math.min(3,n))},()=>'<span class="px-mp"><span class="px-foil"></span></span>').join("")}</div>
+    <div class="px-sn"><b>${n}</b><span>${n===1?"pack att öppna":"pack att öppna"}</span></div>
+    <button class="btn on" type="button" data-pxopen="1" ${n?"":"disabled"}>Öppna</button></div>`}`;
   if(!col){
-    if(PX_TEST)h+=`<div class="card"><span class="eyebrow">Testläge</span><h3 style="margin:2px 0 10px">Testa öppningen</h3>
-     <div style="display:flex;flex-wrap:wrap;gap:8px">${PX_RAR.map(r=>`<button class="btn" type="button" data-pxtest="${r}">${PXCFG.rarities[r]}</button>`).join("")}</div></div>`;
+    if(PX_TEST)h+=`<div class="card px-test"><span class="eyebrow">Testa öppningen</span><div>${PX_RAR.map(r=>`<button class="btn" type="button" data-pxtest="${r}">${PXCFG.rarities[r]}</button>`).join("")}</div></div>`;
     const tier=t=>{const l=C.filter(c=>c.tier===t);return l.length?`<div class="card hm-news px-tier"><span class="eyebrow">${esc(PX_SPAN[l[0].weeks]||l[0].weeks+" spelade omgångar")}</span><h3>${esc(PXCFG.tiers[t])}</h3>${l.map(pxRow).join("")}</div>`:""};
-    h+=`<div class="px-tiers">${tier("svar")}${tier("extrem")}${tier("legendarisk")}</div>
-     <p class="note">Varje utmaning ger ett pack, en gång per period. Bara spelade omgångar räknas, veckor utan tävlingar hoppas över. Ett kort per pack: ${PX_RAR.map(r=>PXCFG.rarities[r].toLowerCase()+" "+PXCFG.odds[r]+" %").join(", ")}.</p>`}
+    h+=`<div class="px-tiers">${tier("svar")}${tier("extrem")}${tier("legendarisk")}</div>`}
   else{const P=pxPool(),L=Object.keys(px.own).map(Number).sort((a,b)=>PX_RAR.indexOf(pxRarOf(b))-PX_RAR.indexOf(pxRarOf(a))||E.price(b,pr())-E.price(a,pr()));
-    h+=`<div class="card hm-news"><span class="eyebrow">Sällsynthet</span><h3>Samlat</h3>${PX_RAR.slice().reverse().map(r=>{const n=L.filter(i=>pxRarOf(i)===r).length;return `<div class="hm-ni px-ni"><div class="px-tx"><b>${PXCFG.rarities[r]}</b><div class="px-bar"><i style="width:${(n/P[r].length*100).toFixed(1)}%"></i></div></div><div class="px-rt"><b>${n}<small>/${P[r].length}</small></b></div></div>`}).join("")}</div>`;
-    h+=L.length?`<div class="px-grid">${L.map(i=>pxCard(i,{btn:1,cnt:1})).join("")}</div>`:`<p class="note">Samlingen är tom. Öppna ditt första pack.</p>`}
+    h+=`<div class="px-rars">${PX_RAR.slice().reverse().map(r=>`<span><b>${L.filter(i=>pxRarOf(i)===r).length}<small>/${P[r].length}</small></b>${PXCFG.rarities[r]}</span>`).join("")}</div>`;
+    h+=L.length?`<div class="px-grid">${L.map(i=>pxCard(i,{btn:1,cnt:1})).join("")}</div>`:`<p class="note">Inga kort än.</p>`}
   return h}
 function pxBadge(){if(!PACKS_ON)return;const n=px.packs;document.querySelectorAll('[data-tab="ch"]').forEach(b=>{b.classList.add("px-tb");let s=b.querySelector(".px-bd");
   if(!n){if(s)s.remove();return}if(!s){s=document.createElement("span");s.className="px-bd";b.appendChild(s)}s.textContent=n})}
@@ -4644,11 +4659,11 @@ function pxPlay(draw,onDone){
    <div class="px-stage">
     <div class="px-pkb" aria-hidden="true"></div><div class="px-in" aria-hidden="true"></div>
     <div class="px-card">${pxCard(i,{rar,big:1,flip:1})}</div>
-    <div class="px-pkf" aria-hidden="true"><div class="px-foil"></div><div class="px-pt"><b>Ditt<br>nästa<br>kort</b><span class="px-pv">${PX_LOGO}<span>Fantasy Orientering</span></span><span class="px-pb"><span>Löparkort · pack</span><span>1 kort</span></span></div></div>
-    <button class="px-strip" type="button" aria-label="Riv upp packet"><span class="px-foil"></span><span class="px-perf"></span></button>
+    <div class="px-pkf" aria-hidden="true"><div class="px-foil"></div><div class="px-pt"><b>Ditt<br>nästa<br>kort</b><span class="px-pv">${PX_LOGO}<span>Fantasy Orientering</span></span></div></div>
+    <button class="px-strip" type="button" aria-label="Riv upp packet"><span class="px-foil"></span><span class="px-perf"></span><span class="px-swp" aria-hidden="true"></span></button>
    </div>
-   <p class="px-hint" aria-live="polite">Dra över toppen för att riva upp</p>
-   <div class="px-end"><span class="hm-k">${PXCFG.rarities[rar]}</span><h2>${esc(nameOf(i))}</h2><p class="note">${esc(clubOf(i))}</p><div class="px-foot"></div></div>`;
+   <p class="px-hint" aria-live="polite">Dra för att öppna</p>
+   <div class="px-end"><span class="hm-k">${PXCFG.rarities[rar]}</span><h2>${esc(nameOf(i))}</h2><div class="px-foot"></div></div>`;
   document.body.appendChild(ov);document.documentElement.style.overflow="hidden";
   const $=s=>ov.querySelector(s),stage=$(".px-stage"),strip=$(".px-strip"),card=$(".px-card"),hint=$(".px-hint"),cv=$(".px-cv"),cx=cv.getContext("2d"),flipEl=card.querySelector(".px-fi");
   const A=pxAudio();let phase="pack",timers=[],raf=0,ended=false;const at=(ms,f)=>timers.push(setTimeout(f,ms));
@@ -4681,8 +4696,9 @@ function pxPlay(draw,onDone){
     at(RM?100:1500,()=>{phase="out";ov.dataset.phase="reveal";ov.classList.add("out");if(!RM&&fx.n)at(380,sparks)});
     at(RM?300:2300,finish)}
   function finish(){if(ended)return;ended=true;phase="done";ov.dataset.phase="done";ov.classList.add("torn","rise","out","done");$("[data-s]").hidden=true;
-    hint.textContent="Tryck på kortet för att vända det";hint.classList.add("on");onDone&&onDone(ov,close)}
-  card.addEventListener("click",()=>{if(phase!=="done")return;flipEl.classList.toggle("back");A.flip();hint.classList.remove("on")});
+    hint.classList.remove("on");onDone&&onDone(ov,close,flip)}
+  const flip=()=>{if(phase!=="done")return;flipEl.classList.toggle("back");A.flip()};card.addEventListener("click",flip);
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape"&&ended){const c=ov.querySelector("[data-close]");c&&c.click()}});
   function close(){timers.forEach(clearTimeout);cancelAnimationFrame(raf);A.close();removeEventListener("resize",size);ov.remove();document.documentElement.style.overflow=""}
   $("[data-s]").onclick=()=>{if(ended)return;timers.forEach(clearTimeout);timers=[];ov.classList.add("now");finish()};
 }
@@ -4691,12 +4707,14 @@ function pxOpen(force){if(!force){if(!px.packs)return;px.packs--}
   const d=pxDraw(force),isNew=!force&&!px.own[d.i];
   if(!force){px.own[d.i]=(px.own[d.i]||0)+1;px.newIds=isNew?[d.i]:[]}
   pxBadge();
-  pxPlay(d,(ov,close)=>{const f=ov.querySelector(".px-foot");
-    f.innerHTML=`${force?"":`<p class="note">${isNew?"Nytt kort i samlingen":"Dubblett: du hade redan det här kortet"}</p>`}${!force&&px.packs?`<button class="btn on" type="button" data-again>Öppna nästa (${px.packs})</button>`:""}<button class="btn ${!force&&px.packs?"":"on"}" type="button" data-close>${force?"Stäng":"Till samlingen"}</button>`;
+  pxPlay(d,(ov,close,flip)=>{const f=ov.querySelector(".px-foot"),k=ov.querySelector(".px-end .hm-k");
+    if(!force)k.textContent+=isNew?" · Nytt kort":" · Dubblett";
+    f.innerHTML=`<button class="px-ib" type="button" data-flip aria-label="Vänd kortet">${pxSvg('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>')}</button>${!force&&px.packs?`<button class="btn on" type="button" data-again>Nästa pack</button>`:""}<button class="btn ${!force&&px.packs?"":"on"}" type="button" data-close>${force?"Stäng":"Klar"}</button>`;
+    f.querySelector("[data-flip]").onclick=flip;setTimeout(()=>{try{f.querySelector("[data-close]").focus({preventScroll:true})}catch(e){}},0);
     const c=f.querySelector("[data-close]");c.onclick=()=>{close();if(!force)pxSub="col";render()};
     const a=f.querySelector("[data-again]");if(a)a.onclick=()=>{close();pxOpen()}})}
 /* a card from the collection, large: tilt it, tap to turn it */
-function pxView(i){const v=document.createElement("div");v.className="px-view";v.innerHTML=pxCard(i,{cnt:1,big:1,flip:1})+'<p class="px-hint on">Tryck för att vända · utanför för att stänga</p>';document.body.appendChild(v);const cd=v.querySelector(".px-cw"),fi=v.querySelector(".px-fi");
+function pxView(i){const v=document.createElement("div");v.className="px-view";v.innerHTML=pxCard(i,{cnt:1,big:1,flip:1})+'';document.body.appendChild(v);const cd=v.querySelector(".px-cw"),fi=v.querySelector(".px-fi");
   v.onpointermove=e=>{if(RM)return;const r=cd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     cd.style.transform=`rotateY(${(x*16).toFixed(1)}deg) rotateX(${(-y*16).toFixed(1)}deg)`;cd.style.setProperty("--hx",(x*100+50)+"%");cd.style.setProperty("--hy",(y*100+50)+"%")};
   v.onclick=e=>{if(cd.contains(e.target))fi.classList.toggle("back");else v.remove()}}
