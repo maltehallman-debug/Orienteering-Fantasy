@@ -4145,7 +4145,7 @@ function marketRows(){
 }
 function marketBody(rows){mRows=rows;
     if(rows.length){[vA,vB]=vWin();return vHtml()}
-  return (`<tr><td colspan="10" class="note mk-none"><span>${entF&&!(R()<E.R&&D.runners.some((x,i)=>entOf(i,R()).length))?"Ingen är anmäld den här spelveckan än. Anmälningarna hämtas varje natt.":"Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`);
+  return (`<tr><td colspan="10" class="note mk-none"><span>${entF&&!(R()<E.R&&D.runners.some((x,i)=>entOf(i,R()).length))?"Ingen är anmäld den här spelveckan än.":"Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`);
 }
 function rowHtml(x){const inS=plan.squad.includes(x.i),why=inS?"":canAddReason(x.i);
    return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap">${avatar(x.i,"sm")}<div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
