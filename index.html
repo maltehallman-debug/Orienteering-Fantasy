@@ -2372,6 +2372,9 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-clr{border:0;background:none;cursor:pointer;font:700 14px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:12px 2px;touch-action:manipulation}
 .mk-done{border:0;cursor:pointer;height:44px;padding:0 20px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
 .mk-done:active{transform:scale(.97)}
+.mk-bar{gap:4px!important;margin-bottom:8px!important}.mk-bar:empty{display:none}
+.mk-pill{height:20px!important;padding:0 7px!important;gap:3px!important;font:700 10px/1 var(--font)!important;letter-spacing:.01em;box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5)}
+.mk-pill.on{padding-right:5px!important;box-shadow:none}.mk-pill i{font-size:11px!important;margin-top:0!important}.mk-srt::before{width:9px!important;height:9px!important}
 @media (max-width:560px){.mk-done{flex:1}.mk-panel{padding:14px!important}.mk-chip{padding:0 11px!important}.mk-chips{gap:5px}}
 @media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}}
 @media (prefers-reduced-motion:no-preference){.mk-panel.mk-in{animation:mkIn .26s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}}
