@@ -2336,48 +2336,41 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-sw{display:flex;flex-wrap:wrap;gap:8px 16px}.mk-sw label{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--font)}
 @media (hover:hover) and (pointer:fine){.mk-chip:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 13%,transparent)}.mk-fbtn:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}}
 .mk-row select{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}.mk-panel{min-width:0;overflow:hidden}
-/* the filter menu, take two: a line under the search with the count, the sort and each active filter as a pill;
-   the panel sorts and filters, wraps its chips (nothing hidden off to the side), has switches and a footer */
+/* the runner filters: a filter button beside the search opens a panel of labelled menus (native selects, so the
+   phone opens its own picker); with the panel closed, small pills under the search show the sort and each filter */
 .mk-search{margin-bottom:8px!important}
-.mk-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.mk-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0}
 .mk-bar::-webkit-scrollbar{display:none}
-.mk-n{flex:none;font:600 12px/1 var(--font);color:var(--text-2,#5b6773);margin-right:4px;font-variant-numeric:tabular-nums}.mk-n b{font-weight:800;color:var(--text,#0b0f14)}
-.mk-pill{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;height:28px;padding:0 11px;border-radius:999px;font:700 12px/1 var(--font);white-space:nowrap;
-  background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1.5px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease-out,background-color .15s ease}
-.mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:8px}
-.mk-pill i{font-style:normal;font-size:15px;line-height:1;opacity:.75;margin-top:-1px}
-.mk-pill:active{transform:scale(.96)}
-.mk-srt::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat}
-.mk-panel{gap:16px!important;padding:16px!important;border-radius:20px!important}
-.mk-chips{flex-wrap:wrap;overflow:visible!important;gap:6px}
-.mk-chip{height:34px;padding:0 13px!important;font-size:13px!important;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease,color .15s ease,transform .12s ease-out!important}
-.mk-chip:active{transform:scale(.96)}
-.mk-chip .mk-ar{font-weight:800}
-.mk-sex+.mk-chip:not(.mk-sex){margin-left:6px}
+.mk-pill{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;cursor:pointer;height:20px;padding:0 7px;border-radius:999px;font:700 10px/1 var(--font);white-space:nowrap;
+  background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
+.mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:5px}
+.mk-pill i{font-style:normal;font-size:11px;line-height:1;opacity:.75}
+.mk-srt::before{content:"";width:9px;height:9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat}
+#view .mk-panel:not(#_){display:grid;gap:14px;padding:16px;border-radius:20px;margin:0 0 12px;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--line,#e5e9ee),0 10px 28px -18px rgba(0,60,104,.35);transform-origin:top right}
+#view .mk-panel[hidden]:not(#_){display:none}
+.mk-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mk-ph b{font:800 15px/1.2 var(--font);color:var(--text,#0b0f14)}
+.mk-clr{border:0;background:none;cursor:pointer;font:700 13px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:4px 0;touch-action:manipulation}
+.mk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+.mk-grid .mk-f:first-child{grid-column:1/-1}
+@media (min-width:760px){.mk-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.mk-grid .mk-f:first-child{grid-column:auto}}
+.mk-f{display:grid;gap:6px;min-width:0;cursor:pointer}
+.mk-l{font:800 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
+.mk-fs{position:relative;display:flex;align-items:center;min-width:0}
+.mk-fs::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--navy,#003c68);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.mk-fs .mk-dot{position:absolute;left:12px;top:50%;margin-top:-5px;pointer-events:none}
+#view .mk-fs select:not(#_){width:100%;min-width:0;height:44px;min-height:44px;padding:0 34px 0 12px!important;border:0!important;border-radius:12px!important;-webkit-appearance:none;appearance:none;cursor:pointer;
+  font:600 16px/1 var(--font)!important;color:var(--text,#0b0f14)!important;background:color-mix(in srgb,var(--navy,#003c68) 5%,var(--surface,#fff))!important;box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5)!important;text-overflow:ellipsis;transition:box-shadow .15s ease,background-color .15s ease}
+#view .mk-fs .mk-dot~select:not(#_){padding-left:30px!important}
+#view .mk-f.on .mk-fs select:not(#_){box-shadow:inset 0 0 0 2px var(--navy,#003c68)!important;background:var(--surface,#fff)!important}
+#view .mk-fs select:not(#_):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--navy,#003c68),0 0 0 4px color-mix(in srgb,var(--navy,#003c68) 18%,transparent)!important}
 .mk-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .mk-dot.gold{background:linear-gradient(135deg,#ffe27a,#e5a400)}.mk-dot.silver{background:linear-gradient(135deg,#f4f6f8,#a3adb8)}.mk-dot.bronze{background:linear-gradient(135deg,#f3b27a,#b85c1d)}
-.mk-sel{position:relative;display:block}
-.mk-sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--navy,#003c68);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-.mk-sel select{-webkit-appearance:none;appearance:none;padding-right:40px!important;cursor:pointer;height:44px!important;font-weight:600!important}
-.mk-tgs{display:grid;gap:0;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee);overflow:hidden}
-.mk-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;min-height:48px;cursor:pointer;font:600 14px/1.25 var(--font);color:var(--text,#0b0f14)}
-.mk-tg+.mk-tg{border-top:1px solid var(--line,#e5e9ee)}
-.mk-tg input{position:absolute;opacity:0;width:1px;height:1px}
-.mk-tg i{flex:none;position:relative;width:44px;height:26px;border-radius:13px;background:#cfd6de;transition:background-color .2s ease}
-.mk-tg i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform .22s cubic-bezier(.23,1,.32,1)}
-.mk-tg input:checked+i{background:var(--navy,#003c68)}
-.mk-tg input:checked+i::after{transform:translateX(18px)}
-.mk-tg input:focus-visible+i{outline:2px solid var(--navy,#003c68);outline-offset:2px}
-.mk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:2px}
-.mk-clr{border:0;background:none;cursor:pointer;font:700 14px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:12px 2px;touch-action:manipulation}
-.mk-done{border:0;cursor:pointer;height:44px;padding:0 20px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
-.mk-done:active{transform:scale(.97)}
-.mk-bar{gap:4px!important;margin-bottom:8px!important}.mk-bar:empty{display:none}
-.mk-pill{height:20px!important;padding:0 7px!important;gap:3px!important;font:700 10px/1 var(--font)!important;letter-spacing:.01em;box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5)}
-.mk-pill.on{padding-right:5px!important;box-shadow:none}.mk-pill i{font-size:11px!important;margin-top:0!important}.mk-srt::before{width:9px!important;height:9px!important}
-@media (max-width:560px){.mk-done{flex:1}.mk-panel{padding:14px!important}.mk-chip{padding:0 11px!important}.mk-chips{gap:5px}}
-@media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}}
-@media (prefers-reduced-motion:no-preference){.mk-panel.mk-in{animation:mkIn .26s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}}
+.mk-done{justify-self:end;border:0;cursor:pointer;height:44px;padding:0 22px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
+.mk-done:active,.mk-pill:active{transform:scale(.97)}
+@media (max-width:560px){.mk-done{justify-self:stretch}#view .mk-panel:not(#_){padding:14px}}
+@media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}#view .mk-f:not(.on) .mk-fs select:not(#_):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)!important}}
+@media (prefers-reduced-motion:no-preference){#view .mk-panel.mk-in{animation:mkIn .24s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}}
 
 /* ===== The box under the team, in the style of the runner list ===== */
 #view .side{background:var(--surface,#fff)!important;background-image:none!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee)!important;padding:14px!important;display:grid;gap:14px}
@@ -4121,23 +4114,31 @@ function marketHtml(){
   const rows=marketRows();const clubs=[...new Set(D.runners.filter(x=>x.p&&x.c).map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"sv"));
   const th=(k,l,t)=>`<th class="c-${k}"${t?` title="${t}"`:""}><button data-sort="${k}">${l}${curSort()===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`;
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
-  ${(()=>{const nF=[tierF,clubF].filter(Boolean).length+(clsF?clsF.split(",").length:0)+(afford?1:0)+(entF?1:0);
-    const chip=(attr,v,cur,l,x)=>`<button type="button" class="mk-chip ${cur===v?"on":""}" ${attr}="${esc(v)}" aria-pressed="${cur===v}">${x||""}${l}</button>`;
-    const SORTS=[["total","Poäng"],["price","Pris"],["form","Form"],["avg","Per vecka"],["starts","Starter"],["name","Namn"]],cs=curSort(),arw=sortDir<0?"↓":"↑";
-    const clsL=c=>c==="D"?"Damer":c==="H"?"Herrar":c;
-    /* what is filtered, as pills that each take one filter away; always in view, also with the panel closed */
-    const pills=[...(tierF?[["tier",TIERS.find(t=>t[0]===tierF)[1]]]:[]),...(clsF?clsF.split(",").map(c=>["cls:"+c,clsL(c)]):[]),...(clubF?[["club",clubF]]:[]),...(afford?[["afford","Har råd"]]:[]),...(entF?[["ent","Anmälda"]]:[])];
-    const sw=(id,on,l)=>`<label class="mk-tg"><span>${l}</span><input type="checkbox" role="switch" id="${id}" ${on?"checked":""}><i aria-hidden="true"></i></label>`;
+  ${(()=>{const cs=curSort();
+    const SORTS=[["total:-1","Flest poäng","Poäng"],["price:-1","Dyrast först","Dyrast"],["price:1","Billigast först","Billigast"],["form:-1","Form","Form"],["avg:-1","Poäng per vecka","Per vecka"],["starts:-1","Flest starter","Starter"],["name:1","Namn A–Ö","Namn"]];
+    const sv=cs+":"+sortDir,sorts=SORTS.some(x=>x[0]===sv)?SORTS:SORTS.concat([[sv,"Egen sortering","Sorterad"]]),sl=sorts.find(x=>x[0]===sv);
+    const CL=[["","Alla klasser"],["D","Damer"],["H","Herrar"],...["D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>[c,c])];
+    if(clsF&&!CL.some(x=>x[0]===clsF))CL.push([clsF,clsF.split(",").join(", ")]);
+    const ent=Object.keys(ENT).length,shw=(afford?"a":"")+(entF?"e":"");
+    const SH=[["","Alla löpare"],["a","Har råd","Har råd"],...(ent?[["e","Anmälda","Anmälda"],["ae","Råd + anmälda","Råd + anmälda"]]:[])];
+    const nF=(tierF?1:0)+(clsF?1:0)+(clubF?1:0)+(afford?1:0)+(entF?1:0);
+    /* one labelled menu per filter; the native select styled as a field, so the phone opens its own picker */
+    const dd=(id,name,val,opts,ic)=>`<label class="mk-f ${val&&id!=="mkSort"?"on":""}"><span class="mk-l">${name}</span><span class="mk-fs">${ic||""}<select id="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(l)}</option>`).join("")}</select></span></label>`;
+    const dot=k=>`<i class="mk-dot ${k}" aria-hidden="true"></i>`;
+    const pills=[...(tierF?[["tier",TIERS.find(t=>t[0]===tierF)[1]]]:[]),...(clsF?[["cls",(CL.find(x=>x[0]===clsF)||[0,clsF])[1]]]:[]),...(clubF?[["club",clubF]]:[]),...(afford?[["afford","Har råd"]]:[]),...(entF?[["ent","Anmälda"]]:[])];
     return `<div class="mk-search"><label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Sök löpare eller klubb" value="${esc(qRaw)}" aria-label="Sök löpare" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
     <button type="button" class="mk-fbtn ${mkOpen||nF?"on":""}" id="mkFilter" aria-expanded="${mkOpen}" aria-controls="mkPanel" aria-label="Filtrera och sortera${nF?", "+nF+" filter aktiva":""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>${nF?`<b>${nF}</b>`:""}</button></div>
-    <div class="mk-bar"><button type="button" class="mk-pill mk-srt" id="mkSortP" aria-label="Sortera, nu ${SORTS.find(x=>x[0]===cs)[1]}">${SORTS.find(x=>x[0]===cs)[1]} ${arw}</button>${pills.map(([k,l])=>`<button type="button" class="mk-pill on" data-fx="${esc(k)}" aria-label="Ta bort filtret ${esc(l)}">${esc(l)}<i aria-hidden="true">×</i></button>`).join("")}</div>
+    ${mkOpen?"":`<div class="mk-bar"><button type="button" class="mk-pill mk-srt" id="mkSortP" aria-label="Sortera, nu ${esc(sl[1])}">${esc(sl[2]||sl[1])}</button>${pills.map(([k,l])=>`<button type="button" class="mk-pill on" data-fx="${esc(k)}" aria-label="Ta bort filtret ${esc(l)}">${esc(l)}<i aria-hidden="true">×</i></button>`).join("")}</div>`}
     <div class="mk-panel ${mkJust?"mk-in":""}" id="mkPanel" ${mkOpen?"":"hidden"}>
-     <div class="mk-row"><span class="mk-l">Sortera</span><div class="mk-chips">${SORTS.map(([k,l])=>`<button type="button" class="mk-chip ${cs===k?"on":""}" data-sort="${k}" aria-pressed="${cs===k}">${l}${cs===k?` <span class="mk-ar">${arw}</span>`:""}</button>`).join("")}</div></div>
-     <div class="mk-row"><span class="mk-l">Nivå</span><div class="mk-chips">${chip("data-ftier","",tierF,"Alla")}${TIERS.map(([k,l])=>chip("data-ftier",k,tierF,l,`<i class="mk-dot ${k}" aria-hidden="true"></i>`)).join("")}</div></div>
-     <div class="mk-row"><span class="mk-l">Klass</span><div class="mk-chips">${chip("data-fcls","",clsF,"Alla")}${(()=>{const sel=clsF?clsF.split(","):[];return ["D","H","D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>`<button type="button" class="mk-chip ${sel.includes(c)?"on":""} ${c.length===1?"mk-sex":""}" data-fcls="${c}" aria-pressed="${sel.includes(c)}">${clsL(c)}</button>`).join("")})()}</div></div>
-     <div class="mk-row"><span class="mk-l">Klubb</span><span class="mk-sel"><select id="clubF" aria-label="Klubb"><option value="">Alla klubbar</option>${clubs.map(c=>`<option value="${esc(c)}" ${c===clubF?"selected":""}>${esc(c)}</option>`).join("")}</select></span></div>
-     <div class="mk-row mk-tgs">${sw("afford",afford,"Bara de jag har råd med")}${Object.keys(ENT).length?sw("entF",entF,"Anmälda den här veckan"):""}</div>
-     <div class="mk-foot">${nF?`<button type="button" class="mk-clr" id="mkClear">Rensa alla</button>`:"<span></span>"}<button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button></div>
+     <div class="mk-ph"><b>Sortera och filtrera</b>${nF?`<button type="button" class="mk-clr" id="mkClear">Rensa alla</button>`:""}</div>
+     <div class="mk-grid">
+      ${dd("mkSort","Sortera",sv,sorts)}
+      ${dd("tierF","Nivå",tierF,[["","Alla nivåer"],...TIERS],tierF?dot(tierF):"")}
+      ${dd("clsF","Klass",clsF,CL)}
+      ${dd("clubF","Klubb",clubF,[["","Alla klubbar"],...clubs.map(c=>[c,c])])}
+      ${dd("mkShow","Visa",shw,SH)}
+     </div>
+     <button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button>
     </div>`})()}
 
   <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey==="name"?(sortDir<0?" ↓":" ↑"):""}</button><span aria-hidden="true"> · </span><button data-sort="price">Pris${curSort()==="price"?(sortDir<0?" ↓":" ↑"):""}</button></th><th>Nivå</th>${th("total","Poäng")}<th>Ändring</th>${th("form","Form","Snitt de senaste 3 tävlingsveckorna")}<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>${th("avg","Per vecka","Snitt de senaste 5 tävlingsveckorna")}${th("starts","Starter")}<th></th></tr></thead><tbody id="mrows">
@@ -6150,7 +6151,7 @@ document.addEventListener("click",ev=>{
   if(d.newsall){newsAll=!newsAll;render();return}
   if(t.id==="mkFilter"||t.id==="mkSortP"){mkOpen=t.id==="mkSortP"?true:!mkOpen;mkJust=mkOpen;render();mkJust=false;if(mkOpen){const pn=document.getElementById("mkPanel");if(pn&&pn.getBoundingClientRect().bottom>innerHeight)pn.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}
   if(t.id==="mkDone"){mkOpen=false;render();const m=document.getElementById("market");if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:"start"});return}
-  if(d.fx!==undefined){const k=d.fx;if(k==="tier")tierF="";else if(k==="club")clubF="";else if(k==="afford")afford=false;else if(k==="ent")entF=false;else if(k.startsWith("cls:"))clsF=clsF.split(",").filter(c=>c!==k.slice(4)).join(",");shown=12;render();return}
+  if(d.fx!==undefined){const k=d.fx;if(k==="tier")tierF="";else if(k==="club")clubF="";else if(k==="afford")afford=false;else if(k==="ent")entF=false;else if(k==="cls")clsF="";shown=12;render();return}
   if(t.id==="mkClear"){tierF="";clsF="";clubF="";afford=false;entF=false;shown=12;render();return}
   if(d.ftier!==undefined){tierF=d.ftier;shown=12;render();return}
   if(d.fcls!==undefined){const c=d.fcls;if(!c)clsF="";else{const sel=clsF?clsF.split(","):[];clsF=(sel.includes(c)?sel.filter(x=>x!==c):sel.concat([c])).join(",")}shown=12;render();return}
@@ -6255,6 +6256,8 @@ document.addEventListener("change",ev=>{const t=ev.target;
   if(phForm&&t.id==="phConsent"){phForm.consent=t.checked;profile(phForm.i)}
   if(t.id==="clubF"){clubF=t.value;shown=12;render()}
   if(t.id==="clsF"){clsF=t.value;shown=12;render()}
+  if(t.id==="mkSort"){const [k,dr]=t.value.split(":");sortChosen=true;sortKey=k;sortDir=+dr||-1;render()}
+  if(t.id==="mkShow"){afford=t.value.includes("a");entF=t.value.includes("e");shown=12;render()}
   if(t.id==="afford"){afford=t.checked;render()}
   if(t.id==="admListSw"){admLists=!t.checked;try{localStorage.setItem("of-admlists",admLists?"1":"0")}catch(e){}render();return}
   if(t.id==="admSw"){showAdmin=t.checked;try{localStorage.setItem("of-admin",showAdmin?"1":"0")}catch(e){}renderTabs();render()}
