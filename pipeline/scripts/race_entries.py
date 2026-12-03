@@ -2,7 +2,7 @@
 # "Alla anmälda" on a race's page). Not the club API (eventor.orientering.se/api), which stays paused.
 #
 # Kept light: the calendar's races this game week and championship and national races next week, one request per race, and a race
-# is asked again at most every other day. Only D/H 15-21 entries are kept (name, club, class); the rest is dropped at
+# is asked once a night (the nightly run; a second run the same day uses the copy). Only D/H 15-21 entries are kept (name, club, class); the rest is dropped at
 # once. Copies in data/eventor/site_entries/<eventId>.json.
 #
 # Writes data/eventor_entries.json ({eid, rid, name, club, cls}), read by build_dataset.py.
@@ -37,7 +37,7 @@ print("entries: races asked for" if not pause else "entries: winter pause, nothi
 calls = 0
 for eid in ([] if pause or os.environ.get("LIVE") == "1" else want):
     p = f"{C}/{eid}.json"
-    if age(p) < 2 * 86400 - 3600: continue
+    if age(p) < 20 * 3600: continue   # once a night
     req = urllib.request.Request(f"https://backend.eventor.se/api/events/{eid}/entry-list",
                                  headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"})
     try:
