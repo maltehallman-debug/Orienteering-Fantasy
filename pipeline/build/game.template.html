@@ -2810,6 +2810,50 @@ html.cfg-picking *{cursor:crosshair!important}
   .rp-top{margin:0 -16px;padding:30px 16px 44px;gap:14px}.rp-top .av.lg{--s:72px}.rp-id h2{font-size:22px!important}
   .rp-kpi>div{padding:11px 9px 10px}.rp-kpi b{font-size:18px}.rp-kpi span{font-size:9px;letter-spacing:.08em}}
 @media (max-width:640px){.sheet[data-key^="prof|"]{padding-top:0!important}}
+/* the runner profile, redrawn in the game's own language: the runner's card on the navy map, the figures as tiles
+   like the ones under the team, white boxes with a thin line, and buying or selling at the foot of the sheet */
+.rp2{gap:16px}
+.rp2 .rp-top{align-items:center;gap:18px;padding:28px 22px 24px;border-radius:0 0 26px 26px}
+.rp-cardw{flex:none;width:122px;transform:rotate(-3deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.rp-cardw .lc{display:block;cursor:default}
+.rp2 .rp-id{gap:7px;padding-right:30px}
+.rp2 .rp-tier{justify-self:start;font-size:9.5px;padding:5px 9px 4px}
+.rp2 .rp-id h2{font-size:27px!important;line-height:1.02!important}
+.rp2 .rp-meta{font-size:13px}
+.rp2 .rp-cls{font-size:11px;padding:4px 7px 3px}
+.rp-price{display:flex;align-items:center;gap:8px;margin-top:4px}
+.rp-price b{font:800 30px/1 var(--display,var(--font));letter-spacing:-.02em;color:var(--ds-yellow,#ffe74d);font-variant-numeric:tabular-nums}
+.rp-price span{font:800 11px/1 var(--font);padding:5px 8px 4px;border-radius:999px;font-variant-numeric:tabular-nums}
+.rp-price span.up{background:rgba(74,222,128,.18);color:#86efac}.rp-price span.dn{background:rgba(248,113,113,.2);color:#fca5a5}
+.rp-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rp-t{display:grid;gap:6px;align-content:start;padding:11px 12px 12px;border-radius:16px;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec);min-width:0}
+.rp-t span{font:800 9.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-t b{font:800 24px/1 var(--display,var(--font));letter-spacing:-.01em;color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums}
+.rp-t b small{font-size:.6em;margin-left:1px}
+.sheet .rp2 .rp-sec>h3{font:800 10px/1 var(--font)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--ds-ink-2,#5b6773)!important;margin:6px 2px 0!important}
+.rp2 .rp-bars{background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec);padding:16px 12px 10px;min-height:96px}
+.rp2 .rp-bars i{border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#0a5a99,var(--ds-navy,#003c68))}
+.rp2 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp2 .rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
+.rp2 .rp-wk{background:var(--surface,#fff)}
+.rp2 .rp-wkh{background:color-mix(in srgb,var(--ds-navy,#003c68) 5%,var(--surface,#fff))}
+.rp2 .rp-ent{background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec);border-radius:16px}
+.rp2 .rp-ent.on{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ds-good,#1a9e4b) 45%,transparent);background:color-mix(in srgb,var(--ds-good,#1a9e4b) 6%,var(--surface,#fff))}
+.rp2 .phbox{background:var(--surface,#fff)!important;box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec)!important}
+.rp2 .rmline{text-align:center;font-size:12.5px}
+.rp-buy{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 0%,transparent),var(--surface,#fff) 30%)}
+.rp-buy p{margin:0;text-align:center;font:600 12px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
+.rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
+  font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
+.rp-act span{font:800 13px/1 var(--font);padding:6px 10px 5px;border-radius:999px;background:var(--ds-yellow,#ffe74d);color:#002847;font-variant-numeric:tabular-nums}
+.rp-act.sell{background:var(--surface,#fff);color:var(--ds-navy,#003c68);box-shadow:inset 0 0 0 2px var(--ds-navy,#003c68)}
+.rp-act.sell span{background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent)}
+.rp-act:disabled{background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,var(--surface,#fff));color:color-mix(in srgb,var(--ds-navy,#003c68) 55%,transparent);cursor:not-allowed;box-shadow:none}.rp-act:disabled span{background:color-mix(in srgb,var(--ds-navy,#003c68) 10%,transparent);color:inherit}
+.rp-act:active:not(:disabled){transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.rp-act:not(.sell):not(:disabled):hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 88%,#000)}}
+@media (max-width:640px){
+  .rp2 .rp-top{padding:26px 16px 22px;gap:14px}.rp-cardw{width:104px}.rp2 .rp-id h2{font-size:23px!important}.rp-price b{font-size:26px}
+  .rp-buy{margin:0 -16px -16px;padding-left:16px;padding-right:16px}.rp-t b{font-size:21px}}
 
 
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
@@ -5232,26 +5276,37 @@ function profile(i){
     :`<div class="rp-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 4h13v11H6z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 4v11H6z" fill="#f47a20"/></svg><b>Inga lopp den här säsongen än</b><span>Säsongen startar med Sverigepremiären${D.launch&&D.launch.dates?" "+esc(launchDates()):""}. Loppen därifrån visas här.</span></div>`;
   const entLine=ent===null?"":`<div class="rp-ent ${ent.length?"on":""}"><span class="rp-dot" aria-hidden="true">${ent.length?"✓":"–"}</span><div><b>${ent.length?"Anmäld den här spelveckan":"Inte anmäld den här spelveckan"}</b><span>${ent.length?ent.map(u=>esc(compName(u.name))+" · "+dayName(u.date).slice(0,3)+" "+dshort(u.date)).join(", "):D.rounds[R()]?esc(rdName(D.rounds[R()]))+" · "+dshort(D.rounds[R()].start)+" – "+dshort(D.rounds[R()].end):""}</span></div></div>`;
   const later=(ENT[i]||[]).map(x=>D.upcoming[x]).filter(Boolean);
-  showSheet("prof|"+i,nameOf(i),`<div class="rp">
+  /* the game's own card for the runner, as on the board and in the packs */
+  const card=`<div class="rp-cardw" aria-hidden="true"><div class="lc fifa-${tier[0]}" style="--k:0">
+    <span class="lc-rate"><b>${fp(s.weeks?s.perWeek:0)}</b><small>${esc(ru.k)}</small><small>P / v</small></span>
+    <span class="lc-ph">${avatar(i,"lg")}</span>
+    <b class="lc-name">${esc(surname(nameOf(i)))}</b>
+    <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${esc(String(ru.s))}</b><i>Klassbetyg</i></span></span>
+    <span class="lc-club">${esc(clubOf(i))}</span></div></div>`;
+  const inS=plan.squad.includes(i),why=inS?"":canAddReason(i);
+  const tile=(l,v,x)=>`<div class="rp-t"><span>${l}</span><b>${v}</b>${x||""}</div>`;
+  showSheet("prof|"+i,nameOf(i),`<div class="rp rp2">
    <header class="rp-top t-${tier[0]}">
     <button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    ${avatar(i,"lg")}
-    <div class="rp-id"><h2>${esc(nameOf(i))}</h2>
+    ${card}
+    <div class="rp-id">
+     <span class="rp-tier">${tier[1]}</span>
+     <h2>${esc(nameOf(i))}</h2>
      <div class="rp-meta"><span class="rp-cls">${esc(ru.k)}</span><span class="rp-club">${esc(clubOf(i))}</span></div>
-     <div class="rp-tags"><span class="rp-tier">${tier[1]}</span>${k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Sprang inte förra veckan"}</span>`:""}</div></div>
+     ${k?`<div class="rp-tags"><span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Sprang inte förra veckan"}</span></div>`:""}
+     <div class="rp-price"><b>${ru.p?fm(p):"–"}</b>${dp?`<span class="${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))}</span>`:""}</div>
+    </div>
    </header>
-   <div class="rp-kpi">
-    <div><span>Pris</span><b>${ru.p?fm(p):"–"}${dp?`<i class="rp-dp ${dp>0?"up":"dn"}" title="${dp>0?"Upp":"Ner"} ${fm(Math.abs(dp))} sedan förra omgången" aria-label="${dp>0?"upp":"ner"} ${fm(Math.abs(dp))}">${dp>0?"▲":"▼"}</i>`:""}</b></div>
-    <div><span>Poäng</span><b>${fp(s.total)}</b></div>
-    <div><span>Per vecka</span><b>${fp(s.weeks?s.perWeek:0)}</b></div>
-    <div><span>Starter</span><b>${s.starts}</b></div>
+   <div class="rp-tiles">
+    ${tile("Poäng",fp(s.total))}${tile("Per vecka",fp(s.weeks?s.perWeek:0))}${tile("Form",s.weeks?fp(s.form):"–")}
+    ${tile("Starter",s.starts)}${tile("Klassbetyg",esc(String(ru.s)))}${own!==null?tile("Ägs av",own+"<small>%</small>"):tile("Bästa vecka",shownW.some(x=>x.races)?fp(Math.max(...shownW.filter(x=>x.races).map(x=>x.pts))):"–")}
    </div>
-   <div class="rp-sub"><span>Klassbetyg <b>${ru.s}</b></span>${own!==null?`<span>Ägs av <b>${own}%</b></span>`:""}${s.weeks?`<span>Form <b>${fp(s.form)}</b></span>`:""}</div>
    ${entLine}
    ${later.length?`<p class="rp-later">Anmäld: ${later.map(u=>`${u.eo&&EV_LINKS?`<a href="https://eventor.orientering.se/Events/Show/${u.eo}" target="_blank" rel="noopener">${esc(compName(u.name))}</a>`:esc(compName(u.name))} (${dshort(u.date)})`).join(", ")}</p>`:""}
    ${bars}${races}
    ${photoSection(i)}
-   <p class="note rmline">Är det du och vill du inte vara med i spelet? <button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p></div>`);
+   <p class="note rmline">Är det du och vill du inte vara med i spelet? <button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
+   ${ru.p?`<div class="rp-buy">${inS?`<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>`:`<button class="rp-act" data-add="${i}" ${why?"disabled":""}>Köp <span>${fm(p)}</span></button>${why?`<p>${esc(why)}</p>`:""}`}</div>`:""}</div>`);
 }
 function photoSection(i){
   if(PHOTOS_OFF)return "";
@@ -5998,8 +6053,8 @@ document.addEventListener("click",ev=>{
   if(d.infomenu){infoMenu();return}
   if(d.gorules){const go=()=>{if(tab!=="rules")nav(()=>{tab="rules"});else render()};if((history.state||{}).sheet){addEventListener("popstate",()=>setTimeout(go,0),{once:true});closeModal()}else{closeModal();go()}return}
   if(d.autofill){const n=autoFill();buzz(n?"ok":"warn");if(n)save();render();return}
-  if(d.add!==undefined){const i=+d.add;buzz(canAddReason(i)?"warn":"ok");if(!canAddReason(i)){plan.squad.push(i);if(!Array.isArray(plan.a))plan.a=[];if(plan.a.length<AS)plan.a.push(i);fixLeaders();justAdded=i;save();const [x,y]=centerOf(t);burst(x,y,14)}render();return}
-  if(d.sell!==undefined){const i=+d.sell;buzz("tap");plan.squad=plan.squad.filter(j=>j!==i);plan.a=(plan.a||[]).filter(j=>j!==i);if(swapSel===i)swapSel=null;fixLeaders();save();render();return}
+  if(d.add!==undefined){const i=+d.add;buzz(canAddReason(i)?"warn":"ok");if(!canAddReason(i)){plan.squad.push(i);if(!Array.isArray(plan.a))plan.a=[];if(plan.a.length<AS)plan.a.push(i);fixLeaders();justAdded=i;save();const [x,y]=centerOf(t);burst(x,y,14)}render();if(profileOpen===i&&document.querySelector("#modal .rp"))profile(i);return}
+  if(d.sell!==undefined){const i=+d.sell;buzz("tap");plan.squad=plan.squad.filter(j=>j!==i);plan.a=(plan.a||[]).filter(j=>j!==i);if(swapSel===i)swapSel=null;fixLeaders();save();render();if(profileOpen===i&&document.querySelector("#modal .rp"))profile(i);return}
   if(d.swap!==undefined){const i=+d.swap;buzz("tap");swapSel=swapSel===i?null:i;render();return}
   if(d.swapwith!==undefined){const j=+d.swapwith,i=swapSel;buzz("ok");swapSel=null;if(i!==null&&i!==j){const ia=plan.a.includes(i),ja=plan.a.includes(j);if(ia!==ja){if(ia)plan.a[plan.a.indexOf(i)]=j;else plan.a[plan.a.indexOf(j)]=i;justSwapped=[i,j];save()}}render();return}
   if(d.moveto){const i=swapSel;buzz("ok");swapSel=null;if(i!==null){if(d.moveto==="A"&&!plan.a.includes(i)&&plan.a.length<AS)plan.a.push(i);else if(d.moveto==="B"&&plan.a.includes(i)&&plan.squad.length-plan.a.length<D.squad-AS)plan.a=plan.a.filter(x=>x!==i);justSwapped=[i];fixLeaders();save()}render();return}
