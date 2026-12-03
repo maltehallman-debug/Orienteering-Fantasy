@@ -3505,7 +3505,10 @@ let showAdmin=(()=>{try{return localStorage.getItem("of-admin")==="1"}catch(e){r
 const adminOn=()=>cloud.admin&&showAdmin;
 /* before the season has any points the list starts sorted by price (all points are 0), until a column is chosen */
 const curSort=()=>sortKey==="total"&&!sortChosen&&lastScoredRound()<LIVE?"price":sortKey;
-let sortChosen=false,lock=null,tab="home",viewRound=0,sortKey="total",sortDir=-1,q="",clubF="",clsF="",afford=false,entF=false,shown=12,confirmAuto=false,lgSort="t",confirmReset=false,confirmMode=false,mgrName="",myTeam="",myAv=null,avBusy=false,avMsg="",dbOk=false,drawn=false,localTs=0,cloudTimer=null,cloudMsg="",leagueRows={},leagueUnsubs={},leagueMsg="",newLeague="",joinCode="";
+/* signed-out visitors start on the team page (once the beta gate is gone; while it stands they only see the gate) */
+function startTab(){try{const h=document.documentElement;if(h.classList.contains("gated")||window.__DEMO)return "home";
+  return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))?"home":"team"}catch(e){return "home"}}
+let sortChosen=false,lock=null,tab=startTab(),viewRound=0,sortKey="total",sortDir=-1,q="",clubF="",clsF="",afford=false,entF=false,shown=12,confirmAuto=false,lgSort="t",confirmReset=false,confirmMode=false,mgrName="",myTeam="",myAv=null,avBusy=false,avMsg="",dbOk=false,drawn=false,localTs=0,cloudTimer=null,cloudMsg="",leagueRows={},leagueUnsubs={},leagueMsg="",newLeague="",joinCode="";
 let cloud={sb:null,uid:null,email:"",canWrite:false,ready:false};
 let myLeagues=[],myLgn={},myOwn={};
 const PJ="orienteering-fantasy-join";
