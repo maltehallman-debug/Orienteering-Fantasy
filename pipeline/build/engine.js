@@ -62,7 +62,6 @@ function makeEngine(D) {
     if (!plan.squad.includes(plan.captain)) e.push("Välj en löpare att boosta");
     if (plan.chip && !CHIPS.includes(plan.chip)) e.push("Okänt chip");
     if (plan.chip && state.chips[plan.chip]) e.push("Chipet är redan använt");
-    if (plan.chip && D.rounds[r] && D.rounds[r].skip) e.push("Inga chips en vecka som hoppas över");
     if (plan.chip === "wc" && !state.squad.length) e.push("Vägval kan inte användas till första truppen");
     // a bank that went negative only because prices moved never blocks keeping the same squad
     if (!(opts && opts.budget === false)) { const b = bankAfter(state, plan.squad); if (b < 0 && b < state.bank) e.push("Över budget"); }
@@ -71,6 +70,8 @@ function makeEngine(D) {
   function play(state, plan, opts) {
     const e = planErrors(state, plan, opts);
     if (e.length) throw new Error(e.join("; "));
+    // a chip picked for a skipped week is not used up there: it waits for the next week that is played
+    if (plan.chip && D.rounds[state.round] && D.rounds[state.round].skip) plan = Object.assign({}, plan, { chip: null });
     const r = state.round, t = transfersFor(state, plan.squad);
     // a skipped week (fewer than two big competitions) scores nothing, so its transfers are free
     const penalty = plan.chip === "wc" || (D.rounds[r] && D.rounds[r].skip) ? 0 : Math.max(0, t.n - D.freeTransfers) * D.penalty;

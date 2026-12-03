@@ -3025,6 +3025,10 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* the runner list draws only the rows near the screen (see vDraw): long lists stay smooth on phones */
 #mrows .nm,#mrows .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mrows tr.vsp td{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+/* choosing a chip: the tile answers with a short press-and-settle, where the player is looking */
+@keyframes chipPop{0%{transform:scale(.94)}55%{transform:scale(1.035)}100%{transform:none}}
+#view .side .sd-chip.pop{animation:chipPop .42s cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){#view .side .sd-chip.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -3448,7 +3452,8 @@ function fixLeaders(){
   for(const i of s){if(s.length-plan.a.length<=D.squad-AS)break;if(!plan.a.includes(i))plan.a.push(i)}
   if(!s.includes(plan.captain))plan.captain=s.length?s[0]:null;
 }
-function startRound(){plan={squad:state.squad.slice(),a:state.squad.slice(0,AS),captain:state.captain,vice:null,chip:null}}
+function startRound(){const pr=D.rounds[state.round-1],carry=plan&&plan.chip&&pr&&pr.skip&&!state.chips[plan.chip]?plan.chip:null;
+  plan={squad:state.squad.slice(),a:state.squad.slice(0,AS),captain:state.captain,vice:null,chip:carry}}
 /* the live season saves itself: every valid change becomes the squad for the coming round, and it locks when the round starts */
 let pubTimer=null;
 function autoSave(){
@@ -3470,7 +3475,7 @@ fixLeaders();if(lock)lock.vice=null;
 if(isLive()&&lock&&!picks[lock.round]&&lock.squad.length===D.squad)picks[lock.round]={squad:lock.squad.slice(),captain:lock.captain,chip:lock.chip||null};
 const settled=settle();
 const squadValue=()=>state.squad.reduce((a,i)=>a+E.price(i,pr()),0);
-let swapSel=null,justChip=null,justSwapped=[];
+let swapSel=null,justChip=null,chipSeen=true,justSwapped=[];
 
 /* ---------- course strip ---------- */
 function courseSvg(){
@@ -4027,7 +4032,7 @@ function teamView(){
    <div class="squad ab">${teamRows(A,AS,"A",0)}</div>
    <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span><span class="sub">${B.length} av ${D.squad-AS}</span></div>
    <div class="squad ab">${teamRows(B,D.squad-AS,"B",AS)}</div>
-   ${justChip&&plan.chip?`<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>`:""}
+   ${justChip&&plan.chip&&chipSeen?`<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>`:""}
    ${justLocked&&locked?'<div class="stamp" aria-hidden="true">LÅST</div>':""}</div>
   </div>
   <aside class="side">
@@ -4037,11 +4042,11 @@ function teamView(){
      const free=!state.squad.length||rd.skip||plan.chip==="wc",F=D.freeTransfers,left=E.CHIPS.filter(c=>!state.chips[c]).length;
      return `<div class="sd-tiles sd2 sd3"><div class="${free?"free":""}"><span>Byten</span><b>${free?"Fria":`${t.n}<small>/${F}</small>`}</b></div>
        <div class="${pen?"dn":""}"><span>Avdrag</span><b>${pen?"−"+fp(pen):"0"}<small>p</small></b></div>
-       <button type="button" class="sd-chip ${plan.chip?"on":""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip?`<i class="cdot">${chipSvg(plan.chip)}</i>${CHIPSHORT[plan.chip]}`:`<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`})()}
+       <button type="button" class="sd-chip ${plan.chip?"on":""} ${justChip!==null?"pop":""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip?`<i class="cdot">${chipSvg(plan.chip)}</i>${CHIPSHORT[plan.chip]}`:`<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`})()}
    ${(()=>{/* the first problem shows in the save box below when there is one, so the list holds only the rest */
-     const box=isLive()&&!saved&&errs.length&&plan.squad.length===D.squad,rest=box?errs.slice(1):errs;
+     const rest=errs;
      return rest.length&&!locked&&plan.squad.length===D.squad?`<ul class="errs">${rest.map(x=>`<li>${esc(errTxt(x))}</li>`).join("")}</ul>`:""})()}
-   ${isLive()?(!saved&&errs.length&&plan.squad.length===D.squad?`<div class="savest warn" id="savest"><i>!</i><span>Inte sparad<small>${esc(errTxt(errs[0]))}${picks[r]||state.squad.length?". Din senast sparade trupp gäller tills du rättat det":""}</small></span></div>`:"")
+   ${isLive()?""
      :`<button class="btn go" id="play" ${errs.length||hasStarted(r)&&!fin?"disabled":""}>Spela ${rdThe(rd)}</button>`}
    ${isLive()&&syncMsg?`<p class="note" style="margin:0;color:var(--warn)">${esc(syncMsg)}</p>`:""}
   </aside>${(()=>{/* wide screens: beside the narrow panel, who scored most last week and this season */
@@ -5450,6 +5455,11 @@ function demoLive(){
   const r=LIVE,raced=[...Array(E.N).keys()].filter(i=>D.runners[i].p&&E.starts[r][i]>0).sort((a,b)=>E.pts[r][b]-E.pts[r][a]);
   const team=seed=>{const sq=[],cc={};let cost=0;const pool=raced.slice(seed*3).concat([...Array(E.N).keys()].filter(i=>D.runners[i].p));
     for(const i of pool){if(sq.length>=D.squad)break;if(sq.includes(i))continue;const c=D.runners[i].c;if((cc[c]||0)>=D.clubMax)continue;const p=E.price(i,r);if(cost+p>D.budget-(D.squad-1-sq.length)*25)continue;sq.push(i);cc[c]=(cc[c]||0)+1;cost+=p}return sq};
+  /* the demo's next week falls in the winter pause in the real calendar: make it an ordinary game week, with the
+     season opener's races as the example, so the team page has races and the chips can be picked */
+  const nx=D.rounds[r+1];if(nx&&(nx.skip||nx.wait)){nx.skip=0;nx.wait=0;nx.final=0;nx.forced="on";
+    const day=k=>{const d=new Date(nx.start+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)},nm=(D.launch&&D.launch.name)||"Sverigepremiären";
+    D.upcoming=D.upcoming.filter(u=>u.date<nx.start||u.date>nx.end).concat([[4,"medeldistans"],[5,"långdistans"],[6,"sprint"]].map(([k,x])=>({name:nm+", "+x,date:day(k),big:1})))}
   const mine=team(1);picks={};picks[r]={squad:mine,captain:mine[0],chip:null};state=E.newState(LIVE);liveSync();
   const people=[["me","Ditt lag","Du",1,null],["b","Kurvlinjen FC","Ella",0,null],["c","Vägvalet","Hugo",3,"tc"],["d","Höjdkurvan","Saga",5,null],["e","Felstämplarna","Oskar",8,null]];
   const rows=people.map(([id,tm,mgr,seed,chip])=>{const sq=id==="me"?mine:team(seed),pk={};pk[r]={squad:sq,captain:sq[0],chip};const sim=E.season(pk,LIVE,r),by={};sim.rounds.forEach(x=>by[x.round]=x);return {id,name:tm,mgr,team:tm,av:null,sim,by,total:sim.state.total}});
@@ -5513,7 +5523,12 @@ document.addEventListener("click",ev=>{
   if(d.swapwith!==undefined){const j=+d.swapwith,i=swapSel;buzz("ok");swapSel=null;if(i!==null&&i!==j){const ia=plan.a.includes(i),ja=plan.a.includes(j);if(ia!==ja){if(ia)plan.a[plan.a.indexOf(i)]=j;else plan.a[plan.a.indexOf(j)]=i;justSwapped=[i,j];save()}}render();return}
   if(d.moveto){const i=swapSel;buzz("ok");swapSel=null;if(i!==null){if(d.moveto==="A"&&!plan.a.includes(i)&&plan.a.length<AS)plan.a.push(i);else if(d.moveto==="B"&&plan.a.includes(i)&&plan.squad.length-plan.a.length<D.squad-AS)plan.a=plan.a.filter(x=>x!==i);justSwapped=[i];fixLeaders();save()}render();return}
   if(d.boost!==undefined){const i=+d.boost;if(!isLive()&&lock&&lock.round===R())return;if(plan.squad.includes(i)&&plan.captain!==i){buzz("big");plan.captain=i;plan.vice=null;justBoosted=i;save();const [x,y]=centerOf(t);burst(x,y,30)}render();return}
-  if(d.chip!==undefined){const c=d.chip||null;if(t.closest(".chm"))$("#modal").innerHTML="";if(c!==plan.chip){buzz(c?"big":"tap");plan.chip=c;justChip=c;save()}render();if(c){const dc=document.querySelector(".sd-chip .cdot");if(dc){const [x,y]=centerOf(dc);burst(x,y)}}return}
+  if(d.chip!==undefined){const c=d.chip||null,y=scrollY;
+    /* the banner over the squad only when the squad is on screen; the chip tile itself always answers */
+    const sq=document.querySelector(".squadwrap"),r=sq&&sq.getBoundingClientRect();chipSeen=!!(r&&r.bottom>80&&r.top<innerHeight-80);
+    if(t.closest(".chm"))$("#modal").innerHTML="";if(c!==plan.chip){buzz(c?"big":"tap");plan.chip=c;justChip=c;save()}render();
+    /* stay where you were: closing the menu steps back in the history, and some phones scroll the page on that */
+    const keep=()=>{if(Math.abs(scrollY-y)>2)window.scrollTo(0,y)};keep();addEventListener("popstate",()=>{keep();requestAnimationFrame(keep)},{once:true});setTimeout(keep,120);if(c){const dc=document.querySelector(".sd-chip .cdot");if(dc){const [x,y]=centerOf(dc);burst(x,y)}}return}
   if(d.sort){if(!sortChosen){sortChosen=true;sortKey=curSort()}if(sortKey===d.sort)sortDir=-sortDir;else{sortKey=d.sort;sortDir=d.sort==="name"?1:-1}render();return}
   if(d.round!==undefined){viewRound=+d.round;render();return}
   if(d.lteam){lpTeam=d.lteam;render();if(mgrOpen&&document.querySelector("#modal .sheet"))managerSheet(mgrOpen.code,mgrOpen.id,mgrOpen.view);return}
