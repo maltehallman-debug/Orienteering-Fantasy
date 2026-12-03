@@ -2830,7 +2830,7 @@ html.cfg-picking *{cursor:crosshair!important}
 #hmenuPop button[aria-current="page"]{background:var(--ds-tint,rgba(0,60,104,.06));font-weight:800}
 @media (hover:hover) and (pointer:fine){#hmenuPop button:hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
 #hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 8px}
-#hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}
+#hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}#hmenuPop .hm-out{color:var(--ds-bad,#c0352b)}
 
 
 
@@ -5193,6 +5193,7 @@ function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&
 let blinkQ=0;
 function syncBlink(){try{document.getAnimations().forEach(a=>{if(a.animationName==="blink"&&a.startTime!==0)a.startTime=0})}catch(e){}}
 try{new MutationObserver(()=>{if(!blinkQ){blinkQ=1;requestAnimationFrame(()=>{blinkQ=0;syncBlink()})}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+function signOutAll(){if(!cloud.sb)return;cloud.ready=false;resetLocal();sqStore={};sqMem={};pfCache.clear();try{localStorage.removeItem(SQK)}catch(e){}localUid=null;try{localStorage.removeItem(KEY)}catch(e){}tab="profile";cloud.sb.auth.signOut().then(()=>{leagueRows={};render()})}
 let navved=false; /* the player has moved between pages since the start */
 function nav(apply){navved=true;
   /* the old page stays on screen while the new one is built (no fade-out, so never a blank screen), then the new one
@@ -5426,16 +5427,18 @@ const egg=(()=>{let el=null,t=null;
 /* the header menu: every page, then rules and contact */
 const HM_ITEMS=[["home","Hem"],["team","Lag"],["rounds","Poäng"],["leagues","Ligor"],["profile","Profil"]];
 const HM_ICON={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',team:'<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/>',rounds:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',leagues:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',profile:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>',rules:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',contact:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'};
+HM_ICON.out='<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
 const hmSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open){const b=$("#hmenu"),p=$("#hmenuPop");if(!b||!p)return;
   if(open){const nm=mgrName||(cloud.email||"").split("@")[0]||"",tm=myTeam||"";
     p.innerHTML=(dbOk?`<div class="hm-who">${myAv?`<span class="dot"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm||"?").slice(0,1).toUpperCase())}</span>`}<span><b>${esc(tm||nm)}</b>${tm?`<small>${esc(nm)}</small>`:""}</span></div>`:"")+HM_ITEMS.map(([k,l])=>`<button type="button" role="menuitem" data-hmtab="${k}" aria-current="${tab===k?"page":"false"}">${hmSvg(k)}${l}</button>`).join("")+
-    `<hr><button type="button" role="menuitem" class="hm-sub" data-hminfo="menu">${hmSvg("rules")}Regler och villkor</button><button type="button" role="menuitem" class="hm-sub" data-hminfo="contact">${hmSvg("contact")}Kontakt</button>`}
+    `<hr><button type="button" role="menuitem" class="hm-sub" data-hminfo="menu">${hmSvg("rules")}Regler och villkor</button><button type="button" role="menuitem" class="hm-sub" data-hminfo="contact">${hmSvg("contact")}Kontakt</button>`+(dbOk?`<hr><button type="button" role="menuitem" class="hm-sub hm-out" data-hmout="1">${hmSvg("out")}Logga ut</button>`:"")}
   p.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false")}
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("#hmenu");if(b){hmOpen($("#hmenuPop").hidden);return}
   const it=e.target.closest&&e.target.closest("#hmenuPop button");
   if(it){hmOpen(false);if(it.dataset.hmtab){const k=it.dataset.hmtab;if(k==="profile"&&!dbOk)authMode=authMode||"in";if(tab!==k)nav(()=>{tab=k;if(k==="leagues")lgOpen=null});else toTop()}
+    else if(it.dataset.hmout){if(window.__DEMO)demoOut();else signOutAll()}
     else if(it.dataset.hminfo==="menu")infoMenu();else infoSheet("contact");return}
   if(!e.target.closest||!e.target.closest("#hmenuPop"))hmOpen(false)},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sblg]");if(!b)return;const c=b.dataset.sblg;
@@ -5450,6 +5453,9 @@ function fitFooter(){const c=document.querySelector("body>.container"),n=documen
 addEventListener("resize",fitFooter,{passive:true});
 
 /* ?demo=live: a made-up team and league on a live round, a bar on top that says so, nothing saved */
+/* the demo's sign-out: the same live week, seen by a visitor */
+function demoOut(){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;const b=document.querySelector(".demobar-out");if(b)b.textContent="Logga in igen";
+  document.documentElement.classList.remove("gated");if(tab!=="team")nav(()=>{tab="team"});else render()}
 function demoLive(){
   dbOk=true;cloud.uid="me";mgrName="Du";myTeam="Ditt lag";
   const r=LIVE,raced=[...Array(E.N).keys()].filter(i=>D.runners[i].p&&E.starts[r][i]>0).sort((a,b)=>E.pts[r][b]-E.pts[r][a]);
@@ -5467,9 +5473,7 @@ function demoLive(){
   const old=document.querySelector(".demobar");if(old)old.remove();
   const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><button type="button" class="demobar-out">Logga ut</button><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
   /* see the live week as a visitor who is not signed in, and back */
-  bar.querySelector(".demobar-out").onclick=e=>{const b=e.currentTarget;
-    if(dbOk){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;b.textContent="Logga in igen";document.documentElement.classList.remove("gated");if(tab!=="team")nav(()=>{tab="team"});else render()}
-    else{demoLive();if(tab!=="home")nav(()=>{tab="home"})}};
+  bar.querySelector(".demobar-out").onclick=()=>{if(dbOk)demoOut();else{demoLive();if(tab!=="home")nav(()=>{tab="home"})}};
   document.body.prepend(bar);render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
@@ -6066,7 +6070,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   if(t.id==="fbSend"){sendFb();return}
   if(t.id==="pwLater"){pwOpen=false;$("#modal").innerHTML=""}
   if(t.id==="avDel"){delAvatar();return}
-  if(t.id==="authOut"){cloud.ready=false;resetLocal();sqStore={};sqMem={};pfCache.clear();try{localStorage.removeItem(SQK)}catch(e){}localUid=null;try{localStorage.removeItem(KEY)}catch(e){}tab="profile";cloud.sb.auth.signOut().then(()=>{leagueRows={};render()})}
+  if(t.id==="authOut")signOutAll();
 });
 
 render();launchTick();if(window.__DEMO)demoLive();else initCloud();
