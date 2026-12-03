@@ -2973,7 +2973,14 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 
 .h2h-b{display:inline-grid!important;place-items:center;width:18px;height:18px;padding:0!important;border-radius:50%!important;background:#ffe74d!important;color:#003c68!important;vertical-align:-3px;margin-left:4px}
 .h2h-b svg{width:11px;height:11px;fill:currentColor}
-.sb-live{display:none}
+.sb-live{display:none}.sb-out{display:none}
+/* desktop has no header menu, so the sidebar ends with the way out */
+@media (min-width:1100px){
+  header.nav .sb-out:not([hidden]){order:10;display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:11px 16px;border:0;border-radius:14px;background:none;color:rgba(255,255,255,.7);font:600 15px/1.2 var(--font);text-align:left;cursor:pointer}
+  header.nav .sb-live[hidden]+.sb-out{margin-top:auto}
+  header.nav .sb-out svg{width:22px;height:22px;flex:none}
+  @media (hover:hover) and (pointer:fine){header.nav .sb-out:hover{background:rgba(255,255,255,.06);color:#fff}}
+}
 @media (min-width:1100px){
   header.nav .sb-live:not([hidden]){order:9;margin-top:auto;display:grid;gap:6px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:rgba(0,0,0,.28);color:#fff;text-align:left;cursor:pointer}
   .sb-live .sb-lv-k{display:flex;align-items:center;gap:8px;font:800 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#ffb3ab}
@@ -3084,6 +3091,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
   <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
   <button type="button" class="sb-live" id="sbLive" data-tab="rounds" hidden></button>
+  <button type="button" class="sb-out" id="sbOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Logga ut</span></button>
   <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
@@ -3755,6 +3763,7 @@ function renderTabs(){
   const sv=$("#sbLive");if(sv){let r=-1;if(isLive())for(let q=LIVE;q<E.R;q++)if(hasStarted(q)&&!isFinal(q)&&!D.rounds[q].skip)r=q;
     const e=r>=0?state.log.find(l=>l.round===r):null;sv.hidden=!e;
     const h=e?`<span class="sb-lv-k"><i aria-hidden="true"></i>Live · ${esc(rdName(D.rounds[r]))}</span><b>${fp(e.total)}<small>p</small></b>`:"";if(sv.innerHTML!==h)sv.innerHTML=h}
+  {const so=$("#sbOut");if(so)so.hidden=!dbOk}
   /* the sidebar's list of my leagues (desktop) */
   const sl=$("#sbLeagues");if(sl){const L=dbOk?myLeagues.filter(c=>c!=="DEMO"):[];sl.hidden=!L.length;
     const h=L.length?`<span class="sb-h">Dina ligor</span>`+L.map(c=>`<button type="button" data-sblg="${esc(c)}" aria-current="${tab==="leagues"&&lgOpen===c?"page":"false"}"><i aria-hidden="true">${esc(lgName(c).slice(0,1).toUpperCase())}</i><span>${esc(lgName(c))}</span></button>`).join(""):"";
@@ -5634,6 +5643,7 @@ document.addEventListener("click",e=>{
     else if(it.dataset.hmout){if(window.__DEMO)demoOut();else signOutAll()}
     else if(it.dataset.hminfo==="menu")infoMenu();else infoSheet("contact");return}
   if(!e.target.closest||!e.target.closest("#hmenuPop"))hmOpen(false)},true);
+document.getElementById("sbOut").addEventListener("click",()=>{if(window.__DEMO)demoOut();else signOutAll()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sblg]");if(!b)return;const c=b.dataset.sblg;
   if(tab==="leagues"&&lgOpen===c){toTop();return}nav(()=>{tab="leagues";lgOpen=c;lgSub="table";lgRound=null});if(typeof watchLeague==="function")try{watchLeague(c)}catch(e){}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hmenuPop")&&!$("#hmenuPop").hidden){hmOpen(false);$("#hmenu").focus()}});
