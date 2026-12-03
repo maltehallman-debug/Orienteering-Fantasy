@@ -5802,7 +5802,7 @@ const googleNew=u=>!!(u&&u.app_metadata&&u.app_metadata.provider==="google"&&!(u
 function googleSheet(){const v=id=>(($(id)||{}).value||"");
   const nm=v("#gsName"),tm=v("#gsTeam"),ag=!!($("#gsAgree")||{}).checked;
   $("#modal").innerHTML=`<div class="modal"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Välkommen">
-    <h2>Välkommen!</h2><p>Välj ett managernamn och ett lagnamn. De syns i ligorna och topplistorna.</p>
+    <h2>Välkommen!</h2>
     <div class="field"><label for="gsName">Managernamn</label><input class="name" id="gsName" maxlength="24" autocapitalize="words" autocomplete="nickname" value="${esc(nm)}"></div>
     <div class="field"><label for="gsTeam">Lagnamn</label><input class="name" id="gsTeam" maxlength="30" autocapitalize="words" autocomplete="off" value="${esc(tm)}"></div>
     <label class="agree"><input type="checkbox" id="gsAgree" ${ag?"checked":""}> <span>Jag är minst 13 år och godkänner <button type="button" class="linkish" data-info="terms">villkoren</button>.</span></label>
