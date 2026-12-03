@@ -3737,7 +3737,7 @@ const dayName=s=>DAYS[new Date(s+"T12:00:00Z").getUTCDay()];
    Pieces of a real orienteering map (Järvafältet, 1:15 000, text removed) with a purple course drawn on top for each
    race. One seed picks the piece, the part of it shown and the course, so a race always gets the same picture. */
 /* the legal pages: who is responsible for the data, and the date the terms and policy apply from */
-const LEGAL_DATE="25 oktober 2026";
+const LEGAL_DATE="3 december 2026";
 const CONTROLLER="Fantasy Orientering drivs av Malte Hallman som privatperson, och han är personuppgiftsansvarig.";
 /* the official launch: the round of Sverigepremiären. The countdown runs to its start (Monday, when squads lock) */
 const launchDates=()=>{const ds=(D.launch&&D.launch.dates)||[];if(!ds.length)return "";const a=ds[0],b=ds[ds.length-1],[,ma]=a.split("-"),[,mb]=b.split("-");
@@ -4706,9 +4706,10 @@ function infoSheet(k){
   <p><b>Varför och på vilken grund:</b> för att spelet ska kunna räkna poäng på riktiga lopp. Grunden är berättigat intresse (GDPR artikel 6.1 f). Uppgifterna är redan offentliga idrottsresultat, urvalet är litet och varje löpare kan invända och tas bort. <b>Du kan invända när som helst</b> via ${lk("contact","kontaktformuläret")}, inget konto behövs. Då tar vi bort löparen ur spelet, och uppgiften används inte igen.</p>
   <p><b>Foton på löpare</b> visas bara om löparen själv, eller en vårdnadshavare för den som är under 18, har skickat in dem (samtycke, artikel 6.1 a). Samtycket kan återkallas när som helst, och då tas fotot bort.</p>
   <h3>Ditt konto</h3><p><b>Vilka uppgifter:</b> e-postadress, lösenord (som bara sparas krypterat), managernamn, lagnamn, bild, trupper, poäng och ligor. Andra spelare ser ditt managernamn, lagnamn, bild, trupper och poäng, aldrig din e-post.</p>
+  <p><b>Logga in med Google:</b> om du väljer det får vi din e-postadress, ditt namn och din profilbild från Google. E-postadressen används för inloggningen. Namnet och bilden sparas i inloggningssystemet men visas aldrig för andra spelare. Bara förnamnet används som managernamn tills du har valt ett eget. Vi läser inget annat från ditt Google-konto, och uppgifterna från Google används inte för reklam och lämnas inte ut till någon annan. Du kan ta bort kopplingen i ditt Google-konto (myaccount.google.com, under Säkerhet) eller radera ditt konto här.</p>
   <p><b>Varför och på vilken grund:</b> för att driva ditt konto och spelet (avtal, artikel 6.1 b). <b>Hur länge:</b> tills du raderar kontot. Då raderas allt i det direkt. Om tjänsten läggs ned raderas alla konton.</p>
   <h3>Kontaktformuläret</h3><p>Det du skriver, och kontaktuppgifter om du lämnar dem, används bara för att hantera ditt ärende (berättigat intresse) och raderas när ärendet är klart.</p>
-  <h3>Vilka som behandlar uppgifterna åt oss</h3><p><b>Supabase</b> (databas och inloggning, servrar i Frankfurt, EU). <b>Vercel</b> (webbhotell och besöksstatistik). Vercel är ett amerikanskt företag som omfattas av EU:s och USA:s dataskyddsramverk, och dess servrar kan se din IP-adress när sidan laddas. <b>GitHub</b> (sajtens kod och den gamla adressen). Vi säljer eller lämnar aldrig ut uppgifter till någon annan.</p>
+  <h3>Vilka som behandlar uppgifterna åt oss</h3><p><b>Supabase</b> (databas och inloggning, servrar i Frankfurt, EU). <b>Google</b> (bara om du loggar in med Google). <b>Vercel</b> (webbhotell och besöksstatistik). Vercel är ett amerikanskt företag som omfattas av EU:s och USA:s dataskyddsramverk, och dess servrar kan se din IP-adress när sidan laddas. <b>GitHub</b> (sajtens kod och den gamla adressen). Vi säljer eller lämnar aldrig ut uppgifter till någon annan.</p>
   <h3>Cookies och lagring</h3><p>Inga reklam- eller spårningscookies. Webbläsaren sparar ditt lag och din inloggning lokalt (localStorage). Det behövs för att tjänsten ska fungera och kräver därför inget samtycke. Besök räknas med Vercel Web Analytics utan cookies och utan något som kan peka ut dig. Typsnitt och kod hämtas från den här sajten, inte från Google eller andra.</p>
   <h3>Dina rättigheter</h3><p>Du kan begära att få veta vilka uppgifter vi har om dig, få dem rättade, raderade eller begränsade, få ut dem (dataportabilitet) och invända mot behandlingen. Skicka din begäran via ${lk("contact","kontaktformuläret")}, så svarar vi inom en månad. Är du missnöjd kan du klaga hos Integritetsskyddsmyndigheten (imy.se).</p>
   <p>Inga automatiska beslut med rättslig verkan fattas om dig. Uppgifterna används inte för reklam eller profilering.</p>
@@ -6051,6 +6052,8 @@ else if(AUTH_BACK.err&&oa){welcomed=true;try{sessionStorage.removeItem("of-oauth
   const m=/Database error|closed_beta/i.test(AUTH_BACK.err)?"Det finns inget betakonto med det Google-kontot. Logga in med e-post och lösenord, eller skapa ett konto med en inbjudningskod.":"Google-inloggningen avbröts. Försök igen.";
   gateMsg(m);authMsg=m}
 else if(AUTH_BACK.err){welcomed=true;welcomeSheet("err")}}
+/* links straight to a text: /?info=terms, privacy or contact (the /villkor and /integritet pages link here) */
+{const m=/[?&]info=(terms|privacy|contact|points|more|data)\b/.exec(location.search);if(m&&!welcomed)setTimeout(()=>infoSheet(m[1]),300)}
 </script>
 <script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
 window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)},
