@@ -2370,6 +2370,16 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-done:active,.mk-pill:active{transform:scale(.97)}
 @media (max-width:560px){.mk-done{justify-self:stretch}#view .mk-panel:not(#_){padding:14px}}
 @media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}#view .mk-f:not(.on) .mk-fs select:not(#_):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)!important}}
+.mk-tgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.mk-tgs.one{grid-template-columns:minmax(0,1fr)}
+.mk-tg{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 6px;border:0;border-radius:12px;cursor:pointer;font:700 12px/1 var(--font);color:var(--text,#0b0f14);white-space:nowrap;
+  background:color-mix(in srgb,var(--navy,#003c68) 5%,var(--surface,#fff));box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease-out}
+.mk-tg i{flex:none;width:16px;height:16px;border-radius:5px;display:grid;place-items:center;background:var(--surface,#fff);box-shadow:inset 0 0 0 1.5px var(--line-2,#c5ced8);transition:background-color .15s ease,box-shadow .15s ease}
+.mk-tg svg{width:10px;height:10px;fill:none;stroke:var(--navy,#003c68);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.mk-tg.on{background:var(--navy,#003c68);color:#fff;box-shadow:none}
+.mk-tg i{display:none}.mk-tg{padding:0 4px;letter-spacing:-.01em}
+.mk-tg.on i{background:var(--gul,#ffe74d);box-shadow:none}.mk-tg.on svg{opacity:1}
+.mk-tg:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.mk-tg:not(.on):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)}}
 @media (prefers-reduced-motion:no-preference){#view .mk-panel.mk-in{animation:mkIn .24s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}}
 
 /* ===== The box under the team, in the style of the runner list ===== */
@@ -3939,7 +3949,7 @@ function vInit(){vDraw(true)}
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
 function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit();const c=document.querySelector("#mkCount b");if(c)c.textContent=rows.length;const dn=document.getElementById("mkDone");if(dn)dn.textContent="Visa "+rows.length+" löpare"}
 function marketHtml(){
-  const rows=marketRows();const clubs=[...new Set(D.runners.filter(x=>x.p&&x.c).map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"sv"));
+  const rows=marketRows();const clubs=[...new Set(D.runners.filter(x=>x.p&&x.c&&!/^\d/.test(x.c)).map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"sv"));
   const th=(k,l,t)=>`<th class="c-${k}"${t?` title="${t}"`:""}><button data-sort="${k}">${l}${curSort()===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`;
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
   ${(()=>{const cs=curSort();
@@ -3947,11 +3957,12 @@ function marketHtml(){
     const sv=cs+":"+sortDir,sorts=SORTS.some(x=>x[0]===sv)?SORTS:SORTS.concat([[sv,"Egen sortering","Sorterad"]]),sl=sorts.find(x=>x[0]===sv);
     const CL=[["","Alla klasser"],["D","Damer"],["H","Herrar"],...["D16","D18","D20","D21","H16","H18","H20","H21"].map(c=>[c,c])];
     if(clsF&&!CL.some(x=>x[0]===clsF))CL.push([clsF,clsF.split(",").join(", ")]);
-    const ent=Object.keys(ENT).length,shw=(afford?"a":"")+(entF?"e":"");
-    const SH=[["","Alla löpare"],["a","Har råd","Har råd"],...(ent?[["e","Anmälda","Anmälda"],["ae","Råd + anmälda","Råd + anmälda"]]:[])];
+    const ent=Object.keys(ENT).length;
     const nF=(tierF?1:0)+(clsF?1:0)+(clubF?1:0)+(afford?1:0)+(entF?1:0);
     /* one labelled menu per filter; the native select styled as a field, so the phone opens its own picker */
     const dd=(id,name,val,opts,ic)=>`<label class="mk-f ${val&&id!=="mkSort"?"on":""}"><span class="mk-l">${name}</span><span class="mk-fs">${ic||""}<select id="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(l)}</option>`).join("")}</select></span></label>`;
+    /* the two yes/no filters as tiles you tap on and off */
+    const tg=(k,on,l,ic)=>`<button type="button" class="mk-tg ${on?"on":""}" data-ftog="${k}" aria-pressed="${on}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></i>${l}</button>`;
     const dot=k=>`<i class="mk-dot ${k}" aria-hidden="true"></i>`;
     const pills=[...(tierF?[["tier",TIERS.find(t=>t[0]===tierF)[1]]]:[]),...(clsF?[["cls",(CL.find(x=>x[0]===clsF)||[0,clsF])[1]]]:[]),...(clubF?[["club",clubF]]:[]),...(afford?[["afford","Har råd"]]:[]),...(entF?[["ent","Anmälda"]]:[])];
     return `<div class="mk-search"><label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Sök löpare eller klubb" value="${esc(qRaw)}" aria-label="Sök löpare" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
@@ -3964,7 +3975,7 @@ function marketHtml(){
       ${dd("tierF","Nivå",tierF,[["","Alla nivåer"],...TIERS],tierF?dot(tierF):"")}
       ${dd("clsF","Klass",clsF,CL)}
       ${dd("clubF","Klubb",clubF,[["","Alla klubbar"],...clubs.map(c=>[c,c])])}
-      ${dd("mkShow","Visa",shw,SH)}
+      <div class="mk-f"><span class="mk-l">Visa</span><div class="mk-tgs ${ent?"":"one"}">${tg("afford",afford,"Har råd",'<path d="M4 12.5 9.5 18 20 6.5"/>')}${ent?tg("ent",entF,"Anmälda",'<path d="M4 12.5 9.5 18 20 6.5"/>'):""}</div></div>
      </div>
      <button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button>
     </div>`})()}
@@ -5979,6 +5990,7 @@ document.addEventListener("click",ev=>{
   if(d.newsall){newsAll=!newsAll;render();return}
   if(t.id==="mkFilter"||t.id==="mkSortP"){mkOpen=t.id==="mkSortP"?true:!mkOpen;mkJust=mkOpen;render();mkJust=false;if(mkOpen){const pn=document.getElementById("mkPanel");if(pn&&pn.getBoundingClientRect().bottom>innerHeight)pn.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}
   if(t.id==="mkDone"){mkOpen=false;render();const m=document.getElementById("market");if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:"start"});return}
+  if(d.ftog){if(d.ftog==="afford")afford=!afford;else entF=!entF;shown=12;render();return}
   if(d.fx!==undefined){const k=d.fx;if(k==="tier")tierF="";else if(k==="club")clubF="";else if(k==="afford")afford=false;else if(k==="ent")entF=false;else if(k==="cls")clsF="";shown=12;render();return}
   if(t.id==="mkClear"){tierF="";clsF="";clubF="";afford=false;entF=false;shown=12;render();return}
   if(d.ftier!==undefined){tierF=d.ftier;shown=12;render();return}
@@ -6085,7 +6097,6 @@ document.addEventListener("change",ev=>{const t=ev.target;
   if(t.id==="clubF"){clubF=t.value;shown=12;render()}
   if(t.id==="clsF"){clsF=t.value;shown=12;render()}
   if(t.id==="mkSort"){const [k,dr]=t.value.split(":");sortChosen=true;sortKey=k;sortDir=+dr||-1;render()}
-  if(t.id==="mkShow"){afford=t.value.includes("a");entF=t.value.includes("e");shown=12;render()}
   if(t.id==="afford"){afford=t.checked;render()}
   if(t.id==="admListSw"){admLists=!t.checked;try{localStorage.setItem("of-admlists",admLists?"1":"0")}catch(e){}render();return}
   if(t.id==="admSw"){showAdmin=t.checked;try{localStorage.setItem("of-admin",showAdmin?"1":"0")}catch(e){}renderTabs();render()}
