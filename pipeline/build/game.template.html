@@ -3000,12 +3000,19 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 #modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
 /* ---------- the home page for visitors (not signed in) ---------- */
 .gh-lead{max-width:34em;margin:10px 0 0;font:500 16px/1.5 var(--font);color:var(--text-2)}
+.gh-hero .hm-txt h2{font-size:clamp(46px,9vw,104px)!important;line-height:.95!important;margin-bottom:22px!important}
 .gh-hero h2 em{font-style:normal;color:#003c68;background:linear-gradient(transparent 62%,#ffe74d 62%)}
-.gh-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.gh-stats>div{background:#003c68;color:#fff;border-radius:20px;padding:16px 14px;display:grid;gap:2px}
-.gh-stats b{font:800 30px/1 "Barlow Condensed",var(--font);color:#ffe74d;letter-spacing:-.01em}
-.gh-stats span{font:600 11px/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#cfe0ef}
+.gh-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.gh-stats>div{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:22px 20px 20px;display:grid;gap:8px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,231,77,.18),transparent 55%),linear-gradient(155deg,#0a4f86 0%,#003c68 55%,#022c4d 100%);
+  box-shadow:0 18px 36px -22px rgba(0,40,71,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.gh-stats>div::after{content:"";position:absolute;inset:auto -30% -60% auto;width:160px;height:160px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 18px rgba(255,255,255,.03),0 0 0 36px rgba(255,255,255,.025);z-index:-1}
+.gh-stats b{font:800 clamp(38px,4.6vw,56px)/.9 "Barlow Condensed",var(--font);color:#ffe74d;letter-spacing:-.01em}
+.gh-stats span{display:flex;align-items:center;gap:8px;font:700 12px/1.2 var(--font);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.gh-stats span::before{content:"";width:16px;height:3px;border-radius:2px;background:#ffe74d}
 .gh-show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;overflow:hidden}
+.gh-show-t h3{margin:0!important;font:900 clamp(30px,3.6vw,44px)/1.05 var(--font)!important;letter-spacing:-.02em;text-wrap:balance}
+.gh-f h3{margin:0 40px 0 0!important;font-size:21px!important}
 .gh-show-t p,.gh-f p,.gh-end p{margin:6px 0 0;color:var(--text-2);line-height:1.5}
 .gh-lineup{margin:0 auto;width:100%}
 .gh-lineup .lu-col:nth-child(2){transform:translateY(-12px)}
@@ -3035,7 +3042,7 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .gh-end .hm-cta{margin-top:14px;justify-content:center}
 .gh-end .btn:not(.on){color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-show{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:26px}.gh-end{padding:26px 18px}}
+@media (max-width:640px){.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-show{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:42px}.gh-end{padding:26px 18px}}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4470,15 +4477,14 @@ function guestHome(){
   const q=R(),nEnt=q<E.R?paid.filter(i=>entOf(i,q).length).length:0;
   const liveRows=(last>=0?E.roundBest(last,3):[]);
   const row=(i,right)=>`<li>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span>${right}</li>`;
-  const feat=(n,eb,h,p,demo,cls)=>`<article class="gh-f ${cls||""}" style="--i:${n}"><span class="gh-n">${String(n).padStart(2,"0")}</span><span class="eyebrow">${eb}</span><h3>${h}</h3><p>${p}</p>${demo?`<div class="gh-demo">${demo}</div>`:""}</article>`;
+  const feat=(n,eb,h,p,demo,cls)=>`<article class="gh-f ${cls||""}" style="--i:${n}"><span class="gh-n">${String(n).padStart(2,"0")}</span><h3>${h}</h3>${demo?`<div class="gh-demo">${demo}</div>`:""}</article>`;
   const cta=`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`;
   const star=stars[0];
   return `<section class="hm-hero gh-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
-   <div class="hm-txt"><span class="hm-k">Säsong 2027 · premiär ${esc(dshort(D.rounds[LIVE].start))}</span><h2 id="hmT">Ditt lag.<br>Riktiga lopp.<br><em>Varje helg.</em></h2>
-    <p class="gh-lead">Fantasy på svensk orientering. Bygg ett lag av riktiga löpare i D och H 16–21 och få poäng efter hur de springer, varje helg hela säsongen.</p>
-    <div class="hm-cta">${cta}</div></div></section>
+   <div class="hm-txt"><h2 id="hmT">Ditt lag.<br>Riktiga lopp.<br><em>Varje helg.</em></h2>
+        <div class="hm-cta">${cta}</div></div></section>
   <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget).replace(".0k","k")}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
-  <section class="card gh-show"><div class="gh-show-t"><span class="eyebrow">Så ser ditt lag ut</span><h3>Riktiga löpare, riktiga lopp</h3><p>Varje löpare är ett kort med pris, klass och poäng per vecka. Dina fem första är A-laget och får dubbla poäng. Boosta en av dem så räknas hen fyra gånger.</p></div>
+  <section class="card gh-show"><div class="gh-show-t"><h3>Riktiga löpare, riktiga lopp</h3></div>
    ${cards.length?`<div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col">${fifaCard(c,k)}</div>`).join("")}</div>`:""}</section>
   <section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1,"Din trupp","Tio löpare för "+fm(D.budget).replace(".0k","k"),`Välj fritt bland alla i D och H 16–21, men högst ${D.clubMax} från samma klubb. Ett eget lagnamn och ett eget märke.`,`<div class="gh-pills"><span>${D.squad} löpare</span><span>${fm(D.budget).replace(".0k","k")}</span><span>max ${D.clubMax} per klubb</span></div>`)}
@@ -4492,10 +4498,10 @@ function guestHome(){
    ${feat(9,"Varje vecka","En omgång i veckan","Laget låses kl 20 kvällen före veckans första stora tävling. Byten är fria fram till dess.",`<button class="btn more" data-week="${R()}">Veckokalender →</button>`)}
   </section>
   <section class="hm-rail" aria-label="Topplistor">
-   <div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-   <div class="hm-card"><span class="eyebrow">Säsongen 2027</span><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
+   <div class="hm-card"><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
+   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
   </section>
-  <section class="gh-end"><span class="eyebrow">Sluten beta</span><h3>Var med från start</h3><p>Spelet öppnar för alla ${esc(dshort(D.rounds[LIVE].start))}. Har du ett konto eller en inbjudningskod kan du börja redan nu.</p><div class="hm-cta">${cta}</div></section>`;
+  <section class="gh-end"><h3>Var med från start</h3><div class="hm-cta">${cta}</div></section>`;
 }
 function homeView(){
   if(!dbOk)return guestHome();
