@@ -2999,6 +2999,7 @@ html.cfg-picking *{cursor:crosshair!important}
 header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#003c68;pointer-events:none}
 #modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
 /* ---------- the home page for visitors (not signed in) ---------- */
+.gh-intro{grid-template-columns:1fr}
 .gh-lead{max-width:34em;margin:10px 0 0;font:500 16px/1.5 var(--font);color:var(--text-2)}
 .gh-hero .hm-txt h2{font-size:clamp(46px,9vw,104px)!important;line-height:.95!important;margin-bottom:22px!important}
 .gh-hero h2 em{font-style:normal;color:#003c68;background:linear-gradient(transparent 62%,#ffe74d 62%) 0 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ghLine .9s cubic-bezier(.23,1,.32,1) .55s both}
@@ -4654,9 +4655,9 @@ function guestHome(){
   const feat=(n,eb,h,p,demo,cls)=>`<article class="gh-f ${cls||""}" style="--i:${n}"><span class="gh-n">${String(n).padStart(2,"0")}</span><h3>${h}</h3>${demo?`<div class="gh-demo">${demo}</div>`:""}</article>`;
   const cta=`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`;
   const star=stars[0];
-  return `<section class="hm-hero gh-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
-   <div class="hm-txt"><h2 id="hmT">Ditt lag.<br>Riktiga lopp.<br><em>Varje helg.</em></h2>
-        <div class="hm-cta">${cta}</div></div></section>
+  const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
+  return `<div class="intro gh-intro"><div><h1 style="margin-top:4px">${w("Ditt lag.",0)}<br>${w("Riktiga lopp.",2)}<br><em>${w("Varje helg.",4)}</em></h1>
+   <div class="row"><button class="btn go" style="width:auto" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget).replace(".0k","k")}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
   <section class="card gh-show"><div class="gh-show-t"><h3>Riktiga löpare, riktiga lopp</h3></div>
    ${cards.length?`<div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col">${fifaCard(c,k)}</div>`).join("")}</div>`:""}</section>
