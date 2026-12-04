@@ -2950,6 +2950,8 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-fl{position:relative;isolation:isolate}
 .rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
 .rp-fc .lc-shd{display:none}
+/* the card sizes its own photo: the profile's big-avatar rules must not reach it */
+.rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
 .rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
 .rp-v5 .rp-id{display:grid;justify-items:start;gap:4px;min-width:0}
 .rp-v5 .rp-id h2{font:900 38px/.98 var(--font)!important;letter-spacing:-.035em!important;color:#fff!important;margin:2px 0 2px!important;overflow-wrap:anywhere}
