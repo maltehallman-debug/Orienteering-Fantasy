@@ -5156,8 +5156,32 @@ function closeModal(fromPop){const md=document.querySelector("#modal .modal");if
   /* closing steps back in the history; some phones scroll the page on that step, so the page is held where it was */
   if(!fromPop&&(history.state||{}).sheet){const y=scrollY,keep=()=>{if(Math.abs(scrollY-y)>2)window.scrollTo(0,y)};
     addEventListener("popstate",()=>{keep();requestAnimationFrame(keep);setTimeout(keep,120);setTimeout(keep,350)},{once:true});try{history.back();return}catch(e){}}
-  if(RM||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
+  if(RM||md.dataset.swiped||!getComputedStyle(md).animationName){$("#modal").innerHTML="";return}
   md.classList.add("closing");const end=()=>{if(md.isConnected&&md.classList.contains("closing"))$("#modal").innerHTML=""};md.addEventListener("animationend",e=>{if(e.target===md.querySelector(".sheet"))end()});setTimeout(end,320)}
+/* phones: pull a sheet down to close it. It follows the finger once the sheet is scrolled to its top; let go far
+   enough down, or flick it, and it slides away, otherwise it springs back */
+(()=>{let g=null;const mob=matchMedia("(max-width:640px)");
+  const scrolledInside=(el,sh)=>{for(let n=el;n&&n!==sh;n=n.parentElement)if(n.scrollTop>0)return true;return false};
+  addEventListener("touchstart",e=>{g=null;if(!mob.matches||e.touches.length!==1)return;const sh=e.target.closest&&e.target.closest("#modal .sheet");if(!sh)return;
+    if(e.target.closest("input,textarea,select,[contenteditable]"))return;
+    const t=e.touches[0];g={sh,md:sh.closest(".modal"),x:t.clientX,y:t.clientY,dy:0,on:null,pts:[[t.clientY,e.timeStamp]],inner:scrolledInside(e.target,sh)}},{passive:true});
+  addEventListener("touchmove",e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+    if(g.on===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;g.on=dy>0&&Math.abs(dy)>Math.abs(dx)&&g.sh.scrollTop<=0&&!g.inner;
+      if(g.on){g.y=t.clientY;g.sh.style.transition="none";g.md.style.transition="none"}}
+    if(!g.on)return;e.preventDefault();
+    g.dy=Math.max(0,t.clientY-g.y);g.pts.push([t.clientY,e.timeStamp]);if(g.pts.length>6)g.pts.shift();
+    g.sh.style.transform=`translate3d(0,${g.dy}px,0)`;g.md.style.backgroundColor=`rgba(15,23,42,${(.45*Math.max(0,1-g.dy/(g.sh.offsetHeight||600))).toFixed(3)})`},{passive:false});
+  const end=()=>{if(!g||!g.on){g=null;return}const {sh,md,dy,pts}=g;g=null;
+    const a=pts[0],b=pts[pts.length-1],v=b[1]>a[1]?(b[0]-a[0])/(b[1]-a[1]):0;   /* px per ms, downwards */
+    const ease="cubic-bezier(.32,.72,0,1)";
+    if(dy>Math.min(140,sh.offsetHeight*.3)||(v>.5&&dy>24)){
+      sh.style.transition=`transform .26s ${ease}`;md.style.transition="background-color .26s ease-out";
+      sh.style.transform="translate3d(0,100%,0)";md.style.backgroundColor="rgba(15,23,42,0)";md.dataset.swiped="1";
+      setTimeout(()=>{profileOpen=null;phForm=null;phMsg="";closeModal()},250)}
+    else{sh.style.transition=`transform .32s ${ease}`;md.style.transition="background-color .32s ease-out";sh.style.transform="";md.style.backgroundColor="";
+      setTimeout(()=>{sh.style.transition="";md.style.transition=""},340)}};
+  addEventListener("touchend",end,{passive:true});addEventListener("touchcancel",end,{passive:true});
+})();
 /* the chips menu: every chip with what it does; one per round, each once a season */
 function chipSheet(){
   const r=R(),rd=D.rounds[r],locked=!isLive()&&lock&&lock.round===r;
