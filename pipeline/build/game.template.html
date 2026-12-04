@@ -32,7 +32,7 @@
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#ffffff" id="themeColor">
+<meta name="theme-color" content="#003c68" id="themeColor">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Fantasyspelet för svensk orientering. Välj tio löpare, utmana kompisarna i en egen liga och få poäng varje vecka från de riktiga tävlingarna.">
 <meta property="og:type" content="website">
@@ -2995,6 +2995,9 @@ html.cfg-picking *{cursor:crosshair!important}
   .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
 @media (max-width:360px){.rp-fc{width:80px}.rp-v5 .rp-hd{gap:14px;padding-left:16px}}
+/* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) and behind the top of the profile sheet */
+header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#003c68;pointer-events:none}
+#modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -3540,7 +3543,7 @@ const avPublic=path=>SB_URL+"/storage/v1/object/public/avatars/"+path.split("/")
 const photoPublic=path=>SB_URL+"/storage/v1/object/public/runner-photos/"+path.split("/").map(encodeURIComponent).join("/");
 const youthCls=i=>/^[DH](16|18)$/.test(D.runners[i].k);
 /* ---------- themes ---------- */
-const THEMES=[["light","Ljust","#ffffff",["#f5f7fa","#cbd5e1","#059669","#0d9488"]],["dark","Mörkt","#0b1120",["#0b1120","#334155","#34d399","#2dd4bf"]]];
+const THEMES=[["light","Ljust","#003c68",["#f5f7fa","#cbd5e1","#059669","#0d9488"]],["dark","Mörkt","#0b1120",["#0b1120","#334155","#34d399","#2dd4bf"]]];
 const curTheme=()=>document.documentElement.dataset.theme||"light";
 function setTheme(name,from){
   const t=THEMES[0];
