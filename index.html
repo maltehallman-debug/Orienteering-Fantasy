@@ -4646,7 +4646,7 @@ function guestHome(){
   const cta=`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`;
   const star=stars[0];
   return `<section class="hm-hero gh-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
-   <div class="hm-txt"><span class="hm-k">Säsong 2027 · premiär ${esc(dshort(D.rounds[LIVE].start))}</span><h2 id="hmT">Välj tio.<br>Dubbla ditt A-lag.<br><em>Slå alla.</em></h2>
+   <div class="hm-txt"><span class="hm-k">Säsong 2027 · premiär ${esc(dshort(D.rounds[LIVE].start))}</span><h2 id="hmT">Ditt lag.<br>Riktiga lopp.<br><em>Varje helg.</em></h2>
     <p class="gh-lead">Fantasy på svensk orientering. Bygg ett lag av riktiga löpare i D och H 16–21 och få poäng efter hur de springer, varje helg hela säsongen.</p>
     <div class="hm-cta">${cta}</div></div></section>
   <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget).replace(".0k","k")}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
