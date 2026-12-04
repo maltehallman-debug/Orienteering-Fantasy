@@ -3811,11 +3811,11 @@ const revealIO=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(
   es.slice().sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(e=>{const el=e.target;
     if(e.isIntersecting){if(el.classList.contains("rv-in"))return;
       /* things that arrive together come in one after another, top first */
-      el.style.setProperty("--rd",Math.min(k++*.07,.49).toFixed(2)+"s");el.classList.add("rv-in");
+      el.style.setProperty("--rd",Math.min(k++*.07,.49).toFixed(2)+"s");el.classList.add("rv-in");if(el.dataset.v)vSeen.add(+el.dataset.v);
       clearTimeout(el._rv);el._rv=setTimeout(()=>{el.classList.add("settled");el.style.removeProperty("--rd")},1700)}
     /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
     else if(el.classList.contains("rv-in")&&e.boundingClientRect.top>=(e.rootBounds?e.rootBounds.bottom:innerHeight)-2){
-      clearTimeout(el._rv);el.style.setProperty("--rd","0s");el.classList.remove("rv-in","settled")}
+      clearTimeout(el._rv);el.style.setProperty("--rd","0s");el.classList.remove("rv-in","settled");if(el.dataset.v)vSeen.delete(+el.dataset.v)}
 
   });
 },{rootMargin:"-3% 0px -6% 0px"}):null;
@@ -3828,6 +3828,7 @@ function armReveals(){
     if(!el.classList.contains("rv-in")){const r=el.getBoundingClientRect(),seen=r.top<innerHeight*.94&&r.bottom>0;
       el.classList.add("rv");if(seen)el.classList.add("rv-in","settled")}
     revealIO.observe(el)});
+  document.querySelectorAll("#mrows tr[data-v]").forEach(el=>revealIO.observe(el));
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("rv-arm")));
 }
 /* tier cards lean towards the pointer and catch the light where it is */
@@ -4228,12 +4229,15 @@ function marketBody(rows){mRows=rows;
   return (`<tr><td colspan="10" class="note mk-none"><span>${entF&&!(R()<E.R&&D.runners.some((x,i)=>entOf(i,R()).length))?"Ingen är anmäld den här spelveckan än.":"Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`);
 }
 function rowHtml(x){const inS=plan.squad.includes(x.i),why=inS?"":canAddReason(x.i);
-   return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap">${avatar(x.i,"sm")}<div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
+   return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}${revealIO?(vSeen.has(x.i)?" rv rv-in settled":" rv"):""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap">${avatar(x.i,"sm")}<div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
    <td><span class="mk-act"><span class="mk-mark">${idleTag(x.i)}${entTag(x.i)}</span>${inS?`<button class="btn" data-sell="${x.i}">Sälj</button>`:`<button class="btn" data-add="${x.i}" ${why?"disabled":""} title="${esc(why)}">Köp</button>`}</span></td></tr>`}
 /* the runner list is as long as all its runners, but only the rows near the screen are drawn, plus some above and
    below. Spacer rows keep the full height, so the page scrolls as if every row were there; the drawn rows follow the
    scroll. Rows are one height (names and clubs never wrap), measured from the drawn rows. */
 let mRows=[],vA=0,vB=0,vH=0,vHv=0,mkKey="";
+/* rows fade up as they scroll into view. The list is redrawn as you scroll, so it remembers which runners have
+   already come in: those are drawn in place, and only the ones arriving at the edge of the screen fade up */
+const vSeen=new Set();let vFresh=true;
 const moreBtn=()=>"";
 const VO=12;
 function vWin(){const t=document.getElementById("mrows"),h=vHv||vH||62;let top=0;
@@ -4242,14 +4246,23 @@ function vWin(){const t=document.getElementById("mrows"),h=vHv||vH||62;let top=0
 const vSp=n=>n>0?`<tr class="vsp" aria-hidden="true"><td colspan="10" style="height:${(n*(vH||62)).toFixed(1)}px"></td></tr>`:"";
 function vHtml(){return vSp(vA)+mRows.slice(vA,vB).map(rowHtml).join("")+vSp(mRows.length-vB)}
 function vDraw(force){const t=document.getElementById("mrows");if(!t||!mRows.length)return;
-  const [a,b]=vWin();if(!force&&a===vA&&b===vB)return;vA=a;vB=b;t.innerHTML=vHtml();vMeasure()}
+  const [a,b]=vWin();if(!force&&a===vA&&b===vB)return;vA=a;vB=b;
+  if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>revealIO.unobserve(el));
+  const arm=revealIO&&vFresh,root=document.documentElement;if(arm)root.classList.add("rv-arm");
+  t.innerHTML=vHtml();
+  if(arm)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("rv-arm")));
+  if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>{
+    /* a new list (a search, a filter, another page): what is on screen is simply there */
+    if(vFresh&&!el.classList.contains("rv-in")){const r=el.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0){el.classList.add("rv-in","settled");vSeen.add(+el.dataset.v)}}
+    revealIO.observe(el)});
+  vFresh=false;vMeasure()}
 /* the height in the table's own units (the spacers) and on screen (the scroll maths): the list is drawn a little smaller */
 function vMeasure(){const r=[...document.querySelectorAll("#mrows tr:not(.vsp)")];if(r.length<3)return;const n=r.length-1;
   const h=(r[n].offsetTop-r[0].offsetTop)/n,hv=(r[n].getBoundingClientRect().top-r[0].getBoundingClientRect().top)/n;
   if(h>20&&(Math.abs(h-vH)>.3||Math.abs(hv-vHv)>.3)){vH=h;vHv=hv;vDraw(true)}}
 let vRaf=0;addEventListener("scroll",()=>{if(!vRaf)vRaf=requestAnimationFrame(()=>{vRaf=0;vDraw()})},{passive:true});
 addEventListener("resize",()=>vDraw(),{passive:true});
-function vInit(){vDraw(true)}
+function vInit(){vSeen.clear();vFresh=true;vDraw(true)}
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
 function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit();const c=document.querySelector("#mkCount b");if(c)c.textContent=rows.length;const dn=document.getElementById("mkDone");if(dn)dn.textContent="Visa "+rows.length+" löpare"}
 function marketHtml(){
