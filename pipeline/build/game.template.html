@@ -2025,7 +2025,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .facts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:4px 0 8px!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .facts>div,html.glass .facts>div{background:var(--gul)!important;border-radius:12px!important;box-shadow:none!important;padding:8px 6px 9px!important;display:grid;justify-items:center;align-content:center;gap:1px;text-align:center}
 .facts>div+div{box-shadow:none!important}
-.facts span{font:700 9.5px/1.3 var(--font)!important;letter-spacing:.1em!important;text-transform:uppercase;color:#000!important;opacity:.7;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.facts span{font:700 9.5px/1.3 var(--font)!important;letter-spacing:.1em!important;text-transform:uppercase;color:#000!important;opacity:.7;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .facts b{font:800 23px/1.05 "Barlow Condensed",var(--font)!important;margin:0!important;color:#000;white-space:nowrap}
 .facts b.dn{color:#d23b3f}
 @media (hover:hover) and (pointer:fine){.facts>div:hover{transform:none}}
@@ -2954,7 +2954,7 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
 .rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
 .rp-v5 .rp-id{display:grid;justify-items:start;gap:4px;min-width:0}
-.rp-v5 .rp-id h2{font:900 38px/.98 var(--font)!important;letter-spacing:-.035em!important;color:#fff!important;margin:2px 0 2px!important;overflow-wrap:anywhere}
+.rp-v5 .rp-id{width:100%}.rp-v5 .rp-id h2{font:900 38px/1.05 var(--font)!important;letter-spacing:-.035em!important;color:#fff!important;margin:2px 0 2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .rp-bigp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
 .rp-bigp b{font:800 46px/.9 "Barlow Condensed",var(--font);color:var(--gul,#ffe74d);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .rp-bigp>span:not(.rp-dl){font:700 14px/1 var(--font);color:#cfe0ef}
@@ -2976,12 +2976,13 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-tbl dt{font:600 14px/1.2 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-tbl dd{margin:0;font:800 22px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:640px){
-  .rp-v5 .rp-hd{gap:20px;padding:44px 48px 30px 26px}
-  .rp-fc{width:104px}
+  .rp-v5 .rp-hd{gap:16px;padding:46px 16px 30px 20px}
+  .rp-fc{width:94px}
   .rp-v5 .rp-id h2{font-size:28px!important}
   .rp-bigp b{font-size:38px}
   .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
+@media (max-width:360px){.rp-fc{width:80px}.rp-v5 .rp-hd{gap:14px;padding-left:16px}}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -3215,7 +3216,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .lv2 .lv-sub{font:500 12px/1.3 var(--font);color:var(--ds-ink-3,#8a96a3);margin:2px 0 8px}
 .lv2 .lv-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
 .lv2 .lv-m{display:grid;gap:2px;min-width:0;flex:1}
-.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .lv2 .lv-d{font:500 12px/1.3 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
 .lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
@@ -3349,7 +3350,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .px-bk>*{position:relative}
 .px-bk-k{font:800 6.5cqw/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#ffe74d}
 .px-bk-n{font:800 12cqw/1 var(--display);text-transform:uppercase;margin-top:3cqw}
-.px-bk-c{font:600 6cqw/1.2 var(--font);opacity:.7;margin-top:2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.px-bk-c{font:600 6cqw/1.2 var(--font);opacity:.7;margin-top:2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .px-bk-g{display:grid;grid-template-columns:1fr 1fr;gap:5cqw 4cqw;width:100%;margin-top:7cqw;padding-top:6cqw;border-top:1px solid rgba(255,255,255,.2)}
 .px-bk-g>span{display:grid;gap:1.5cqw}.px-bk-g b{font:700 14cqw/.9 var(--display);font-variant-numeric:tabular-nums}.px-bk-g i{font:600 5cqw/1.1 var(--font);font-style:normal;opacity:.65;text-transform:uppercase;letter-spacing:.06em}
 .px-bk>svg{width:16cqw;height:auto;margin-top:7cqw;opacity:.85}
@@ -3828,6 +3829,7 @@ const clubCount=(sq,i)=>sq.filter(j=>clubOf(j)===clubOf(i)).length;
 const AS=D.aSize||5;
 /* money is stored in tenths of a thousand: 205 is 20.5k */
 const fm=x=>(x/10).toFixed(1)+"k";
+const fmFull=x=>Math.round(x*100).toLocaleString("sv-SE");   /* the whole price: 27 is 2 700 */
 const fmd=x=>(x>0?"+":x<0?"-":"")+(Math.abs(x)/10).toFixed(1)+"k";
 const TIERS=[["gold","Guld"],["silver","Silver"],["bronze","Brons"]];
 const tierOf=(i,r)=>{const p=E.price(i,r==null?pr():r),t=D.tiers||[140,60];return p>=t[0]?0:p>=t[1]?1:2};
@@ -5441,7 +5443,7 @@ function profile(i){
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${fp(s.weeks?s.perWeek:0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
-  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p?fm(p):"–"}</b><span>pris</span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))}</span>`:""}</div>${idleTxt}</div></header>`
+  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p?fmFull(p):"–"}</b><span>pris</span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fmFull(Math.abs(dp))}</span>`:""}</div>${idleTxt}</div></header>`
     :v===1?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===2?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===3?`<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i,"lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
@@ -5458,7 +5460,15 @@ function profile(i){
    <p class="note rmline">Är det du och vill du inte vara med i spelet? <button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
    ${ru.p?`<div class="rp-buy">${inS?`<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>`:`<button class="rp-act" data-add="${i}" ${why?"disabled":""}>Köp <span>${fm(p)}</span></button>${why?`<p>${esc(why)}</p>`:""}`}</div>`:""}</div>`);
+  fitName();requestAnimationFrame(fitName);setTimeout(fitName,450);   /* again once the sheet has settled and the fonts are in */
 }
+/* the name on one line: as big as fits, never smaller than 13px */
+function fitName(){const h=document.querySelector("#modal .rp-v5 .rp-id h2");if(!h)return;h.style.removeProperty("font-size");
+  /* the text's own width, to the fraction of a pixel (scrollWidth rounds, and an ellipsis can hide in the rounding) */
+  const rg=document.createRange();rg.selectNodeContents(h);const over=()=>rg.getBoundingClientRect().width>h.getBoundingClientRect().width-.5;
+  let f=parseFloat(getComputedStyle(h).fontSize);while(over()&&f>13){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
+addEventListener("resize",()=>fitName(),{passive:true});
+if(document.fonts){document.fonts.ready.then(()=>fitName());document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>fitName())}
 function photoSection(i){
   if(PHOTOS_OFF)return "";
   const id=D.runners[i].id,mine=myPhotos.filter(x=>RI.get(x.runner_id)===i);
