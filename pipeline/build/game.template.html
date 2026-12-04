@@ -2978,7 +2978,7 @@ html.cfg-picking *{cursor:crosshair!important}
 @media (max-width:640px){
   .rp-v5 .rp-hd{gap:16px;padding:46px 16px 30px 20px}
   .rp-fc{width:94px}
-  .rp-v5 .rp-id h2{font-size:28px!important}
+  .rp-v5 .rp-id h2{font-size:26px!important}
   .rp-bigp b{font-size:38px}
   .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
@@ -5462,11 +5462,11 @@ function profile(i){
    ${ru.p?`<div class="rp-buy">${inS?`<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>`:`<button class="rp-act" data-add="${i}" ${why?"disabled":""}>Köp <span>${fm(p)}</span></button>${why?`<p>${esc(why)}</p>`:""}`}</div>`:""}</div>`);
   fitName();requestAnimationFrame(fitName);setTimeout(fitName,450);   /* again once the sheet has settled and the fonts are in */
 }
-/* the name on one line: as big as fits, never smaller than 13px */
-function fitName(){const h=document.querySelector("#modal .rp-v5 .rp-id h2");if(!h)return;h.style.removeProperty("font-size");
-  /* the text's own width, to the fraction of a pixel (scrollWidth rounds, and an ellipsis can hide in the rounding) */
-  const rg=document.createRange();rg.selectNodeContents(h);const over=()=>rg.getBoundingClientRect().width>h.getBoundingClientRect().width-.5;
-  let f=parseFloat(getComputedStyle(h).fontSize);while(over()&&f>13){f-=.5;h.style.setProperty("font-size",f+"px","important")}}
+/* the name on one line at its full size: if the whole name does not fit, only the surname */
+function fitName(){const h=document.querySelector("#modal .rp-v5 .rp-id h2");if(!h)return;const full=h.dataset.full||(h.dataset.full=h.textContent);
+  h.textContent=full;const rg=document.createRange();rg.selectNodeContents(h);
+  const over=()=>rg.getBoundingClientRect().width>h.getBoundingClientRect().width-.5;
+  if(over()){h.title=full;h.textContent=surname(full);rg.selectNodeContents(h);if(over())h.textContent=full.trim().split(/\s+/).pop()}else h.removeAttribute("title")}
 addEventListener("resize",()=>fitName(),{passive:true});
 if(document.fonts){document.fonts.ready.then(()=>fitName());document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>fitName())}
 function photoSection(i){
