@@ -3001,7 +3001,9 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 /* ---------- the home page for visitors (not signed in) ---------- */
 .gh-lead{max-width:34em;margin:10px 0 0;font:500 16px/1.5 var(--font);color:var(--text-2)}
 .gh-hero .hm-txt h2{font-size:clamp(46px,9vw,104px)!important;line-height:.95!important;margin-bottom:22px!important}
-.gh-hero h2 em{font-style:normal;color:#003c68;background:linear-gradient(transparent 62%,#ffe74d 62%)}
+.gh-hero h2 em{font-style:normal;color:#003c68;background:linear-gradient(transparent 62%,#ffe74d 62%) 0 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ghLine .9s cubic-bezier(.23,1,.32,1) .55s both}
+@keyframes ghLine{from{background-size:0% 100%}to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.gh-hero h2 em{animation:none}}
 .gh-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .gh-stats>div{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:22px 20px 20px;display:grid;gap:8px;color:#fff;
   background:radial-gradient(120% 90% at 100% 0%,rgba(255,231,77,.18),transparent 55%),linear-gradient(155deg,#0a4f86 0%,#003c68 55%,#022c4d 100%);
@@ -3990,7 +3992,7 @@ const adminOn=()=>cloud.admin&&showAdmin;
 const curSort=()=>sortKey==="total"&&!sortChosen&&lastScoredRound()<LIVE?"price":sortKey;
 /* signed-out visitors start on the team page (once the beta gate is gone; while it stands they only see the gate) */
 function startTab(){try{const h=document.documentElement;if(h.classList.contains("gated")||window.__DEMO||/access_token|[?&]code=|type=recovery/.test(location.href))return "home";
-  return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))?"home":"team"}catch(e){return "home"}}
+  return "home"}catch(e){return "home"}}
 let sortChosen=false,lock=null,tab=startTab(),viewRound=0,sortKey="total",sortDir=-1,q="",clubF="",clsF="",afford=false,entF=false,shown=12,confirmAuto=false,lgSort="t",confirmReset=false,confirmMode=false,mgrName="",myTeam="",myAv=null,avBusy=false,avMsg="",dbOk=false,drawn=false,localTs=0,cloudTimer=null,cloudMsg="",leagueRows={},leagueUnsubs={},leagueMsg="",newLeague="",joinCode="";
 let cloud={sb:null,uid:null,email:"",canWrite:false,ready:false};
 let myLeagues=[],myLgn={},myOwn={};
@@ -6191,7 +6193,7 @@ function countUp(){
 let leaving=false,leaveAnim=null,navNext=false;
 /* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end */
 const PAGE_SEL="#view,#hero,#facts,#course,.bigpills,.fanline";
-function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;if(!t||!t.closest||!t.closest(PAGE_SEL))return;
+function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;if(!t||!t.closest||!t.closest(PAGE_SEL)||a.animationName==="ghLine")return;
   const it=a.effect.getTiming().iterations;if(it===Infinity)return;try{a.finish()}catch(e){}})}catch(e){}}
 let blinkQ=0;
 function syncBlink(){try{document.getAnimations().forEach(a=>{if(a.animationName==="blink"&&a.startTime!==0)a.startTime=0})}catch(e){}}
@@ -6854,7 +6856,7 @@ async function onSession(session){
   if(session&&session.user&&cloud.ready&&cloud.uid===session.user.id){render();return} /* token refresh: same account, already loaded */
   Object.keys(leagueUnsubs).forEach(c=>{try{leagueUnsubs[c]()}catch(e){}delete leagueUnsubs[c]});
   document.documentElement.classList.toggle("gated",!(session&&session.user));if(session&&session.user)document.documentElement.classList.remove("reel-pre");
-  if(!startSet){startSet=true;const want=session&&session.user?"home":document.documentElement.classList.contains("gated")?null:"team";
+  if(!startSet){startSet=true;const want=session&&session.user?"home":document.documentElement.classList.contains("gated")?null:"home";
     if(want&&!navved&&!pendingJoin&&tab!==want&&(tab==="home"||tab==="team"))tab=want}
   if(!session||!session.user){myBadges=[];userBadges={};cloud.uid=null;cloud.email="";cloud.canWrite=false;cloud.ready=false;cloud.admin=false;dbOk=false;myPhotos=[];pendingPhotos=[];phForm=null;loadPhotos();render();return}
   cloud.ready=false;
