@@ -2969,6 +2969,18 @@ html.cfg-picking *{cursor:crosshair!important}
   @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
   .rp-fc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.05);--g:1}
 }
+.rp-fc{cursor:zoom-in;-webkit-tap-highlight-color:transparent;outline:none}
+.rp-fc:focus-visible .lc{outline:3px solid var(--gul,#ffe74d);outline-offset:4px}
+#cardZoom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;cursor:zoom-out;-webkit-tap-highlight-color:transparent;outline:none;touch-action:none;
+  padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px))}
+#cardZoom .cz-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,60,104,.82),rgba(0,18,34,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cardZoom .cz-card{position:relative;width:min(74vw,330px,calc((100dvh - 140px) * .72));perspective:900px;will-change:transform}
+#cardZoom .lc{cursor:zoom-out;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3)) drop-shadow(0 40px 50px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.23,1,.32,1)}
+#cardZoom .cz-hint{position:absolute;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom,0px) + 16px));text-align:center;margin:0;font:700 13px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:opacity .2s}
+@media (prefers-reduced-motion:no-preference){
+  #cardZoom .cz-fl{animation:rpFloat 6s ease-in-out infinite}
+  #cardZoom .rp-zc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);--g:1}
+}
 /* the table */
 .sheet .rp-tbl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .rp-tbl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
@@ -3702,10 +3714,10 @@ function armReveals(){
 if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   let tcard=null;
   /* runner cards and runner rows: rows are wide, so they lean less sideways */
-  addEventListener("pointermove",e=>{let c=e.target.closest&&e.target.closest('.rc:not(.slot),.sqc,.lineup .lc,.rp-fc,#mrows tr,#view .grid2>.card');if(c&&c.matches(".card")&&!c.querySelector(".av"))c=null;
+  addEventListener("pointermove",e=>{let c=e.target.closest&&e.target.closest('.rc:not(.slot),.sqc,.lineup .lc,.rp-fc,.rp-zc,#mrows tr,#view .grid2>.card');if(c&&c.matches(".card")&&!c.querySelector(".av"))c=null;
     if(tcard&&tcard!==c){tcard.classList.remove("tilt");tcard.style.removeProperty("--rx");tcard.style.removeProperty("--ry")}
     tcard=c;if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,row=c.tagName==="TR";
-    const fifa=c.matches(".sqc,.lineup .lc,.rp-fc");c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*(row?9:fifa?16:10)).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*(row?2.4:fifa?20:12)).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")},{passive:true});
+    const fifa=c.matches(".sqc,.lineup .lc,.rp-fc,.rp-zc");c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*(row?9:fifa?16:10)).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*(row?2.4:fifa?20:12)).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")},{passive:true});
   document.addEventListener("pointerleave",()=>{if(tcard){tcard.classList.remove("tilt");tcard=null}});
   /* panels: a soft light follows the cursor across them */
   let sp=null;
@@ -3717,7 +3729,7 @@ if(!RM){
   let tc=null;const lean=(c,e)=>{const b=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));
     c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*14).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*16).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")};
   const off=()=>{if(tc){tc.classList.remove("tilt");tc=null}};
-  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const c=e.target.closest&&e.target.closest(".sqc-sh,.lineup .lc,.rp-fc");if(!c)return;tc=c.matches(".sqc-sh")?c.parentElement:c;lean(tc,e)},{passive:true});
+  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const c=e.target.closest&&e.target.closest(".sqc-sh,.lineup .lc,.rp-fc,.rp-zc");if(!c)return;tc=c.matches(".sqc-sh")?c.parentElement:c;lean(tc,e)},{passive:true});
   addEventListener("pointermove",e=>{if(tc&&e.pointerType!=="mouse")lean(tc,e)},{passive:true});
   ["pointerup","pointercancel","scroll"].forEach(t=>addEventListener(t,off,{passive:true}));
 }
@@ -5010,6 +5022,27 @@ function closeModal(fromPop){const md=document.querySelector("#modal .modal");if
       setTimeout(()=>{sh.style.transition="";md.style.transition=""},340)}};
   addEventListener("touchend",end,{passive:true});addEventListener("touchcancel",end,{passive:true});
 })();
+/* the runner's card, big: tap the card in the profile and it grows from where it is to the middle of the screen;
+   a tap anywhere (or Escape) puts it back */
+let czFrom=null;
+function czGeom(fc,cc){const a=fc.getBoundingClientRect(),b=cc.getBoundingClientRect(),s=fc.offsetWidth/cc.offsetWidth;
+  return `translate(${(a.left+a.width/2-(b.left+b.width/2)).toFixed(1)}px,${(a.top+a.height/2-(b.top+b.height/2)).toFixed(1)}px) scale(${s.toFixed(3)}) rotate(-7deg)`}
+function cardZoom(fc){if(document.getElementById("cardZoom"))return;const lc=fc.querySelector(".lc");if(!lc)return;
+  const ov=document.createElement("div");ov.id="cardZoom";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Kortet i stort format");ov.tabIndex=-1;
+  ov.innerHTML=`<div class="cz-bg"></div><div class="cz-card rp-zc"><div class="cz-fl">${lc.outerHTML}</div></div><p class="cz-hint">Tryck för att stänga</p>`;
+  document.body.appendChild(ov);const cc=ov.querySelector(".cz-card");czFrom=fc;fc.style.visibility="hidden";
+  if(!RM){const ease="cubic-bezier(.32,.72,0,1)";cc.animate([{transform:czGeom(fc,cc)},{transform:"none"}],{duration:480,easing:ease});
+    ov.querySelector(".cz-bg").animate([{opacity:0},{opacity:1}],{duration:320,easing:"ease-out"});ov.querySelector(".cz-hint").animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:900,easing:"ease-out"})}
+  try{ov.focus({preventScroll:true})}catch(e){}}
+function cardUnzoom(){const ov=document.getElementById("cardZoom");if(!ov||ov.dataset.closing)return;ov.dataset.closing="1";
+  const fc=czFrom&&czFrom.isConnected?czFrom:null,done=()=>{if(!ov.isConnected)return;ov.remove();if(fc){fc.style.visibility="";try{fc.focus({preventScroll:true})}catch(e){}}czFrom=null};
+  if(RM||!fc){done();return}const cc=ov.querySelector(".cz-card"),ease="cubic-bezier(.32,.72,0,1)";cc.classList.remove("tilt");
+  ov.querySelector(".cz-bg").animate([{opacity:1},{opacity:0}],{duration:300,easing:"ease-out",fill:"forwards"});ov.querySelector(".cz-hint").style.opacity="0";
+  cc.animate([{transform:"none"},{transform:czGeom(fc,cc)}],{duration:340,easing:ease,fill:"forwards"}).finished.then(done,done);setTimeout(()=>{if(ov.isConnected)done()},600)}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t.closest("#cardZoom")){cardUnzoom();return}
+  const fc=t.closest("#modal .rp-fc");if(fc)cardZoom(fc)});
+document.addEventListener("keydown",e=>{if(document.getElementById("cardZoom")){if(e.key==="Escape"||e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();cardUnzoom()}return}
+  const fc=e.target.closest&&e.target.closest("#modal .rp-fc");if(fc&&(e.key==="Enter"||e.key===" ")){e.preventDefault();cardZoom(fc)}},true);
 /* the chips menu: every chip with what it does; one per round, each once a season */
 function chipSheet(){
   const r=R(),rd=D.rounds[r],locked=!isLive()&&lock&&lock.round===r;
@@ -5462,7 +5495,7 @@ function profile(i){
   const pill=`<span class="rp-pill"><b>${ru.p?fm(p):"–"}</b><span>pris</span></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}`;
   const v=PV;
   /* four ways to draw the top; everything below it is the same */
-  const fcard=`<div class="rp-fc" aria-hidden="true"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
+  const fcard=`<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
     <span class="lc-rate"><b>${esc(ru.k)}</b></span><span class="lc-ph"><span class="avw">${avatar(i,"lg")}</span></span>
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${fp(s.weeks?s.perWeek:0)}</b><i>P / v</i></span></span>
