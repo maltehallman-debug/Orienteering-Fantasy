@@ -2944,37 +2944,40 @@ html.cfg-picking *{cursor:crosshair!important}
   .rp-v4 .rp-idc{grid-template-columns:auto minmax(0,1fr);row-gap:12px}.rp-v4 .rp-pr{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line,#e3e7ec)}
   .rp3 .hm-card.rp-c{padding:14px 16px}.sheet .rp3 .facts.rp-facts b{font-size:20px!important}}
 
-/* ===== the runner profile, design 5: the runner's card floats over the map, the numbers in one table ===== */
-.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:40px 40px 44px}
-.rp-fc{position:relative;width:176px;justify-self:center;perspective:800px}
+/* ===== the runner profile, design 5: the runner's card, small and tilted, floats on the left; the name and the price big beside it ===== */
+.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:40px 40px 40px 44px}
+.rp-fc{position:relative;width:132px;perspective:800px;transform:rotate(-7deg)}
 .rp-fl{position:relative;isolation:isolate}
-.rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
 .rp-fc .lc-shd{display:none}
-.rp-gl{position:absolute;left:14%;right:14%;bottom:-16px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
-.rp-v5 .rp-id{display:grid;justify-items:start;gap:6px;min-width:0}
-.rp-v5 .rp-id h2{font:900 30px/1.02 var(--font)!important;letter-spacing:-.025em!important;color:#fff!important;margin:2px 0 0!important}
-.rp-v5 .rp-prow{margin-top:10px}
-.rp-v5 .rp-idle{margin-top:6px}
+.rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.rp-v5 .rp-id{display:grid;justify-items:start;gap:4px;min-width:0}
+.rp-v5 .rp-id h2{font:900 38px/.98 var(--font)!important;letter-spacing:-.035em!important;color:#fff!important;margin:2px 0 2px!important;overflow-wrap:anywhere}
+.rp-bigp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
+.rp-bigp b{font:800 46px/.9 "Barlow Condensed",var(--font);color:var(--gul,#ffe74d);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rp-bigp>span:not(.rp-dl){font:700 14px/1 var(--font);color:#cfe0ef}
+.rp-bigp .rp-dl{flex-basis:100%;font-size:12px}
+.rp-v5 .rp-idle{margin-top:8px}
 @media (prefers-reduced-motion:no-preference){
   .rp-fl{animation:rpFloat 6s ease-in-out infinite}
   .rp-gl{animation:rpShade 6s ease-in-out infinite}
-  @keyframes rpFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1.2deg)}50%{transform:translate3d(0,-9px,0) rotate(1.2deg)}}
+  @keyframes rpFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-7px,0) rotate(1deg)}}
   @keyframes rpShade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
   .rp-fc .lc{animation:rpCardIn .6s var(--ease-out,cubic-bezier(.23,1,.32,1)) both;transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
   @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
-  .rp-fc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04);--g:1}
+  .rp-fc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.05);--g:1}
 }
 /* the table */
 .sheet .rp-tbl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .rp-tbl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
 .rp-tbl>div:nth-child(-n+2){border-top:0}
 .rp-tbl dt{font:600 14px/1.2 var(--font);color:var(--ds-ink-2,#5b6773)}
-.rp-tbl dd{margin:0;font:800 22px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
-.rp-tbl dd small{font:700 12px/1 var(--font)}
+.rp-tbl dd{margin:0;font:800 22px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:640px){
-  .rp-v5 .rp-hd{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px;padding:40px 16px 26px}
-  .rp-v5 .rp-id{justify-items:center}.rp-v5 .rp-id h2{font-size:27px!important}
-  .rp-fc{width:168px}
+  .rp-v5 .rp-hd{gap:20px;padding:44px 48px 30px 26px}
+  .rp-fc{width:104px}
+  .rp-v5 .rp-id h2{font-size:28px!important}
+  .rp-bigp b{font-size:38px}
   .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
@@ -5436,7 +5439,7 @@ function profile(i){
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${fp(s.weeks?s.perWeek:0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
-  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
+  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p?fm(p):"–"}</b><span>pris</span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))}</span>`:""}</div>${idleTxt}</div></header>`
     :v===1?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===2?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===3?`<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i,"lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
