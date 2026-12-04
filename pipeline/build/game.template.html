@@ -2944,6 +2944,39 @@ html.cfg-picking *{cursor:crosshair!important}
   .rp-v4 .rp-idc{grid-template-columns:auto minmax(0,1fr);row-gap:12px}.rp-v4 .rp-pr{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line,#e3e7ec)}
   .rp3 .hm-card.rp-c{padding:14px 16px}.sheet .rp3 .facts.rp-facts b{font-size:20px!important}}
 
+/* ===== the runner profile, design 5: the runner's card floats over the map, the numbers in one table ===== */
+.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:40px 40px 44px}
+.rp-fc{position:relative;width:176px;justify-self:center;perspective:800px}
+.rp-fl{position:relative;isolation:isolate}
+.rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.rp-fc .lc-shd{display:none}
+.rp-gl{position:absolute;left:14%;right:14%;bottom:-16px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.rp-v5 .rp-id{display:grid;justify-items:start;gap:6px;min-width:0}
+.rp-v5 .rp-id h2{font:900 30px/1.02 var(--font)!important;letter-spacing:-.025em!important;color:#fff!important;margin:2px 0 0!important}
+.rp-v5 .rp-prow{margin-top:10px}
+.rp-v5 .rp-idle{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .rp-fl{animation:rpFloat 6s ease-in-out infinite}
+  .rp-gl{animation:rpShade 6s ease-in-out infinite}
+  @keyframes rpFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1.2deg)}50%{transform:translate3d(0,-9px,0) rotate(1.2deg)}}
+  @keyframes rpShade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
+  .rp-fc .lc{animation:rpCardIn .6s var(--ease-out,cubic-bezier(.23,1,.32,1)) both;transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
+  @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+  .rp-fc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04);--g:1}
+}
+/* the table */
+.sheet .rp-tbl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.rp-tbl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
+.rp-tbl>div:nth-child(-n+2){border-top:0}
+.rp-tbl dt{font:600 14px/1.2 var(--font);color:var(--ds-ink-2,#5b6773)}
+.rp-tbl dd{margin:0;font:800 22px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.rp-tbl dd small{font:700 12px/1 var(--font)}
+@media (max-width:640px){
+  .rp-v5 .rp-hd{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px;padding:40px 16px 26px}
+  .rp-v5 .rp-id{justify-items:center}.rp-v5 .rp-id h2{font-size:27px!important}
+  .rp-fc{width:168px}
+  .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
+}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -3663,10 +3696,10 @@ function armReveals(){
 if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   let tcard=null;
   /* runner cards and runner rows: rows are wide, so they lean less sideways */
-  addEventListener("pointermove",e=>{let c=e.target.closest&&e.target.closest('.rc:not(.slot),.sqc,.lineup .lc,#mrows tr,#view .grid2>.card');if(c&&c.matches(".card")&&!c.querySelector(".av"))c=null;
+  addEventListener("pointermove",e=>{let c=e.target.closest&&e.target.closest('.rc:not(.slot),.sqc,.lineup .lc,.rp-fc,#mrows tr,#view .grid2>.card');if(c&&c.matches(".card")&&!c.querySelector(".av"))c=null;
     if(tcard&&tcard!==c){tcard.classList.remove("tilt");tcard.style.removeProperty("--rx");tcard.style.removeProperty("--ry")}
     tcard=c;if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,row=c.tagName==="TR";
-    const fifa=c.matches(".sqc,.lineup .lc");c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*(row?9:fifa?16:10)).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*(row?2.4:fifa?20:12)).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")},{passive:true});
+    const fifa=c.matches(".sqc,.lineup .lc,.rp-fc");c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*(row?9:fifa?16:10)).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*(row?2.4:fifa?20:12)).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")},{passive:true});
   document.addEventListener("pointerleave",()=>{if(tcard){tcard.classList.remove("tilt");tcard=null}});
   /* panels: a soft light follows the cursor across them */
   let sp=null;
@@ -3678,7 +3711,7 @@ if(!RM){
   let tc=null;const lean=(c,e)=>{const b=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));
     c.classList.add("tilt");c.style.setProperty("--rx",((.5-y)*14).toFixed(2)+"deg");c.style.setProperty("--ry",((x-.5)*16).toFixed(2)+"deg");c.style.setProperty("--mx",(x*100).toFixed(1)+"%");c.style.setProperty("--my",(y*100).toFixed(1)+"%")};
   const off=()=>{if(tc){tc.classList.remove("tilt");tc=null}};
-  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const c=e.target.closest&&e.target.closest(".sqc-sh,.lineup .lc");if(!c)return;tc=c.matches(".sqc-sh")?c.parentElement:c;lean(tc,e)},{passive:true});
+  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const c=e.target.closest&&e.target.closest(".sqc-sh,.lineup .lc,.rp-fc");if(!c)return;tc=c.matches(".sqc-sh")?c.parentElement:c;lean(tc,e)},{passive:true});
   addEventListener("pointermove",e=>{if(tc&&e.pointerType!=="mouse")lean(tc,e)},{passive:true});
   ["pointerup","pointercancel","scroll"].forEach(t=>addEventListener(t,off,{passive:true}));
 }
@@ -5361,7 +5394,7 @@ function flip(){
 }
 let profileOpen=null;
 /* the runner profile's look: one of four designs (?pv=1-4 to try the others) */
-const PV=(()=>{const m=location.search.match(/[?&]pv=([1-4])/);return m?+m[1]:2})();
+const PV=(()=>{const m=location.search.match(/[?&]pv=([1-5])/);return m?+m[1]:5})();
 function profile(i){
   profileOpen=i;
   const ru=D.runners[i],vis=E.visible(i,R(),LIVE),s=E.stats(i,R(),LIVE),wk=E.weeks(i,R(),LIVE).filter(x=>!D.rounds[x.round].skip),first=wk.findIndex(x=>x.races),shownW=first<0?[]:wk.slice(first);
@@ -5388,20 +5421,32 @@ function profile(i){
   const facts=`<div class="facts rp-facts">
     <div><span>Poäng</span><b>${fp(s.total)}</b></div><div><span>Per vecka</span><b>${fp(s.weeks?s.perWeek:0)}</b></div><div><span>Form</span><b>${s.weeks?fp(s.form):"–"}</b></div>
     <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${esc(String(ru.s))}</b></div>${own!==null?`<div><span>Ägs av</span><b>${own}%</b></div>`:`<div><span>Bästa vecka</span><b>${best===null?"–":fp(best)}</b></div>`}</div>`;
+  /* the numbers as one table: a label on the left, the value on the right */
+  const trow=(l,v,x)=>`<div><dt>${l}</dt><dd>${v}${x||""}</dd></div>`;
+  const stats=`<div class="hm-card rp-c rp-tc"><span class="eyebrow">Hela säsongen</span><h3>Statistik</h3><dl class="rp-tbl">
+    ${trow("Poäng",fp(s.total))}${trow("Poäng per vecka",fp(s.weeks?s.perWeek:0))}${trow("Form",s.weeks?fp(s.form):"–")}
+    ${trow("Bästa vecka",best===null?"–":fp(best))}${trow("Starter",s.starts)}${trow("Klassbetyg",esc(String(ru.s)))}${own!==null?trow("Ägs av",own+"%"):""}</dl></div>`;
   const X=`<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   const eb=`${tier[1]} · ${esc(ru.k)}`,idleTxt=k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Sprang inte förra veckan"}</span>`:"";
   const pill=`<span class="rp-pill"><b>${ru.p?fm(p):"–"}</b><span>pris</span></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}`;
   const v=PV;
   /* four ways to draw the top; everything below it is the same */
-  const top=v===1?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
+  const fcard=`<div class="rp-fc" aria-hidden="true"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
+    <span class="lc-rate"><b>${esc(ru.k)}</b></span><span class="lc-ph"><span class="avw">${avatar(i,"lg")}</span></span>
+    <b class="lc-name">${esc(surname(nameOf(i)))}</b>
+    <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${fp(s.weeks?s.perWeek:0)}</b><i>P / v</i></span></span>
+    <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
+  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
+    :v===1?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===2?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===3?`<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i,"lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
     :`<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i,"lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p?fm(p):"–"}</b><small>pris</small></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}</div></div></header>`;
-  showSheet("prof|"+i,nameOf(i),`<div class="rp rp3 rp-v${v} rp-tg-${tier[0]}">
+  showSheet("prof|"+i,nameOf(i),`<div class="rp rp3 ${v===5?"rp-v2 rp-v5":"rp-v"+v} rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
-   ${facts}
+   ${v===5?"":facts}
    ${entCard}
+   ${v===5?stats:""}
    ${bars?`<div class="hm-card rp-c"><span class="eyebrow">Säsongen</span><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
    <div class="hm-card rp-c"><span class="eyebrow">Resultat</span><h3>Lopp</h3>${races}</div>
    ${photoSection(i)}
