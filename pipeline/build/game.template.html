@@ -4165,6 +4165,7 @@ addEventListener("resize",()=>{clearTimeout(lgPills.t);lgPills.t=setTimeout(lgPi
    small layer to move and filter. Safari measures a filter's user-space box from the nearest composited layer, so
    each copy sits in its own: the filter never changes while scrolling, only the copy under it moves. */
 let lgDirty=true;
+const lgSD=(()=>{try{return CSS.supports("animation-timeline","scroll()")}catch(e){return false}})();
 const lgSet=(el,k,v)=>{if(el.style[k]!==v)el.style[k]=v};
 function lgFilter(id,W,H,shapes){
   const key=W+"x"+H+":"+shapes.map(r=>[r.x,r.y,r.w,r.h].join(",")).join(";");let f=document.getElementById(id);
@@ -4208,10 +4209,18 @@ function lgSlice(src,y0,y1){
 function lgGlass(L,src,x,y,w,h,shapes,fid){
   let wr=L.firstChild;if(!wr){wr=document.createElement("div");wr.className="lgw";wr.innerHTML=`<div class="lgf"><div class="lgk"></div></div>`;L.appendChild(wr)}
   const f=wr.firstChild,k=f.firstChild,sr=src.getBoundingClientRect(),vy=y-sr.top;
-  if(L.lgDirty||!k.firstChild||vy<+L.dataset.a||vy+h>+L.dataset.b){L.lgDirty=false;const a=vy-160,b=vy+h+160;L.dataset.a=a;L.dataset.b=b;k.replaceChildren(lgSlice(src,a,b))}
+  if(L.lgDirty||!k.firstChild||vy<+L.dataset.a||vy+h>+L.dataset.b){L.lgDirty=false;const a=vy-420,b=vy+h+420;L.dataset.a=a;L.dataset.b=b;k.replaceChildren(lgSlice(src,a,b))}
   lgSet(wr,"left",x+"px");lgSet(wr,"top",y+"px");lgSet(wr,"width",w+"px");lgSet(wr,"height",h+"px");
   lgSet(f,"filter",`url("#${lgFilter(fid,w,h,shapes)}")`);
-  lgSet(k,"left",(sr.left-x)+"px");lgSet(k,"top",(sr.top-y)+"px");
+  /* the copy follows the scroll in the browser's own scrolling, through a scroll-driven animation: set from script, it
+     trailed a few frames behind on iPhone, where scrolling runs apart from the page's scripts */
+  if(lgSD){const dx=Math.round(sr.left+scrollX-x),dy=Math.round(sr.top+scrollY-y),max=Math.max(1,document.documentElement.scrollHeight-innerHeight),
+      key=dx+","+dy+","+max;
+    if(L.dataset.anim!==key){L.dataset.anim=key;const n="lgA"+fid;let st=document.getElementById(n+"css");
+      if(!st){st=document.createElement("style");st.id=n+"css";document.head.appendChild(st)}
+      st.textContent=`@keyframes ${n}{from{transform:translate3d(${dx}px,${dy}px,0)}to{transform:translate3d(${dx}px,${dy-max}px,0)}}`;
+      k.style.animation="none";k.offsetWidth;k.style.animation=`${n} linear both`;k.style.animationTimeline="scroll(root block)"}}
+  else{lgSet(k,"left",(sr.left-x)+"px");lgSet(k,"top",(sr.top-y)+"px")}
 }
 function lgLayer(){
   const m=$("#factsMini");if(!m||lgOk)return;
