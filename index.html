@@ -3078,6 +3078,15 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .factsmini>div.lg{background:rgba(245,248,252,.14)!important;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 3px rgba(255,255,255,.5),0 8px 22px -8px rgba(0,30,60,.2),0 2px 6px rgba(0,30,60,.06)!important}
 .factsmini>div.lg::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
+#lgLayer{position:fixed;inset:0;z-index:38;pointer-events:none}
+#lgLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 round 999px)}
+#lgLayer .lgk{position:absolute;left:0;top:0;transform-origin:0 0}
+#lgLayer[hidden]{display:none}
+#lgBarLayer{position:fixed;inset:0;z-index:44;pointer-events:none}
+#lgBarLayer[hidden]{display:none}
+#lgBarLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 0 0 0 round 999px);transition:clip-path .55s cubic-bezier(.32,.72,0,1)}
+#lgBarLayer .lgf.tb-mini{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
+#lgBarLayer .lgk{position:absolute;left:0;top:0}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4269,7 +4278,7 @@ function renderFacts(){
    <div><span>Budget</span><b>${fm(budget)}</b></div>
    <div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div>
    <div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
-  setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
+  lgDirty=true;lgBar.dirty=true;setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   miniFacts();
 }
 /* when the yellow numbers strip scrolls up under the menu, a slim copy with the three that matter slides out from
@@ -4281,6 +4290,8 @@ function miniFacts(){
   if(show)m.style.top=nb+"px";
   m.classList.toggle("show",show);
   if(show)lgPills();
+  if(!lgOk)lgLayer();
+  lgBar();
 }
 addEventListener("scroll",()=>{if(!miniFacts.raf)miniFacts.raf=requestAnimationFrame(()=>{miniFacts.raf=0;miniFacts()})},{passive:true});
 addEventListener("resize",()=>miniFacts(),{passive:true});
@@ -4318,6 +4329,90 @@ function lgPills(){
     const f=`url(#${lgMap(w,h)})`;if(p.style.backdropFilter!==f){p.style.backdropFilter=f;p.classList.add("lg")}}
 }
 addEventListener("resize",()=>{clearTimeout(lgPills.t);lgPills.t=setTimeout(lgPills,200)},{passive:true});
+/* the same glass where a backdrop can't be filtered (Safari, so every iPhone browser): each pill gets a quiet copy of
+   the page under it, kept in step with the scroll and run through the very filter Blink uses on the backdrop,
+   which Safari does draw on an element. Safari places a filter's user-space box from the page origin, not the
+   element's, so the box is moved to wherever the pill sits. */
+let lgDirty=true;
+function lgFilter(i,w,h,x,y){
+  const id=typeof i==="string"?i:"lgS"+i;let f=document.getElementById(id);
+  if(!f||f.dataset.wh!==w+"x"+h){
+    const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
+    const r=h/2,band=Math.min(r*.75,11);
+    for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+      const px=xx+.5,py=yy+.5,cx=Math.min(Math.max(px,r),w-r),dx=px-cx,dy=py-r,l=Math.hypot(dx,dy)||1e-6,dist=r-l;let vx=0,vy=0;
+      if(dist<band){const t=1-Math.max(0,dist)/band,q=t*t*t;vx=-dx/l*q;vy=-dy/l*q}
+      const k=(yy*w+xx)*4;d[k]=128+vx*127;d[k+1]=128+vy*127;d[k+2]=128;d[k+3]=255}
+    g.putImageData(im,0,0);
+    const ch=(n,sc)=>`<feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/>`+
+      `<feColorMatrix in="d${n}" type="matrix" values="${n==="r"?"1 0 0 0 0 0 0 0 0 0 0 0 0 0 0":n==="g"?"0 0 0 0 0 0 1 0 0 0 0 0 0 0 0":"0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"} 0 0 0 1 0" result="c${n}"/>`;
+    let svg=document.getElementById("lgSvg");if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="lgSvg";svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";document.body.appendChild(svg)}
+    if(f)f.remove();
+    svg.insertAdjacentHTML("beforeend",`<filter id="${id}" data-wh="${w}x${h}" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feImage href="${c.toDataURL()}" width="${w}" height="${h}" result="m" preserveAspectRatio="none"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+      ${ch("r",22)}${ch("g",19)}${ch("b",16)}
+      <feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen"/>
+      <feColorMatrix type="saturate" values="1.5"/></filter>`);
+    f=document.getElementById(id)}
+  const at=x+","+y;if(f.dataset.at!==at){f.dataset.at=at;const im=f.firstElementChild;
+    f.setAttribute("x",x);f.setAttribute("y",y);im.setAttribute("x",x);im.setAttribute("y",y)}
+  return id;
+}
+/* the bottom menu gets the same glass: in Blink straight on its backdrop, elsewhere over a filtered copy of the page
+   under it, clipped the way the bar is clipped (it shrinks to one bubble while scrolling down) */
+function lgBar(){
+  const bar=document.getElementById("tabbar");if(!bar)return;
+  const w=bar.offsetWidth,h=bar.offsetHeight,on=!!w&&getComputedStyle(bar).display!=="none"&&matchMedia("(max-width:760px)").matches;
+  if(lgOk){if(on){const f=`url(#${lgMap(w,h)})`;if(bar.style.backdropFilter!==f)bar.style.backdropFilter=f}else if(bar.style.backdropFilter)bar.style.backdropFilter="";return}
+  let L=document.getElementById("lgBarLayer");
+  if(!on){if(L)L.hidden=true;return}
+  const src=$("#view");if(!src)return;
+  if(!L){L=document.createElement("div");L.id="lgBarLayer";L.setAttribute("aria-hidden","true");L.inert=true;
+    L.innerHTML=`<div class="lgf"><div class="lgk"></div></div>`;document.body.appendChild(L)}
+  L.hidden=false;
+  const f=L.firstChild,k=f.firstChild,r=bar.getBoundingClientRect();
+  if(lgBar.dirty!==false||!k.firstChild){lgBar.dirty=false;k.replaceChildren(lgCopy(src));L.dataset.fix=""}
+  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${w}px;height:${h}px;filter:url(#${lgFilter("lgT",w,h,Math.round(r.left+scrollX),Math.round(r.top+scrollY))})`;
+  f.classList.toggle("tb-mini",bar.classList.contains("tb-mini"));
+  const sr=src.getBoundingClientRect(),fix=+(L.dataset.fix||0);
+  k.style.width=src.offsetWidth+"px";k.style.transform=`translate3d(${sr.left-r.left}px,${sr.top-r.top+fix}px,0)`;
+  if(L.dataset.fix===""&&src.firstElementChild&&k.firstChild.firstElementChild){
+    const d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
+    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgBar()}
+}
+function lgCopy(src){
+  /* keeps the view's own id so the page's #view rules style it the same; the layer sits after the real view,
+     so lookups by id still find the real one. The very long runner market is copied as an empty box. */
+  const cl=src.cloneNode(false);
+  for(const c of src.children){let x;if(c.offsetHeight>4000){x=c.cloneNode(false);x.style.height=c.offsetHeight+"px"}else x=c.cloneNode(true);
+    x.removeAttribute("id");x.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));cl.appendChild(x)}
+  return cl;
+}
+function lgLayer(){
+  const m=$("#factsMini");if(!m||lgOk)return;
+  let L=document.getElementById("lgLayer");
+  if(!m.classList.contains("show")){if(L)L.hidden=true;return}
+  const src=$("#view");if(!src)return;
+  const pills=[...m.children];if(!pills.length)return;
+  if(!L){L=document.createElement("div");L.id="lgLayer";L.setAttribute("aria-hidden","true");L.inert=true;document.body.appendChild(L)}
+  L.hidden=false;
+  if(L.children.length!==pills.length||lgDirty){lgDirty=false;
+    L.replaceChildren(...pills.map(()=>{const f=document.createElement("div");f.className="lgf";const k=document.createElement("div");k.className="lgk";k.appendChild(lgCopy(src));f.appendChild(k);return f}));
+    L.dataset.fix=""}
+  const sr=src.getBoundingClientRect(),top=parseFloat(m.style.top)||0,fix=+(L.dataset.fix||0);
+  pills.forEach((p,i)=>{
+    const f=L.children[i],k=f.firstChild,w=p.offsetWidth,h=p.offsetHeight,left=p.getBoundingClientRect().left,y=top+p.offsetTop;
+    /* the pill's resting place (without the slide-in offset); the filter box in page coordinates for Safari */
+    f.style.cssText=`left:${left}px;top:${y}px;width:${w}px;height:${h}px;filter:url(#${lgFilter(i,w,h,Math.round(left+scrollX),Math.round(y+scrollY))})`;
+    k.style.width=src.offsetWidth+"px";
+    k.style.transform=`translate3d(${sr.left-left}px,${sr.top-y+fix}px,0)`;
+    p.classList.add("lg")});
+  /* line the copy up with the page exactly, once: margins can land differently on the copy */
+  if(L.dataset.fix===""&&src.firstElementChild){
+    const k=L.children[0].firstChild,d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
+    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgLayer()}
+}
 
 
 
@@ -6347,6 +6442,8 @@ function render(){
   if(rails.length)v.querySelectorAll(".rail,.hm-rail").forEach((x,k)=>{if(rails[k]!==undefined&&Math.abs(x.scrollLeft-rails[k])>1)x.scrollLeft=rails[k]});
   freshPaint=false;justAdded=null;justBoosted=null;justLocked=false;justChip=null;countUp();flip();
   armReveals();vInit();
+  /* the glass copies follow the new page, and once more when its entrance has settled */
+  lgDirty=true;lgBar.dirty=true;miniFacts();clearTimeout(render.lg);render.lg=setTimeout(()=>{lgDirty=true;lgBar.dirty=true;miniFacts()},1400);
 }
 /* ===================================================================================================================
    SITE CONFIGURATION, set from the admin dashboard (admin/). The published configuration is read from the database
