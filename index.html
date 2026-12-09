@@ -3111,6 +3111,8 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
 .sqc-e{position:relative;min-width:0;display:grid;gap:6px;align-content:start}
 .sqc-ghost{visibility:hidden;pointer-events:none}
 .rc.slot .swapto.af{font-size:12px!important;padding:7px 12px!important;white-space:nowrap;max-width:100%}
+x-eu{position:relative;display:inline-block}
+x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;bottom:.12em;line-height:1}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4154,8 +4156,8 @@ const sched=r=>{const rd=D.rounds[r];return D.upcoming.filter(u=>u.date>=rd.star
 const nameOf=i=>D.runners[i].n, clubOf=i=>D.runners[i].c;
 const clubCount=(sq,i)=>sq.filter(j=>clubOf(j)===clubOf(i)).length;
 const AS=D.aSize||5;
-/* money is whole euros: 172 is €172, the budget €1 000 */
-const fm=x=>"€"+Math.round(x).toLocaleString("sv-SE");
+/* money is stored in tens of euros: 172 is €1 720, the budget 1000 is €10 000 (saved teams and banks keep these units) */
+const fm=x=>"€"+Math.round(x*10).toLocaleString("sv-SE");
 const fmFull=fm;
 const fmd=x=>(x>0?"+":x<0?"-":"")+fm(Math.abs(x));
 const TIERS=[["gold","Guld"],["silver","Silver"],["bronze","Brons"]];
@@ -4319,8 +4321,8 @@ function renderFacts(){
      the same at Sverigepremiären, and from then on it grows or shrinks with the runners' prices */
   const budget=state.bank+state.squad.reduce((a,i)=>a+E.price(i,pr()),0);
   setHTML($("#facts"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div>
-   <div><span>Budget</span><b>${fm(budget)}</b></div>
-   <div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div>
+   <div><span>Budget</span><b>${kSuf(fm(budget))}</b></div>
+   <div><span>Banken</span><b class="${bank<0?"dn":""}">${kSuf(fm(bank))}</b></div>
    <div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   miniFacts();
@@ -4968,7 +4970,8 @@ function boardData(src){
   const me=own?myTeam||mgrName||"Mitt lag":src.m.name,mgr=own?(myTeam&&mgrName?mgrName:""):(src.m.team&&src.m.mgr!==src.m.name?src.m.mgr:"");
   return {own,src,w,weeks,prevW,nextW,x,r,rd,sq,cap,chip,total,tr,players:G.length,best,score,frac:Math.max(0,Math.min(1,score/Math.max(best||0,1000))),when,cards,me,mgr,av:own?myAv:(src.m.av||null),team:lpTeam==="B"?"B":"A"};
 }
-const kSuf=v=>String(v).replace(/^€/,"<small>€</small>");
+/* in the boxes the number is centred on its own and the € hangs outside it, to the left */
+const kSuf=v=>{const m=/^€(.*)$/.exec(String(v));return m?`<x-eu><small>€</small>${m[1]}</x-eu>`:String(v)};
 function fifaCard(c,k){
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost?"cap":""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small><small>×${c.m}</small></span>
@@ -5028,8 +5031,9 @@ async function drawFifa(c,card,x,y,w,h,font){
   c.strokeStyle=T.soft;c.lineWidth=2;c.beginPath();c.moveTo(x+w*.14,y+h*.61);c.lineTo(x+w*.86,y+h*.61);c.stroke();
   c.strokeStyle=T.soft;c.lineWidth=2;c.beginPath();c.moveTo(x+w/2,y+h*.625);c.lineTo(x+w/2,y+h*.755);c.stroke();
   [[card.price,"PRIS"],[card.avg,"P / V"]].forEach(([v,l],k)=>{const sx=x+w*(.31+k*.38),big=Math.round(h*.08);c.fillStyle=T.ink;c.font=`600 ${big}px ${font}`;
-    const kk=/k$/.test(v),num=kk?v.slice(0,-1):v;c.textAlign="left";const nw=c.measureText(num).width;c.font=`600 ${Math.round(big*.62)}px ${font}`;const kw=kk?c.measureText("k").width:0;
-    c.font=`600 ${big}px ${font}`;c.fillText(num,sx-(nw+kw)/2,y+h*.695);if(kk){c.font=`600 ${Math.round(big*.62)}px ${font}`;c.fillText("k",sx-(nw+kw)/2+nw,y+h*.695)}
+    /* the number is centred on its own; a € hangs to its left */
+    const eu=/^€/.test(v),num=eu?v.slice(1):v;c.textAlign="center";c.fillText(num,sx,y+h*.695);
+    if(eu){const nw=c.measureText(num).width;c.textAlign="right";c.font=`600 ${Math.round(big*.62)}px ${font}`;c.fillText("€",sx-nw/2-2,y+h*.695)}
     c.textAlign="center";c.fillStyle=T.soft;c.font=`500 ${Math.round(h*.04)}px ${font}`;c.fillText(l,sx,y+h*.735)});
   {c.textAlign="center";c.fillStyle=T.soft;c.font=`500 ${Math.round(h*.045)}px ${font}`;let cl=card.club;while(c.measureText(cl).width>w*.6&&cl.length>4)cl=cl.slice(0,-2)+"…";c.fillText(cl,x+w/2,y+h*.825)}
 }
@@ -5855,7 +5859,7 @@ function infoSheet(k){
     data:()=>hd("Om datan","Data")+`<div class="info"><ul class="rules"><li>Kartbilderna är utsnitt ur en orienteringskarta som ägs av Attunda OK (© Attunda OK). Banorna på dem är påhittade och ritas bara som dekoration.</li><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length-1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
   <li>Resultaten kommer från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.</li>
   <li>Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den. Sidan uppdateras med nya lopp varje dag.</li><li>Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.</li>
-  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €200 och resten av fältet går ner till €25. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €90 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €10 (utom från €25, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
+  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
   <li>Spelet har ${D.runners.filter(x=>x.p).length} löpare med minst 3 starter.</li></ul></div>`};
   /* ---------- terms, privacy and the contact point ---------- */
   const lk=(k,t)=>`<button class="linkish" data-info="${k}">${t}</button>`;
