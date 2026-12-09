@@ -2995,6 +2995,7 @@ html.cfg-picking *{cursor:crosshair!important}
   .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
 @media (max-width:360px){.rp-fc{width:80px}.rp-v5 .rp-hd{gap:14px;padding-left:16px}}
+#modal .sheet{overscroll-behavior-y:none}
 /* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) and behind the top of the profile sheet */
 header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#003c68;pointer-events:none}
 #modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
@@ -3824,6 +3825,10 @@ function startTab(){try{const h=document.documentElement;if(h.classList.contains
   return "home"}catch(e){return "home"}}
 let sortChosen=false,lock=null,tab=startTab(),viewRound=0,sortKey="total",sortDir=-1,q="",clubF="",clsF="",afford=false,entF=false,shown=12,confirmAuto=false,lgSort="t",confirmReset=false,confirmMode=false,mgrName="",myTeam="",myAv=null,avBusy=false,avMsg="",dbOk=false,drawn=false,localTs=0,cloudTimer=null,cloudMsg="",leagueRows={},leagueUnsubs={},leagueMsg="",newLeague="",joinCode="";
 let cloud={sb:null,uid:null,email:"",canWrite:false,ready:false};
+/* a saved login: draw the signed-in page from the start instead of the visitor page, until the session answers */
+let authWait=(()=>{try{return !window.__DEMO&&Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}})();
+const inUI=()=>dbOk||authWait;
+if(authWait)setTimeout(()=>{if(authWait){authWait=false;try{render()}catch(e){}}},8000);
 let myLeagues=[],myLgn={},myOwn={};
 const PJ="orienteering-fantasy-join";
 let pendingJoin=(()=>{let c="";try{c=new URLSearchParams(location.search).get("join")||""}catch(e){}
@@ -4037,7 +4042,7 @@ function renderTabs(){
   const sv=$("#sbLive");if(sv){let r=-1;if(isLive())for(let q=LIVE;q<E.R;q++)if(hasStarted(q)&&!isFinal(q)&&!D.rounds[q].skip)r=q;
     const e=r>=0?state.log.find(l=>l.round===r):null;sv.hidden=!e;
     const h=e?`<span class="sb-lv-k"><i aria-hidden="true"></i>Live · ${esc(rdName(D.rounds[r]))}</span><b>${fp(e.total)}<small>p</small></b>`:"";if(sv.innerHTML!==h)sv.innerHTML=h}
-  {const so=$("#sbOut");if(so)so.hidden=!dbOk}
+  {const so=$("#sbOut");if(so)so.hidden=!inUI()}
   /* the sidebar's list of my leagues (desktop) */
   const sl=$("#sbLeagues");if(sl){const L=dbOk?myLeagues.filter(c=>c!=="DEMO"):[];sl.hidden=!L.length;
     const h=L.length?`<span class="sb-h">Dina ligor</span>`+L.map(c=>`<button type="button" data-sblg="${esc(c)}" aria-current="${tab==="leagues"&&lgOpen===c?"page":"false"}"><i aria-hidden="true">${esc(lgName(c).slice(0,1).toUpperCase())}</i><span>${esc(lgName(c))}</span></button>`).join(""):"";
@@ -4046,7 +4051,7 @@ function renderTabs(){
     el.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute("aria-selected",on);b.setAttribute("aria-current",on?"page":"false")})});
   placeInd();pxBadge();
   const m=$("#mgr");
-  if(dbOk){const nm=mgrName||cloud.email.split("@")[0]||"Konto",tm=myTeam||"";m.className="acct";setHTML(m,`<span class="who"><b>${esc(tm||nm)}</b>${PACKS_ON?`<small class="px-pf">Din profil ›</small>`:tm?`<small>${esc(nm)}</small>`:""}</span>${myAv?`<span class="dot ph"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm).slice(0,1).toUpperCase())}</span>`}${PACKS_ON?'<span class="px-pl">Profil</span>':""}${adminOn()&&pendingPhotos.length?`<span class="badge" title="Foton som väntar på godkännande">${pendingPhotos.length}</span>`:""}`);m.title="Din profil";m.setAttribute("aria-label","Din profil: "+(tm?tm+", ":"")+nm)}
+  if(inUI()){const nm=mgrName||cloud.email.split("@")[0]||"Konto",tm=myTeam||"";m.className="acct";setHTML(m,`<span class="who"><b>${esc(tm||nm)}</b>${PACKS_ON?`<small class="px-pf">Din profil ›</small>`:tm?`<small>${esc(nm)}</small>`:""}</span>${myAv?`<span class="dot ph"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm).slice(0,1).toUpperCase())}</span>`}${PACKS_ON?'<span class="px-pl">Profil</span>':""}${adminOn()&&pendingPhotos.length?`<span class="badge" title="Foton som väntar på godkännande">${pendingPhotos.length}</span>`:""}`);m.title="Din profil";m.setAttribute("aria-label","Din profil: "+(tm?tm+", ":"")+nm)}
   else{m.className="out";setHTML(m,"Logga in");m.title="Logga in eller skapa ett konto";m.setAttribute("aria-label","Logga in eller skapa ett konto")}
 }
 function renderFacts(){
@@ -4507,7 +4512,7 @@ function guestHome(){
   <section class="gh-end"><h3>Var med från start</h3><div class="hm-cta">${cta}</div></section>`;
 }
 function homeView(){
-  if(!dbOk)return guestHome();
+  if(!inUI())return guestHome();
   const r=R(),last=lastScoredRound(),wk=last>=0?E.roundBest(last,5):[],yr=seasonTop(5);
   if(cloud.uid&&!leagueRows.GLOBAL&&!homeView.asked){homeView.asked=true;fetchGlobal().then(()=>{if(tab==="home")render()})}
   const st=leagueRows.GLOBAL&&leagueRows.GLOBAL.length?standings("GLOBAL"):null,top=st?(()=>{const all=st.rows.slice().sort((a,b)=>a.rank-b.rank),t=all.slice(0,5),me=all.find(m=>m.id===cloud.uid);return me&&!t.includes(me)?t.concat([me]):t})():[];
@@ -4523,7 +4528,7 @@ function homeView(){
     :`Ditt lag är fullt men inte sparat än. Det låses ${esc(lockText(r))}.`;
   return `<section class="hm-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
    <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
-    <div class="hm-cta">${dbOk?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
+    <div class="hm-cta">${inUI()?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><span class="eyebrow">Nytt i spelet</span><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
   ${rivalCard()}
@@ -5996,7 +6001,7 @@ function teamHero(){
     <div class="lag-meta"><span class="lag-cd"><b>${cd}</b>${hasStarted(r)||isFinal(r)?"":" till låsning"}</span><button class="btn more" data-week="${r}">Veckokalender →</button></div></div></section>`;
 }
 function renderHero(){
-  const show=tab==="team"&&!dbOk&&isLive();
+  const show=tab==="team"&&!inUI()&&isLive();
   const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
   if(!show&&tab==="team"&&!done()){setHTML($("#hero"),teamHero());return}
   setHTML($("#hero"),show?`<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.",0)}<br>${w("Dubbla ditt A-lag.",2)}<br><em>${w("Slå alla.",6)}</em></h1>
@@ -6682,6 +6687,7 @@ function watchLeague(code){
 }
 let startSet=false;
 async function onSession(session){
+  authWait=false;
   if(session&&session.user&&cloud.ready&&cloud.uid===session.user.id){render();return} /* token refresh: same account, already loaded */
   Object.keys(leagueUnsubs).forEach(c=>{try{leagueUnsubs[c]()}catch(e){}delete leagueUnsubs[c]});
   document.documentElement.classList.toggle("gated",!(session&&session.user));if(session&&session.user)document.documentElement.classList.remove("reel-pre");
