@@ -1955,10 +1955,7 @@ a.ncard{text-decoration:none}
 .agree .linkish,.fanline .linkish{padding:0;font-size:inherit}
 textarea.name{border-radius:18px!important;resize:vertical;min-height:96px;padding:12px 16px}
 select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px solid #111;border-radius:999px;padding:13px 44px 13px 18px;font:500 16px/1.2 var(--font);color:var(--text);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center}
-/* the maps belong to Attunda OK: their credit sits in a corner of every map picture */
-.next.omhero::after,.nimg::after,.pimg::after{content:"Karta © Attunda OK";display:block!important;position:absolute;left:auto;top:auto;right:10px;bottom:8px;width:auto;height:auto;background:rgba(255,255,255,.78)!important;color:#333;font:600 9.5px/1 var(--font);letter-spacing:.02em;padding:4px 7px;border-radius:999px;pointer-events:none;z-index:2;animation:none!important}
 .nimg,.pimg{position:relative}
-.next.omhero::after{z-index:3;writing-mode:vertical-rl;transform:rotate(180deg);right:6px;bottom:24px;padding:6px 3px!important}
 /* phones: the same card as before, only smaller: less padding, a smaller countdown pill and title */
 @media (max-width:640px){
   .next.omhero,.next.omhero[style]{padding:12px 14px 14px!important;border-radius:20px!important;gap:8px!important}
@@ -5824,8 +5821,7 @@ function rulesView(){
   <div class="card"><h3>Poängen i korthet</h3><ul class="rules">
   <li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
   <li>Starkare startfält och mästerskap är värda mer. En felstämpling kostar lite.</li>
-  <li>En bra vecka för ett helt lag är runt 100.</li></ul></div></div>
-  <div class="info-row"><button class="btn" data-info="points">Så räknas poängen</button><button class="btn" data-info="more">Chips, nivåer och ligor</button><button class="btn" data-info="data">Om datan</button><button class="btn" data-info="privacy">Integritet</button><button class="btn" data-info="terms">Villkor</button><button class="btn" data-info="contact">Kontakt och anmälan</button></div>`;
+  <li>En bra vecka för ett helt lag är runt 100.</li></ul></div></div>`;
 }
 /* the details live in small sheets so the rules page stays short */
 /* the bottom button: everything about the rules, the terms and the data in one small menu */
@@ -5856,7 +5852,7 @@ function infoSheet(k){
   <li><b>Veckor som hoppas över:</b> en spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.</li>
   <li><b>Låsning:</b> din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R-1].end)}.</li>
   <li><b>Ligor:</b> andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.</li></ul></div>`,
-    data:()=>hd("Om datan","Data")+`<div class="info"><ul class="rules"><li>Kartbilderna är utsnitt ur en orienteringskarta som ägs av Attunda OK (© Attunda OK). Banorna på dem är påhittade och ritas bara som dekoration.</li><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length-1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
+    data:()=>hd("Om datan","Data")+`<div class="info"><ul class="rules"><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length-1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
   <li>Resultaten kommer från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.</li>
   <li>Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den. Sidan uppdateras med nya lopp varje dag.</li><li>Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.</li>
   <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
@@ -5865,7 +5861,7 @@ function infoSheet(k){
   const lk=(k,t)=>`<button class="linkish" data-info="${k}">${t}</button>`;
   body.terms=()=>hd("Användarvillkor","Villkor")+`<div class="info legal">
   <p class="note">Gäller från ${LEGAL_DATE}. Genom att skapa ett konto godkänner du villkoren.</p>
-  <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare. Orienteringskartan i spelets bilder ägs av Attunda OK, som har upphovsrätten till den.</p>
+  <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare.</p>
   <h3>2. Inga pengar, inga priser</h3><p>Spelet är gratis. Det finns inga insatser, inga avgifter och inga vinster i pengar eller annat värde, och spelet är inte ett spel om pengar. Om deltagarna i en privat liga själva bestämmer om något pris sker det helt utanför tjänsten och på deras eget ansvar.</p>
   <h3>3. Ditt konto</h3><p>Du måste vara minst 13 år för att skapa ett konto. Ett konto per person. Håll ditt lösenord för dig själv. Du kan radera ditt konto när som helst på Profilsidan.</p>
   <h3>4. Uppförande</h3><p>Managernamn, lagnamn, ligors namn och bilder får inte vara kränkande, hotfulla, diskriminerande, sexuella eller olagliga, får inte utge sig för att vara någon annan och får inte innehålla reklam. Ladda bara upp bilder som du har rätt att använda. Foton av någon under 18 år kräver tillstånd från en vårdnadshavare. Försök inte störa tjänsten eller komma åt andras konton.</p>
