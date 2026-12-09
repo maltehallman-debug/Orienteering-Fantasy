@@ -3096,7 +3096,8 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
       inset 0 0 8px rgba(255,255,255,.45),0 10px 32px -8px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06)}
 }
 /* the runner list: the warning sits on the photo's top right corner */
-.mkt .avw .idle{width:14px;height:14px;font-size:9.5px;right:-5px;top:-4px}
+.mkt .avw .idle{width:11px;height:11px;font-size:7.5px;right:-3px;top:-3px;box-shadow:0 0 0 1.5px var(--surface)}
+.mkt .avw .idle::before{content:"";position:absolute;inset:-9px}
 .idle,.entered{cursor:pointer}.entbox .entered,.legend .idle,.legend .entered{cursor:default}
 /* what a mark means, shown when it is tapped */
 .mtip{position:fixed;z-index:9999;max-width:min(260px,calc(100vw - 24px));padding:8px 12px;border-radius:10px;background:#0f1b2d;color:#fff;
