@@ -5735,7 +5735,7 @@ function profile(i){
     ${trow("Poäng",fp(s.total))}${trow("Poäng per vecka",fp(s.weeks?s.perWeek:0))}${trow("Form",s.weeks?fp(s.form):"–")}
     ${trow("Bästa vecka",best===null?"–":fp(best))}${trow("Starter",s.starts)}${trow("Klassbetyg",esc(String(ru.s)))}${own!==null?trow("Ägs av",own+"%"):""}</dl></div>`;
   const X=`<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
-  const eb=`${tier[1]} · ${esc(ru.k)}`,idleTxt=k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Sprang inte förra veckan"}</span>`:"";
+  const eb=`${tier[1]} · ${esc(ru.k)}`,idleTxt=k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Inget lopp på 2 veckor"}</span>`:"";
   const pill=`<span class="rp-pill"><b>${ru.p?fm(p):"–"}</b><span>pris</span></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}`;
   const v=PV;
   /* four ways to draw the top; everything below it is the same */
@@ -5753,10 +5753,10 @@ function profile(i){
    ${top}
    <div class="rp-body">
    ${v===5?"":facts}
-   ${entCard}
-   ${v===5?stats:""}
-   ${bars?`<div class="hm-card rp-c"><span class="eyebrow">Säsongen</span><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
    <div class="hm-card rp-c"><span class="eyebrow">Resultat</span><h3>Lopp</h3>${races}</div>
+   ${bars?`<div class="hm-card rp-c"><span class="eyebrow">Säsongen</span><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
+   ${v===5?stats:""}
+   ${entCard}
    ${photoSection(i)}
    <p class="note rmline">Är det du och vill du inte vara med i spelet? <button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
