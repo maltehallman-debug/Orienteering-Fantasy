@@ -784,9 +784,9 @@ def prices_before(cutoff):
         for age, (_, p) in enumerate(reversed(ser_sorted[k][:n])):
             w = DECAY ** age; num += w * p; den += w
         ratings[k] = (num + W0 * m0) / (den + W0)
-    # prices in thousands, set within each class (H16, D21, ...): the best runner 22k, then down the class's order.
+    # prices in tens of euros (the site shows ×10: 20.0 is €200), set within each class (H16, D21, ...): the best runner €200, then down the class's order.
     # A bigger class has more good runners, so its scale is stretched by the square root of its size against the
-    # middle-sized class: in a class of middle size about 8 runners cost 17.5k or more, 36 cost 10k or more; H21,
+    # middle-sized class: in a class of middle size about 8 runners cost €160 or more, 36 cost €90 or more; H21,
     # three to four times as big, has about twice as many at each price.
     out = {}
     by = collections.defaultdict(list)
@@ -794,7 +794,7 @@ def prices_before(cutoff):
     sizes = sorted(len(v) for v in by.values()); ref = sizes[len(sizes) // 2]
     for c, ks in by.items():
         order = sorted(ks, key=lambda k: -ratings[k]); tau = PTAU * math.sqrt(len(ks) / ref)
-        for i, k in enumerate(order): out[k] = round(2.5 + 19.5 * math.exp(-(i / tau) ** PBETA), 1)
+        for i, k in enumerate(order): out[k] = round(2.5 + 17.5 * math.exp(-(i / tau) ** PBETA), 1)
     return out
 price_by_round = []
 for r in rounds:

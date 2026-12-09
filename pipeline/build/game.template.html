@@ -3982,10 +3982,10 @@ const sched=r=>{const rd=D.rounds[r];return D.upcoming.filter(u=>u.date>=rd.star
 const nameOf=i=>D.runners[i].n, clubOf=i=>D.runners[i].c;
 const clubCount=(sq,i)=>sq.filter(j=>clubOf(j)===clubOf(i)).length;
 const AS=D.aSize||5;
-/* money is stored in tenths of a thousand: 205 is 20.5k */
-const fm=x=>(x/10).toFixed(1)+"k";
-const fmFull=x=>Math.round(x*100).toLocaleString("sv-SE");   /* the whole price: 27 is 2 700 */
-const fmd=x=>(x>0?"+":x<0?"-":"")+(Math.abs(x)/10).toFixed(1)+"k";
+/* money is whole euros: 172 is €172, the budget €1 000 */
+const fm=x=>"€"+Math.round(x).toLocaleString("sv-SE");
+const fmFull=fm;
+const fmd=x=>(x>0?"+":x<0?"-":"")+fm(Math.abs(x));
 const TIERS=[["gold","Guld"],["silver","Silver"],["bronze","Brons"]];
 const tierOf=(i,r)=>{const p=E.price(i,r==null?pr():r),t=D.tiers||[140,60];return p>=t[0]?0:p>=t[1]?1:2};
 const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
@@ -4641,11 +4641,11 @@ function guestHome(){
   const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
   return `<div class="intro gh-intro"><div><h1 style="margin-top:4px">${w("Ditt lag.",0)}<br>${w("Riktiga lopp.",2)}<br><em>${w("Varje helg.",4)}</em></h1>
    <div class="row"><button class="btn go" style="width:auto" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>
-  <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget).replace(".0k","k")}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
+  <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget)}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
   <section class="card gh-show"><div class="gh-show-t"><h3>Riktiga löpare, riktiga lopp</h3></div>
    ${cards.length?`<div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col">${fifaCard(c,k)}</div>`).join("")}</div>`:""}</section>
   <section class="gh-grid" aria-label="Allt i spelet">
-   ${feat(1,"Din trupp","Tio löpare för "+fm(D.budget).replace(".0k","k"),`Välj fritt bland alla i D och H 16–21, men högst ${D.clubMax} från samma klubb. Ett eget lagnamn och ett eget märke.`,`<div class="gh-pills"><span>${D.squad} löpare</span><span>${fm(D.budget).replace(".0k","k")}</span><span>max ${D.clubMax} per klubb</span></div>`)}
+   ${feat(1,"Din trupp","Tio löpare för "+fm(D.budget),`Välj fritt bland alla i D och H 16–21, men högst ${D.clubMax} från samma klubb. Ett eget lagnamn och ett eget märke.`,`<div class="gh-pills"><span>${D.squad} löpare</span><span>${fm(D.budget).replace(".0k","k")}</span><span>max ${D.clubMax} per klubb</span></div>`)}
    ${feat(2,"A-lag och B-lag","Dina fem bästa får dubbla poäng","A-laget räknas ×2, B-laget ×1. Flytta löpare mellan lagen ända tills omgången startar.",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
    ${feat(3,"Boost och chips","Ett drag som vänder veckan","En boostad löpare i A-laget räknas ×4. Fem chips, ett per omgång, för veckan då allt ska klaffa.",`<div class="gh-pills gh-chips"><span class="y">Boost ×4</span><span>Vägval</span><span>Spurt</span><span>Elitklass</span><span>Stafett</span><span>USM</span></div>`)}
    ${feat(4,"Live","Poäng medan loppen pågår","Följ hur dina löpare går under helgen. Poängen kommer in lopp för lopp.",liveRows.length?`<ol class="hm-top gh-live">${liveRows.map(([i,pp])=>row(i,`<b class="gh-plus">+${fp(pp)}</b>`)).join("")}</ol>`:"")}
@@ -4796,7 +4796,7 @@ function boardData(src){
   const me=own?myTeam||mgrName||"Mitt lag":src.m.name,mgr=own?(myTeam&&mgrName?mgrName:""):(src.m.team&&src.m.mgr!==src.m.name?src.m.mgr:"");
   return {own,src,w,weeks,prevW,nextW,x,r,rd,sq,cap,chip,total,tr,players:G.length,best,score,frac:Math.max(0,Math.min(1,score/Math.max(best||0,1000))),when,cards,me,mgr,av:own?myAv:(src.m.av||null),team:lpTeam==="B"?"B":"A"};
 }
-const kSuf=v=>String(v).replace(/k$/,"<small>k</small>");
+const kSuf=v=>String(v).replace(/^€/,"<small>€</small>");
 function fifaCard(c,k){
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost?"cap":""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small><small>×${c.m}</small></span>
@@ -5683,7 +5683,7 @@ function infoSheet(k){
     data:()=>hd("Om datan","Data")+`<div class="info"><ul class="rules"><li>Kartbilderna är utsnitt ur en orienteringskarta som ägs av Attunda OK (© Attunda OK). Banorna på dem är påhittade och ritas bara som dekoration.</li><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length-1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
   <li>Resultaten kommer från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.</li>
   <li>Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den. Sidan uppdateras med nya lopp varje dag.</li><li>Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.</li>
-  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen 22k och resten av fältet går ner till 2,5k. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare 10k eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst 1k (utom från 2,5k, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
+  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €200 och resten av fältet går ner till €25. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €90 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €10 (utom från €25, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
   <li>Spelet har ${D.runners.filter(x=>x.p).length} löpare med minst 3 starter.</li></ul></div>`};
   /* ---------- terms, privacy and the contact point ---------- */
   const lk=(k,t)=>`<button class="linkish" data-info="${k}">${t}</button>`;
