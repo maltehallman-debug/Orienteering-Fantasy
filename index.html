@@ -720,7 +720,7 @@ tr.wkhead td{background:var(--surface-2);padding-top:9px;padding-bottom:9px}
 .idle.y{background:#facc15;color:#422006;box-shadow:0 0 0 2px var(--surface)}
 .idle.r{background:#dc2626;color:#fff;box-shadow:0 0 0 2px var(--surface)}
 .avw{position:relative;display:inline-block}
-.avw .idle{position:absolute;left:-6px;bottom:-3px;margin:0;z-index:3}
+.avw{flex:none}.avw .idle{position:absolute;right:-5px;top:-4px;margin:0;z-index:3}
 h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 .legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-6px 0 10px;font-size:12.5px;color:var(--text-2)}
 .legend .idle{margin:0 0 0 8px;cursor:default}.legend .idle:first-child{margin-left:0}
@@ -820,7 +820,7 @@ h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 .sqc .lc{display:block}
 .sqc .lc-rate b{font-size:13.5cqw;font-weight:600;margin-top:2cqw}.sqc .lc-rate small{font-size:8cqw}
 .sqc .lc-rate small.hi{color:var(--accent-ink);background:var(--accent);border-radius:99px;padding:1.2cqw 2.4cqw .8cqw;border:0}
-.sqc .avw .idle{left:-1cqw;top:-1cqw;bottom:auto;width:13cqw;height:13cqw;font-size:8.5cqw;box-shadow:0 0 0 1.2cqw var(--rim)}
+.sqc .avw .idle{right:-1cqw;top:-1cqw;left:auto;bottom:auto;width:13cqw;height:13cqw;font-size:8.5cqw;box-shadow:0 0 0 1.2cqw var(--rim)}
 .sqc-ctl{display:flex;gap:4px;justify-content:center;align-items:center}
 .sqc-ctl .boost{width:auto;flex:1;min-width:0;padding:7px 8px;font-size:12.5px;gap:5px}
 .sqc-ctl .sw,.sqc-ctl .rm{flex:none;width:30px;height:30px;border-radius:9px;border:0;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--text-2);display:grid;place-items:center;padding:0;font-size:18px;line-height:1}
@@ -1400,7 +1400,7 @@ nav.tabs .ind.on{opacity:1}
   .mkt .nm .who{max-width:none;flex:0 1 auto}
   .mkt .nm .idle,.mkt .nm .entered{width:15px;height:15px;font-size:10px}
 }
-@media (max-width:380px){.mkt .who-wrap{gap:6px}.mkt .who-wrap>.av{width:28px;height:28px;font-size:11px;flex:none}.mkt th,.mkt td{padding-left:4px;padding-right:4px}}
+@media (max-width:380px){.mkt .who-wrap{gap:6px}.mkt .who-wrap .av{width:28px;height:28px;font-size:11px;flex:none}.mkt th,.mkt td{padding-left:4px;padding-right:4px}}
 .card.admin .apply{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}.card.admin .apply .note{margin:0}
 /* ================= Liquid Glass (iPhone / iPad) =================
    Floating, translucent chrome that refracts the page behind it: a capsule tab bar with a glass lens that springs
@@ -2215,7 +2215,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   .mkt .who{max-width:100%!important}
   /* more room for the stats: a narrower name column, a smaller photo and a slimmer button */
   .mkt td:first-child,.mkt th:first-child{width:min(40vw,180px)!important;min-width:min(40vw,180px)!important;padding-left:8px!important;padding-right:4px!important}
-  .mkt .who-wrap{gap:6px!important}.mkt .who-wrap>.av{width:24px!important;height:24px!important;font-size:10px!important;flex:none}
+  .mkt .who-wrap{gap:6px!important}.mkt .who-wrap .av{width:24px!important;height:24px!important;font-size:10px!important;flex:none}
   .mkt .who-wrap>div{max-width:calc(min(40vw,180px) - 34px)!important}
   .mkt .who{font-size:13px!important}.mkt td .sub{font-size:11px!important}
   .mkt td:last-child,.mkt th:last-child{padding-left:4px!important;padding-right:6px!important}
@@ -2266,7 +2266,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
   .mkt th{font-size:9.5px!important;letter-spacing:.03em!important}
 }
 .mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
-.mk-mark{display:inline-flex;gap:2px}.mk-mark:empty{display:none}
+.mk-mark{display:inline-flex;flex-direction:column;gap:3px}.mk-mark:empty{display:none}
 .mk-mark .idle,.mk-mark .entered{width:12px!important;height:12px!important;font-size:8px!important;line-height:12px!important;margin:0!important;vertical-align:middle}
 /* "Hela tabellen →" and the like: a small text link, not a big button */
 .btn.more{all:unset;cursor:pointer;display:inline-flex!important;align-items:center;gap:4px;font:700 13px/1.2 var(--font)!important;color:var(--navy,#003c68)!important;text-transform:none!important;letter-spacing:0!important;padding:6px 0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
@@ -3095,6 +3095,17 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
       inset 0 4px 7px -4px rgba(255,220,90,.35),inset 0 -4px 7px -4px rgba(60,220,255,.35),
       inset 0 0 8px rgba(255,255,255,.45),0 10px 32px -8px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06)}
 }
+/* the runner list: the warning sits on the photo's top right corner */
+.mkt .avw .idle{width:11px;height:11px;font-size:7.5px;right:-3px;top:-3px;box-shadow:0 0 0 1.5px var(--surface)}
+.mkt .avw .idle::before{content:"";position:absolute;inset:-9px}
+.idle,.entered{cursor:pointer}.entbox .entered,.legend .idle,.legend .entered{cursor:default}
+/* what a mark means, shown when it is tapped */
+.mtip{position:fixed;z-index:9999;max-width:min(260px,calc(100vw - 24px));padding:8px 12px;border-radius:10px;background:#0f1b2d;color:#fff;
+  font:600 13px/1.35 var(--font);box-shadow:0 10px 28px -8px rgba(0,0,0,.35);pointer-events:none;
+  opacity:0;transform:translateY(4px) scale(.97);transform-origin:var(--tx,50%) 100%;transition:opacity .16s cubic-bezier(.23,1,.32,1),transform .16s cubic-bezier(.23,1,.32,1)}
+.mtip.below{transform-origin:var(--tx,50%) 0}
+.mtip.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mtip{transform:none}}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -3358,7 +3369,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .mkt td:not(:first-child):not(:last-child){font:700 16px/1.2 var(--font)!important;font-variant-numeric:tabular-nums}
   .mkt td .spark{display:inline-block!important;vertical-align:middle;transform:scale(1.35);transform-origin:center}
   .mkt .who{font-size:14px!important}.mkt td .sub{font-size:12px!important}
-  .mkt .who-wrap>.av{width:30px!important;height:30px!important}
+  .mkt .who-wrap .av{width:30px!important;height:30px!important}
   .mkt td:last-child .btn{padding:8px 14px!important;font-size:12.5px!important}
 }
 
@@ -3795,6 +3806,22 @@ const hsh=s=>{let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=
 /* a photo when the runner sent one, otherwise their initials on their club's colour */
 /* no photo: an orienteer with a head torch and battery harness; hovering the card turns it to night and lights the torch */
 const SIL=`<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path class="sb" d="M50 30L8 -4H92Z"/><path d="M8 108c0-26 19-42 42-42s42 16 42 42z" fill="#9aa6b2"/><path d="M33 69c1 8 3 14 9 20M67 69c-1 8-3 14-9 20" fill="none" stroke="#6f7c89" stroke-width="5" stroke-linecap="round"/><path d="M24 86h52" stroke="#6f7c89" stroke-width="3.4"/><rect x="25" y="83" width="7" height="6" rx="1.5" fill="#c9d1d9"/><rect x="68" y="83" width="7" height="6" rx="1.5" fill="#c9d1d9"/><rect x="38" y="83" width="24" height="19" rx="5" fill="#55616d"/><path d="M38 89h24" stroke="#46515c" stroke-width="1.6"/><rect x="40.5" y="85.5" width="19" height="14" rx="3.5" fill="none" stroke="#7d8a97" stroke-width=".9" stroke-dasharray="1.6 1.4"/><rect x="44" y="92" width="12" height="3.4" rx="1.4" fill="#8fd18f"/><circle cx="50" cy="40" r="19" fill="#9aa6b2"/><path d="M31.5 35.5c5-5.5 11.5-8 18.5-8s13.5 2.5 18.5 8" fill="none" stroke="#6f7c89" stroke-width="4.5"/><rect x="42" y="25" width="16" height="11" rx="3.5" fill="#55616d"/><circle class="sl" cx="50" cy="30.5" r="4.2"/><path d="M57 33c11 2 15 13 13 27c-2 12-8 20-12 23" fill="none" stroke="#55616d" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+/* tapping a ! or ✓ says what it means in a small bubble above it (the cards and rows under it don't open) */
+(()=>{let tip=null,hideT=0;
+  const hide=()=>{if(tip&&tip.classList.contains("on")){tip.classList.remove("on");clearTimeout(hideT)}};
+  document.addEventListener("click",e=>{
+    const m=e.target.closest&&e.target.closest(".idle,.entered");
+    if(!m||m.closest(".entbox,.legend")){hide();return}
+    e.preventDefault();e.stopPropagation();
+    if(!tip){tip=document.createElement("div");tip.className="mtip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}
+    tip.textContent=m.getAttribute("aria-label")||m.title||"";tip.classList.remove("on","below");
+    const r=m.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,cx=r.left+r.width/2;
+    const x=Math.max(12,Math.min(innerWidth-w-12,cx-w/2));let y=r.top-h-8;
+    if(y<70){y=r.bottom+8;tip.classList.add("below")}
+    tip.style.left=x+"px";tip.style.top=y+"px";tip.style.setProperty("--tx",(cx-x)+"px");
+    requestAnimationFrame(()=>tip.classList.add("on"));clearTimeout(hideT);hideT=setTimeout(hide,3500)},true);
+  addEventListener("scroll",hide,{passive:true});
+})();
 const phSeen=new Set();
 function avatar(i,cls){
   const r=D.runners[i],ph=runnerPhoto(i);
@@ -4132,8 +4159,9 @@ const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 1
 /* the last game week that is over: in the live season the latest round that has ended, in a replay the round before */
 const lastWeek=()=>{if(!isLive())return Math.min(R(),E.R)-1;let w=-1;for(let r=0;r<E.R;r++)if(D.rounds[r].end<TODAY)w=r;return w};
 /* 0 raced last game week, 1 did not (yellow), 2 no race in the last 10 game weeks (red) */
-function idle(i){const lw=lastWeek();if(lw<LIVE)return 0;if(E.starts[lw][i])return 0;for(let r=Math.max(0,lw-9);r<lw;r++)if(E.starts[r][i])return 1;return 2}
-const idleTag=i=>{const k=idle(i);if(!k)return "";const t=k===2?"Inget lopp de senaste 10 spelveckorna":"Sprang inte förra speltveckan (omgång "+D.rounds[lastWeek()].n+")";return `<span class="idle ${k===2?"r":"y"}" title="${t}" aria-label="${t}" role="img">!</span>`};
+/* 0: ran in one of the last two game weeks; 1 (yellow): not in the last two; 2 (red): not in the last ten */
+function idle(i){const lw=lastWeek();if(lw<LIVE)return 0;if(E.starts[lw][i]||(lw>0&&E.starts[lw-1][i]))return 0;for(let r=Math.max(0,lw-9);r<lw-1;r++)if(E.starts[r][i])return 1;return 2}
+const idleTag=i=>{const k=idle(i);if(!k)return "";const t=k===2?"Inget lopp de senaste 10 spelveckorna":"Inget lopp de senaste 2 spelveckorna";return `<span class="idle ${k===2?"r":"y"}" title="${t}" aria-label="${t}" role="img">!</span>`};
 const tierTag=(i,r)=>{const t=tierOf(i,r);return `<span class="tier t-${TIERS[t][0]}" title="${TIERS[t][1]}">${GEM}<span class="tier-l">${TIERS[t][1]}</span></span>`};
 /* the A team is plan.a (up to five runners), the rest of plan.squad is the B team; ordered squads put the A team first */
 const ordered=p=>{const a=(p.a||[]).filter(i=>p.squad.includes(i));return [...a,...p.squad.filter(i=>!a.includes(i))]};
@@ -4436,8 +4464,8 @@ function marketBody(rows){mRows=rows;
   return (`<tr><td colspan="10" class="note mk-none"><span>${entF&&!(R()<E.R&&D.runners.some((x,i)=>entOf(i,R()).length))?"Ingen är anmäld den här spelveckan än.":"Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`);
 }
 function rowHtml(x){const inS=plan.squad.includes(x.i),why=inS?"":canAddReason(x.i);
-   return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}${revealIO?(vSeen.has(x.i)?" rv rv-in settled":" rv"):""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap">${avatar(x.i,"sm")}<div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
-   <td><span class="mk-act"><span class="mk-mark">${idleTag(x.i)}${entTag(x.i)}</span>${inS?`<button class="btn" data-sell="${x.i}">Sälj</button>`:`<button class="btn" data-add="${x.i}" ${why?"disabled":""} title="${esc(why)}">Köp</button>`}</span></td></tr>`}
+   return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS?"in":""} ${justAdded===x.i?"pop":""}${revealIO?(vSeen.has(x.i)?" rv rv-in settled":" rv"):""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap"><span class="avw">${avatar(x.i,"sm")}${idleTag(x.i)}</span><div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(()=>{const o=ownPct(x.i);return o?` · ägs av ${o}%`:""})()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td><td class="c-total">${fp(x.s.total)}</td><td class="${x.d>0?"up":x.d<0?"dn":""}">${x.d?fmd(x.d):"–"}</td><td class="c-form">${fp(x.s.form)}</td><td>${spark(x.i,pr())}</td><td class="c-avg">${x.s.weeks?fp(x.avg):"–"}</td><td class="c-starts">${x.s.starts}</td>
+   <td><span class="mk-act"><span class="mk-mark">${entTag(x.i)}</span>${inS?`<button class="btn" data-sell="${x.i}">Sälj</button>`:`<button class="btn" data-add="${x.i}" ${why?"disabled":""} title="${esc(why)}">Köp</button>`}</span></td></tr>`}
 /* the runner list is as long as all its runners, but only the rows near the screen are drawn, plus some above and
    below. Spacer rows keep the full height, so the page scrolls as if every row were there; the drawn rows follow the
    scroll. Rows are one height (names and clubs never wrap), measured from the drawn rows. */
@@ -5769,7 +5797,7 @@ function infoSheet(k){
   <li><b>Boost:</b> en boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.</li>
   <li><b>Flyttar:</b> flytta löpare mellan A- och B-laget när som helst innan omgången startar.</li>
   <li><b>Nivåer</b> följer priset: Guld från ${fm(D.tiers[0])}, Silver från ${fm(D.tiers[1])}, Brons under det. Priserna följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</li>
-  <li><b>Varningar:</b> ett gult ! betyder att löparen inte sprang förra spelveckan, ett rött ! att hen inte har tävlat de senaste 10 spelveckorna. En grön ✓ betyder att hen är anmäld till ett lopp den här veckan.</li>
+  <li><b>Varningar:</b> ett gult ! betyder att löparen inte har tävlat de senaste 2 spelveckorna, ett rött ! att hen inte har tävlat de senaste 10 spelveckorna. En grön ✓ betyder att hen är anmäld till ett lopp den här veckan.</li>
   <li><b>Veckor som hoppas över:</b> en spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.</li>
   <li><b>Låsning:</b> din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R-1].end)}.</li>
   <li><b>Ligor:</b> andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.</li></ul></div>`,
