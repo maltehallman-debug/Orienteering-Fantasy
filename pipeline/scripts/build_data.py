@@ -84,15 +84,15 @@ if _prev:
 # A round's price comes from the runner's game points over the 52 weeks before it (played weeks only: weeks without play
 # and the winter break do not count): half from the total over the year, half from the average per week raced (pulled
 # towards the overall average when they have raced only a few weeks). The runners are ranked on that and priced from
-# €200 for the best down to €25 (prices are whole euros: €172, not 17.2k).
+# €2 000 for the best down to €250. Prices are kept in tens of euros (the site shows ×10: 172 is €1 720).
 # Not racing: up to 3 played weeks without a race does not touch a price; from the 4th week it eases down, to 60 % of
 # the price at 10 weeks and 50 % at 16 or more.
-# From one round to the next a price rises at most PRICE_UP (€10), and a runner who has not raced since the last
+# From one round to the next a price rises at most PRICE_UP (€100), and a runner who has not raced since the last
 # round keeps it (unless they have now been away for more than 3 played weeks). The season starts afresh: every round
 # up to and including Sverigepremiären takes the new prices as they are, without those limits.
 # Weeks whose prices are locked (finished, or started) keep them.
 import math as _m, bisect as _bs
-PRICE_UP, PRICE_MIN = 10, 25   # euros
+PRICE_UP, PRICE_MIN = 10, 25   # tens of euros
 P_TAU, P_BETA, P_SHRINK, IDLE_FREE = 316, 0.875, 2, 3
 _wp = [dict() for _ in out_rounds]   # round -> runner index -> points (whole points)
 # Points from a younger class than the one a runner is in now count for less in the price: a runner who moves up to 18
@@ -169,8 +169,8 @@ for rn in range(len(prices)):
         if want > prev + PRICE_UP: prices[rn][i] = prev + PRICE_UP; _pu += 1; continue
         prices[rn][i] = want
 _last = prices[-1]; _cnt = lambda th: sum(1 for v in _last if v >= th)
-print("prices: fresh season rounds", _pf, "kept (short break)", _pk, "rises capped at €10", _pu,
-      "| latest round: €180+", _cnt(180), "€160+", _cnt(160), "€90+", _cnt(90), "€70+", _cnt(70), "max", max(_last), "median", sorted(_last)[len(_last) // 2])
+print("prices: fresh season rounds", _pf, "kept (short break)", _pk, "rises capped at €100", _pu,
+      "| latest round: €1800+", _cnt(180), "€1600+", _cnt(160), "€900+", _cnt(90), "€700+", _cnt(70), "max", max(_last), "median", sorted(_last)[len(_last) // 2])
 runners = [{"n": D["names"][k], "c": D["clubs"][k], "p": 1, "s": int(round(D["strength"].get(k, 0.05) * 100)), "k": D["cls"][k], "id": k} for k in pool]
 # runner photos: photos.json maps a runner id ("name|H" or "name|D") to a file in data/photos, embedded so the page stays one file
 import base64
@@ -215,8 +215,8 @@ data = {"runners": runners, "events": out_events, "rounds": out_rounds, "res": r
         "alias": {a: ridx[k] for a, k in D.get("alias", {}).items() if k in ridx},
         # money is in tenths of a thousand (205 = 20.5k); ten runners, the first five are the A team and score double
         "budget": 1000, "squad": 10, "aSize": 5, "clubMax": 3, "freeTransfers": 2, "penalty": 80, "dnfPts": -30,
-        # price tiers (lower bounds): gold from €160, silver from €90; the rest is bronze (the same runners as before
-        # the prices went to €200 at the top)
+        # price tiers (lower bounds): gold from €1 600, silver from €900; the rest is bronze (the same runners as before
+        # the prices went to €2 000 at the top)
         "tiers": [160, 90]}
 json.dump(data, open(f"{S}/build/data.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("runners", len(runners), "events", len(out_events), "rounds", len(out_rounds), "bytes", os.path.getsize(f"{S}/build/data.json"), "upcoming", len(upcoming))
