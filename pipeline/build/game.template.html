@@ -2998,7 +2998,7 @@ html.cfg-picking *{cursor:crosshair!important}
 #modal .sheet{overscroll-behavior-y:none}
 /* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) and behind the top of the profile sheet */
 header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#003c68;pointer-events:none}
-#modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
+#modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff!important;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
 /* ---------- the home page for visitors (not signed in) ---------- */
 .gh-intro{grid-template-columns:1fr}
 .gh-lead{max-width:34em;margin:10px 0 0;font:500 16px/1.5 var(--font);color:var(--text-2)}
