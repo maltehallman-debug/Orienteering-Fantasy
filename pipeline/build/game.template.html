@@ -2848,8 +2848,10 @@ html.cfg-picking *{cursor:crosshair!important}
 .sheet .rp2 .phbox h3{font:800 10px/1 var(--font)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--ds-ink-2,#5b6773)!important;margin:2px 0 0!important}
 .rp2 .rmline{text-align:center;font-size:12.5px}
 .rp-buy{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,color-mix(in srgb,var(--surface,#fff) 0%,transparent),var(--surface,#fff) 30%)}
-.rp-buy p{margin:0;text-align:center;font:600 12px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
+  background:none;pointer-events:none}
+.rp-buy>*{pointer-events:auto}
+/* no band behind the button: the reason it can't be bought sits in a small frosted pill so it reads over the page */
+.rp-buy p{justify-self:center;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--surface,#fff) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:0;text-align:center;font:600 12px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
 .rp-act span{font:800 13px/1 var(--font);padding:6px 10px 5px;border-radius:999px;background:var(--ds-yellow,#ffe74d);color:#002847;font-variant-numeric:tabular-nums}
@@ -5304,14 +5306,27 @@ function chipSheet(){
      return `<button class="chm-r c-${c} ${on?"on":""} ${used?"used":""}" data-chip="${on?"":c}" aria-pressed="${on}" ${off?"disabled":""}><span class="disc">${chipSvg(c)}</span><span class="chm-t"><b>${CHIPINFO[c][0]}</b><span>${CHIPINFO[c][1]}</span></span><span class="chm-s">${used?"Använt":on?"Vald":off?"":"Välj"}</span></button>`}).join("")}</div>`);
 }
 document.addEventListener("click",e=>{if(e.target.closest("[data-chipmenu]"))chipSheet()});
+/* the same sheet drawn again (after a buy, say): only the parts whose markup changed are replaced, so the card at the
+   top, the photos and anything mid-animation stay as they are. Each element remembers the markup it was made from. */
+const SM_DEPTH=4;
+function smTag(el,d){for(const c of el.children){c._h=c.outerHTML;if(d>1)smTag(c,d-1)}}
+function smKids(a,b,d){const A=[...a.children],B=[...b.children];
+  if(A.length!==B.length||A.some((x,k)=>x.tagName!==B[k].tagName||x._h===undefined)){a.innerHTML=b.innerHTML;smTag(a,d);return}
+  A.forEach((x,k)=>{const y=B[k],h=y.outerHTML;if(x._h===h)return;
+    if(d>1&&y.children.length&&x.className===y.className&&x.getAttributeNames().join()===y.getAttributeNames().join()){
+      for(const n of y.getAttributeNames())if(x.getAttribute(n)!==y.getAttribute(n)&&n!=="style")x.setAttribute(n,y.getAttribute(n));
+      if(x.children.length===y.children.length&&[...x.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent).join()===[...y.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent).join()){smKids(x,y,d-1);x._h=h;return}}
+    y._h=h;smTag(y,d-1);x.replaceWith(y)})}
+function sheetMorph(cur,inner){const t=document.createElement("div");t.innerHTML=inner;smKids(cur,t,SM_DEPTH)}
 function showSheet(key,label,inner,wide){
   if(myFlag&&key!=="rename")return renameSheet();   /* a flagged name comes first */
   const cur=document.querySelector("#modal .sheet");
-  if(cur&&cur.dataset.key===key){cur.innerHTML=inner;return}
+  if(cur&&cur.dataset.key===key){sheetMorph(cur,inner);return}
   try{if(!(history.state||{}).sheet)history.pushState({fo:histKey(),sheet:1},"")}catch(e){}
   $("#modal").innerHTML=`<div class="modal" data-close="1"><div class="sheet" data-key="${esc(key)}" role="dialog" aria-modal="true" aria-label="${esc(label)}"${wide?' style="max-width:820px"':""}>${inner}</div></div>`;
   /* measured from layout (offsets), not getBoundingClientRect: the zoom animation has already scaled the sheet */
   const md=document.querySelector("#modal .modal"),sh=md&&md.querySelector(".sheet");
+  if(sh)smTag(sh,SM_DEPTH);
   if(sh){const m=md.getBoundingClientRect();sh.style.transformOrigin=`${(lastPX-m.left-sh.offsetLeft).toFixed(0)}px ${(lastPY-m.top-sh.offsetTop+md.scrollTop).toFixed(0)}px`}
 }
 /* ===== leagues: table, rounds, every manager's team ===== */
