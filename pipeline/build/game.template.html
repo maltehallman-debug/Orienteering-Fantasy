@@ -276,7 +276,11 @@ try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.g
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
 /* iPhone and iPad (Safari's touch-callout support is iOS-only): Apple's Liquid Glass look. ?glass=1 previews it elsewhere */
-try{document.documentElement.classList.add("gbar");if(/[?&]glass=1/.test(location.search))document.documentElement.classList.add("glass")}catch(e){}</script>
+try{/* the floating glass tab bar is for iPhone and iPad (Safari's own glass); other phones get a plain bar along the
+  bottom, desktops keep the glass. A platform check, as this is a design choice per platform, not a missing feature. */
+  var de=document.documentElement,ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+    plain=!ios&&matchMedia("(pointer:coarse)").matches;
+  de.classList.add(ios?"lg-ios":plain?"lg-plain":"lg-desk");if(!plain)de.classList.add("gbar");if(/[?&]glass=1/.test(location.search))document.documentElement.classList.add("glass")}catch(e){}</script>
 <style>
 /* Fantasy Orientering. Classic colours: white and slate with one emerald, and a dark mode to match.
    Words in the phone's own system font (SF Pro, Roboto, Segoe), so it reads like an app, not a template.
@@ -3080,21 +3084,25 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .factsmini>div.lg::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
 /* the same glass where a backdrop can't run an SVG filter (Safari, so every iPhone browser): the browser's own frosted
    backdrop, which stays with the scroll, with the light and colour split of the rim painted on as a still edge */
-html.lg-css .factsmini>div,html.lg-css .factsmini>div+div{background:rgba(250,252,254,.14)!important;
+html.lg-ios .factsmini>div,html.lg-ios .factsmini>div+div{background:rgba(250,252,254,.14)!important;
   -webkit-backdrop-filter:blur(4px) saturate(170%) brightness(1.08);backdrop-filter:blur(4px) saturate(170%) brightness(1.08);
   box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.6),
     inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),
     inset 0 3px 5px -3px rgba(255,220,90,.35),inset 0 -3px 5px -3px rgba(60,220,255,.35),
     inset 0 0 6px rgba(255,255,255,.45),0 8px 22px -8px rgba(0,30,60,.2),0 2px 6px rgba(0,30,60,.06)!important}
-html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
+html.lg-ios .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
 @media (max-width:760px){
-  html.lg-css:is(.glass,.gbar) .tabbar{background:rgba(250,252,254,.1);
+  html.lg-ios:is(.glass,.gbar) .tabbar{background:rgba(250,252,254,.1);
     -webkit-backdrop-filter:blur(4px) saturate(170%) brightness(1.08);backdrop-filter:blur(4px) saturate(170%) brightness(1.08);
     box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.6),
       inset 4px 0 6px -3px rgba(255,70,150,.42),inset -4px 0 6px -3px rgba(40,150,255,.45),
       inset 0 4px 7px -4px rgba(255,220,90,.35),inset 0 -4px 7px -4px rgba(60,220,255,.35),
       inset 0 0 8px rgba(255,255,255,.45),0 10px 32px -8px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06)}
 }
+/* other phones: plain white fact pills, no glass */
+html.lg-plain .factsmini>div,html.lg-plain .factsmini>div+div{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 0 0 1px var(--ds-line,rgba(0,0,0,.08)),0 6px 16px -8px rgba(0,30,60,.25)!important}
+html.lg-plain .factsmini>div::after{display:none}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4078,7 +4086,7 @@ addEventListener("resize",()=>placeInd(),{passive:true});
   bar.addEventListener("click",e=>{if(e.isTrusted&&Date.now()<skipUntil){e.stopPropagation();e.preventDefault()}},true)})();
 try{document.fonts.ready.then(()=>placeInd())}catch(e){}
 (()=>{const bar=document.getElementById("tabbar");if(!bar)return;let last=scrollY,acc=0;
-  const set=m=>{if(bar.classList.contains("tb-mini")===m)return;if(m){const b=bar.querySelector('[aria-selected="true"]');if(b)bar.style.setProperty("--tbx",(30-(b.offsetLeft+b.offsetWidth/2)).toFixed(1)+"px")}bar.classList.toggle("tb-mini",m)};
+  const set=m=>{if(!document.documentElement.classList.contains("gbar"))m=false;if(bar.classList.contains("tb-mini")===m)return;if(m){const b=bar.querySelector('[aria-selected="true"]');if(b)bar.style.setProperty("--tbx",(30-(b.offsetLeft+b.offsetWidth/2)).toFixed(1)+"px")}bar.classList.toggle("tb-mini",m)};
   addEventListener("scroll",()=>{const y=scrollY,dy=y-last;last=y;if(Math.sign(dy)!==Math.sign(acc))acc=0;acc+=dy;
     if(y<80||acc<-24)set(false);else if(acc>36)set(true)},{passive:true});
   bar.addEventListener("click",e=>{if(bar.classList.contains("tb-mini")){e.preventDefault();e.stopPropagation();set(false)}},true);
@@ -4133,9 +4141,8 @@ addEventListener("resize",()=>miniFacts(),{passive:true});
 /* glass on the slim pills, in Blink: the page behind is bent toward the rim like a lens, with a touch of colour
    split, then lightly blurred. Safari and Firefox paint nothing for an SVG backdrop filter (and Safari still parses
    it, so it can't be feature-tested), so they keep the plain clear glass from the stylesheet. */
-const lgOk=(()=>{try{return "userAgentData" in navigator&&!matchMedia("(prefers-reduced-transparency:reduce)").matches}catch(e){return false}})();
+const lgOk=(()=>{try{return "userAgentData" in navigator&&document.documentElement.classList.contains("lg-desk")&&!matchMedia("(prefers-reduced-transparency:reduce)").matches}catch(e){return false}})();
 const lgMade={};
-document.documentElement.classList.toggle("lg-css",!lgOk);
 function lgMap(w,h){
   const k=w+"x"+h;if(lgMade[k])return lgMade[k];
   const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
