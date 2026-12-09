@@ -29,7 +29,7 @@ def legal(key):
 <style>body{{margin:0;background:#f4f6f8;color:#0b0f14;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}}
 main{{max-width:720px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}}
 header a{{color:#003c68;font-weight:800;text-decoration:none}}h1{{font-size:34px;line-height:1.1;margin:18px 0 8px;letter-spacing:-.02em}}
-h3{{font-size:18px;margin:26px 0 6px}}p{{margin:0 0 12px}}.note{{color:#5b6773;font-size:14px}}a{{color:#003c68}}</style></head>
+h3{{font-size:18px;margin:26px 0 6px}}p{{margin:0 0 12px}}.note{{color:#5b6773;font-size:14px}}a{{color:#003c68}}p a,li a{{text-decoration:none;font-weight:600}}p a::after,li a::after{{content:"\\00a0→"}}</style></head>
 <body><main><header><a href="/">← Fantasy Orientering</a></header><h1>{title}</h1>{body}</main></body></html>
 '''
 root = os.path.join(os.path.dirname(os.path.abspath(b + 'x')), '..', '..')

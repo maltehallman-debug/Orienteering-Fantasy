@@ -244,7 +244,7 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 .g-goog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:700 15px Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.g-goog:active{transform:scale(.98)}.g-goog:disabled{opacity:.6}.g-goog .g-ico{flex:none}
 .g-link-row{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ds-line,#e3e7ec)}.g-link-row .g-goog{border-color:var(--ds-line,#dadce0)}.g-linked{display:flex;align-items:center;gap:10px}.g-linked b{display:block;font-size:14px}.g-linked small{display:block;font-size:12px;opacity:.7}
 .g-or{display:flex;align-items:center;gap:12px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
-#gate .g-link{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
+#gate .g-link{background:none;border:0;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 #gate .g-msg{min-height:20px;font:600 14px/1.4 Montserrat,sans-serif;color:#ffe74d}
 #gate .g-agree{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 Montserrat,sans-serif;color:#cfe0ee;text-transform:none;letter-spacing:0}#gate .g-agree input{width:20px;height:20px;flex:none;margin-top:1px;padding:0}#gate .g-agree button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
 #gate.up{color:#fff!important}#gate .g-up{display:none}#gate.up .g-up{display:grid;gap:16px}#gate.up .g-in-only{display:none}
@@ -267,7 +267,7 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 #gate .g-card button.g-go{background:#0b1b3b;color:#fff;border-radius:10px;text-transform:none;letter-spacing:0;font:700 16px Montserrat,sans-serif;padding:16px;margin-top:2px;transition:transform .12s}#gate .g-card button.g-go:active{transform:scale(.98)}
 #gate .g-card .g-link{color:#0b1b3b;justify-self:center}
 #gate .g-card .g-msg{color:#b42318;min-height:0}#gate .g-card .g-msg:empty{display:none}#gate .g-card .g-msg.ok{color:#067647}
-#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{color:#cfe0ee;text-decoration:underline;text-underline-offset:2px}
+#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}
 </style>
 <script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
 try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
@@ -2016,7 +2016,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 @media (max-width:420px){.logo{gap:7px}.logo b{font-size:15px!important}.logo .mark{width:28px;height:28px}.logo .beta{font-size:11px;padding:5px 7px 4px}}
 /* the narrowest phones: the beta tag goes so the log-in button fits */
 @media (max-width:400px){.logo .beta{display:none}#mgr.out{padding:9px 13px}}
-.linkish{background:none;border:0;padding:2px 0 10px;color:var(--accent);font:600 14px/1.2 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkish{background:none;border:0;padding:2px 0 10px;color:var(--accent);font:600 14px/1.2 var(--font);text-decoration:none;cursor:pointer}.linkish::after{content:"\00a0→"}
 
 /* Lag top section (variant I): four separate yellow tiles, a slim navy week card, the season as dashes */
 .facts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:4px 0 8px!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
