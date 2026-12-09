@@ -4679,13 +4679,13 @@ function homeView(){
    <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
     <div class="hm-cta">${inUI()?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
-  <div class="card hm-news"><span class="eyebrow">Nytt i spelet</span><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
+  <div class="card hm-news"><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
   ${rivalCard()}
-  <div class="card hm-lg"><div class="ev" style="border:0;padding:0 0 10px;align-items:center"><div><span class="eyebrow">Topp 5</span><h3 style="margin:2px 0 0">Årets manager</h3></div><button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button></div>
-   ${top.length?`<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m,k)=>`<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}${m.id===cloud.uid?" · du":""}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>`:`<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
+  <div class="card hm-lg"><div class="ev" style="border:0;padding:0 0 10px;align-items:center"><div><h3 style="margin:0">Årets manager</h3></div><button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button></div>
+   ${top.length?`<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m,k)=>`<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>`:`<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
   <section class="hm-rail" aria-label="Topplistor">
    <div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-   <div class="hm-card"><span class="eyebrow">Säsongen 2027</span><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
+   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
   ${(()=>{const d=ownData();if(!d||d.n<3)return "";const top=(arr,n)=>Array.from(arr,(v,i)=>[i,v]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,n);
     const li=L=>`<ol class="hm-top">${L.map(([i,v],k)=>`<li><span class="hm-n">${k+1}</span>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span><b class="hm-p">${Math.round(100*v/d.n)}<small>%</small></b></li>`).join("")}</ol>`;
     return `<div class="hm-card"><span class="eyebrow">${esc(rdName(D.rounds[d.r]))} · ${d.n} lag</span><h3>Mest valda löpare</h3>${li(top(d.own,5))}</div>
@@ -4731,9 +4731,9 @@ function teamView(){
    <h2 style="margin-top:0">Din trupp</h2>
    ${!locked&&!plan.squad.length?`<div class="autofill"><button class="btn go" data-autofill="1">Fyll laget automatiskt</button></div>`:""}
    <div class="squadwrap">
-   <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span><span class="sub">${A.length} av ${AS}</span></div>
+   <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length<AS?`<span class="sub">${A.length} av ${AS}</span>`:""}</div>
    <div class="squad ab sq-a">${teamRows(A,AS,"A",0)}</div>
-   <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span><span class="sub">${B.length} av ${D.squad-AS}</span></div>
+   <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span>${B.length<D.squad-AS?`<span class="sub">${B.length} av ${D.squad-AS}</span>`:""}</div>
    <div class="squad ab sq-b">${teamRows(B,D.squad-AS,"B",AS)}</div>
    ${justChip&&plan.chip&&chipSeen?`<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>`:""}
    ${justLocked&&locked?'<div class="stamp" aria-hidden="true">LÅST</div>':""}</div>
@@ -4755,7 +4755,7 @@ function teamView(){
   </aside>${(()=>{/* wide screens: beside the narrow panel, who scored most last week and this season */
     const last=lastScoredRound(),wk=last>=0?E.roundBest(last,5):[],yr=seasonTop(5);
     return `<div class="side2"><div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-      <div class="hm-card"><span class="eyebrow">Säsongen 2027</span><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div></div>`})()}</div>
+      <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div></div>`})()}</div>
   ${locked?"":marketHtml()}`;
 }
 
@@ -5182,7 +5182,7 @@ function profileView(){
   const L=state.log.filter(l=>!D.rounds[l.round].skip),best=L.slice().sort((a,b)=>b.total-a.total)[0];
   const live=isLive();
   return `<section class="pf-hero" aria-labelledby="pfT">
-   <div class="pf-txt"><span class="hm-k">Profil</span><div class="pf-id">${mgrDot(me,1)}<div><h2 id="pfT">${esc(myTeam||me.name)}</h2><div class="sub">${[myTeam?esc(me.name):"",esc(cloud.email||"")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+   <div class="pf-txt"><div class="pf-id">${mgrDot(me,1)}<div><h2 id="pfT">${esc(myTeam||me.name)}</h2><div class="sub">${[myTeam?esc(me.name):"",esc(cloud.email||"")].filter(Boolean).join(" · ")}</div></div></div></div></section>
   ${myBadges.length?`<div class="bdg-head"><button class="btn" id="medalsOpen">${medal(myBadges.find(b=>b.featured)||myBadges[0]).replace('class="md','class="md btn-md')}Medaljer</button></div>`:""}
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin?`<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin?"checked":""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin?"Visas":"Dolda"}</span></span></label>`:""}
@@ -5207,7 +5207,7 @@ function profileView(){
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard(){
   return `<div class="card" style="margin-top:12px"><h3>Integritet</h3>
-   <div class="row"><button class="btn" data-info="privacy">Integritet och borttagning</button>${dbOk&&!delAsk?`<button class="btn danger" id="delAcc">Radera mitt konto</button>`:""}</div>
+   <div class="row"><button class="btn" data-info="privacy">Läs policyn</button>${dbOk&&!delAsk?`<button class="btn danger" id="delAcc">Radera mitt konto</button>`:""}</div>
    ${dbOk&&delAsk?`<div class="delbox"><p style="margin:0 0 10px"><b>Radera ditt konto för gott?</b> Dina trupper, poäng, ligor du startat och din bild raderas. Det går inte att ångra.</p>
      <div class="row"><button class="btn danger" id="delYes" ${delBusy?"disabled":""}>${delBusy?"Raderar…":"Radera för gott"}</button><button class="btn" id="delNo" ${delBusy?"disabled":""}>Behåll det</button></div></div>`:""}
    ${delMsg?`<p class="note" style="margin:10px 0 0;color:${dbOk?"var(--warn)":"var(--good)"}">${esc(delMsg)}</p>`:""}</div>`;
@@ -5406,7 +5406,7 @@ function leagueTable(code,top,corner){
    <div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
    ${rows.map((m,k)=>`${code==="GLOBAL"&&k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="${esc(code)}|${esc(m.id)}" tabindex="0">
      <span class="pl" role="cell">${byWk?wrank[m.id]||"–":m.rank}${byWk?"":m.move>0?`<i class="mv up" title="Upp ${m.move} plats${m.move>1?"er":""}" aria-label="upp ${m.move}">▲</i>`:m.move<0?`<i class="mv dn" title="Ner ${-m.move} plats${m.move<-1?"er":""}" aria-label="ner ${-m.move}">▼</i>`:""}</span>
-     <span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}${m.id===cloud.uid?" · du":""}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span>
+     <span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span>
      <span class="n" role="cell">${open&&ptsOf(m,cur)!==null?fp(ptsOf(m,cur))+"p":"–"}</span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}
   </div>`;
 }
@@ -5601,17 +5601,17 @@ function weekCard(){
   const all=st.rows.filter(m=>ptsOf(m,r)!==null).map(m=>({m,p:ptsOf(m,r)})).sort((a,b)=>b.p-a.p||a.m.name.localeCompare(b.m.name,"sv"));
   all.forEach((x,k)=>{x.rank=k>0&&all[k-1].p===x.p?all[k-1].rank:k+1});
   const me=all.find(x=>x.m.id===cloud.uid);let rows=all.slice(0,5);if(me&&!rows.includes(me))rows=rows.concat([me]);
-  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">Topp 5 · ${esc(rdName(D.rounds[r]))}</span><h3 style="margin:2px 0 0">Veckans manager</h3></div>${all.length?`<button class="btn more" data-lgopen="GLOBAL" data-lgsortw="1">Hela tabellen →</button>`:""}</div>
+  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><h3 style="margin:0">Veckans manager</h3></div>${all.length?`<button class="btn more" data-lgopen="GLOBAL" data-lgsortw="1">Hela tabellen →</button>`:""}</div>
     ${all.length?`<div class="lgl" role="table" aria-label="Veckans manager" style="--plw:${plW(rows.map(x=>[x.rank]))}px"><div class="lgl-h" role="row"><span role="columnheader"><span aria-label="Placering">#</span></span><span role="columnheader">Lag</span><span role="columnheader">Vecka${live?' <i class="lgl-live" title="Live"></i>':""}</span><span role="columnheader">Total</span></div>
     ${rows.map((x,k)=>`${k===20?'<div class="lgl-gap" aria-hidden="true">⋯</div>':""}<div class="lgl-r ${x.m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(x.m.id)}" tabindex="0">
       <span class="pl" role="cell">${x.rank}</span>
-      <span class="tm" role="cell">${mgrDot(x.m)}<span><b class="nmb"><span class="nmt">${esc(x.m.name)}</span>${featTag(x.m.id)}</b>${x.m.team&&x.m.mgr!==x.m.name?`<span class="sub">${esc(x.m.mgr)}${x.m.id===cloud.uid?" · du":""}</span>`:x.m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span>
+      <span class="tm" role="cell">${mgrDot(x.m)}<span><b class="nmb"><span class="nmt">${esc(x.m.name)}</span>${featTag(x.m.id)}</b>${x.m.team&&x.m.mgr!==x.m.name?`<span class="sub">${esc(x.m.mgr)}</span>`:x.m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span>
       <span class="n" role="cell"><b>${fp(x.p)}p</b></span><span class="n" role="cell">${fp(st.rows.find(y=>y.id===x.m.id).t)}p</span></div>`).join("")}
     </div>`:`<p class="note" style="margin:6px 0 0">Ingen hade en trupp den här omgången.</p>`}</div>`;
 }
 function globalCard(){
   const rows=leagueRows.GLOBAL||[],st=standings("GLOBAL"),me=st.rows.find(m=>m.id===cloud.uid);
-  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">Topp 5 totalt</span><h3 style="margin:2px 0 0">Årets manager</h3></div>${st.cur!==undefined&&rows.length?`<button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button>`:""}</div>${leagueRows.GLOBAL&&st.cur!==undefined&&rows.length?leagueTable("GLOBAL",5):leagueTable("GLOBAL")}</div>`;
+  return `<div class="card global" style="margin-top:12px"><div class="ev" style="border:0;padding:0"><div><h3 style="margin:0">Årets manager</h3></div>${st.cur!==undefined&&rows.length?`<button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button>`:""}</div>${leagueRows.GLOBAL&&st.cur!==undefined&&rows.length?leagueTable("GLOBAL",5):leagueTable("GLOBAL")}</div>`;
 }
 function leaguesView(){
   if(dbOk&&lgOpen&&(myLeagues.includes(lgOpen)||lgOpen==="GLOBAL"||lgOpen==="DEMO"&&adminOn()&&leagueRows.DEMO))return leagueDetail(lgOpen);
@@ -5763,12 +5763,12 @@ function profile(i){
     <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${esc(String(ru.s))}</b></div>${own!==null?`<div><span>Ägs av</span><b>${own}%</b></div>`:`<div><span>Bästa vecka</span><b>${best===null?"–":fp(best)}</b></div>`}</div>`;
   /* the numbers as one table: a label on the left, the value on the right */
   const trow=(l,v,x)=>`<div><dt>${l}</dt><dd>${v}${x||""}</dd></div>`;
-  const stats=`<div class="hm-card rp-c rp-tc"><span class="eyebrow">Hela säsongen</span><h3>Statistik</h3><dl class="rp-tbl">
+  const stats=`<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
     ${trow("Poäng",fp(s.total))}${trow("Poäng per vecka",fp(s.weeks?s.perWeek:0))}${trow("Form",s.weeks?fp(s.form):"–")}
     ${trow("Bästa vecka",best===null?"–":fp(best))}${trow("Starter",s.starts)}${trow("Klassbetyg",esc(String(ru.s)))}${own!==null?trow("Ägs av",own+"%"):""}</dl></div>`;
   const X=`<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   const eb=`${tier[1]} · ${esc(ru.k)}`,idleTxt=k?`<span class="rp-idle ${k===2?"r":"y"}">${k===2?"Inget lopp på 10 veckor":"Inget lopp på 2 veckor"}</span>`:"";
-  const pill=`<span class="rp-pill"><b>${ru.p?fm(p):"–"}</b><span>pris</span></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}`;
+  const pill=`<span class="rp-pill"><b>${ru.p?fm(p):"–"}</b></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}`;
   const v=PV;
   /* four ways to draw the top; everything below it is the same */
   const fcard=`<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
@@ -5776,21 +5776,21 @@ function profile(i){
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p?kSuf(fm(p)):"–"}</b><i>Pris</i></span><span><b>${fp(s.weeks?s.perWeek:0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
-  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p?fmFull(p):"–"}</b><span>pris</span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fmFull(Math.abs(dp))}</span>`:""}</div>${idleTxt}</div></header>`
+  const top=v===5?`<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p?fmFull(p):"–"}</b>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fmFull(Math.abs(dp))}</span>`:""}</div>${idleTxt}</div></header>`
     :v===1?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===2?`<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i,"lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
     :v===3?`<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i,"lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
-    :`<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i,"lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p?fm(p):"–"}</b><small>pris</small></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}</div></div></header>`;
+    :`<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i,"lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p?fm(p):"–"}</b></span>${dp?`<span class="rp-dl ${dp>0?"up":"dn"}">${dp>0?"▲":"▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>`:""}</div></div></header>`;
   showSheet("prof|"+i,nameOf(i),`<div class="rp rp3 ${v===5?"rp-v2 rp-v5":"rp-v"+v} rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
    ${v===5?"":facts}
-   <div class="hm-card rp-c"><span class="eyebrow">Resultat</span><h3>Lopp</h3>${races}</div>
-   ${bars?`<div class="hm-card rp-c"><span class="eyebrow">Säsongen</span><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
+   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
+   ${bars?`<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
    ${v===5?stats:""}
    ${entCard}
    ${photoSection(i)}
-   <p class="note rmline">Är det du och vill du inte vara med i spelet? <button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
+   <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
    ${ru.p?`<div class="rp-buy">${inS?`<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>`:`<button class="rp-act" data-add="${i}" ${why?"disabled":""}>Köp <span>${fm(p)}</span></button>${why?`<p>${esc(why)}</p>`:""}`}</div>`:""}</div>`);
   fitName();requestAnimationFrame(fitName);setTimeout(fitName,450);   /* again once the sheet has settled and the fonts are in */
@@ -5807,7 +5807,7 @@ function photoSection(i){
   const id=D.runners[i].id,mine=myPhotos.filter(x=>RI.get(x.runner_id)===i);
   const list=mine.map(x=>`<div class="mine"><span>Ditt foto <span class="st ${x.status}">${x.status==="approved"?"visas":x.status==="pending"?"väntar på godkännande":"inte godkänt"}</span></span><button class="btn quiet" data-phdel="${esc(x.id)}">${x.status==="approved"?"Ta bort det":"Dra tillbaka"}</button></div>`).join("");
   if(!dbOk)return `<div class="phbox"><h3>Är det här du?</h3><p class="note" style="margin:0">Logga in för att lägga till ett eget foto${youthCls(i)?", eller så kan en förälder eller vårdnadshavare göra det åt dig":""}. Det syns på ditt kort när det har godkänts.</p><div class="row"><button class="btn" id="phSignIn">Logga in för att lägga till ett foto</button></div></div>`;
-  if(!phForm||phForm.i!==i)return `<div class="phbox"><h3>Är det här du?</h3>${list}<p class="note" style="margin:0">Lägg till ett eget foto på kortet.</p><div class="row"><button class="btn on" data-phopen="${i}">Lägg till ett foto</button></div></div>`;
+  if(!phForm||phForm.i!==i)return `<div class="phbox"><h3>Är det här du?</h3>${list}<div class="row"><button class="btn on" data-phopen="${i}">Lägg till ett foto</button></div></div>`;
   const f=phForm,youth=/16$/.test(D.runners[i].k),rel=[];
   if(!youth)rel.push(["self",D.runners[i].k.endsWith("18")?"Det här är jag och jag är 18 eller äldre":"Det här är jag"]);
   rel.push(["guardian","Jag är förälder eller vårdnadshavare"]);
