@@ -3108,6 +3108,9 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
 .mtip.below{transform-origin:var(--tx,50%) 0}
 .mtip.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.mtip{transform:none}}
+.sqc-e{position:relative;min-width:0;display:grid;gap:6px;align-content:start}
+.sqc-ghost{visibility:hidden;pointer-events:none}
+.rc.slot .swapto.af{font-size:12px!important;padding:7px 12px!important;white-space:nowrap;max-width:100%}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4333,10 +4336,9 @@ function vDraw(force){const t=document.getElementById("mrows");if(!t||!mRows.len
   vA=a;vB=b;
   if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>revealIO.unobserve(el));
   const arm=revealIO&&vFresh,root=document.documentElement;if(arm)root.classList.add("rv-arm");
-  /* the photos already on screen are kept as they are: a new image of the same photo can paint a frame late */
-  const keep=new Map();t.querySelectorAll("img.pic.ok").forEach(im=>keep.set(im.closest("tr")?.dataset.v+"|"+im.getAttribute("src"),im));
-  t.innerHTML=vHtml();
-  if(keep.size)t.querySelectorAll("img.pic").forEach(im=>{const o=keep.get(im.closest("tr")?.dataset.v+"|"+im.getAttribute("src"));if(o&&o!==im){o.classList.add("seen");im.replaceWith(o)}});
+  /* redrawn in place: rows and photos that are the same stay the very same elements (a new image of the same photo
+     can paint a frame late, and the list would blink) */
+  const tmp=document.createElement("tbody");tmp.innerHTML=vHtml();morphRows(t,tmp);
   if(arm)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("rv-arm")));
   if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>{
     /* a new list (a search, a filter, another page): what is on screen is simply there */
@@ -4714,7 +4716,13 @@ function teamView(){
   const errs=plan.squad.length?E.planErrors(state,{squad:ordered(plan),captain:plan.captain,chip:plan.chip},sameAsSaved(ordered(plan))?{budget:false}:undefined):["Välj "+D.squad+" löpare för att börja"];
   const t=E.transfersFor(state,plan.squad),pen=plan.chip==="wc"||rd.skip?0:(!state.squad.length?0:Math.max(0,t.n-D.freeTransfers)*D.penalty);
   const A=(show.a||[]).filter(i=>show.squad.includes(i)),B=show.squad.filter(i=>!A.includes(i));
-  const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));return `<div class="rc slot sqc-slot" style="--i:${k}"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:""}</div></div>`};
+  /* an empty place is as tall as a card with its buttons (an invisible copy of the buttons), so taking a runner out or
+     putting one in never moves anything else. With part of a team picked, auto-fill sits in the first empty place. */
+  let afDone=false;
+  const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));
+    const af=!can&&!afDone&&!locked&&plan.squad.length>0;if(af)afDone=true;
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:""}</div></div>
+    <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`};
   const teamRows=(list,n,team,off)=>{const out=[];for(let k=0;k<n;k++)out.push(list[k]!==undefined?squadCard(list[k],off+k,show,locked,team):slot(off+k,team));return out.join("")};
   const fin=isFinal(r);
   const saved=isLive()&&isSaved(),cd=dshort(rd.start);
@@ -4722,7 +4730,7 @@ function teamView(){
      (!state.squad.length?"Välj "+D.squad+" löpare för "+fm(state.bank)+", högst "+D.clubMax+" per klubb.":D.freeTransfers+" fria byten den här omgången.");
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   ${!locked&&plan.squad.length<D.squad?`<div class="autofill"><button class="btn go" data-autofill="1">${plan.squad.length?"Fyll resten automatiskt":"Fyll laget automatiskt"}</button></div>`:""}
+   ${!locked&&!plan.squad.length?`<div class="autofill"><button class="btn go" data-autofill="1">Fyll laget automatiskt</button></div>`:""}
    <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span><span class="sub">${A.length} av ${AS}</span></div>
    <div class="squad ab sq-a">${teamRows(A,AS,"A",0)}</div>
@@ -6236,7 +6244,20 @@ function morphNode(a,b){
   if(a.tagName==="INPUT"&&a.checked!==b.checked)a.checked=b.checked;
   morphKids(a,b);
 }
+/* the runner list: rows are matched by runner, not by place, and a row that stays is never moved or replaced (Safari
+   repaints a moved photo a frame late, so the list would blink). New rows are put in where they belong. */
+function morphRows(a,b){
+  const old=new Map();for(const n of a.children)if(n.dataset.v!==undefined)old.set(n.dataset.v,n);
+  const want=[...b.children].map(n=>{const o=n.dataset.v!==undefined&&old.get(n.dataset.v);if(o){old.delete(n.dataset.v);morphNode(o,n);return o}return n});
+  [...a.children].forEach(n=>{if(!want.includes(n))n.remove()});
+  let cur=a.firstElementChild;
+  for(const n of want){if(n===cur){cur=cur.nextElementSibling;continue}
+    if(n.parentNode===a&&n.dataset.v===undefined){a.insertBefore(n,cur);continue}
+    if(n.parentNode===a){/* an old row out of order: put the rows before it in instead of moving it */a.insertBefore(n,cur);continue}
+    a.insertBefore(n,cur)}
+}
 function morphKids(a,b){
+  if(a.id==="mrows"){morphRows(a,b);return}
   const na=[...a.childNodes],nb=[...b.childNodes];
   for(let k=0;k<nb.length;k++){if(k<na.length)morphNode(na[k],nb[k]);else a.appendChild(nb[k])}
   for(let k=nb.length;k<na.length;k++)na[k].remove();
