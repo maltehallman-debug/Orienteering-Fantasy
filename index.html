@@ -3079,13 +3079,14 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 3px rgba(255,255,255,.5),0 8px 22px -8px rgba(0,30,60,.2),0 2px 6px rgba(0,30,60,.06)!important}
 .factsmini>div.lg::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
 #lgLayer{position:fixed;inset:0;z-index:38;pointer-events:none}
-#lgLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 round 999px)}
+#lgLayer .lgw,#lgBarLayer .lgw{position:fixed;transform:translateZ(0);contain:strict}
+#lgLayer .lgf,#lgBarLayer .lgf{position:absolute;inset:0;overflow:hidden}
 #lgLayer .lgk{position:absolute;left:0;top:0;transform-origin:0 0}
 #lgLayer[hidden]{display:none}
 #lgBarLayer{position:fixed;inset:0;z-index:44;pointer-events:none}
 #lgBarLayer[hidden]{display:none}
-#lgBarLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 0 0 0 round 999px);transition:clip-path .55s cubic-bezier(.32,.72,0,1)}
-#lgBarLayer .lgf.tb-mini{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
+#lgBarLayer .lgw{clip-path:inset(0 0 0 0 round 999px);transition:clip-path .55s cubic-bezier(.32,.72,0,1)}
+#lgBarLayer .lgw.tb-mini{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
 #lgBarLayer .lgk{position:absolute;left:0;top:0}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
@@ -4287,8 +4288,8 @@ function miniFacts(){
   const m=$("#factsMini"),f=$("#facts"),n=document.querySelector("header.nav");if(!m||!n)return;
   const nb=matchMedia("(min-width:1100px)").matches?0:Math.max(0,n.getBoundingClientRect().bottom);  /* the sidebar has no bottom edge over the page */
   const show=tab==="team"&&!!(f&&f.firstChild)&&f.getBoundingClientRect().bottom<nb+4;
-  if(show)m.style.top=nb+"px";
-  m.classList.toggle("show",show);
+  if(show&&m.style.top!==nb+"px")m.style.top=nb+"px";
+  if(m.classList.contains("show")!==show)m.classList.toggle("show",show);
   if(show)lgPills();
   if(!lgOk)lgLayer();
   lgBar();
@@ -4329,35 +4330,75 @@ function lgPills(){
     const f=`url(#${lgMap(w,h)})`;if(p.style.backdropFilter!==f){p.style.backdropFilter=f;p.classList.add("lg")}}
 }
 addEventListener("resize",()=>{clearTimeout(lgPills.t);lgPills.t=setTimeout(lgPills,200)},{passive:true});
-/* the same glass where a backdrop can't be filtered (Safari, so every iPhone browser): each pill gets a quiet copy of
-   the page under it, kept in step with the scroll and run through the very filter Blink uses on the backdrop,
-   which Safari does draw on an element. Safari places a filter's user-space box from the page origin, not the
-   element's, so the box is moved to wherever the pill sits. */
+/* the same glass where a backdrop can't be filtered (Safari, so every iPhone browser): a quiet copy of the part of the
+   page under the glass, kept in step with the scroll and run through the very filter Blink uses on the backdrop,
+   which Safari does draw on an element. Only what lies near the glass is copied (each block placed where it sits on
+   the page, its ancestors kept as box-less shells so the page's rules still style it), so each frame Safari has a
+   small layer to move and filter. Safari measures a filter's user-space box from the nearest composited layer, so
+   each copy sits in its own: the filter never changes while scrolling, only the copy under it moves. */
 let lgDirty=true;
-function lgFilter(i,w,h,x,y){
-  const id=typeof i==="string"?i:"lgS"+i;let f=document.getElementById(id);
-  if(!f||f.dataset.wh!==w+"x"+h){
-    const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
-    const r=h/2,band=Math.min(r*.75,11);
-    for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
-      const px=xx+.5,py=yy+.5,cx=Math.min(Math.max(px,r),w-r),dx=px-cx,dy=py-r,l=Math.hypot(dx,dy)||1e-6,dist=r-l;let vx=0,vy=0;
+const lgSet=(el,k,v)=>{if(el.style[k]!==v)el.style[k]=v};
+function lgFilter(id,W,H,shapes){
+  const key=W+"x"+H+":"+shapes.map(r=>[r.x,r.y,r.w,r.h].join(",")).join(";");let f=document.getElementById(id);
+  if(f&&f.dataset.key===key)return id;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),im=g.createImageData(W,H),d=im.data;
+  for(const s of shapes){const r=s.h/2,band=Math.min(r*.75,11);
+    for(let yy=0;yy<s.h;yy++)for(let xx=0;xx<s.w;xx++){
+      const px=xx+.5,py=yy+.5,cx=Math.min(Math.max(px,r),s.w-r),dx=px-cx,dy=py-r,l=Math.hypot(dx,dy)||1e-6,dist=r-l;
+      if(dist<-.5)continue;let vx=0,vy=0;
       if(dist<band){const t=1-Math.max(0,dist)/band,q=t*t*t;vx=-dx/l*q;vy=-dy/l*q}
-      const k=(yy*w+xx)*4;d[k]=128+vx*127;d[k+1]=128+vy*127;d[k+2]=128;d[k+3]=255}
-    g.putImageData(im,0,0);
-    const ch=(n,sc)=>`<feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/>`+
-      `<feColorMatrix in="d${n}" type="matrix" values="${n==="r"?"1 0 0 0 0 0 0 0 0 0 0 0 0 0 0":n==="g"?"0 0 0 0 0 0 1 0 0 0 0 0 0 0 0":"0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"} 0 0 0 1 0" result="c${n}"/>`;
-    let svg=document.getElementById("lgSvg");if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="lgSvg";svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";document.body.appendChild(svg)}
-    if(f)f.remove();
-    svg.insertAdjacentHTML("beforeend",`<filter id="${id}" data-wh="${w}x${h}" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feImage href="${c.toDataURL()}" width="${w}" height="${h}" result="m" preserveAspectRatio="none"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
-      ${ch("r",22)}${ch("g",19)}${ch("b",16)}
-      <feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen"/>
-      <feColorMatrix type="saturate" values="1.5"/></filter>`);
-    f=document.getElementById(id)}
-  const at=x+","+y;if(f.dataset.at!==at){f.dataset.at=at;const im=f.firstElementChild;
-    f.setAttribute("x",x);f.setAttribute("y",y);im.setAttribute("x",x);im.setAttribute("y",y)}
+      const X=s.x+xx,Y=s.y+yy;if(X<0||Y<0||X>=W||Y>=H)continue;const k=(Y*W+X)*4;
+      d[k]=128+vx*127;d[k+1]=128+vy*127;d[k+2]=128;d[k+3]=255}}
+  g.putImageData(im,0,0);
+  const ch=(n,sc)=>`<feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/>`+
+    `<feColorMatrix in="d${n}" type="matrix" values="${n==="r"?"1 0 0 0 0 0 0 0 0 0 0 0 0 0 0":n==="g"?"0 0 0 0 0 0 1 0 0 0 0 0 0 0 0":"0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"} 0 0 0 1 0" result="c${n}"/>`;
+  let svg=document.getElementById("lgSvg");if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="lgSvg";svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";document.body.appendChild(svg)}
+  if(f)f.remove();
+  svg.insertAdjacentHTML("beforeend",`<filter id="${id}" data-key="${key}" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" result="m" preserveAspectRatio="none"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+    ${ch("r",22)}${ch("g",19)}${ch("b",16)}
+    <feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen" result="all"/>
+    <feColorMatrix in="all" type="saturate" values="1.5" result="sat"/><feComposite in="sat" in2="m" operator="in"/></filter>`);
   return id;
+}
+/* where an element sits inside the view, before any transform */
+function lgPos(el,src){let x=0,y=0,e=el;while(e&&e!==document.body){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+  let sx=0,sy=0;e=src;while(e&&e!==document.body){sx+=e.offsetLeft;sy+=e.offsetTop;e=e.offsetParent}return [x-sx,y-sy]}
+/* a copy of what lies between y0 and y1 of the view (view coordinates) */
+function lgSlice(src,y0,y1){
+  const root=src.cloneNode(false);root.style.cssText="position:relative;display:block;margin:0;padding:0;height:0;min-height:0;overflow:visible";
+  const walk=(node,into)=>{for(const el of node.children){
+    const [x,y]=lgPos(el,src),h=el.offsetHeight,w=el.offsetWidth;if(!h||!w||y+h<y0||y>y1)continue;
+    if(h<=1200||!el.children.length){const c=el.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+      c.style.position="absolute";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";c.style.margin="0";c.style.boxSizing="border-box";into.appendChild(c)}
+    else{const sh=el.cloneNode(false);sh.removeAttribute("id");sh.style.display="contents";into.appendChild(sh);walk(el,sh)}}};
+  walk(src,root);return root;
+}
+/* one glass layer: a composited slot at (x,y,w,h) over a filtered slice of the view; refreshed when the page changes
+   or the glass moves out of the slice it has */
+function lgGlass(L,src,x,y,w,h,shapes,fid){
+  let wr=L.firstChild;if(!wr){wr=document.createElement("div");wr.className="lgw";wr.innerHTML=`<div class="lgf"><div class="lgk"></div></div>`;L.appendChild(wr)}
+  const f=wr.firstChild,k=f.firstChild,sr=src.getBoundingClientRect(),vy=y-sr.top;
+  if(L.lgDirty||!k.firstChild||vy<+L.dataset.a||vy+h>+L.dataset.b){L.lgDirty=false;const a=vy-160,b=vy+h+160;L.dataset.a=a;L.dataset.b=b;k.replaceChildren(lgSlice(src,a,b))}
+  lgSet(wr,"left",x+"px");lgSet(wr,"top",y+"px");lgSet(wr,"width",w+"px");lgSet(wr,"height",h+"px");
+  lgSet(f,"filter",`url("#${lgFilter(fid,w,h,shapes)}")`);
+  lgSet(k,"left",(sr.left-x)+"px");lgSet(k,"top",(sr.top-y)+"px");
+}
+function lgLayer(){
+  const m=$("#factsMini");if(!m||lgOk)return;
+  let L=document.getElementById("lgLayer");
+  if(!m.classList.contains("show")){if(L)L.hidden=true;return}
+  const src=$("#view");if(!src)return;
+  const pills=[...m.children];if(!pills.length)return;
+  if(!L){L=document.createElement("div");L.id="lgLayer";L.setAttribute("aria-hidden","true");L.inert=true;document.body.appendChild(L)}
+  L.hidden=false;if(lgDirty){lgDirty=false;L.lgDirty=true}
+  /* the pills at rest (without the slide-in offset), all in one box */
+  const top=parseFloat(m.style.top)||0,bx=pills.map(p=>({x:p.getBoundingClientRect().left,y:top+p.offsetTop,w:p.offsetWidth,h:p.offsetHeight}));
+  const x0=Math.floor(Math.min(...bx.map(b=>b.x))),y0=Math.floor(Math.min(...bx.map(b=>b.y))),
+    W=Math.ceil(Math.max(...bx.map(b=>b.x+b.w)))-x0,H=Math.ceil(Math.max(...bx.map(b=>b.y+b.h)))-y0;
+  lgGlass(L,src,x0,y0,W,H,bx.map(b=>({x:Math.round(b.x-x0),y:Math.round(b.y-y0),w:b.w,h:b.h})),"lgS");
+  for(const p of pills)if(!p.classList.contains("lg"))p.classList.add("lg");
 }
 /* the bottom menu gets the same glass: in Blink straight on its backdrop, elsewhere over a filtered copy of the page
    under it, clipped the way the bar is clipped (it shrinks to one bubble while scrolling down) */
@@ -4368,52 +4409,12 @@ function lgBar(){
   let L=document.getElementById("lgBarLayer");
   if(!on){if(L)L.hidden=true;return}
   const src=$("#view");if(!src)return;
-  if(!L){L=document.createElement("div");L.id="lgBarLayer";L.setAttribute("aria-hidden","true");L.inert=true;
-    L.innerHTML=`<div class="lgf"><div class="lgk"></div></div>`;document.body.appendChild(L)}
-  L.hidden=false;
-  const f=L.firstChild,k=f.firstChild,r=bar.getBoundingClientRect();
-  if(lgBar.dirty!==false||!k.firstChild){lgBar.dirty=false;k.replaceChildren(lgCopy(src));L.dataset.fix=""}
-  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${w}px;height:${h}px;filter:url(#${lgFilter("lgT",w,h,Math.round(r.left+scrollX),Math.round(r.top+scrollY))})`;
-  f.classList.toggle("tb-mini",bar.classList.contains("tb-mini"));
-  const sr=src.getBoundingClientRect(),fix=+(L.dataset.fix||0);
-  k.style.width=src.offsetWidth+"px";k.style.transform=`translate3d(${sr.left-r.left}px,${sr.top-r.top+fix}px,0)`;
-  if(L.dataset.fix===""&&src.firstElementChild&&k.firstChild.firstElementChild){
-    const d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
-    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgBar()}
+  if(!L){L=document.createElement("div");L.id="lgBarLayer";L.setAttribute("aria-hidden","true");L.inert=true;document.body.appendChild(L)}
+  L.hidden=false;if(lgBar.dirty!==false){lgBar.dirty=false;L.lgDirty=true}
+  const r=bar.getBoundingClientRect();
+  lgGlass(L,src,r.left,r.top,w,h,[{x:0,y:0,w,h}],"lgT");
+  const wr=L.firstChild,mini=bar.classList.contains("tb-mini");if(wr.classList.contains("tb-mini")!==mini)wr.classList.toggle("tb-mini",mini);
 }
-function lgCopy(src){
-  /* keeps the view's own id so the page's #view rules style it the same; the layer sits after the real view,
-     so lookups by id still find the real one. The very long runner market is copied as an empty box. */
-  const cl=src.cloneNode(false);
-  for(const c of src.children){let x;if(c.offsetHeight>4000){x=c.cloneNode(false);x.style.height=c.offsetHeight+"px"}else x=c.cloneNode(true);
-    x.removeAttribute("id");x.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));cl.appendChild(x)}
-  return cl;
-}
-function lgLayer(){
-  const m=$("#factsMini");if(!m||lgOk)return;
-  let L=document.getElementById("lgLayer");
-  if(!m.classList.contains("show")){if(L)L.hidden=true;return}
-  const src=$("#view");if(!src)return;
-  const pills=[...m.children];if(!pills.length)return;
-  if(!L){L=document.createElement("div");L.id="lgLayer";L.setAttribute("aria-hidden","true");L.inert=true;document.body.appendChild(L)}
-  L.hidden=false;
-  if(L.children.length!==pills.length||lgDirty){lgDirty=false;
-    L.replaceChildren(...pills.map(()=>{const f=document.createElement("div");f.className="lgf";const k=document.createElement("div");k.className="lgk";k.appendChild(lgCopy(src));f.appendChild(k);return f}));
-    L.dataset.fix=""}
-  const sr=src.getBoundingClientRect(),top=parseFloat(m.style.top)||0,fix=+(L.dataset.fix||0);
-  pills.forEach((p,i)=>{
-    const f=L.children[i],k=f.firstChild,w=p.offsetWidth,h=p.offsetHeight,left=p.getBoundingClientRect().left,y=top+p.offsetTop;
-    /* the pill's resting place (without the slide-in offset); the filter box in page coordinates for Safari */
-    f.style.cssText=`left:${left}px;top:${y}px;width:${w}px;height:${h}px;filter:url(#${lgFilter(i,w,h,Math.round(left+scrollX),Math.round(y+scrollY))})`;
-    k.style.width=src.offsetWidth+"px";
-    k.style.transform=`translate3d(${sr.left-left}px,${sr.top-y+fix}px,0)`;
-    p.classList.add("lg")});
-  /* line the copy up with the page exactly, once: margins can land differently on the copy */
-  if(L.dataset.fix===""&&src.firstElementChild){
-    const k=L.children[0].firstChild,d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
-    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgLayer()}
-}
-
 
 
 /* ---------- team ---------- */
