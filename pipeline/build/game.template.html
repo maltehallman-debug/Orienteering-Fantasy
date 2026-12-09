@@ -2266,7 +2266,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
   .mkt th{font-size:9.5px!important;letter-spacing:.03em!important}
 }
 .mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
-.mk-mark{display:inline-flex;gap:2px}.mk-mark:empty{display:none}
+.mk-mark{display:inline-flex;flex-direction:column;gap:3px}.mk-mark:empty{display:none}
 .mk-mark .idle,.mk-mark .entered{width:12px!important;height:12px!important;font-size:8px!important;line-height:12px!important;margin:0!important;vertical-align:middle}
 /* "Hela tabellen →" and the like: a small text link, not a big button */
 .btn.more{all:unset;cursor:pointer;display:inline-flex!important;align-items:center;gap:4px;font:700 13px/1.2 var(--font)!important;color:var(--navy,#003c68)!important;text-transform:none!important;letter-spacing:0!important;padding:6px 0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
@@ -3961,7 +3961,7 @@ const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 1
 const lastWeek=()=>{if(!isLive())return Math.min(R(),E.R)-1;let w=-1;for(let r=0;r<E.R;r++)if(D.rounds[r].end<TODAY)w=r;return w};
 /* 0 raced last game week, 1 did not (yellow), 2 no race in the last 10 game weeks (red) */
 function idle(i){const lw=lastWeek();if(lw<LIVE)return 0;if(E.starts[lw][i])return 0;for(let r=Math.max(0,lw-9);r<lw;r++)if(E.starts[r][i])return 1;return 2}
-const idleTag=i=>{const k=idle(i);if(!k)return "";const t=k===2?"Inget lopp de senaste 10 spelveckorna":"Sprang inte förra speltveckan (omgång "+D.rounds[lastWeek()].n+")";return `<span class="idle ${k===2?"r":"y"}" title="${t}" aria-label="${t}" role="img">!</span>`};
+const idleTag=i=>{const k=idle(i);if(!k)return "";const t=k===2?"Inget lopp de senaste 10 spelveckorna":"Sprang inte förra spelveckan (omgång "+D.rounds[lastWeek()].n+")";return `<span class="idle ${k===2?"r":"y"}" title="${t}" aria-label="${t}" role="img">!</span>`};
 const tierTag=(i,r)=>{const t=tierOf(i,r);return `<span class="tier t-${TIERS[t][0]}" title="${TIERS[t][1]}">${GEM}<span class="tier-l">${TIERS[t][1]}</span></span>`};
 /* the A team is plan.a (up to five runners), the rest of plan.squad is the B team; ordered squads put the A team first */
 const ordered=p=>{const a=(p.a||[]).filter(i=>p.squad.includes(i));return [...a,...p.squad.filter(i=>!a.includes(i))]};
