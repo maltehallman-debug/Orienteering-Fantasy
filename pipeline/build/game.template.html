@@ -3047,6 +3047,21 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .gh-end .btn:not(.on){color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.gh-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gh-stats>div{padding:12px 6px 11px;border-radius:16px;gap:5px;justify-items:center;text-align:center}.gh-stats>div::after{display:none}.gh-stats span{font-size:9px;letter-spacing:.06em;justify-content:center}.gh-stats span::before{display:none}.gh-show{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:clamp(22px,7vw,30px);white-space:nowrap}.gh-end{padding:26px 18px}}
+/* swapping between A and B: the cards you can swap with get a soft veil and a small pill on the card itself, nothing below moves */
+.sqc-sh .sw-tgt{position:absolute;inset:0;z-index:4;display:grid;place-items:center;align-content:end;padding:0 0 17%;margin:0;border:0;background:none;
+  box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:swIn .18s cubic-bezier(.23,1,.32,1) both}
+.sqc-sh .sw-tgt::before{content:"";position:absolute;inset:0;background:rgba(0,40,71,.16);clip-path:polygon(0 6%,18% 0,82% 0,100% 6%,100% 86%,50% 100%,0 86%);transition:background .15s}
+.sqc-sh .sw-tgt span{position:relative}
+.sqc-sh .sw-tgt span{display:inline-flex;align-items:center;gap:5px;padding:8px 13px 8px 10px;border-radius:999px;background:#ffe74d;color:#002847;
+  font:800 12.5px/1 var(--font,Montserrat),sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.sqc-sh .sw-tgt svg{width:15px;height:15px;stroke-width:2.6}
+.sqc-sh .sw-tgt:active span{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.sqc-sh .sw-tgt:hover::before{background:rgba(0,40,71,.08)}.sqc-sh .sw-tgt:hover span{transform:scale(1.05)}}
+.sqc.tgt .sqc-sh{outline:0}
+@keyframes swIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sqc-sh .sw-tgt{animation:none}}
+/* the empty-slot version matches */
+.rc.slot .swapto{background:#ffe74d!important;color:#002847!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)!important;border-radius:999px!important;font-weight:800!important}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4095,7 +4110,7 @@ function squadCard(i,k,show,locked,team){
   const r=pr(),s=E.stats(i,r,LIVE),on=show.captain===i,m=show.chip==="tc"?3:2;
   const sq=ordered(show),mult=multOf(i,sq,show.chip,show.captain),hit=chipHits(i,team,show),other=swapSel!==null&&swapSel!==i&&plan.a.includes(swapSel)!==(team==="A");
   /* the same FIFA card as the week board: class and multiplier up top, price och poäng per week big at the bottom */
-  return `<div class="sqc ${on?"boosted":""} ${justAdded===i?"pop":""} ${justBoosted===i?"zap":""} ${swapSel===i?"sel":""} ${hit&&show.chip?"chipped":""} ${hit&&justChip?"hit":""}" style="--i:${k}" data-card="${i}">
+  return `<div class="sqc ${other?"tgt":""} ${on?"boosted":""} ${justAdded===i?"pop":""} ${justBoosted===i?"zap":""} ${swapSel===i?"sel":""} ${hit&&show.chip?"chipped":""} ${hit&&justChip?"hit":""}" style="--i:${k}" data-card="${i}">
    <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${TIERS[tierOf(i,r)][0]} ${on?"cap":""}" style="--k:${k%5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">
     <span class="lc-rate"><b>${D.runners[i].k}</b><small class="${mult>(team==="A"?2:1)?"hi":""}" title="Löparens poäng räknas ×${mult} den här omgången">×${mult}</small></span>
     <span class="lc-ph"><span class="avw">${avatar(i,"lg")}${idleTag(i)}${entTag(i)}</span></span>
@@ -4103,9 +4118,9 @@ function squadCard(i,k,show,locked,team){
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${kSuf(fm(E.price(i,r)))}</b><i>Pris</i></span><span><b>${fp(s.perWeek)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>
-    <span class="lc-club">${esc(clubOf(i))}</span></button></div>
+    <span class="lc-club">${esc(clubOf(i))}</span></button>${other?`<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>`:""}</div>
    <div class="sqc-ctl"><button class="boost ${on?"on":""}" data-boost="${i}" ${locked?"disabled":""} aria-pressed="${on}" aria-label="${on?esc(nameOf(i))+" är boostad":"Boosta "+esc(nameOf(i))}" title="${on?"Boostad "+m+"x":"Boosta"}">${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
-   ${other?`<button class="swapto" data-swapwith="${i}">Byt med ${esc(nameOf(swapSel).split(" ")[0])}</button>`:""}</div>`;
+</div>`;
 }
 /* auto-pick: fills the empty places with a whole team that uses the budget. Each runner is valued on recent form (points
    per game week over the last five weeks they raced, the last three a little more), the price (it follows the class
