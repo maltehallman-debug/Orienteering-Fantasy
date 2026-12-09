@@ -4149,8 +4149,8 @@ function renderFacts(){
      the same at Sverigepremiären, and from then on it grows or shrinks with the runners' prices */
   const budget=state.bank+state.squad.reduce((a,i)=>a+E.price(i,pr()),0);
   setHTML($("#facts"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div>
-   <div><span>Budget</span><b>${kSuf(fm(budget))}</b></div>
-   <div><span>Banken</span><b class="${bank<0?"dn":""}">${kSuf(fm(bank))}</b></div>
+   <div><span>Budget</span><b>${fm(budget)}</b></div>
+   <div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div>
    <div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   miniFacts();
