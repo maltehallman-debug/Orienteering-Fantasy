@@ -5274,13 +5274,22 @@ function czGeom(fc,cc){const a=fc.getBoundingClientRect(),b=cc.getBoundingClient
 function cardZoom(fc){if(document.getElementById("cardZoom"))return;const lc=fc.querySelector(".lc");if(!lc)return;
   const ov=document.createElement("div");ov.id="cardZoom";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Kortet i stort format");ov.tabIndex=-1;
   ov.innerHTML=`<div class="cz-bg"></div><div class="cz-card rp-zc"><div class="cz-fl">${lc.outerHTML}</div></div><p class="cz-hint">Tryck för att stänga</p>`;
-  document.body.appendChild(ov);const cc=ov.querySelector(".cz-card");czFrom=fc;fc.style.visibility="hidden";
+  document.body.appendChild(ov);const cc=ov.querySelector(".cz-card");czFrom=fc;fc.style.opacity="0";
   if(!RM){const ease="cubic-bezier(.32,.72,0,1)";cc.animate([{transform:czGeom(fc,cc)},{transform:"none"}],{duration:480,easing:ease});
     ov.querySelector(".cz-bg").animate([{opacity:0},{opacity:1}],{duration:320,easing:"ease-out"});ov.querySelector(".cz-hint").animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:900,easing:"ease-out"})}
   try{ov.focus({preventScroll:true})}catch(e){}}
 function cardUnzoom(){const ov=document.getElementById("cardZoom");if(!ov||ov.dataset.closing)return;ov.dataset.closing="1";
-  const fc=czFrom&&czFrom.isConnected?czFrom:null,done=()=>{if(!ov.isConnected)return;ov.remove();if(fc){fc.style.visibility="";try{fc.focus({preventScroll:true})}catch(e){}}czFrom=null};
+  /* the small card is shown again under the big one before the big one goes, so there is never a frame with neither
+     (Safari can take a frame to paint a card that was hidden) */
+  const fc=czFrom&&czFrom.isConnected?czFrom:null,done=()=>{if(ov.dataset.done)return;ov.dataset.done="1";czFrom=null;
+    if(fc){fc.style.opacity="";try{fc.focus({preventScroll:true})}catch(e){}}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>ov.remove()))};
   if(RM||!fc){done();return}const cc=ov.querySelector(".cz-card"),ease="cubic-bezier(.32,.72,0,1)";cc.classList.remove("tilt");
+  /* the big card floats on its own beat: it settles into the small card's sway on the way back, so they meet exactly */
+  const fl=ov.querySelector(".cz-fl"),sf=fc.querySelector(".rp-fl");
+  if(fl&&sf){const sc=fc.offsetWidth/cc.offsetWidth,from=getComputedStyle(fl).transform;let to=getComputedStyle(sf).transform;
+    const m=to.match(/^matrix\(([^)]+)\)$/);if(m){const v=m[1].split(",").map(Number);v[4]/=sc;v[5]/=sc;to=`matrix(${v.join(",")})`}
+    fl.style.animation="none";fl.animate([{transform:from==="none"?"none":from},{transform:to}],{duration:340,easing:ease,fill:"forwards"})}
   ov.querySelector(".cz-bg").animate([{opacity:1},{opacity:0}],{duration:300,easing:"ease-out",fill:"forwards"});ov.querySelector(".cz-hint").style.opacity="0";
   cc.animate([{transform:"none"},{transform:czGeom(fc,cc)}],{duration:340,easing:ease,fill:"forwards"}).finished.then(done,done);setTimeout(()=>{if(ov.isConnected)done()},600)}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;if(t.closest("#cardZoom")){cardUnzoom();return}
