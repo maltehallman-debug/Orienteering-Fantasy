@@ -3079,7 +3079,7 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 3px rgba(255,255,255,.5),0 8px 22px -8px rgba(0,30,60,.2),0 2px 6px rgba(0,30,60,.06)!important}
 .factsmini>div.lg::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
 #lgLayer{position:fixed;inset:0;z-index:38;pointer-events:none}
-#lgLayer .lgf{position:fixed;overflow:hidden}
+#lgLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 round 999px)}
 #lgLayer .lgk{position:absolute;left:0;top:0;transform-origin:0 0}
 #lgLayer[hidden]{display:none}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
@@ -4151,33 +4151,34 @@ function lgPills(){
     const f=`url(#${lgMap(w,h)})`;if(p.style.backdropFilter!==f){p.style.backdropFilter=f;p.classList.add("lg")}}
 }
 addEventListener("resize",()=>{clearTimeout(lgPills.t);lgPills.t=setTimeout(lgPills,200)},{passive:true});
-/* the same glass where a backdrop can't be filtered (Safari, so every iPhone browser). Blink paints the pill's
-   backdrop from a pixel-sized patch at its top-left corner, so on a phone the page behind shows magnified by the
-   pixel ratio, then bent toward the rim. Here each pill gets a quiet copy of the page, kept in step with the scroll,
-   magnified the same way about the pill's corner and run through the same filter, which Safari does draw on an
-   element; the pill sits on top of it. */
+/* the same glass where a backdrop can't be filtered (Safari, so every iPhone browser): each pill gets a quiet copy of
+   the page under it, kept in step with the scroll and run through the very filter Blink uses on the backdrop,
+   which Safari does draw on an element. Safari places a filter's user-space box from the page origin, not the
+   element's, so the box is moved to wherever the pill sits. */
 let lgDirty=true;
-function lgFilter(w,h){
-  const id="lgS"+w+"x"+h;if(document.getElementById(id))return id;
-  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
-  const r=h/2,band=Math.min(r*.75,11);
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const px=x+.5,py=y+.5,cx=Math.min(Math.max(px,r),w-r),dx=px-cx,dy=py-r,l=Math.hypot(dx,dy)||1e-6,dist=r-l;
-    if(dist<0)continue;let vx=0,vy=0;
-    if(dist<band){const t=1-dist/band,q=t*t*t;vx=-dx/l*q;vy=-dy/l*q}
-    const i=(y*w+x)*4;d[i]=128+vx*127;d[i+1]=128+vy*127;d[i+2]=128;d[i+3]=255}
-  g.putImageData(im,0,0);
-  const ch=(n,sc)=>`<feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/>`+
-    `<feColorMatrix in="d${n}" type="matrix" values="${n==="r"?"1 0 0 0 0 0 0 0 0 0 0 0 0 0 0":n==="g"?"0 0 0 0 0 0 1 0 0 0 0 0 0 0 0":"0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"} 0 0 0 1 0" result="c${n}"/>`;
-  let svg=document.getElementById("lgSvg");if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="lgSvg";svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";document.body.appendChild(svg)}
-  /* region in the element's own box: Safari reads user-space x/y on an HTML element from the page origin */
-  svg.insertAdjacentHTML("beforeend",`<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-    <feImage href="${c.toDataURL()}" result="m" preserveAspectRatio="none"/>
-    <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
-    ${ch("r",22)}${ch("g",19)}${ch("b",16)}
-    <feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen" result="all"/>
-    <feColorMatrix in="all" type="saturate" values="1.5" result="sat"/>
-    <feComposite in="sat" in2="m" operator="in"/></filter>`);
+function lgFilter(i,w,h,x,y){
+  const id="lgS"+i;let f=document.getElementById(id);
+  if(!f||f.dataset.wh!==w+"x"+h){
+    const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
+    const r=h/2,band=Math.min(r*.75,11);
+    for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){
+      const px=xx+.5,py=yy+.5,cx=Math.min(Math.max(px,r),w-r),dx=px-cx,dy=py-r,l=Math.hypot(dx,dy)||1e-6,dist=r-l;let vx=0,vy=0;
+      if(dist<band){const t=1-Math.max(0,dist)/band,q=t*t*t;vx=-dx/l*q;vy=-dy/l*q}
+      const k=(yy*w+xx)*4;d[k]=128+vx*127;d[k+1]=128+vy*127;d[k+2]=128;d[k+3]=255}
+    g.putImageData(im,0,0);
+    const ch=(n,sc)=>`<feDisplacementMap in="b" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/>`+
+      `<feColorMatrix in="d${n}" type="matrix" values="${n==="r"?"1 0 0 0 0 0 0 0 0 0 0 0 0 0 0":n==="g"?"0 0 0 0 0 0 1 0 0 0 0 0 0 0 0":"0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"} 0 0 0 1 0" result="c${n}"/>`;
+    let svg=document.getElementById("lgSvg");if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="lgSvg";svg.setAttribute("width","0");svg.setAttribute("height","0");svg.setAttribute("aria-hidden","true");svg.style.position="absolute";document.body.appendChild(svg)}
+    if(f)f.remove();
+    svg.insertAdjacentHTML("beforeend",`<filter id="${id}" data-wh="${w}x${h}" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feImage href="${c.toDataURL()}" width="${w}" height="${h}" result="m" preserveAspectRatio="none"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+      ${ch("r",22)}${ch("g",19)}${ch("b",16)}
+      <feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen"/>
+      <feColorMatrix type="saturate" values="1.5"/></filter>`);
+    f=document.getElementById(id)}
+  const at=x+","+y;if(f.dataset.at!==at){f.dataset.at=at;const im=f.firstElementChild;
+    f.setAttribute("x",x);f.setAttribute("y",y);im.setAttribute("x",x);im.setAttribute("y",y)}
   return id;
 }
 function lgCopy(src){
@@ -4196,25 +4197,21 @@ function lgLayer(){
   const pills=[...m.children];if(!pills.length)return;
   if(!L){L=document.createElement("div");L.id="lgLayer";L.setAttribute("aria-hidden","true");L.inert=true;document.body.appendChild(L)}
   L.hidden=false;
-  const z=Math.max(1,Math.min(3,Math.round(devicePixelRatio||1)));
   if(L.children.length!==pills.length||lgDirty){lgDirty=false;
     L.replaceChildren(...pills.map(()=>{const f=document.createElement("div");f.className="lgf";const k=document.createElement("div");k.className="lgk";k.appendChild(lgCopy(src));f.appendChild(k);return f}));
     L.dataset.fix=""}
-  const sr=src.getBoundingClientRect();
+  const sr=src.getBoundingClientRect(),top=parseFloat(m.style.top)||0,fix=+(L.dataset.fix||0);
   pills.forEach((p,i)=>{
-    const f=L.children[i],k=f.firstChild,pr=p.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
-    /* the pill's resting place: its box without the slide-in offset */
-    const top=parseFloat(m.style.top)||0,left=pr.left;
-    f.style.cssText=`left:${left}px;top:${top+p.offsetTop}px;width:${w}px;height:${h}px;filter:url(#${lgFilter(w,h)})`;
+    const f=L.children[i],k=f.firstChild,w=p.offsetWidth,h=p.offsetHeight,left=p.getBoundingClientRect().left,y=top+p.offsetTop;
+    /* the pill's resting place (without the slide-in offset); the filter box in page coordinates for Safari */
+    f.style.cssText=`left:${left}px;top:${y}px;width:${w}px;height:${h}px;filter:url(#${lgFilter(i,w,h,Math.round(left+scrollX),Math.round(y+scrollY))})`;
     k.style.width=src.offsetWidth+"px";
-    const fix=+(L.dataset.fix||0);
-    k.style.transform=`scale(${z}) translate3d(${sr.left-left}px,${sr.top-(top+p.offsetTop)+fix}px,0)`;
+    k.style.transform=`translate3d(${sr.left-left}px,${sr.top-y+fix}px,0)`;
     p.classList.add("lg")});
   /* line the copy up with the page exactly, once: margins can land differently on the copy */
   if(L.dataset.fix===""&&src.firstElementChild){
-    const k=L.children[0].firstChild,s0=k.style.transform;k.style.transform=s0.replace(/scale\([^)]*\) /,"");
-    const d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
-    k.style.transform=s0;L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgLayer()}
+    const k=L.children[0].firstChild,d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
+    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgLayer()}
 }
 
 
