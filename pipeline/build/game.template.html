@@ -561,7 +561,7 @@ main#view{padding-top:20px}
 }
 
 @media (prefers-reduced-motion:reduce){.av.sil,.av .silh .sb,.av .silh .sl{transition:none}}
-.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s ease}.av img.ok{opacity:1}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s ease}.av img.ok{opacity:1}.av img.seen{transition:none}
 
 td .who-wrap,.who-wrap{display:flex;align-items:center;gap:10px;min-width:0}
 
@@ -3633,11 +3633,12 @@ const hsh=s=>{let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=
 /* a photo when the runner sent one, otherwise their initials on their club's colour */
 /* no photo: an orienteer with a head torch and battery harness; hovering the card turns it to night and lights the torch */
 const SIL=`<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path class="sb" d="M50 30L8 -4H92Z"/><path d="M8 108c0-26 19-42 42-42s42 16 42 42z" fill="#9aa6b2"/><path d="M33 69c1 8 3 14 9 20M67 69c-1 8-3 14-9 20" fill="none" stroke="#6f7c89" stroke-width="5" stroke-linecap="round"/><path d="M24 86h52" stroke="#6f7c89" stroke-width="3.4"/><rect x="25" y="83" width="7" height="6" rx="1.5" fill="#c9d1d9"/><rect x="68" y="83" width="7" height="6" rx="1.5" fill="#c9d1d9"/><rect x="38" y="83" width="24" height="19" rx="5" fill="#55616d"/><path d="M38 89h24" stroke="#46515c" stroke-width="1.6"/><rect x="40.5" y="85.5" width="19" height="14" rx="3.5" fill="none" stroke="#7d8a97" stroke-width=".9" stroke-dasharray="1.6 1.4"/><rect x="44" y="92" width="12" height="3.4" rx="1.4" fill="#8fd18f"/><circle cx="50" cy="40" r="19" fill="#9aa6b2"/><path d="M31.5 35.5c5-5.5 11.5-8 18.5-8s13.5 2.5 18.5 8" fill="none" stroke="#6f7c89" stroke-width="4.5"/><rect x="42" y="25" width="16" height="11" rx="3.5" fill="#55616d"/><circle class="sl" cx="50" cy="30.5" r="4.2"/><path d="M57 33c11 2 15 13 13 27c-2 12-8 20-12 23" fill="none" stroke="#55616d" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const phSeen=new Set();
 function avatar(i,cls){
   const r=D.runners[i],ph=runnerPhoto(i);
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
-  if(ph)return `<div class="av sil ph ${cls||""}" aria-hidden="true">${SIL}<img class="pic" src="${esc(ph)}" alt="" loading="lazy" decoding="async"></div>`;
+  if(ph)return `<div class="av sil ph ${cls||""}" aria-hidden="true">${SIL}<img class="pic${phSeen.has(ph)?" ok seen":""}" src="${esc(ph)}" alt="" loading="lazy" decoding="async"></div>`;
   return `<div class="av sil ${cls||""}" aria-hidden="true">${SIL}</div>`;
 }
 /* photos runners sent themselves (or a parent did), shown once approved */
@@ -3790,7 +3791,9 @@ let reelEnd=0;
   reelEnd=performance.now()+DUR;raf=requestAnimationFrame(frame);
 })();
 /* photos: shown once loaded (see avatar); a photo that fails keeps the initials */
-document.addEventListener("load",e=>{const x=e.target;if(x&&x.tagName==="IMG"&&x.parentElement&&x.parentElement.classList.contains("av"))x.classList.add("ok")},true);
+/* a photo that has been shown once is drawn straight away next time, without fading in again: lists that are redrawn
+   as you scroll would otherwise blink every photo back to the silhouette */
+document.addEventListener("load",e=>{const x=e.target;if(x&&x.tagName==="IMG"&&x.parentElement&&x.parentElement.classList.contains("av")){x.classList.add("ok");phSeen.add(x.getAttribute("src"))}},true);
 /* the map moves slower than the page: depth */
 if(!RM){let raf=0;
   addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const p=document.getElementById("par");if(p)p.style.transform=`translate3d(0,${(-scrollY*.18).toFixed(1)}px,0)`;
@@ -4291,7 +4294,10 @@ function vDraw(force){const t=document.getElementById("mrows");if(!t||!mRows.len
   const [a,b]=vWin();if(!force&&a===vA&&b===vB)return;vA=a;vB=b;
   if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>revealIO.unobserve(el));
   const arm=revealIO&&vFresh,root=document.documentElement;if(arm)root.classList.add("rv-arm");
+  /* the photos already on screen are kept as they are: a new image of the same photo can paint a frame late */
+  const keep=new Map();t.querySelectorAll("img.pic.ok").forEach(im=>keep.set(im.closest("tr")?.dataset.v+"|"+im.getAttribute("src"),im));
   t.innerHTML=vHtml();
+  if(keep.size)t.querySelectorAll("img.pic").forEach(im=>{const o=keep.get(im.closest("tr")?.dataset.v+"|"+im.getAttribute("src"));if(o&&o!==im){o.classList.add("seen");im.replaceWith(o)}});
   if(arm)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("rv-arm")));
   if(revealIO)t.querySelectorAll("tr[data-v]").forEach(el=>{
     /* a new list (a search, a filter, another page): what is on screen is simply there */
