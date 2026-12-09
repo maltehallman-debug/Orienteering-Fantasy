@@ -3082,6 +3082,11 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 #lgLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 round 999px)}
 #lgLayer .lgk{position:absolute;left:0;top:0;transform-origin:0 0}
 #lgLayer[hidden]{display:none}
+#lgBarLayer{position:fixed;inset:0;z-index:44;pointer-events:none}
+#lgBarLayer[hidden]{display:none}
+#lgBarLayer .lgf{position:fixed;overflow:hidden;clip-path:inset(0 0 0 0 round 999px);transition:clip-path .55s cubic-bezier(.32,.72,0,1)}
+#lgBarLayer .lgf.tb-mini{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
+#lgBarLayer .lgk{position:absolute;left:0;top:0}
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
@@ -4101,7 +4106,7 @@ function renderFacts(){
    <div><span>Budget</span><b>${fm(budget)}</b></div>
    <div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div>
    <div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
-  lgDirty=true;setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
+  lgDirty=true;lgBar.dirty=true;setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   miniFacts();
 }
 /* when the yellow numbers strip scrolls up under the menu, a slim copy with the three that matter slides out from
@@ -4114,6 +4119,7 @@ function miniFacts(){
   m.classList.toggle("show",show);
   if(show)lgPills();
   if(!lgOk)lgLayer();
+  lgBar();
 }
 addEventListener("scroll",()=>{if(!miniFacts.raf)miniFacts.raf=requestAnimationFrame(()=>{miniFacts.raf=0;miniFacts()})},{passive:true});
 addEventListener("resize",()=>miniFacts(),{passive:true});
@@ -4157,7 +4163,7 @@ addEventListener("resize",()=>{clearTimeout(lgPills.t);lgPills.t=setTimeout(lgPi
    element's, so the box is moved to wherever the pill sits. */
 let lgDirty=true;
 function lgFilter(i,w,h,x,y){
-  const id="lgS"+i;let f=document.getElementById(id);
+  const id=typeof i==="string"?i:"lgS"+i;let f=document.getElementById(id);
   if(!f||f.dataset.wh!==w+"x"+h){
     const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d"),im=g.createImageData(w,h),d=im.data;
     const r=h/2,band=Math.min(r*.75,11);
@@ -4180,6 +4186,28 @@ function lgFilter(i,w,h,x,y){
   const at=x+","+y;if(f.dataset.at!==at){f.dataset.at=at;const im=f.firstElementChild;
     f.setAttribute("x",x);f.setAttribute("y",y);im.setAttribute("x",x);im.setAttribute("y",y)}
   return id;
+}
+/* the bottom menu gets the same glass: in Blink straight on its backdrop, elsewhere over a filtered copy of the page
+   under it, clipped the way the bar is clipped (it shrinks to one bubble while scrolling down) */
+function lgBar(){
+  const bar=document.getElementById("tabbar");if(!bar)return;
+  const w=bar.offsetWidth,h=bar.offsetHeight,on=!!w&&getComputedStyle(bar).display!=="none"&&matchMedia("(max-width:760px)").matches;
+  if(lgOk){if(on){const f=`url(#${lgMap(w,h)})`;if(bar.style.backdropFilter!==f)bar.style.backdropFilter=f}else if(bar.style.backdropFilter)bar.style.backdropFilter="";return}
+  let L=document.getElementById("lgBarLayer");
+  if(!on){if(L)L.hidden=true;return}
+  const src=$("#view");if(!src)return;
+  if(!L){L=document.createElement("div");L.id="lgBarLayer";L.setAttribute("aria-hidden","true");L.inert=true;
+    L.innerHTML=`<div class="lgf"><div class="lgk"></div></div>`;document.body.appendChild(L)}
+  L.hidden=false;
+  const f=L.firstChild,k=f.firstChild,r=bar.getBoundingClientRect();
+  if(lgBar.dirty!==false||!k.firstChild){lgBar.dirty=false;k.replaceChildren(lgCopy(src));L.dataset.fix=""}
+  f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${w}px;height:${h}px;filter:url(#${lgFilter("lgT",w,h,Math.round(r.left+scrollX),Math.round(r.top+scrollY))})`;
+  f.classList.toggle("tb-mini",bar.classList.contains("tb-mini"));
+  const sr=src.getBoundingClientRect(),fix=+(L.dataset.fix||0);
+  k.style.width=src.offsetWidth+"px";k.style.transform=`translate3d(${sr.left-r.left}px,${sr.top-r.top+fix}px,0)`;
+  if(L.dataset.fix===""&&src.firstElementChild&&k.firstChild.firstElementChild){
+    const d=src.firstElementChild.getBoundingClientRect().top-k.firstChild.firstElementChild.getBoundingClientRect().top;
+    L.dataset.fix=String(Math.abs(d)>.5?d:0);if(Math.abs(d)>.5)lgBar()}
 }
 function lgCopy(src){
   /* keeps the view's own id so the page's #view rules style it the same; the layer sits after the real view,
@@ -6242,6 +6270,8 @@ function render(){
   if(rails.length)v.querySelectorAll(".rail,.hm-rail").forEach((x,k)=>{if(rails[k]!==undefined&&Math.abs(x.scrollLeft-rails[k])>1)x.scrollLeft=rails[k]});
   freshPaint=false;justAdded=null;justBoosted=null;justLocked=false;justChip=null;countUp();flip();
   armReveals();vInit();
+  /* the glass copies follow the new page, and once more when its entrance has settled */
+  lgDirty=true;lgBar.dirty=true;miniFacts();clearTimeout(render.lg);render.lg=setTimeout(()=>{lgDirty=true;lgBar.dirty=true;miniFacts()},1400);
 }
 /* ===================================================================================================================
    SITE CONFIGURATION, set from the admin dashboard (admin/). The published configuration is read from the database
