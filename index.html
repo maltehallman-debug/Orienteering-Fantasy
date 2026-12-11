@@ -2131,7 +2131,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .hm-lg .lgl-r{grid-template-columns:18px minmax(0,1fr) auto!important;column-gap:12px!important}.hm-lg .lgl-r .pl{text-align:center;padding:0!important}
 .hm-ni{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.hm-ni:last-child{border:0}
 .hm-d{flex:none;width:56px;font:700 12px/1.4 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);padding-top:2px}
-.hm-ni b{display:block;font:700 15px/1.3 var(--font)}.hm-ni p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--text-2)}
+.hm-ni b{display:block;font:700 15px/1.3 var(--font)}.hm-ni .hm-nbtn{display:inline-flex;margin-top:10px;text-decoration:none}.hm-ni p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--text-2)}
 
 /* Hem: a welcome over the photo, full width right under the menu; the photo fades into the page itself.
    Phones: the photo on top with the text below it. Wider screens: the text over the photo's faded left side. */
@@ -4758,12 +4758,17 @@ function seasonDashes(){
 /* ---- Hem: the start page ---- */
 /* news on the start page, newest first. Add a line here to post something new. */
 const NEWS=[
+  ["2026-12-10","Testa demot","Se hur en livevecka ser ut, med ett påhittat lag och en påhittad liga. Inget sparas. [Öppna demot](/?demo=live)"],
   ["2026-11-02","Betan är igång","Den slutna betan har börjat. Välj tio löpare, dubbla ditt A-lag och se hur de står sig när helgens resultat kommer in.","img/hem-kontroll"],
   ["2026-11-02","Medaljer på profilen","Alla betatestare har fått betamedaljen. Välj under Profil → Medaljer om den ska synas bredvid ditt namn i ligorna."],
   ["2026-11-02","Bjud in en kompis","Spelet är i sluten beta. Vill du att någon ska vara med? Hör av dig så skickar vi en inbjudningskod."],
   ["2026-11-01","SM-finalerna räknas","A- och B-finaler från SM räknas nu som ett lopp, med B-finalen placerad efter A-finalen."]];
 /* news: kept in the database so admins can publish from the site; the list above is only the fallback until it loads */
 let newsDb=null,newsF={title:"",body:"",day:""},newsBusy=false,newsMsg="";
+/* a news text can end with a button: [Öppna demot](/?demo=live). Only links within the site are turned into buttons */
+const NEWS_BTN=/\[([^\]\n]{1,40})\]\((\/[^\s)]*)\)/g;
+const newsBody=x=>{const btns=[];const t=String(x||"").replace(NEWS_BTN,(m,l,u)=>{btns.push(`<a class="btn on hm-nbtn" href="${esc(u)}">${esc(l)} →</a>`);return ""}).trim();
+  return `${t?`<p>${esc(t)}</p>`:""}${btns.join("")}`};
 const newsList=()=>newsDb?newsDb.map(n=>[n.day,n.title,n.body,null,n.id]):NEWS;
 async function loadNews(){if(!cloud.sb)return;try{const q=await cloud.sb.from("news").select("id,day,title,body").order("day",{ascending:false}).order("id",{ascending:false}).limit(30);if(!q.error){newsDb=q.data||[];if(tab==="home"||tab==="profile")render()}}catch(e){}}
 async function publishNews(){
@@ -4780,7 +4785,7 @@ function adminNewsCard(){
   return `<div class="card admin"><h3>Admin · nyheter</h3>
    <p class="note" style="margin:0 0 12px">Publiceras direkt på startsidan för alla. Ingen datauppdatering behövs.</p>
    <div class="field"><label for="nwTitle">Rubrik</label><input class="name" id="nwTitle" maxlength="80" value="${esc(newsF.title)}" autocomplete="off"></div>
-   <div class="field"><label for="nwBody">Text</label><textarea class="name" id="nwBody" maxlength="600" rows="3">${esc(newsF.body)}</textarea></div>
+   <div class="field"><label for="nwBody">Text</label><textarea class="name" id="nwBody" maxlength="600" rows="3">${esc(newsF.body)}</textarea><span class="note" style="font-size:13px">Knapp sist i texten: [Öppna demot](/?demo=live)</span></div>
    <div class="field"><label for="nwDay">Datum</label><input class="name" type="date" id="nwDay" value="${esc(newsF.day||today)}"></div>
    <div class="row" style="margin-top:8px"><button class="btn on" id="nwSend" ${newsBusy?"disabled":""}>Publicera</button>${newsMsg?`<span class="note">${esc(newsMsg)}</span>`:""}</div>
    <h4>Publicerade</h4><div class="adm-list">${(newsDb||[]).map(n=>`<div class="adm-row"><div><b>${esc(n.title)}</b> <span class="sub">${esc(dshort(n.day))}</span></div><button class="btn quiet" data-newsdel="${n.id}">Ta bort</button></div>`).join("")||'<p class="note">Inga nyheter än.</p>'}</div></div>`;
@@ -4851,7 +4856,7 @@ function homeView(){
    <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
     <div class="hm-cta">${inUI()?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
-  <div class="card hm-news"><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
+  <div class="card hm-news"><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b>${newsBody(x)}</div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
   ${rivalCard()}
   <div class="card hm-lg"><div class="ev" style="border:0;padding:0 0 10px;align-items:center"><div><h3 style="margin:0">Årets manager</h3></div><button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button></div>
    ${top.length?`<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m,k)=>`<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>`:`<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
