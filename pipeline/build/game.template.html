@@ -6459,7 +6459,7 @@ const egg=(()=>{let el=null,t=null;
   document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o)return;const now=Date.now();taps=taps.filter(x=>now-x<2500);taps.push(now);
     if(taps.length>=5){taps=[];const lg=o.closest(".logo");if(lg.classList.contains("live")){toast("Kartan är orienterad","Nålen visar redan norr.");return}lg.classList.remove("north");void lg.offsetWidth;lg.classList.add("north");toast("Kartan är orienterad","Norr är uppåt. Nu kan du börja springa.");setTimeout(()=>lg.classList.remove("north"),6000)}},true);
   /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
-     own; iOS asks for permission, so a tap on the O asks once and the answer is kept by the browser. Without a sensor the
+     own; iOS asks for permission, so a tap on the logo asks once and the answer is kept by the browser. Without a sensor the
      needle keeps its idle spin. The needle is drawn at 35°, so it turns by -heading-35 to point north. */
   (()=>{const ocn=()=>document.querySelector(".logo .ocn");let target=null,cur=null,raf=0,live=false;
     const scr=()=>((screen.orientation&&screen.orientation.angle)||window.orientation||0);
@@ -6473,11 +6473,11 @@ const egg=(()=>{let el=null,t=null;
     const set=h=>{if(!isFinite(h))return;target=(h+scr()+360)%360;
       if(!live){live=true;const lg=document.querySelector(".nav .logo");if(lg){lg.classList.remove("north");lg.classList.add("live")}later()}
       if(!raf)raf=requestAnimationFrame(step)};
-    const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading)};
+    const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading);else if(e.absolute===true&&typeof e.alpha==="number")set(360-e.alpha)};
     const onAbs=e=>{if(e.absolute!==false&&typeof e.alpha==="number")set(360-e.alpha)};
     if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onAbs);
     else addEventListener("deviceorientation",onIos);
-    document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o||live)return;
+    document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".nav .logo");if(!o||live)return;
       const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function")D.requestPermission().catch(()=>{})},true)})();
   /* 2: search for "pannlampa" or "natt" and it is a night race: the page goes dark, a head torch sweeps across, then the lights come back */
   let nightOn=false;
