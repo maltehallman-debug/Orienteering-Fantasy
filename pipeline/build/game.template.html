@@ -3107,7 +3107,7 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
 @media (prefers-reduced-motion:reduce){.mtip{transform:none}}
 .sqc-e{position:relative;min-width:0;display:grid;gap:6px;align-content:start}
 .sqc-ghost{visibility:hidden;pointer-events:none}
-.rc.slot .slot-add{display:grid;place-items:center;width:44px;height:44px;margin:10px auto 0;border:0;border-radius:50%;background:var(--ds-navy,#003c68);color:#fff;font:600 28px/1 var(--font);padding:0 0 3px;cursor:pointer;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}.rc.slot .slot-add:active{transform:scale(.94)}
+.rc.slot .slot-add{display:grid;place-items:center;width:36px;height:36px;margin:10px auto 0;padding:0;border:2px solid var(--accent);border-radius:50%;background:var(--surface,#fff);color:var(--accent);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s ease,color .15s ease}.rc.slot .slot-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.rc.slot .slot-add:active{transform:scale(.92);background:var(--accent);color:#fff}@media (hover:hover) and (pointer:fine){.rc.slot .slot-add:hover{background:var(--accent);color:#fff}}
 .rc.slot .swapto.af{font-size:12px!important;padding:7px 12px!important;white-space:nowrap;max-width:100%}
 x-eu{position:relative;display:inline-block}
 x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;bottom:.12em;line-height:1}
@@ -4726,7 +4726,7 @@ function teamView(){
   let afDone=false;
   const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));
     const af=!can&&!afDone&&!locked&&plan.squad.length>0;if(af)afDone=true;
-    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:locked?"":`<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan">+</button>`}</div></div>
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:locked?"":`<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`};
   const teamRows=(list,n,team,off)=>{const out=[];for(let k=0;k<n;k++)out.push(list[k]!==undefined?squadCard(list[k],off+k,show,locked,team):slot(off+k,team));return out.join("")};
   const fin=isFinal(r);
