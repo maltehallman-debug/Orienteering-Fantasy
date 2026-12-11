@@ -4723,10 +4723,10 @@ function teamView(){
   const t=E.transfersFor(state,plan.squad),pen=plan.chip==="wc"||rd.skip?0:(!state.squad.length?0:Math.max(0,t.n-D.freeTransfers)*D.penalty);
   const A=(show.a||[]).filter(i=>show.squad.includes(i)),B=show.squad.filter(i=>!A.includes(i));
   /* an empty place is as tall as a card with its buttons (an invisible copy of the buttons), so taking a runner out or
-     putting one in never moves anything else. With part of a team picked, auto-fill sits in the first empty place. */
+     putting one in never moves anything else. Auto-fill always sits in the first empty place, also with an empty team, so nothing above the team comes and goes. */
   let afDone=false;
   const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));
-    const af=!can&&!afDone&&!locked&&plan.squad.length>0;if(af)afDone=true;
+    const af=!can&&!afDone&&!locked;if(af)afDone=true;
     return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:locked?"":`<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`};
   const teamRows=(list,n,team,off)=>{const out=[];for(let k=0;k<n;k++)out.push(list[k]!==undefined?squadCard(list[k],off+k,show,locked,team):slot(off+k,team));return out.join("")};
@@ -4736,7 +4736,6 @@ function teamView(){
      (!state.squad.length?"Välj "+D.squad+" löpare för "+fm(state.bank)+", högst "+D.clubMax+" per klubb.":D.freeTransfers+" fria byten den här omgången.");
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   ${!locked&&!plan.squad.length?`<div class="autofill"><button class="btn go" data-autofill="1">Fyll laget automatiskt</button></div>`:""}
    <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length<AS?`<span class="sub">${A.length} av ${AS}</span>`:""}</div>
    <div class="squad ab sq-a">${teamRows(A,AS,"A",0)}</div>
