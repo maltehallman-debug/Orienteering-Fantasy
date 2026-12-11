@@ -3129,6 +3129,7 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
 .egg-toast.on{opacity:1;transform:translate(-50%,0)}.egg-toast small{display:block;font-weight:500;font-size:12.5px;color:#cfe0ef;margin-top:2px}
 @media (min-width:900px){.egg-toast{bottom:28px}}
 /* the needle normally drifts (ocSpin); oriented, it swings round once and settles on north (the needle is drawn at 35°) */
+.logo.live .ocn{animation:none!important}
 .logo.north .ocn{animation:ocNorth 1.6s cubic-bezier(.34,1.56,.64,1) forwards!important}
 @keyframes ocNorth{from{transform:rotate(0)}to{transform:rotate(-395deg)}}
 @media (prefers-reduced-motion:reduce){.logo.north .ocn{animation:none!important;transform:rotate(-35deg)}}
@@ -6456,7 +6457,24 @@ const egg=(()=>{let el=null,t=null;
   /* 1: tap the compass O in the logo five times and the map is oriented: the needle swings to north */
   let taps=[];
   document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o)return;const now=Date.now();taps=taps.filter(x=>now-x<2500);taps.push(now);
-    if(taps.length>=5){taps=[];const lg=o.closest(".logo");lg.classList.remove("north");void lg.offsetWidth;lg.classList.add("north");toast("Kartan är orienterad","Norr är uppåt. Nu kan du börja springa.");setTimeout(()=>lg.classList.remove("north"),6000)}},true);
+    if(taps.length>=5){taps=[];const lg=o.closest(".logo");if(lg.classList.contains("live")){toast("Kartan är orienterad","Nålen visar redan norr.");return}lg.classList.remove("north");void lg.offsetWidth;lg.classList.add("north");toast("Kartan är orienterad","Norr är uppåt. Nu kan du börja springa.");setTimeout(()=>lg.classList.remove("north"),6000)}},true);
+  /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
+     own; iOS asks for permission, so a tap on the O asks once and the answer is kept by the browser. Without a sensor the
+     needle keeps its idle spin. The needle is drawn at 35°, so it turns by -heading-35 to point north. */
+  (()=>{const ocn=()=>document.querySelector(".logo .ocn");let target=null,cur=null,raf=0,live=false;
+    const scr=()=>((screen.orientation&&screen.orientation.angle)||window.orientation||0);
+    const step=()=>{raf=0;const g=ocn();if(!g||target===null)return;if(cur===null)cur=target;
+      const d=((target-cur+540)%360)-180;cur+=Math.abs(d)<.3?d:d*.18;g.style.transform=`rotate(${(-cur-35).toFixed(1)}deg)`;
+      if(Math.abs(d)>=.3)raf=requestAnimationFrame(step)};
+    const set=h=>{if(!isFinite(h))return;target=(h+scr()+360)%360;
+      if(!live){live=true;const lg=document.querySelector(".nav .logo");if(lg){lg.classList.remove("north");lg.classList.add("live")}}
+      if(!raf)raf=requestAnimationFrame(step)};
+    const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading)};
+    const onAbs=e=>{if(e.absolute!==false&&typeof e.alpha==="number")set(360-e.alpha)};
+    if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onAbs);
+    else addEventListener("deviceorientation",onIos);
+    document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o||live)return;
+      const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function")D.requestPermission().catch(()=>{})},true)})();
   /* 2: search for "pannlampa" or "natt" and it is a night race: the page goes dark, a head torch sweeps across, then the lights come back */
   let nightOn=false;
   const night=()=>{if(nightOn)return;nightOn=true;const n=document.createElement("div");n.className="egg-night";n.innerHTML="<i></i>";document.body.appendChild(n);
