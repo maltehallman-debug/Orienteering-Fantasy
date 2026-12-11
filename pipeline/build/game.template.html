@@ -3107,6 +3107,7 @@ html.lg-css .factsmini>div::after{background:linear-gradient(180deg,rgba(255,255
 @media (prefers-reduced-motion:reduce){.mtip{transform:none}}
 .sqc-e{position:relative;min-width:0;display:grid;gap:6px;align-content:start}
 .sqc-ghost{visibility:hidden;pointer-events:none}
+.rc.slot .slot-add{display:grid;place-items:center;width:44px;height:44px;margin:10px auto 0;border:0;border-radius:50%;background:var(--ds-navy,#003c68);color:#fff;font:600 28px/1 var(--font);padding:0 0 3px;cursor:pointer;touch-action:manipulation;transition:transform .12s cubic-bezier(.23,1,.32,1);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}.rc.slot .slot-add:active{transform:scale(.94)}
 .rc.slot .swapto.af{font-size:12px!important;padding:7px 12px!important;white-space:nowrap;max-width:100%}
 x-eu{position:relative;display:inline-block}
 x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;bottom:.12em;line-height:1}
@@ -4725,7 +4726,7 @@ function teamView(){
   let afDone=false;
   const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));
     const af=!can&&!afDone&&!locked&&plan.squad.length>0;if(af)afDone=true;
-    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:""}</div></div>
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:locked?"":`<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan">+</button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`};
   const teamRows=(list,n,team,off)=>{const out=[];for(let k=0;k<n;k++)out.push(list[k]!==undefined?squadCard(list[k],off+k,show,locked,team):slot(off+k,team));return out.join("")};
   const fin=isFinal(r);
@@ -6564,6 +6565,9 @@ document.addEventListener("click",ev=>{
   if(d.fcls!==undefined){const c=d.fcls;if(!c)clsF="";else{const sel=clsF?clsF.split(","):[];clsF=(sel.includes(c)?sel.filter(x=>x!==c):sel.concat([c])).join(",")}shown=12;render();return}
   if(d.infomenu){infoMenu();return}
   if(d.gorules){const go=()=>{if(tab!=="rules")nav(()=>{tab="rules"});else render()};if((history.state||{}).sheet){addEventListener("popstate",()=>setTimeout(go,0),{once:true});closeModal()}else{closeModal();go()}return}
+  if(d.gomkt){const m=document.getElementById("market");if(m){/* clear whatever is pinned to the top (the nav, the facts bar), so the heading lands just below it */
+    let off=0;for(let y=4;y<260;y+=12){let e=document.elementFromPoint(innerWidth/2,y);while(e&&e!==document.body){const ps=getComputedStyle(e).position;if(ps==="fixed"||ps==="sticky"){const r=e.getBoundingClientRect();if(r.top<=y&&r.bottom<innerHeight/2)off=Math.max(off,r.bottom);break}e=e.parentElement}}off+=12;
+    scrollTo({top:m.getBoundingClientRect().top+scrollY-off,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}return}
   if(d.autofill){const n=autoFill();buzz(n?"ok":"warn");if(n)save();render();return}
   if(d.add!==undefined){const i=+d.add;buzz(canAddReason(i)?"warn":"ok");if(!canAddReason(i)){plan.squad.push(i);if(!Array.isArray(plan.a))plan.a=[];if(plan.a.length<AS)plan.a.push(i);fixLeaders();justAdded=i;save();const [x,y]=centerOf(t);burst(x,y,14)}render();if(profileOpen===i&&document.querySelector("#modal .rp"))profile(i);return}
   if(d.sell!==undefined){const i=+d.sell;buzz("tap");plan.squad=plan.squad.filter(j=>j!==i);plan.a=(plan.a||[]).filter(j=>j!==i);if(swapSel===i)swapSel=null;fixLeaders();save();render();if(profileOpen===i&&document.querySelector("#modal .rp"))profile(i);return}
