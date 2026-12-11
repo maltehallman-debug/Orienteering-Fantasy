@@ -6635,11 +6635,15 @@ const egg=(()=>{let el=null,t=null;
      needle keeps its idle spin. The needle is drawn at 35°, so it turns by -heading-35 to point north. */
   (()=>{const ocn=()=>document.querySelector(".logo .ocn");let target=null,cur=null,raf=0,live=false;
     const scr=()=>((screen.orientation&&screen.orientation.angle)||window.orientation||0);
+    /* now and then the needle still spins a full turn and settles back on north, like the idle spin without a sensor */
+    let spin0=0;const SPIN=1500,back=t=>{const c=1.4;t-=1;return 1+(c+1)*t*t*t+c*t*t};
+    const spinOff=()=>{if(!spin0)return 0;const t=(performance.now()-spin0)/SPIN;if(t>=1){spin0=0;return 0}return 360*back(t)};
     const step=()=>{raf=0;const g=ocn();if(!g||target===null)return;if(cur===null)cur=target;
-      const d=((target-cur+540)%360)-180;cur+=Math.abs(d)<.3?d:d*.18;g.style.transform=`rotate(${(-cur-35).toFixed(1)}deg)`;
-      if(Math.abs(d)>=.3)raf=requestAnimationFrame(step)};
+      const d=((target-cur+540)%360)-180;cur+=Math.abs(d)<.3?d:d*.18;g.style.transform=`rotate(${(-cur-35+spinOff()).toFixed(1)}deg)`;
+      if(Math.abs(d)>=.3||spin0)raf=requestAnimationFrame(step)};
+    const later=()=>setTimeout(()=>{if(live&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches){spin0=performance.now();if(!raf)raf=requestAnimationFrame(step)}later()},8000+Math.random()*9000);
     const set=h=>{if(!isFinite(h))return;target=(h+scr()+360)%360;
-      if(!live){live=true;const lg=document.querySelector(".nav .logo");if(lg){lg.classList.remove("north");lg.classList.add("live")}}
+      if(!live){live=true;const lg=document.querySelector(".nav .logo");if(lg){lg.classList.remove("north");lg.classList.add("live")}later()}
       if(!raf)raf=requestAnimationFrame(step)};
     const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading)};
     const onAbs=e=>{if(e.absolute!==false&&typeof e.alpha==="number")set(360-e.alpha)};
