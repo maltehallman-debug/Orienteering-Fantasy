@@ -4895,10 +4895,10 @@ function teamView(){
   const t=E.transfersFor(state,plan.squad),pen=plan.chip==="wc"||rd.skip?0:(!state.squad.length?0:Math.max(0,t.n-D.freeTransfers)*D.penalty);
   const A=(show.a||[]).filter(i=>show.squad.includes(i)),B=show.squad.filter(i=>!A.includes(i));
   /* an empty place is as tall as a card with its buttons (an invisible copy of the buttons), so taking a runner out or
-     putting one in never moves anything else. With part of a team picked, auto-fill sits in the first empty place. */
+     putting one in never moves anything else. Auto-fill always sits in the first empty place, also with an empty team, so nothing above the team comes and goes. */
   let afDone=false;
   const slot=(k,team)=>{const can=swapSel!==null&&(team==="A"?!plan.a.includes(swapSel):plan.a.includes(swapSel));
-    const af=!can&&!afDone&&!locked&&plan.squad.length>0;if(af)afDone=true;
+    const af=!can&&!afDone&&!locked;if(af)afDone=true;
     return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k+1}</b>${team==="A"?"A":"B"}-lagsplats${can?`<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>`:af?`<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>`:locked?"":`<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked?"":`<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`};
   const teamRows=(list,n,team,off)=>{const out=[];for(let k=0;k<n;k++)out.push(list[k]!==undefined?squadCard(list[k],off+k,show,locked,team):slot(off+k,team));return out.join("")};
@@ -4908,7 +4908,6 @@ function teamView(){
      (!state.squad.length?"Välj "+D.squad+" löpare för "+fm(state.bank)+", högst "+D.clubMax+" per klubb.":D.freeTransfers+" fria byten den här omgången.");
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   ${!locked&&!plan.squad.length?`<div class="autofill"><button class="btn go" data-autofill="1">Fyll laget automatiskt</button></div>`:""}
    <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length<AS?`<span class="sub">${A.length} av ${AS}</span>`:""}</div>
    <div class="squad ab sq-a">${teamRows(A,AS,"A",0)}</div>
@@ -6631,7 +6630,7 @@ const egg=(()=>{let el=null,t=null;
   document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o)return;const now=Date.now();taps=taps.filter(x=>now-x<2500);taps.push(now);
     if(taps.length>=5){taps=[];const lg=o.closest(".logo");if(lg.classList.contains("live")){toast("Kartan är orienterad","Nålen visar redan norr.");return}lg.classList.remove("north");void lg.offsetWidth;lg.classList.add("north");toast("Kartan är orienterad","Norr är uppåt. Nu kan du börja springa.");setTimeout(()=>lg.classList.remove("north"),6000)}},true);
   /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
-     own; iOS asks for permission, so a tap on the O asks once and the answer is kept by the browser. Without a sensor the
+     own; iOS asks for permission, so a tap on the logo asks once and the answer is kept by the browser. Without a sensor the
      needle keeps its idle spin. The needle is drawn at 35°, so it turns by -heading-35 to point north. */
   (()=>{const ocn=()=>document.querySelector(".logo .ocn");let target=null,cur=null,raf=0,live=false;
     const scr=()=>((screen.orientation&&screen.orientation.angle)||window.orientation||0);
@@ -6645,11 +6644,11 @@ const egg=(()=>{let el=null,t=null;
     const set=h=>{if(!isFinite(h))return;target=(h+scr()+360)%360;
       if(!live){live=true;const lg=document.querySelector(".nav .logo");if(lg){lg.classList.remove("north");lg.classList.add("live")}later()}
       if(!raf)raf=requestAnimationFrame(step)};
-    const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading)};
+    const onIos=e=>{if(typeof e.webkitCompassHeading==="number")set(e.webkitCompassHeading);else if(e.absolute===true&&typeof e.alpha==="number")set(360-e.alpha)};
     const onAbs=e=>{if(e.absolute!==false&&typeof e.alpha==="number")set(360-e.alpha)};
     if("ondeviceorientationabsolute" in window)addEventListener("deviceorientationabsolute",onAbs);
     else addEventListener("deviceorientation",onIos);
-    document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".logo .ocw");if(!o||live)return;
+    document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest(".nav .logo");if(!o||live)return;
       const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function")D.requestPermission().catch(()=>{})},true)})();
   /* 2: search for "pannlampa" or "natt" and it is a night race: the page goes dark, a head torch sweeps across, then the lights come back */
   let nightOn=false;
