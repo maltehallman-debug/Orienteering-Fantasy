@@ -67,6 +67,16 @@ def real_comp(c):
     if c["id"] < EV_OFFSET and FOREIGN.search(c["name"]): return False   # Eventor races are Swedish by their organiser
     ages = {age_of(n) for n in (_cl.get(str(c["id"])) or []) if age_of(n)}
     return len(ages) >= 2 or (len(ages) >= 1 and tier_of(c) > 1)
+# Beta test rounds. The O-Event week was the first; the second is played on Stockholm Indoor Cup (6-7 February 2027),
+# and only those races count in it. Indoor is another sport: its results score that round and nothing else (no
+# strength, prices, classes or form), so they are read on their own and added to the races last. Indoor classes are
+# named Herrar/Damer (open) and H17-20/D17-20.
+BETA_WEEKS = ["2026-11-02", "2027-02-01"]
+BETA_ONLY = {"2027-02-01": {"name": "Stockholm Indoor Cup", "races": [("Stockholm Indoor Cup, dag 1", "2027-02-06"), ("Stockholm Indoor Cup, dag 2", "2027-02-07")]}}
+SIDE = re.compile("|".join(re.escape(v["name"]) for v in BETA_ONLY.values()), re.I)
+SIDE_CLS = {"HERRAR": "H21", "DAMER": "D21", "H1720": "H20", "D1720": "D20", "H16": "H16", "D16": "D16"}
+def side_comp(c): return bool(SIDE.search(c["name"])) and not TRAINING.search(c["name"])
+side = []
 
 events = []
 seen_ek = set()
@@ -76,6 +86,13 @@ for p in glob.glob(f"{S}/data/results/*.json"):
     j = json.load(open(p))
     cid = j["id"]; cn = norm(j.get("className", "H16"))
     if cid in EXCLUDE or cid not in comps: continue
+    if side_comp(comps[cid]):
+        c = comps[cid]; sc = SIDE_CLS.get(cn); d = dt.date.fromisoformat(c["date"])
+        rows = [r for r in j["rows"] if r["name"] and r["name"].strip().lower() != "vacant"]; fin = [r for r in rows if finished(r)]
+        if sc and len(fin) >= MIN_FIN and d <= TODAY and monday(d).isoformat() in BETA_ONLY and not any(x["id"] == f"{cid}:{sc}" for x in side):
+            side.append({"id": f"{cid}:{sc}", "cid": cid, "eo": 0, "name": f'{clean_name(c["name"])} ({sc})', "date": c["date"], "d": d, "tier": 1.0,
+                         "g": sc[0], "cls": sc, "rows": rows, "fin": fin, "side": True})
+        continue
     pm = PART.match(j.get("className", ""))
     if pm and real_comp(comps[cid]) and dt.date.fromisoformat(comps[cid]["date"]) <= TODAY:
         parts[(cid, pm.group(1).upper(), pm.group(2), (pm.group(3) or "").upper())][int(pm.group(4))] = j
@@ -504,7 +521,7 @@ if NO_EVENTOR:
 # The O-Event week is the beta test round. After it the game waits for the official launch, the week of
 # Sverigepremiären (its dates come from Eventor; the week below is kept until they do): every week in between is
 # skipped, the launch week is on.
-BETA_WEEK = "2026-11-02"
+BETA_WEEK = BETA_WEEKS[0]
 LAUNCH = _j("eventor/launch.json", None) or {"name": "Sverigepremiären", "dates": ["2027-03-05", "2027-03-06", "2027-03-07"], "guess": True}
 LAUNCH_WEEK = monday(dt.date.fromisoformat(LAUNCH["dates"][0])).isoformat()
 # the year the coming season is played: classes and ages are for then (a D16 runner who turns 17 that year is in D18
@@ -544,24 +561,27 @@ def lock_of(wk, ids):
     t = dt.datetime.combine(dt.date.fromisoformat(first) - dt.timedelta(days=1), dt.time(20, 0), STO)
     if t <= NOW: locks_final[k] = t.isoformat()
     return t.isoformat()
+_evday = {e["id"]: e["d"] for e in events + side}
 rounds = []
 wk = SEASON_START; i = 0
 while wk <= LAST_ROUND_START:
-    ids = [e["id"] for e in events if monday(e["d"]) == wk]
+    k = wk.isoformat()
+    ids = [e["id"] for e in (side if k in BETA_ONLY else events) if monday(e["d"]) == wk]
     lock = lock_of(wk, ids) if wk >= LIVE_START else None
     if lock:   # races on days after the lock count (a lock at midnight counts that day's races)
         lday = (dt.datetime.fromisoformat(lock) - dt.timedelta(minutes=1)).date()
-        ids = [x for x in ids if next(e for e in events if e["id"] == x)["d"] > lday]
+        ids = [x for x in ids if _evday[x] > lday]
     end = wk + dt.timedelta(days=6)
     w = EVWEEKS.get(wk.isoformat()) if EVWEEKS is not None else None
     big = w["big"] if w else None; decided = bool(w and w["final"])
     k = wk.isoformat()
-    wait = BETA_WEEK < k < LAUNCH_WEEK
-    skip = wait or (wk >= LIVE_START and k != LAUNCH_WEEK and (k in WEEK_OFF or (k not in WEEK_ON and w is not None and decided and big < 2)))
-    pending = wk >= LIVE_START and not wait and k != LAUNCH_WEEK and w is not None and not decided and k not in WEEK_ON and k not in WEEK_OFF
+    beta = k in BETA_WEEKS
+    wait = BETA_WEEK < k < LAUNCH_WEEK and not beta
+    skip = wait or (wk >= LIVE_START and k != LAUNCH_WEEK and not beta and (k in WEEK_OFF or (k not in WEEK_ON and w is not None and decided and big < 2)))
+    pending = wk >= LIVE_START and not wait and not beta and k != LAUNCH_WEEK and w is not None and not decided and k not in WEEK_ON and k not in WEEK_OFF
     rounds.append({"n": i + 1, "start": k, "end": end.isoformat(), "events": [] if skip else ids, "final": end < TODAY, "big": big, "skip": skip,
-                   "pending": pending, "forced": "on" if k in WEEK_ON or k == LAUNCH_WEEK else "off" if k in WEEK_OFF or wait else None,
-                   "beta": k == BETA_WEEK, "launch": k == LAUNCH_WEEK, "wait": wait, "lock": lock})
+                   "pending": pending, "forced": "on" if k in WEEK_ON or k == LAUNCH_WEEK or beta else "off" if k in WEEK_OFF or wait else None,
+                   "beta": beta, **({"only": BETA_ONLY[k]["name"]} if k in BETA_ONLY else {}), "launch": k == LAUNCH_WEEK, "wait": wait, "lock": lock})
     wk += dt.timedelta(days=7); i += 1
 os.makedirs(os.path.dirname(lk_path), exist_ok=True); json.dump(locks_final, open(lk_path, "w"))
 # Numbers: Sverigepremiären is Omgång 1 and only weeks that are played count, so a skipped week takes no number.
@@ -869,6 +889,17 @@ for cid, rows in STARTLISTS.items():
             if i not in entered[k]: entered[k].append(i); _sl_n += 1
 print("entries from liveresultat start lists", _sl_n)
 print("pool runners with entries", len(entered), "entries not matched to a pool runner", len(_miss), _miss[:15])
+# the beta round's indoor races: scored with today's ratings (they change none), listed as that week's races ahead
+_cur["p"] = _now
+for e in side: e["scores"] = score_event(e); e["n"] = len(e["fin"])
+events += side
+for wk_, v in BETA_ONLY.items():
+    for nm, d in v["races"]:
+        if d < TODAY.isoformat() or any(u["date"] == d and SIDE.search(u["name"]) for u in upcoming): continue
+        lr = next((c for c in comps.values() if c["date"] == d and side_comp(c)), None)
+        upcoming.append({"id": lr["id"] if lr else 0, "eo": 0, "name": clean_name(lr["name"]) if lr else nm, "date": d, "big": 1})
+upcoming.sort(key=lambda x: (x["date"], x["name"]))
+print("beta races (indoor, this round only):", [(e["name"], e["n"]) for e in side], [r["events"] for r in rounds if r["start"] in BETA_ONLY])
 json.dump({"entered": entered, "upcoming": upcoming, "events": [{k: v for k, v in e.items() if k not in ("rows", "fin", "d")} for e in events],
            "rounds": rounds, "pool": pool, "noEventor": NO_EVENTOR, "removedLr": sorted(REMOVED_LR),
            "names": {k: names[k].most_common(1)[0][0] for k in pool},

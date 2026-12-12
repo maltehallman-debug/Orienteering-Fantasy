@@ -8,6 +8,8 @@ PAT = re.compile(r"^[DH](15|16|18|20|21)(E|ELIT|A|B|K|KORT|L|LÅNG|LANG|ELITE)?$
 PART = re.compile(r"^\s*[DH]\s*(15|16|18|20|21)\s*-?\s*(E|ELIT|ELITE)?\s*-\s*[1-9]\s*$", re.I)
 # youth classes (H10-H14) never score; they only tell that a runner is young (a 14-year-old who also runs H21)
 YOUNG = re.compile(r"^[DH](10|11|12|13|14)$")
+# the beta round on Stockholm Indoor Cup (see build_dataset.py): its open and junior classes are fetched too
+SIDE = re.compile(r"stockholm indoor cup", re.I); SIDE_CLS = {"HERRAR", "DAMER", "H1720", "D1720", "H16", "D16"}
 jobs = []
 TODAY = dt.date.today().isoformat()
 FRESH = (dt.date.today() - dt.timedelta(days=3)).isoformat()   # results this recent may still change, so refetch them
@@ -15,7 +17,9 @@ if os.environ.get("LIVE") == "1": FRESH = TODAY   # live run: only today's races
 for cid, names in classes.items():
     if comps.get(int(cid), {}).get("date", "9999") > TODAY: continue
     for n in names or []:
-        if PAT.match(norm(n)) or PART.match(n) or YOUNG.match(norm(n)):
+        side = SIDE.search(comps.get(int(cid), {}).get("name", "")) and "total" not in comps.get(int(cid), {}).get("name", "").lower()
+        if side and norm(n) not in SIDE_CLS: continue
+        if PAT.match(norm(n)) or PART.match(n) or YOUNG.match(norm(n)) or (side and norm(n) in SIDE_CLS):
             jobs.append((int(cid), n))
 print("jobs", len(jobs))
 def get(job):
