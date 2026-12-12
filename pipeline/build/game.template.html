@@ -4398,7 +4398,7 @@ function marketHtml(){
 `;
 }
 /* one entry per competition: results are stored per class ("Namn (H16)") and some organisers publish a race twice */
-const compName=n=>n.replace(/ \([DH]\d+[A-Z]*\)$/,"").replace(/\s*\((lokal kopia|local copy)[^)]*\)?\s*$/i,"").trim();
+const compName=n=>n.replace(/ \([DH]\d+(?:-\d+)?[A-Z]*\)$/,"").replace(/\s*\((lokal kopia|local copy)[^)]*\)?\s*$/i,"").trim();
 function comps(r){
   if(D.rounds[r]&&D.rounds[r].skip)return [];
   const m=new Map(),add=(name,date,tier,lr,eo,big,sz)=>{const n=compName(name),k=n.toLowerCase()+"|"+date;const o=m.get(k);if(!o)m.set(k,{n,date,tier,lr:lr||0,eo:eo||0,big:big||0,sz:sz||0});else{o.tier=Math.max(o.tier,tier);if(!o.lr&&lr)o.lr=lr;if(!o.eo&&eo)o.eo=eo;o.big=o.big||big||0;o.sz=Math.max(o.sz,sz||0)}};

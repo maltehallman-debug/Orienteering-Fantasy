@@ -70,11 +70,12 @@ def real_comp(c):
 # Beta test rounds. The O-Event week was the first; the second is played on Stockholm Indoor Cup (6-7 February 2027),
 # and only those races count in it. Indoor is another sport: its results score that round and nothing else (no
 # strength, prices, classes or form), so they are read on their own and added to the races last. Indoor classes are
-# named Herrar/Damer (open) and H17-20/D17-20.
+# named Herrar/Damer (open, as 21) and H17-20/D17-20, where the 18 and 20 runners race together. A race's class is
+# only its label: every runner scores in their own class (an H18 runner in H17-20 counts as H18).
 BETA_WEEKS = ["2026-11-02", "2027-02-01"]
 BETA_ONLY = {"2027-02-01": {"name": "Stockholm Indoor Cup", "races": [("Stockholm Indoor Cup, dag 1", "2027-02-06"), ("Stockholm Indoor Cup, dag 2", "2027-02-07")]}}
 SIDE = re.compile("|".join(re.escape(v["name"]) for v in BETA_ONLY.values()), re.I)
-SIDE_CLS = {"HERRAR": "H21", "DAMER": "D21", "H1720": "H20", "D1720": "D20", "H16": "H16", "D16": "D16"}
+SIDE_CLS = {"HERRAR": "H21", "DAMER": "D21", "H1720": "H17-20", "D1720": "D17-20", "H16": "H16", "D16": "D16"}
 def side_comp(c): return bool(SIDE.search(c["name"])) and not TRAINING.search(c["name"])
 side = []
 
