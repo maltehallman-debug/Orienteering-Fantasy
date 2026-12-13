@@ -4067,8 +4067,11 @@ const unpackSt=st=>Object.assign(mapIds(st,ri),{log:st.log.map(l=>Object.assign(
 const packPl=p=>p&&mapIds(p,rk), unpackPl=p=>p&&mapIds(p,ri);
 const TODAY=(()=>{try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Stockholm"})}catch(e){return D.asof}})();
 /* the season starts at Sverigepremiären: everyone starts there with the full budget, and the beta round, the practice
-   weeks and every result before it stay out of sight (they still set the prices) */
-const LIVE=(()=>{const k=D.rounds.findIndex(x=>x.launch);return k>=0?k:D.liveStart})();
+   weeks and every result before it stay out of sight (they still set the prices). Until the launch week a beta test
+   round still to come (or just played) is where the game starts instead: the next one, else the last one before the
+   launch, so its results stay up until the season starts and every team starts afresh */
+const LIVE=(()=>{const k=D.rounds.findIndex(x=>x.launch);if(k<0)return D.liveStart;if(window.__DEMO||TODAY>=D.rounds[k].start)return k;
+  const b=D.rounds.map((x,i)=>i).filter(i=>i<k&&D.rounds[i].beta);if(!b.length)return k;const nx=b.find(i=>D.rounds[i].end>=TODAY);return nx!=null?nx:b[b.length-1]})();
 /* everyone's team was wiped before the season (generation 1): a save from before keeps the name, team name and leagues
    but not the squad, the picks or the score */
 const SAVE_GEN=1;
@@ -4151,7 +4154,8 @@ function settle(){
   if(n){viewRound=state.log.length-1;save()}
   return n;
 }
-const sched=r=>{const rd=D.rounds[r];return D.upcoming.filter(u=>u.date>=rd.start&&u.date<=rd.end)};
+/* a beta round can count only some races (rd.only: Stockholm Indoor Cup): the week's other races are not listed for it */
+const sched=r=>{const rd=D.rounds[r],o=rd.only&&rd.only.toLowerCase();return D.upcoming.filter(u=>u.date>=rd.start&&u.date<=rd.end&&(!o||u.name.toLowerCase().includes(o)))};
 const nameOf=i=>D.runners[i].n, clubOf=i=>D.runners[i].c;
 const clubCount=(sq,i)=>sq.filter(j=>clubOf(j)===clubOf(i)).length;
 const AS=D.aSize||5;
@@ -4566,7 +4570,7 @@ function marketHtml(){
 `;
 }
 /* one entry per competition: results are stored per class ("Namn (H16)") and some organisers publish a race twice */
-const compName=n=>n.replace(/ \([DH]\d+[A-Z]*\)$/,"").replace(/\s*\((lokal kopia|local copy)[^)]*\)?\s*$/i,"").trim();
+const compName=n=>n.replace(/ \([DH]\d+(?:-\d+)?[A-Z]*\)$/,"").replace(/\s*\((lokal kopia|local copy)[^)]*\)?\s*$/i,"").trim();
 function comps(r){
   if(D.rounds[r]&&D.rounds[r].skip)return [];
   const m=new Map(),add=(name,date,tier,lr,eo,big,sz)=>{const n=compName(name),k=n.toLowerCase()+"|"+date;const o=m.get(k);if(!o)m.set(k,{n,date,tier,lr:lr||0,eo:eo||0,big:big||0,sz:sz||0});else{o.tier=Math.max(o.tier,tier);if(!o.lr&&lr)o.lr=lr;if(!o.eo&&eo)o.eo=eo;o.big=o.big||big||0;o.sz=Math.max(o.sz,sz||0)}};
@@ -4596,14 +4600,14 @@ function launchTick(){
   let nr=-1;for(let i=0;i<D.rounds.length;i++){const rd=D.rounds[i];if(rd.skip||rd.wait)continue;const at=lockAt(i);if(at>now){ms=at-now;nr=i;break}}
   const lb=document.getElementById("tbLabel");
   /* before the public opening the clock counts to it */
-  if(now<PUBLIC_MS&&!/[?&]demo=live/.test(location.search)){ms=PUBLIC_MS-now;if(lb&&lb.textContent!=="Spelet öppnar om")lb.textContent="Spelet öppnar om";
+  if(now<PUBLIC_MS&&!/[?&]demo=live/.test(location.search)&&!(nr>=0&&D.rounds[nr].beta)){ms=PUBLIC_MS-now;if(lb&&lb.textContent!=="Spelet öppnar om")lb.textContent="Spelet öppnar om";
     const d=Math.floor(ms/864e5),p=n=>String(n).padStart(2,"0"),txt=d?`${d}d ${p(Math.floor(ms/36e5)%24)}:${p(Math.floor(ms/6e4)%60)}:${p(Math.floor(ms/1e3)%60)}`:`${p(Math.floor(ms/36e5)%24)}:${p(Math.floor(ms/6e4)%60)}:${p(Math.floor(ms/1e3)%60)}`;
     if(!el.firstChild)el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
     const s=el.querySelector("span");if(s.textContent!==txt)s.textContent=txt;
     el.setAttribute("aria-label",`${d} dagar tills spelet öppnar för alla den 1 mars`);el.title="Tid kvar tills spelet öppnar för alla";el.hidden=false;return}
   if(ms<=0){el.hidden=true;if(lb)lb.textContent="Fantasy Orientering";return}
   /* the label says what the clock counts to: the season's first round, or the next round's lock */
-  if(lb){const played=nr>LIVE&&D.rounds.slice(LIVE,nr).some(x=>!x.skip&&!x.wait&&!x.beta);const t=nr>=LIVE&&!played?"Säsongen startar om":"Laget låses om";if(lb.textContent!==t)lb.textContent=t}
+  if(lb){const played=nr>LIVE&&D.rounds.slice(LIVE,nr).some(x=>!x.skip&&!x.wait&&!x.beta);const t=nr>=0&&D.rounds[nr].beta?"Betarundan låses om":nr>=LIVE&&!played?"Säsongen startar om":"Laget låses om";if(lb.textContent!==t)lb.textContent=t}
   const d=Math.floor(ms/864e5),p=n=>String(n).padStart(2,"0"),hms=`${p(Math.floor(ms/36e5)%24)}:${p(Math.floor(ms/6e4)%60)}:${p(Math.floor(ms/1e3)%60)}`,txt=d?`${d}d ${hms}`:hms;
   if(!el.firstChild)el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
   const s=el.querySelector("span");if(s.textContent!==txt)s.textContent=txt;
@@ -4708,7 +4712,10 @@ const entOf=(i,r)=>{const rd=D.rounds[r];return rd?(ENT[i]||[]).map(k=>D.upcomin
 const _entN=new Map();Object.values(ENT).forEach(a=>a.forEach(k=>_entN.set(k,(_entN.get(k)||0)+1)));
 const entCount=x=>{let n=0;D.upcoming.forEach((u,k)=>{if(u.date===x.date&&compName(u.name).toLowerCase()===x.n.toLowerCase())n+=_entN.get(k)||0});return n};
 const entTag=i=>{const r=R(),e=r<E.R&&!isFinal(r)?entOf(i,r):[];if(!e.length)return "";const t="Anmäld: "+e.map(u=>compName(u.name)+" ("+dshort(u.date)+")").join(", ");return `<span class="entered" title="${esc(t)}" aria-label="${esc(t)}" role="img">✓</span>`};
-const skipNote=r=>{const rd=D.rounds[r];if(rd&&rd.wait)return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan på O-Event vilar spelet över vintern. Spelet öppnar för alla 1 mars, och nästa omgång är Sverigepremiären${D.launch&&D.launch.dates?" "+launchDates():""}. Inga poäng räknas och byten är fria fram till dess.</div>`;if(rd&&rd.pending&&!rd.skip&&rd.big>=2)return `<div class="skipnote ${rd.big>=2?"ok":""}"><b>${rd.big>=2?"Spelvecka":"Kan hoppas över"}</b> · ${rd.big||0} stor${rd.big===1?"":"a"} tävling${rd.big===1?"":"ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;return rd&&rd.skip?`<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big?"bara en stor tävling":"inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`:""};
+const skipNote=r=>{const rd=D.rounds[r],nb=rd&&rd.wait?D.rounds.slice(r+1).find(x=>!x.skip&&!x.wait):null;
+  if(nb&&nb.beta){const u=sched(D.rounds.indexOf(nb)),ds=u.map(x=>x.date),dd=ds.length?(ds[0]===ds[ds.length-1]?dshort(ds[0]):(+ds[0].split("-")[2])+"–"+dshort(ds[ds.length-1])):dshort(nb.start)+" – "+dshort(nb.end);
+    return `<div class="skipnote"><b>Uppehåll till nästa betatestrunda.</b> Nästa omgång är betatestrundan på ${esc(nb.only||"")} ${dd}, där bara de loppen räknas. Inga poäng räknas och byten är fria fram till dess.</div>`}
+  if(rd&&rd.wait)return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan vilar spelet till lanseringen. Spelet öppnar för alla 1 mars, och nästa omgång är Sverigepremiären${D.launch&&D.launch.dates?" "+launchDates():""}. Inga poäng räknas och byten är fria fram till dess.</div>`;if(rd&&rd.pending&&!rd.skip&&rd.big>=2)return `<div class="skipnote ${rd.big>=2?"ok":""}"><b>${rd.big>=2?"Spelvecka":"Kan hoppas över"}</b> · ${rd.big||0} stor${rd.big===1?"":"a"} tävling${rd.big===1?"":"ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;return rd&&rd.skip?`<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big?"bara en stor tävling":"inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`:""};
 function weekList(r){
   const c=comps(r),by={};c.forEach(x=>{(by[x.date]=by[x.date]||[]).push(x)});
   const rd=D.rounds[r],days=[];for(let t=Date.parse(rd.start+"T12:00:00Z");t<=Date.parse(rd.end+"T12:00:00Z");t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
