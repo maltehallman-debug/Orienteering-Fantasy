@@ -3563,6 +3563,107 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  .px-ov.torn .px-strip{transform:none!important}.px-card .lc::after{animation:none}.px-fi{transition:none}}
 .px-view{position:fixed;inset:0;z-index:2000;background:rgba(2,16,28,.88);display:grid;place-items:center;align-content:center;gap:16px;padding:24px;perspective:900px}
 .px-view .px-cw{width:min(72vw,320px);transition:transform .15s}.px-view .px-hint{position:static;opacity:1}
+
+/* ---------- desktop (1100px and up): a layout of its own rather than the phone page made wider. Phones and tablets
+   are untouched; everything here only applies beside the sidebar ---------- */
+@media (min-width:1100px){
+  /* the page column's inner edge (the container is 1240px wide with 44px padding, centred beside the sidebar):
+     anything that runs the full width lines its text up with it */
+  :root{--dk-edge:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))}
+  .hm-txt{padding-left:var(--dk-edge)!important;padding-right:var(--dk-edge)!important}
+  /* the photo is a low band, so the greeting and the team are on the first screen */
+  .hm-img{height:210px!important}
+  .lag-hero .hm-img{height:190px!important}
+  #view>.hm-hero{padding-bottom:0!important}#view>.hm-hero .hm-txt{padding-bottom:12px!important}
+  /* number tiles share the row with the cards below them */
+  .facts,.pf-hero~.kv{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  /* the slim numbers strip on the team page: a solid band across the page, so nothing shows through behind it */
+  .factsmini{background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--ds-line,#e3e7ec),0 8px 20px -18px rgba(0,30,60,.5)}
+  .factsmini.show{padding-top:8px!important;padding-bottom:8px!important}
+
+  /* home: the week (or the news) beside the leagues, the rest across */
+  #view:has(>.hm-hero):has(>.hm-lg){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+  #view:has(>.hm-hero):has(>.hm-lg)>*{grid-column:1/-1;margin-top:0!important;margin-bottom:0!important}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-hero{grid-row:1;margin-top:-32px!important}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-lg{grid-column:2;grid-row:2}
+  #view:has(>.hm-hero):has(>.hm-lg)>.livecard{grid-column:1;grid-row:2;align-self:stretch}
+  #view:has(>.hm-hero):has(>.livecard)>.hm-lg{align-self:stretch}
+  /* no live week: the news on the left, the leagues and the top lists stacked on the right */
+  #view:has(>.hm-hero):has(>.hm-lg):not(:has(>.livecard))>.hm-news{grid-column:1;grid-row:2/span 2}
+  #view:has(>.hm-hero):has(>.hm-lg):not(:has(>.livecard))>.hm-rail{grid-column:2;grid-row:3;grid-template-columns:minmax(0,1fr)}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-dots{display:none}
+
+  /* leagues: the cards fill the row */
+  .rail{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important;align-items:start}
+  /* profile: a card is as tall as what it holds */
+  #view:has(>.pf-hero)>.grid2{align-items:start}
+
+  /* the runner list: denser rows, club on the same line as price and class */
+  .mkt .who-wrap .sub{display:inline}
+  .mkt .who-wrap .sub.mk-club::before{content:" · "}
+  .mkt .who-wrap .sub.mk-club{white-space:nowrap}
+  .mkt td:first-child,.mkt th:first-child{width:310px!important;min-width:310px!important}
+  .mkt td,.mkt th{padding-top:6px!important;padding-bottom:6px!important}
+}
+
+/* ---------- desktop, second pass: an app layout. A slimmer sidebar, the home photo as a card with the greeting on
+   it, and the team page as the squad beside a column with the week's numbers ---------- */
+@media (min-width:1100px){
+  :root{--sbw:256px}
+  header.nav .logo b{font-size:16px!important;white-space:nowrap}
+  /* sidebar: desktop-sized items */
+  header.nav{padding:22px 14px 18px!important}
+  header.nav .nav-inner{gap:18px!important}
+  header.nav nav.tabs{gap:2px!important}
+  header.nav nav.tabs button{padding:11px 14px!important;gap:13px!important;border-radius:12px!important;font:600 15px/1.2 var(--font)!important}
+  header.nav nav.tabs svg{width:21px!important;height:21px!important}
+  header.nav nav.tabs button[aria-selected="true"]::before{left:-14px;top:9px;bottom:9px}
+  header.nav #mgr.acct{padding:8px!important;border-radius:14px!important}
+  .sb-lg button{padding:9px 14px!important;font-size:14px!important}
+  header.nav .sb-live:not([hidden]){padding:12px 14px!important}
+  .sb-live b{font-size:28px!important}
+
+  /* home: the photo is a card with the greeting on it */
+  #view>.hm-hero{margin:0!important;border-radius:22px;overflow:hidden;position:relative;background:#0b2238!important;min-height:250px!important;display:flex!important;align-items:flex-end;
+    box-shadow:0 1px 0 rgba(0,40,71,.04),0 18px 40px -28px rgba(0,30,60,.55)}
+  #view>.hm-hero .hm-img{position:absolute!important;inset:0!important;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+  #view>.hm-hero .hm-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%!important}
+  #view>.hm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,24,44,.82) 0%,rgba(0,24,44,.55) 45%,rgba(0,24,44,0) 80%),linear-gradient(0deg,rgba(0,24,44,.45),rgba(0,24,44,0) 60%);pointer-events:none}
+  #view>.hm-hero .hm-txt{position:relative;z-index:1;margin:0!important;padding:36px 40px 34px!important;width:100%}
+  #view>.hm-hero .hm-k{color:#ffe74d!important}
+  #view>.hm-hero .hm-txt h2{color:#fff!important;font-size:52px!important;margin:6px 0 20px!important}
+  #view>.hm-hero .hm-cta .btn:not(.on){color:#fff!important;border-color:rgba(255,255,255,.8)!important;background:transparent!important}
+  @media (hover:hover) and (pointer:fine){#view>.hm-hero .hm-cta .btn:not(.on):hover{background:rgba(255,255,255,.12)!important}}
+  #view:has(>.hm-hero){padding-top:28px!important}
+  #view:has(>.hm-hero)>.hm-hero,#view:has(>.hm-hero):has(>.hm-lg)>.hm-hero{margin-top:0!important}
+
+  body>.container:has(#hero .lag-hero){padding-top:28px}
+  #hero:has(.lag-hero){grid-row:1;margin:0 0 18px!important;height:auto!important}
+  #hero .lag-hero{margin:0!important;padding:0!important;min-height:0!important;background:none!important}
+  #hero .lag-hero .hm-img{display:none!important}
+  #hero .lag-hero .hm-txt{padding:0!important;margin:0!important}
+  #hero .lag-hero .hm-txt h2{font-size:40px!important;margin:6px 0 10px!important}
+  /* team: no photo, a page header like the other pages; the squad on the left, the week's numbers on the right
+     (from 1280px, where the squad's column still holds five cards across) */
+  @media (min-width:1280px){
+  body>.container:has(#hero .lag-hero){display:grid!important;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start;padding-top:28px}
+  body>.container:has(#hero .lag-hero)>*{grid-column:1/-1}
+  body>.container:has(#hero .lag-hero) #view,body>.container:has(#hero .lag-hero) #view>.two{display:contents!important}
+  body>.container:has(#hero .lag-hero) .squad-panel{grid-column:1;grid-row:2/span 4;margin:0!important}
+  body>.container:has(#hero .lag-hero)>#facts{grid-column:2;grid-row:2;margin:0 0 12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  body>.container:has(#hero .lag-hero) .two>aside.side{grid-column:2!important;grid-row:3;width:auto!important;margin:0 0 12px!important}
+  body>.container:has(#hero .lag-hero) .two>.side2{grid-column:2!important;grid-row:4;display:block!important;margin:0!important}
+  body>.container:has(#hero .lag-hero) .two>.side2>.hm-card+.hm-card{display:none}
+  body>.container:has(#hero .lag-hero) .mkt-panel{grid-column:1/-1;grid-row:6;margin-top:24px!important}
+  body>.container:has(#hero .lag-hero)>.bigpills{grid-row:7}
+  /* the squad in its column: the A team above the B team, five across */
+  body>.container:has(#hero .lag-hero) .squadwrap{display:block!important}
+  body>.container:has(#hero .lag-hero) .squadwrap>.teamhead+.squad{margin-bottom:22px}
+  body>.container:has(#hero .lag-hero) .squadwrap .squad.ab{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:none!important;gap:12px 10px!important}
+  body>.container:has(#hero .lag-hero) .squadwrap .squad.ab>*{grid-column:auto!important}
+  }
+}
 </style>
 </head>
 <body>
