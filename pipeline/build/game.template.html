@@ -3048,6 +3048,47 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .gh-end .btn:not(.on){color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.gh-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gh-stats>div{padding:12px 6px 11px;border-radius:16px;gap:5px;justify-items:center;text-align:center}.gh-stats>div::after{display:none}.gh-stats span{font-size:9px;letter-spacing:.06em;justify-content:center}.gh-stats span::before{display:none}.gh-show{grid-template-columns:1fr}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:clamp(22px,7vw,30px);white-space:nowrap}.gh-end{padding:26px 18px}}
+/* the guest start page, second pass: headline and the three cards side by side, examples that fill every card */
+.intro.gh-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 18px}
+.gh-intro h1{word-spacing:0!important;margin:12px 0 0!important}
+.gh-intro h1 em::after{left:.04em;right:.08em}
+.gh-eb{display:inline-flex;align-items:center;padding:8px 13px 7px;border-radius:999px;background:#ffe74d;color:#002847;font:800 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.gh-intro .gh-cta{margin-top:24px;gap:10px;flex-wrap:wrap}
+.gh-intro h1{font-size:clamp(46px,5.4vw,84px)!important;line-height:.95!important}
+.gh-intro .gh-cta .btn,.gh-fin .gh-end .btn{width:auto!important;min-width:160px;min-height:var(--ds-h-lg,48px)!important;justify-content:center}
+.gh-hc{min-width:0}.gh-hc .gh-lineup{max-width:560px;margin:0 auto}
+.gh-f{padding:20px 20px 18px}
+.gh-f h3{margin:2px 44px 0 0!important;font-size:20px!important;line-height:1.2!important;text-wrap:balance}
+.gh-demo{margin-top:auto;padding-top:16px}
+.gh-stack{display:flex;margin:0 0 12px;padding:3px}.gh-stack .av:first-child{margin-left:0!important}
+.gh-stack{overflow:hidden}.gh-stack .av{--s:30px;margin-left:-9px;box-shadow:0 0 0 2.5px var(--surface,#fff)}
+.gh-live li{gap:10px}.gh-live li:last-child{border-bottom:0}
+.gh-ck{width:22px;height:22px;font-size:13px;margin:0;vertical-align:0}
+.gh-ent{min-height:44px}
+.gh-pf{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:#f4f6f8;color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.gh-pf span{display:grid;gap:3px;min-width:0;flex:1}.gh-pf b{font:700 15px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gh-pf i{font:500 13px/1.2 var(--font);font-style:normal;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh-pf em{font:800 20px/1 "Barlow Condensed",var(--font);font-style:normal;color:#003c68;white-space:nowrap}
+.gh-pf::after{content:"→";font-weight:800;color:#003c68}
+.gh-pf:active{transform:scale(.98)}
+.gh-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.gh-wk span{display:grid;justify-items:center;gap:4px;padding:8px 0 7px;border-radius:12px;background:#f4f6f8;color:#003c68;position:relative}
+.gh-wk i{font:700 10.5px/1 var(--font);font-style:normal;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.gh-wk b{font:800 18px/1 "Barlow Condensed",var(--font)}
+.gh-wk .race{background:#ffe74d;color:#002847}
+.gh-wk .lock{background:#003c68;color:#fff}.gh-wk .lock i{opacity:.85}
+.gh-wk:active{transform:scale(.99)}
+.gh-fin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0;align-items:stretch}
+.gh-fin.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gh-fin .hm-card{margin:0}
+.gh-fin .gh-end{margin:0;align-content:center;gap:16px;padding:32px 24px}
+.gh-fin .gh-end h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1;text-wrap:balance}
+.gh-fin .gh-end .hm-cta{margin:0;flex-wrap:wrap;justify-content:center}
+.gh-end .btn.go{color:#002847}
+@media (max-width:1100px){.gh-fin.three{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-fin.three .gh-end{grid-column:1/-1}}
+@media (max-width:1240px){.intro.gh-intro{grid-template-columns:1fr;gap:22px;padding:22px 0 8px}.gh-hc .gh-lineup{margin:0}}
+@media (max-width:640px){.gh-fin,.gh-fin.three{grid-template-columns:1fr}.gh-intro .gh-cta,.gh-fin .gh-end .hm-cta{flex-wrap:nowrap}.gh-intro .gh-cta .btn,.gh-fin .gh-end .btn{flex:1 1 0;min-width:0}.gh-intro h1{font-size:clamp(40px,12vw,54px)!important}.gh-f h3{font-size:19px!important}}
+@media (hover:hover) and (pointer:fine){.gh-pf:hover{background:#eaeff4}.gh-wk:hover span:not(.race):not(.lock){background:#eaeff4}}
+
 /* swapping between A and B: the cards you can swap with get a soft veil and a small pill on the card itself, nothing below moves */
 .sqc-sh .sw-tgt{position:absolute;inset:0;z-index:4;display:grid;place-items:center;align-content:end;padding:0 0 17%;margin:0;border:0;background:none;
   box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:swIn .18s cubic-bezier(.23,1,.32,1) both}
@@ -4741,43 +4782,52 @@ function seasonTop(k){const last=lastScoredRound();if(last<LIVE)return [];const 
   const a=[];for(let i=0;i<E.N;i++)if(tot[i]>0)a.push([i,tot[i]]);return a.sort((x,y)=>y[1]-x[1]).slice(0,k)}
 function topList(L,empty){return L.length?`<ol class="hm-top">${L.map(([i,p],k)=>`<li><span class="hm-n">${k+1}</span>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span><b class="hm-p">${fp(p)}<small>p</small></b></li>`).join("")}</ol>`:`<p class="note" style="margin:0">${empty}</p>`}
 function nextPlayed(r){for(let q=r+1;q<D.rounds.length;q++){const x=D.rounds[q];if(!x.skip&&!x.wait)return q}return -1}
-/* the home page for visitors who are not signed in: every part of the game, shown with real runners */
+/* the home page for visitors who are not signed in: every part of the game, shown with real runners. Headlines only,
+   each with a live example from the game; the examples in a row are about the same height, so no card has a hole in it */
 function guestHome(){
-  const r=pr(),rd=D.rounds[R()],last=lastScoredRound(),yr=seasonTop(5),wk=last>=0?E.roundBest(last,5):[];
+  const r=pr(),q=R(),rd=D.rounds[q],last=lastScoredRound(),yr=seasonTop(5);
+  /* before the season's first points: the latest round that has any (the beta round), so the examples are real results */
+  let lastAny=last;if(lastAny<0)for(let x=Math.min(E.R,D.rounds.length)-1;x>=0&&lastAny<0;x--){for(let i=0;i<E.N;i++)if(E.starts[x]&&E.starts[x][i]){lastAny=x;break}}
+  const wk=lastAny>=0?E.roundBest(lastAny,5):[],wkT=last>=0||lastAny<0?"Veckans högsta poäng":`Högsta poäng, ${rdThe(D.rounds[lastAny])}`;
   const paid=[...Array(E.N).keys()].filter(i=>D.runners[i].p);
   const tot=i=>E.stats(i,r,LIVE).total||0,top=paid.slice().sort((a,b)=>E.price(b,r)-E.price(a,r)||tot(b)-tot(a)||a-b),seen={},stars=[];
   for(const i of top){const c=D.runners[i].c;if(seen[c])continue;seen[c]=1;stars.push(i);if(stars.length===3)break}
   const cards=stars.map((i,k)=>{const st=E.stats(i,r,LIVE),bo=k===1,m=bo?4:2;return {i,m,boost:bo,boostX:2,tier:TIERS[tierOf(i,r)][0],cls:D.runners[i].k,club:clubOf(i),name:surname(nameOf(i)),full:nameOf(i),
     pts:st.perWeek?fp(st.perWeek*m):"×"+m,price:fm(E.price(i,r)),avg:fp(st.perWeek)}});
   const risers=r>LIVE?paid.map(i=>[i,E.price(i,r)-E.price(i,r-1)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3):[];
-  const q=R(),nEnt=q<E.R?paid.filter(i=>entOf(i,q).length).length:0;
-  const liveRows=(last>=0?E.roundBest(last,3):[]);
+  const ents=q<E.R?top.filter(i=>entOf(i,q).length):[];
+  const liveRows=wk.slice(0,3);
   const row=(i,right)=>`<li>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span>${right}</li>`;
-  const feat=(n,eb,h,p,demo,cls)=>`<article class="gh-f ${cls||""}" style="--i:${n}"><span class="gh-n">${String(n).padStart(2,"0")}</span><h3>${h}</h3>${demo?`<div class="gh-demo">${demo}</div>`:""}</article>`;
-  const cta=`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`;
-  const star=stars[0];
+  const feat=(n,h,demo)=>`<article class="gh-f" style="--i:${n}"><span class="gh-n">${String(n).padStart(2,"0")}</span><h3>${h}</h3><div class="gh-demo">${demo}</div></article>`;
+  const up=(t,go)=>`<button class="btn ${go?"go":""}" data-tab="profile" data-authmode="up">${t}</button>`,inB=`<button class="btn" data-tab="profile" data-authmode="in">Logga in</button>`;
+  const ld=D.launch&&D.launch.dates&&D.launch.dates[0],pre=ld&&TODAY<ld;
   const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
-  return `<div class="intro gh-intro"><div><h1 style="margin-top:4px">${w("Ditt lag.",0)}<br>${w("Riktiga lopp.",2)}<br><em>${w("Varje helg.",4)}</em></h1>
-   <div class="row"><button class="btn go" style="width:auto" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>
+  /* the week: Monday to Sunday, the days with races in yellow and the lock on its evening */
+  const lockD=rd&&rd.lock?String(rd.lock).slice(0,10):"",raceD=new Set(rd?sched(q).map(u=>u.date):[]);
+  const days=rd?[...Array(7).keys()].map(k=>{const d=new Date(rd.start+"T12:00:00");d.setDate(d.getDate()+k);return d.toLocaleDateString("sv-SE")}):[];
+  const week=`<button class="gh-wk" data-week="${q}" aria-label="Veckokalender">${days.map((d,k)=>`<span class="${raceD.has(d)?"race":""} ${d===lockD?"lock":""}"><i>${["Mån","Tis","Ons","Tor","Fre","Lör","Sön"][k]}</i><b>${+d.slice(8)}</b></span>`).join("")}</button>`;
+  const stack=`<div class="gh-stack">${top.slice(0,D.squad).map(i=>avatar(i,"sm")).join("")}</div>`;
+  const lists=[[wkT,wk,"Inga resultat än den här veckan."]].concat(yr.length&&JSON.stringify(wk)!==JSON.stringify(yr)?[["Årets högsta poäng",yr,""]]:[]);
+  return `<div class="intro gh-intro"><div class="gh-ht">${pre?`<span class="gh-eb">Premiär ${esc(launchDates())}</span>`:""}
+   <h1>${w("Ditt lag.",0)}<br>${w("Riktiga lopp.",2)}<br><em>${w("Varje helg.",4)}</em></h1>
+   <div class="row gh-cta">${up("Skapa konto",1)}${inB}</div></div>
+   ${cards.length?`<div class="gh-hc"><div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col">${fifaCard(c,k)}</div>`).join("")}</div></div>`:""}</div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div><b>${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div><b>${fm(D.budget)}</b><span>budget</span></div><div><b>${D.squad}</b><span>i truppen</span></div><div><b>0 kr</b><span>helt gratis</span></div></section>
-  <section class="card gh-show"><div class="gh-show-t"><h3>Riktiga löpare, riktiga lopp</h3></div>
-   ${cards.length?`<div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col">${fifaCard(c,k)}</div>`).join("")}</div>`:""}</section>
   <section class="gh-grid" aria-label="Allt i spelet">
-   ${feat(1,"Din trupp","Tio löpare för "+fm(D.budget),`Välj fritt bland alla i D och H 16–21, men högst ${D.clubMax} från samma klubb. Ett eget lagnamn och ett eget märke.`,`<div class="gh-pills"><span>${D.squad} löpare</span><span>${fm(D.budget).replace(".0k","k")}</span><span>max ${D.clubMax} per klubb</span></div>`)}
-   ${feat(2,"A-lag och B-lag","Dina fem bästa får dubbla poäng","A-laget räknas ×2, B-laget ×1. Flytta löpare mellan lagen ända tills omgången startar.",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
-   ${feat(3,"Boost och chips","Ett drag som vänder veckan","En boostad löpare i A-laget räknas ×4. Fem chips, ett per omgång, för veckan då allt ska klaffa.",`<div class="gh-pills gh-chips"><span class="y">Boost ×4</span><span>Vägval</span><span>Spurt</span><span>Elitklass</span><span>Stafett</span><span>USM</span></div>`)}
-   ${feat(4,"Live","Poäng medan loppen pågår","Följ hur dina löpare går under helgen. Poängen kommer in lopp för lopp.",liveRows.length?`<ol class="hm-top gh-live">${liveRows.map(([i,pp])=>row(i,`<b class="gh-plus">+${fp(pp)}</b>`)).join("")}</ol>`:"")}
-   ${feat(5,"Priser","Formen styr priset","Priserna ändras varje vecka. Köp innan en löpare lossnar, sälj innan formen dalar. Guld, Silver och Brons följer priset.",risers.length?`<ol class="hm-top gh-live">${risers.map(([i,d])=>row(i,`<b class="gh-up">▲ ${fmFull(d)}</b>`)).join("")}</ol>`:`<div class="gh-pills gh-tiers"><span class="g">Guld</span><span class="s">Silver</span><span class="b">Brons</span></div>`)}
-   ${feat(6,"Anmälningar","Se vem som springer","En grön ✓ visar att löparen är anmäld till ett lopp den här veckan. Köp bara de som faktiskt ska ut i skogen.",`<div class="gh-ent"><span class="entered" aria-hidden="true">✓</span><span>${nEnt?`<b>${nEnt.toLocaleString("sv-SE")}</b> löpare anmälda till ${esc(rdThe(rd))}`:"Anmälda löpare markeras i listan"}</span></div>`)}
-   ${feat(7,"Löparprofiler","Allt om varje löpare","Kort, pris, form och statistik för hela säsongen. Tryck på kortet för att se det större.",star!=null?`<button class="btn more" data-prof="${star}">Öppna ${esc(nameOf(star))} →</button>`:"")}
-   ${feat(8,"Ligor","Slå klubbkompisarna","Skapa en privat liga och bjud in med en kod. Alla spelar också om titeln Årets manager.",`<div class="gh-lg"><div><span>1</span><b>Ditt lag</b><i>212p</i></div><div><span>2</span><b>Klubbkompisen</b><i>198p</i></div><div><span>3</span><b>Tränaren</b><i>187p</i></div></div>`)}
-   ${feat(9,"Varje vecka","En omgång i veckan","Laget låses kl 20 kvällen före veckans första stora tävling. Byten är fria fram till dess.",`<button class="btn more" data-week="${R()}">Veckokalender →</button>`)}
+   ${feat(1,"Tio löpare för "+fm(D.budget),`${stack}<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`)}
+   ${feat(2,"Dina fem bästa får dubbla poäng",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
+   ${feat(3,"Ett drag som vänder veckan",`<div class="gh-pills gh-chips"><span class="y">Boost ×4</span><span>Vägval</span><span>Spurt</span><span>Elitklass</span><span>Stafett</span><span>USM</span></div>`)}
+   ${feat(4,"Poäng medan loppen pågår",liveRows.length?`<ol class="hm-top gh-live">${liveRows.map(([i,pp])=>row(i,`<b class="gh-plus">+${fp(pp)}</b>`)).join("")}</ol>`:`<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
+   ${feat(5,"Se vem som springer",ents.length?`<ol class="hm-top gh-live">${ents.slice(0,3).map(i=>row(i,`<span class="entered gh-ck" aria-label="Anmäld">✓</span>`)).join("")}</ol>`:`<div class="gh-ent"><span class="entered" aria-hidden="true">✓</span><span>Anmälda löpare markeras i listan</span></div>`)}
+   ${feat(6,"Slå klubbkompisarna",`<div class="gh-lg"><div><span>1</span><b>Ditt lag</b><i>212p</i></div><div><span>2</span><b>Klubbkompisen</b><i>198p</i></div><div><span>3</span><b>Tränaren</b><i>187p</i></div></div>`)}
+   ${feat(7,"Formen styr priset",risers.length?`<ol class="hm-top gh-live">${risers.map(([i,d])=>row(i,`<b class="gh-up">▲ ${fmFull(d)}</b>`)).join("")}</ol>`:`<div class="gh-pills gh-tiers"><span class="g">Guld</span><span class="s">Silver</span><span class="b">Brons</span></div>`)}
+   ${feat(8,"Allt om varje löpare",stars[0]!=null?`<button class="gh-pf" data-prof="${stars[0]}">${avatar(stars[0],"sm")}<span><b>${esc(nameOf(stars[0]))}</b><i>${esc(clubOf(stars[0]))}</i></span><em>${fm(E.price(stars[0],r))}</em></button>`:"")}
+   ${feat(9,"En omgång i veckan",week)}
   </section>
-  <section class="hm-rail" aria-label="Topplistor">
-   <div class="hm-card"><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
-  </section>
-  <section class="gh-end"><h3>Var med från start</h3><div class="hm-cta">${cta}</div></section>`;
+  <section class="gh-fin${lists.length>1?" three":""}" aria-label="Topplistor">
+   ${lists.map(([h,L,e])=>`<div class="hm-card"><h3>${h}</h3>${topList(L,e)}</div>`).join("")}
+   <div class="gh-end"><h3>${pre?"Var med från start":"Var med i år"}</h3><div class="hm-cta">${up("Skapa konto",1)}${inB}</div></div>
+  </section>`;
 }
 function homeView(){
   if(!inUI())return guestHome();
