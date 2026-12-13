@@ -3563,6 +3563,49 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  .px-ov.torn .px-strip{transform:none!important}.px-card .lc::after{animation:none}.px-fi{transition:none}}
 .px-view{position:fixed;inset:0;z-index:2000;background:rgba(2,16,28,.88);display:grid;place-items:center;align-content:center;gap:16px;padding:24px;perspective:900px}
 .px-view .px-cw{width:min(72vw,320px);transition:transform .15s}.px-view .px-hint{position:static;opacity:1}
+
+/* ---------- desktop (1100px and up): a layout of its own rather than the phone page made wider. Phones and tablets
+   are untouched; everything here only applies beside the sidebar ---------- */
+@media (min-width:1100px){
+  /* the page column's inner edge (the container is 1240px wide with 44px padding, centred beside the sidebar):
+     anything that runs the full width lines its text up with it */
+  :root{--dk-edge:max(44px,calc((100vw - var(--sbw) - 1240px) / 2 + 44px))}
+  .hm-txt{padding-left:var(--dk-edge)!important;padding-right:var(--dk-edge)!important}
+  /* the photo is a low band, so the greeting and the team are on the first screen */
+  .hm-img{height:210px!important}
+  .lag-hero .hm-img{height:190px!important}
+  #view>.hm-hero{padding-bottom:0!important}#view>.hm-hero .hm-txt{padding-bottom:12px!important}
+  /* number tiles share the row with the cards below them */
+  .facts,.pf-hero~.kv{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  /* the slim numbers strip on the team page: a solid band across the page, so nothing shows through behind it */
+  .factsmini{background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--ds-line,#e3e7ec),0 8px 20px -18px rgba(0,30,60,.5)}
+  .factsmini.show{padding-top:8px!important;padding-bottom:8px!important}
+
+  /* home: the week (or the news) beside the leagues, the rest across */
+  #view:has(>.hm-hero):has(>.hm-lg){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+  #view:has(>.hm-hero):has(>.hm-lg)>*{grid-column:1/-1;margin-top:0!important;margin-bottom:0!important}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-hero{grid-row:1;margin-top:-32px!important}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-lg{grid-column:2;grid-row:2}
+  #view:has(>.hm-hero):has(>.hm-lg)>.livecard{grid-column:1;grid-row:2;align-self:stretch}
+  #view:has(>.hm-hero):has(>.livecard)>.hm-lg{align-self:stretch}
+  /* no live week: the news on the left, the leagues and the top lists stacked on the right */
+  #view:has(>.hm-hero):has(>.hm-lg):not(:has(>.livecard))>.hm-news{grid-column:1;grid-row:2/span 2}
+  #view:has(>.hm-hero):has(>.hm-lg):not(:has(>.livecard))>.hm-rail{grid-column:2;grid-row:3;grid-template-columns:minmax(0,1fr)}
+  #view:has(>.hm-hero):has(>.hm-lg)>.hm-dots{display:none}
+
+  /* leagues: the cards fill the row */
+  .rail{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important;align-items:start}
+  /* profile: a card is as tall as what it holds */
+  #view:has(>.pf-hero)>.grid2{align-items:start}
+
+  /* the runner list: denser rows, club on the same line as price and class */
+  .mkt .who-wrap .sub{display:inline}
+  .mkt .who-wrap .sub.mk-club::before{content:" · "}
+  .mkt .who-wrap .sub.mk-club{white-space:nowrap}
+  .mkt td:first-child,.mkt th:first-child{width:310px!important;min-width:310px!important}
+  .mkt td,.mkt th{padding-top:6px!important;padding-bottom:6px!important}
+}
 </style>
 </head>
 <body>
