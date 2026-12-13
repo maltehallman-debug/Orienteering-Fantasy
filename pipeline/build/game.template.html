@@ -4638,7 +4638,7 @@ function raceCards(r){
 
 /* entries (Eventor): which runners in the game have entered a race, and which races a runner has entered this week */
 const ENT=D.entered||{};
-const entOf=(i,r)=>{const rd=D.rounds[r];return rd?(ENT[i]||[]).map(k=>D.upcoming[k]).filter(u=>u&&u.date>=rd.start&&u.date<=rd.end):[]};
+const entOf=(i,r)=>{const rd=D.rounds[r];if(!rd)return[];const o=rd.only&&rd.only.toLowerCase();return(ENT[i]||[]).map(k=>D.upcoming[k]).filter(u=>u&&u.date>=rd.start&&u.date<=rd.end&&(!o||u.name.toLowerCase().includes(o)))};
 const _entN=new Map();Object.values(ENT).forEach(a=>a.forEach(k=>_entN.set(k,(_entN.get(k)||0)+1)));
 const entCount=x=>{let n=0;D.upcoming.forEach((u,k)=>{if(u.date===x.date&&compName(u.name).toLowerCase()===x.n.toLowerCase())n+=_entN.get(k)||0});return n};
 const entTag=i=>{const r=R(),e=r<E.R&&!isFinal(r)?entOf(i,r):[];if(!e.length)return "";const t="Anmäld: "+e.map(u=>compName(u.name)+" ("+dshort(u.date)+")").join(", ");return `<span class="entered" title="${esc(t)}" aria-label="${esc(t)}" role="img">✓</span>`};

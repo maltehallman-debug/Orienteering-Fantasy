@@ -73,7 +73,7 @@ def real_comp(c):
 # named Herrar/Damer (open, as 21) and H17-20/D17-20, where the 18 and 20 runners race together. A race's class is
 # only its label: every runner scores in their own class (an H18 runner in H17-20 counts as H18).
 BETA_WEEKS = ["2026-11-02", "2027-02-01"]
-BETA_ONLY = {"2027-02-01": {"name": "Stockholm Indoor Cup", "races": [("Stockholm Indoor Cup, dag 1", "2027-02-06"), ("Stockholm Indoor Cup, dag 2", "2027-02-07")]}}
+BETA_ONLY = {"2027-02-01": {"name": "Stockholm Indoor Cup", "races": [("Stockholm Indoor Cup, dag 1", "2027-02-06", 59668), ("Stockholm Indoor Cup, dag 2", "2027-02-07", 59669)]}}   # name, date, Eventor id (its entries: race_entries.py)
 SIDE = re.compile("|".join(re.escape(v["name"]) for v in BETA_ONLY.values()), re.I)
 SIDE_CLS = {"HERRAR": "H21", "DAMER": "D21", "H1720": "H17-20", "D1720": "D17-20", "H16": "H16", "D16": "D16"}
 def side_comp(c): return bool(SIDE.search(c["name"])) and not TRAINING.search(c["name"])
@@ -409,6 +409,7 @@ EVWEEKS = None; EVBIG = {}
 if EVINFO is not None:
     top_in = collections.defaultdict(set)
     for en in _j("eventor_entries.json", []):
+        if en.get("side"): continue
         k = rkey({"name": en["name"], "club": en["club"]}, {"g": en["cls"][0]})
         if k in TOP: top_in[en["eid"]].add(k)
     for e in events:
@@ -738,6 +739,7 @@ _entcls = collections.defaultdict(collections.Counter)
 _bynm = collections.defaultdict(list)
 for _k in pool: _bynm[(_k.split("|")[0], _k.rsplit("|", 1)[1])].append(_k)
 for _en in _j("eventor_entries.json", []) or []:
+    if _en.get("side"): continue   # the beta round's indoor classes say nothing about a runner's class
     if not str(_evdate.get(_en.get("eid"), "")).startswith(str(SY)): continue
     _c = norm(_en.get("cls", ""))
     if not re.match(r"^[DH](15|16|17|18|19|20|21)", _c): continue
@@ -855,6 +857,15 @@ if NO_EVENTOR:
         _cal = [a for a in AHEAD if a.get("cal")]
         upcoming = [u for u in upcoming if u.get("big") or any(a["date"] == u["date"] and (a["eo"] == u.get("eo") or same_race(a["name"], u["name"])) for a in _cal)]
 print("upcoming races", len(upcoming), "(without Eventor)" if NO_EVENTOR else "")
+# the beta round's indoor races, listed as that week's races ahead (before entries are matched: these index upcoming)
+for wk_, v in BETA_ONLY.items():
+    for nm, d, eo in v["races"]:
+        if d < TODAY.isoformat(): continue
+        have = next((u for u in upcoming if u["date"] == d and SIDE.search(u["name"])), None)
+        if have: have["eo"] = have.get("eo") or eo; continue
+        lr = next((c for c in comps.values() if c["date"] == d and side_comp(c)), None)
+        upcoming.append({"id": lr["id"] if lr else 0, "eo": eo, "name": clean_name(lr["name"]) if lr else nm, "date": d, "big": 1})
+upcoming.sort(key=lambda x: (x["date"], x["name"]))
 # entries (Eventor): which pool runners have entered which upcoming race, matched like results (name, club, sex)
 entered = collections.defaultdict(list)
 _upix = {}
@@ -890,16 +901,10 @@ for cid, rows in STARTLISTS.items():
             if i not in entered[k]: entered[k].append(i); _sl_n += 1
 print("entries from liveresultat start lists", _sl_n)
 print("pool runners with entries", len(entered), "entries not matched to a pool runner", len(_miss), _miss[:15])
-# the beta round's indoor races: scored with today's ratings (they change none), listed as that week's races ahead
+# the beta round's indoor races: scored with today's ratings (they change none)
 _cur["p"] = _now
 for e in side: e["scores"] = score_event(e); e["n"] = len(e["fin"])
 events += side
-for wk_, v in BETA_ONLY.items():
-    for nm, d in v["races"]:
-        if d < TODAY.isoformat() or any(u["date"] == d and SIDE.search(u["name"]) for u in upcoming): continue
-        lr = next((c for c in comps.values() if c["date"] == d and side_comp(c)), None)
-        upcoming.append({"id": lr["id"] if lr else 0, "eo": 0, "name": clean_name(lr["name"]) if lr else nm, "date": d, "big": 1})
-upcoming.sort(key=lambda x: (x["date"], x["name"]))
 print("beta races (indoor, this round only):", [(e["name"], e["n"]) for e in side], [r["events"] for r in rounds if r["start"] in BETA_ONLY])
 json.dump({"entered": entered, "upcoming": upcoming, "events": [{k: v for k, v in e.items() if k not in ("rows", "fin", "d")} for e in events],
            "rounds": rounds, "pool": pool, "noEventor": NO_EVENTOR, "removedLr": sorted(REMOVED_LR),

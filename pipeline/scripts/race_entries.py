@@ -24,6 +24,10 @@ BETA_END = dt.date(2026, 11, 8)
 try: launch = dt.date.fromisoformat(json.load(open(f"{S}/data/eventor/launch.json"))["dates"][0])
 except Exception: launch = dt.date(2027, 3, 5)
 pause = BETA_END < TODAY < launch - dt.timedelta(days=21)
+# the beta rounds' own races (build_dataset.py BETA_ONLY): asked every night until they are run, pause or not, with their
+# own classes (indoor: Herrar/Damer/H17-20/D17-20/H16/D16, kept as is and marked side: they decide no runner's class)
+SIDE_EVENTS = {59668: "2027-02-06", 59669: "2027-02-07"}   # Stockholm Indoor Cup, dag 1 and dag 2
+SIDE_CLS = {"HERRAR", "DAMER", "H1720", "D1720", "H16", "D16"}
 
 try: cal = json.load(open(f"{S}/data/calendar_events.json"))
 except Exception: cal = []
@@ -33,9 +37,11 @@ wkend = MON + dt.timedelta(days=6)
 want = sorted({c["eo"] for c in cal if TODAY.isoformat() <= c["date"] <= horizon.isoformat()
                and (c.get("level", 9) <= 2 or c["date"] <= wkend.isoformat())})
 print("entries: races asked for" if not pause else "entries: winter pause, nothing asked", want if not pause else "")
+side_want = sorted(e for e, d in SIDE_EVENTS.items() if d >= TODAY.isoformat())
+print("entries: beta round races asked for", side_want)
 
 calls = 0
-for eid in ([] if pause or os.environ.get("LIVE") == "1" else want):
+for eid in ([] if os.environ.get("LIVE") == "1" else ([] if pause else want) + [e for e in side_want if e not in want]):
     p = f"{C}/{eid}.json"
     if age(p) < 20 * 3600: continue   # once a night
     req = urllib.request.Request(f"https://backend.eventor.se/api/events/{eid}/entry-list",
@@ -47,10 +53,10 @@ for eid in ([] if pause or os.environ.get("LIVE") == "1" else want):
         for en in data.get("entries", []):
             if en.get("isRelayTeam"): continue
             for rc in en.get("raceClasses") or []:
-                cls = norm(rc.get("className"))
-                if REAL.match(cls):
+                cls = norm(rc.get("className")); side = eid in SIDE_EVENTS
+                if (cls in SIDE_CLS) if side else REAL.match(cls):
                     rows.append({"eid": eid, "rid": rc.get("eventRaceId") or 0, "name": re.sub(r"\s+", " ", en.get("competitorName") or "").strip(),
-                                 "club": en.get("organisationName") or "", "cls": cls})
+                                 "club": en.get("organisationName") or "", "cls": cls, **({"side": 1} if side else {})})
         json.dump(rows, open(p, "w"), ensure_ascii=False)
         time.sleep(2)
     except Exception as e:
@@ -60,7 +66,7 @@ for eid in ([] if pause or os.environ.get("LIVE") == "1" else want):
 out, per = [], {}
 for f in os.listdir(C):
     eid = int(f.split(".")[0])
-    dates = [c["date"] for c in cal if c["eo"] == eid]
+    dates = [c["date"] for c in cal if c["eo"] == eid] + ([SIDE_EVENTS[eid]] if eid in SIDE_EVENTS else [])
     if dates and max(dates) < (TODAY - dt.timedelta(days=7)).isoformat(): os.remove(f"{C}/{f}"); continue
     rows = json.load(open(f"{C}/{f}")); out += rows; per[eid] = len(rows)
 if out or not os.path.exists(OUT): json.dump(out, open(OUT, "w"), ensure_ascii=False)
