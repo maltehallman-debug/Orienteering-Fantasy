@@ -5902,11 +5902,11 @@ function profile(i){
   showSheet("prof|"+i,nameOf(i),`<div class="rp rp3 ${v===5?"rp-v2 rp-v5":"rp-v"+v} rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
+   ${entCard}
    ${v===5?"":facts}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars?`<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
    ${v===5?stats:""}
-   ${entCard}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
