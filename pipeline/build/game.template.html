@@ -3128,6 +3128,33 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   .gh-hc .lu-col{animation:viewIn .8s var(--ease-out) both;animation-delay:calc(.7s + var(--c) * 110ms)}
   .gh-stats>div{animation:viewIn .7s var(--ease-out) both;animation-delay:calc(.9s + var(--c) * 70ms)}
 }
+/* the same band on a tablet (700–1099px), where the dark title used to sit on top of the photo */
+@media (min-width:700px) and (max-width:1099px){
+  #hero:has(.lag-hero){margin:22px 0 14px!important}
+  /* the team page's top on a computer: a navy band with the forest photo fading in from the right */
+  #hero .lag-hero{position:relative;overflow:hidden;isolation:isolate;margin:0!important;padding:0!important;min-height:0!important;border-radius:24px;background:#002a4b!important;box-shadow:0 18px 40px -26px rgba(0,40,71,.8)}
+  #hero .lag-hero .hm-img{display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;z-index:-2;border-radius:0!important}
+  #hero .lag-hero .hm-img img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 58%!important}
+  #hero .lag-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,34,62,.96) 0%,rgba(0,34,62,.86) 38%,rgba(0,34,62,.35) 78%,rgba(0,34,62,.15) 100%)}
+  #hero .lag-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px;mix-blend-mode:overlay;opacity:.45}
+  #hero .lag-hero .hm-txt{position:relative;padding:34px 40px 32px!important;margin:0!important;background:none!important}
+  #hero .lag-hero .hm-k{color:#ffe74d!important}
+  #hero .lag-hero .hm-txt h2{font-size:42px!important;margin:8px 0 18px!important;color:#fff!important}
+  #hero .lag-hero .lag-cd{background:#ffe74d;color:#002847}
+  #hero .lag-hero .btn.more{color:#fff!important;background:none!important;box-shadow:none!important}
+}
+/* the team page's numbers: one card, the four values side by side with a thin rule between them (two by two on a
+   computer, where they sit in the right-hand column) */
+#facts:not(:empty):not(#_){gap:0!important;background:#fff!important;border-radius:20px!important;overflow:hidden!important;box-shadow:0 1px 2px rgba(0,40,71,.05),0 14px 34px -18px rgba(0,40,71,.22)!important}
+#facts:not(#_)>div{background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important;text-align:center;padding:12px 6px 13px!important}
+#facts:not(#_)>div::before{display:none}
+#facts:not(#_)>div+div{box-shadow:inset 1px 0 0 var(--ds-line,#e3e7ec)!important}
+#facts:not(#_) b{color:var(--ds-navy,#003c68)}
+@media (min-width:1280px){
+  body>.container:has(#hero .lag-hero)>#facts:not(#_){gap:0!important}
+  #facts:not(#_)>div{padding:18px 10px 19px!important}
+  #facts:not(#_)>div:nth-child(3){box-shadow:inset 0 1px 0 var(--ds-line,#e3e7ec)!important}
+  #facts:not(#_)>div:nth-child(4){box-shadow:inset 1px 0 0 var(--ds-line,#e3e7ec),inset 0 1px 0 var(--ds-line,#e3e7ec)!important}}
 /* the moves: each chip as a small pill with its icon, the boost first in yellow */
 .gh-mv{display:flex;flex-wrap:wrap;gap:6px}
 .gh-mv span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:999px;background:#eef3f8;color:#003c68}
@@ -3734,10 +3761,17 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 
   body>.container:has(#hero .lag-hero){padding-top:28px}
   #hero:has(.lag-hero){grid-row:1;margin:0 0 18px!important;height:auto!important}
-  #hero .lag-hero{margin:0!important;padding:0!important;min-height:0!important;background:none!important}
-  #hero .lag-hero .hm-img{display:none!important}
-  #hero .lag-hero .hm-txt{padding:0!important;margin:0!important}
-  #hero .lag-hero .hm-txt h2{font-size:40px!important;margin:6px 0 10px!important}
+  /* the team page's top on a computer: a navy band with the forest photo fading in from the right */
+  #hero .lag-hero{position:relative;overflow:hidden;isolation:isolate;margin:0!important;padding:0!important;min-height:0!important;border-radius:24px;background:#002a4b!important;box-shadow:0 18px 40px -26px rgba(0,40,71,.8)}
+  #hero .lag-hero .hm-img{display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;z-index:-2;border-radius:0!important}
+  #hero .lag-hero .hm-img img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 58%!important}
+  #hero .lag-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,34,62,.96) 0%,rgba(0,34,62,.86) 38%,rgba(0,34,62,.35) 78%,rgba(0,34,62,.15) 100%)}
+  #hero .lag-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px;mix-blend-mode:overlay;opacity:.45}
+  #hero .lag-hero .hm-txt{position:relative;padding:34px 40px 32px!important;margin:0!important;background:none!important}
+  #hero .lag-hero .hm-k{color:#ffe74d!important}
+  #hero .lag-hero .hm-txt h2{font-size:48px!important;margin:8px 0 18px!important;color:#fff!important}
+  #hero .lag-hero .lag-cd{background:#ffe74d;color:#002847}
+  #hero .lag-hero .btn.more{color:#fff!important;background:none!important;box-shadow:none!important}
   /* team: no photo, a page header like the other pages; the squad on the left, the week's numbers on the right
      (from 1280px, where the squad's column still holds five cards across) */
   @media (min-width:1280px){
