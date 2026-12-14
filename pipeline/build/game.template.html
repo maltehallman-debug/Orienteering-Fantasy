@@ -3124,6 +3124,13 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   .gh-hc .lu-col{animation:viewIn .8s var(--ease-out) both;animation-delay:calc(.7s + var(--c) * 110ms)}
   .gh-stats>div{animation:viewIn .7s var(--ease-out) both;animation-delay:calc(.9s + var(--c) * 70ms)}
 }
+/* the moves: each chip as its icon, the boost first in yellow */
+.gh-mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gh-mv span{display:grid;justify-items:center;gap:6px;padding:9px 4px 8px;border-radius:14px;background:#f4f6f8;color:#003c68;min-width:0}
+.gh-mv i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 1px 0 rgba(0,40,71,.06),inset 0 0 0 1px rgba(0,60,104,.12)}
+.gh-mv svg{width:22px;height:22px;stroke-width:2.2}
+.gh-mv b{font:700 12.5px/1 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gh-mv .y{background:#ffe74d;color:#002847}.gh-mv .y i{background:#003c68;color:#ffe74d;box-shadow:none}.gh-mv .y svg{width:20px;height:20px}
 /* the three cards lean toward the pointer, each at its own depth */
 .gh-hc{perspective:1100px}
 .gh-hc .lineup{transform-style:preserve-3d;transition:transform .9s var(--ease-out);transform:rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg))}
@@ -4856,7 +4863,7 @@ function guestHome(){
   <section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1,"Tio löpare för "+fm(D.budget),`${stack}<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`)}
    ${feat(2,"Dina fem bästa får dubbla poäng",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
-   ${feat(3,"Ett drag som vänder veckan",`<div class="gh-pills gh-chips"><span class="y">Boost ×4</span><span>Vägval</span><span>Spurt</span><span>Elitklass</span><span>Stafett</span><span>USM</span></div>`)}
+   ${feat(3,"Ett drag som vänder veckan",`<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost ×4</b></span>${E.CHIPS.map(c=>`<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
    ${feat(4,"Poäng medan loppen pågår",liveRows.length?`<ol class="hm-top gh-live">${liveRows.map(([i,pp])=>row(i,`<b class="gh-plus">+<span data-ghn="${Math.round(pp)}" data-f="p">${fp(pp)}</span></b>`)).join("")}</ol>`:`<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
    ${feat(5,"Se vem som springer",ents.length?`<ol class="hm-top gh-live">${ents.slice(0,3).map(i=>row(i,`<span class="entered gh-ck" aria-label="Anmäld">✓</span>`)).join("")}</ol>`:`<div class="gh-ent"><span class="entered" aria-hidden="true">✓</span><span>Anmälda löpare markeras i listan</span></div>`)}
    ${feat(6,"Slå klubbkompisarna",`<div class="gh-lg"><div><span>1</span><b>Ditt lag</b><i>212p</i></div><div><span>2</span><b>Klubbkompisen</b><i>198p</i></div><div><span>3</span><b>Tränaren</b><i>187p</i></div></div>`)}
