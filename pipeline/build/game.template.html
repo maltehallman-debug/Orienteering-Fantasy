@@ -3124,13 +3124,13 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   .gh-hc .lu-col{animation:viewIn .8s var(--ease-out) both;animation-delay:calc(.7s + var(--c) * 110ms)}
   .gh-stats>div{animation:viewIn .7s var(--ease-out) both;animation-delay:calc(.9s + var(--c) * 70ms)}
 }
-/* the moves: each chip as its icon, the boost first in yellow */
-.gh-mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.gh-mv span{display:grid;justify-items:center;gap:6px;padding:9px 4px 8px;border-radius:14px;background:#f4f6f8;color:#003c68;min-width:0}
-.gh-mv i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 1px 0 rgba(0,40,71,.06),inset 0 0 0 1px rgba(0,60,104,.12)}
-.gh-mv svg{width:22px;height:22px;stroke-width:2.2}
-.gh-mv b{font:700 12.5px/1 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.gh-mv .y{background:#ffe74d;color:#002847}.gh-mv .y i{background:#003c68;color:#ffe74d;box-shadow:none}.gh-mv .y svg{width:20px;height:20px}
+/* the moves: each chip as a small pill with its icon, the boost first in yellow */
+.gh-mv{display:flex;flex-wrap:wrap;gap:6px}
+.gh-mv span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:999px;background:#eef3f8;color:#003c68}
+.gh-mv i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;flex:none}
+.gh-mv svg{width:14px;height:14px;stroke-width:2.4}
+.gh-mv b{font:700 12.5px/1 var(--font);white-space:nowrap}
+.gh-mv .y{background:#ffe74d;color:#002847}.gh-mv .y i{background:#003c68;color:#ffe74d}.gh-mv .y svg{width:13px;height:13px}
 /* the three cards lean toward the pointer, each at its own depth */
 .gh-hc{perspective:1100px}
 .gh-hc .lineup{transform-style:preserve-3d;transition:transform .9s var(--ease-out);transform:rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg))}
