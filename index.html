@@ -3128,6 +3128,18 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
   .gh-hc .lu-col{animation:viewIn .8s var(--ease-out) both;animation-delay:calc(.7s + var(--c) * 110ms)}
   .gh-stats>div{animation:viewIn .7s var(--ease-out) both;animation-delay:calc(.9s + var(--c) * 70ms)}
 }
+/* touch targets: on a touch screen the small controls get a tap area of about 44px around them (an invisible frame
+   outside the button, so nothing looks or moves differently) */
+@media (pointer:coarse){
+  .mkt .mk-act .btn,#mgr,#hmenu,.slot-add,.swapto.af,#view .btn.more,.bd-arr,.mk-pill{position:relative}
+  .mkt .mk-act .btn::after,#mgr::after,#hmenu::after,.slot-add::after,.swapto.af::after,#view .btn.more::after,.bd-arr::after,.mk-pill::after{content:"";position:absolute}
+  .mkt .mk-act .btn::after{inset:-9px -4px}
+  #mgr::after,#hmenu::after{inset:-6px}
+  .slot-add::after{inset:-4px}
+  .swapto.af::after,.bd-arr::after{inset:-6px}
+  #view .btn.more::after{inset:-8px -2px}
+  .mk-pill::after{inset:-12px -2px}
+}
 /* the moves: each chip as a small pill with its icon, the boost first in yellow */
 .gh-mv{display:flex;flex-wrap:wrap;gap:6px}
 .gh-mv span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:999px;background:#eef3f8;color:#003c68}
