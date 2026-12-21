@@ -3774,43 +3774,31 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
 .dx{--dx-eo:cubic-bezier(.23,1,.32,1);--dx-io:cubic-bezier(.77,0,.175,1)}
-/* helgens karta: the home picture */
-.dx .hm-img.dx-map{background:#003c68;-webkit-mask-image:none;mask-image:none}
-.dx .hm-img.dx-map::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 70% 40%,transparent 0 22px,rgba(207,224,239,.08) 22px 23.5px);pointer-events:none}
-.dx .hm-img.dx-map::after{background:linear-gradient(180deg,rgba(0,60,104,0) 70%,rgba(0,60,104,.4) 100%)!important;display:block!important}
-.dx .dxm-in{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;padding:16px max(16px,env(safe-area-inset-left)) 40px;align-items:center;z-index:1}
-.dx .dxm-sv{width:100%;height:100%;min-height:0;overflow:visible}
-.dx .dxm-land{fill:#0a4c80;stroke:#5b8fbb;stroke-width:1}
-.dx .dxm-pin text{fill:#fff;font:700 11px var(--font);paint-order:stroke;stroke:#003c68;stroke-width:3px}
-.dx .dxm-pin .d{fill:#ffe74d;transform-box:fill-box;transform-origin:center;animation:dxPinIn .5s var(--dx-eo) both;animation-delay:calc(.25s + var(--k)*.18s)}
-.dx .dxm-pin .r{fill:none;stroke:#ffe74d;stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:dxRing 2.4s ease-out infinite;animation-delay:calc(1s + var(--k)*.6s)}
-@keyframes dxPinIn{from{transform:scale(0)}}
-@keyframes dxRing{0%{transform:scale(.5);opacity:.9}60%,100%{transform:scale(3.4);opacity:0}}
-.dx .dxm-list{display:grid;gap:8px;align-content:center}
-.dx .dxm-k{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#ffe74d}
-.dx .dxm-r{background:#fff;border-radius:12px;padding:8px 11px;font-size:12px;color:#5a6b7d;display:grid;gap:1px;animation:dxSlide .5s var(--dx-eo) both;animation-delay:calc(.15s + var(--k)*.1s)}
-.dx .dxm-r b{color:#0b0f14;font-size:13.5px;line-height:1.2}
-.dx .dxm-r em{font-style:normal;font-weight:700;color:#003c68}
-@keyframes dxSlide{from{opacity:0;transform:translateX(14px)}}
-@media (min-width:700px){.dx .dxm-in{left:auto;width:min(640px,56%);padding-right:max(32px,env(safe-area-inset-right));padding-top:28px;padding-bottom:28px}
-  .dx .hm-img.dx-map::after{background:linear-gradient(90deg,#002847 0%,rgba(0,40,71,.85) 36%,rgba(0,40,71,0) 56%)!important}
-  .dx #view>.hm-hero:has(.dx-map):not(#_){min-height:380px!important;display:flex!important;align-items:center!important}}
-@media (max-width:699px){.dx .hm-img.dx-map{height:clamp(250px,70vw,320px)!important}}
-/* the back of a card */
-.dx .dxf-on{position:relative}
-.dx .dxf-on>.lc,.dx .dxf-on>.lc-shd{visibility:hidden}
-.dx .dx-back{position:absolute;z-index:3;clip-path:polygon(0 7%,50% 0,100% 7%,100% 80%,50% 100%,0 80%);background:linear-gradient(160deg,#0b4f86,#002847);color:#fff;display:flex;flex-direction:column;align-items:stretch;padding:14% 11% 0;gap:3px;font:600 10px/1.2 var(--font);box-sizing:border-box}
-.dx .dxb-n{font:800 13px/1 var(--display,"Barlow Condensed",sans-serif);color:#ffe74d;text-transform:uppercase;text-align:center;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dx .dxb-l{color:#9fbad3;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
-.dx .dxb-bars{display:flex;gap:2px;align-items:flex-end;height:22%;min-height:18px}
-.dx .dxb-bars i{flex:1;background:#ffe74d;border-radius:2px 2px 0 0;animation:dxGrow .5s var(--dx-eo) both}
-.dx .dxb-bars i:nth-child(2){animation-delay:.04s}.dx .dxb-bars i:nth-child(3){animation-delay:.08s}.dx .dxb-bars i:nth-child(4){animation-delay:.12s}.dx .dxb-bars i:nth-child(5){animation-delay:.16s}.dx .dxb-bars i:nth-child(6){animation-delay:.2s}
-.dx .dxb-row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);padding-top:3px}
-.dx .dxb-row .up{color:#7ee2a2}.dx .dxb-row .dn{color:#ff9d92}
-.dx .dxb-go{margin:4px auto 0;border:0;border-radius:99px;background:#ffe74d;color:#002847;font:800 10px/1 var(--font);padding:6px 10px;min-height:26px;cursor:pointer;position:relative}
-.dx .dxb-go::after{content:"";position:absolute;inset:-9px -6px}
+/* helgens karta: on the team page, in place of the forest photo (narrow screens) and on top of the side column (wide) */
+.dx .dx-lmap{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 60% 30%,#0a4c80 0%,#003c68 55%,#002847 100%)}
+.dx .dx-lmap::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 62% 46%,transparent 0 26px,rgba(207,224,239,.07) 26px 27.5px);pointer-events:none}
+.dx .dx-lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dx .dxm-land{fill:#0d5690;stroke:#6f9fc8;stroke-width:.8;stroke-linejoin:round}
+.dx .dxm-pin text{fill:#fff;font:800 9px var(--font);letter-spacing:.02em;paint-order:stroke;stroke:#003c68;stroke-width:3px}
+.dx .dxm-pin .d{fill:#ffe74d;stroke:#003c68;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
+.dx .dxm-pin .r{fill:none;stroke:#ffe74d;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
+.dx .dxm-k{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));top:14px;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#ffe74d}
+@media (prefers-reduced-motion:no-preference){
+  .dx .dxm-pin .d{animation:dxPinIn .6s var(--dx-eo) both;animation-delay:calc(.2s + var(--k)*.12s)}
+  .dx .dxm-pin text{animation:dxFade .5s var(--dx-eo) both;animation-delay:calc(.35s + var(--k)*.12s)}
+  .dx .dxm-pin .r{animation:dxRing 2.8s cubic-bezier(.23,1,.32,1) infinite;animation-delay:calc(1s + var(--k)*.7s)}
+}
+@keyframes dxPinIn{from{transform:scale(.4);opacity:0}}
+@keyframes dxFade{from{opacity:0}}
+@keyframes dxRing{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(3.6);opacity:0}}
+.dx .lag-hero .hm-img.dx-lmap img{display:none}
+.dx .dxm-card{display:none}
+@media (min-width:1100px){
+  .dx .dxm-card{display:block;position:relative;height:230px;border-radius:18px;margin:0 0 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 10px 28px -18px rgba(0,60,104,.5)}
+  .dx .dxm-card .dxm-k{left:16px}
+}
 @keyframes dxGrow{from{transform:scaleY(0)}}
-.dx .dxb-bars i,.dx .rp-bars i{transform-origin:bottom}
+.dx .rp-bars i{transform-origin:bottom}
 /* points that fly */
 .dx-fly{position:fixed;z-index:60;font:800 20px/1 var(--display,"Barlow Condensed",sans-serif);color:#1f9d55;pointer-events:none;will-change:transform}
 /* drawings */
@@ -3860,24 +3848,38 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dxs-lg div.me{background:#ffe74d;color:#002847}
 .dx .dxs-lg span{font-weight:800;width:14px}.dx .dxs-lg b{flex:1}.dx .dxs-lg i{font-style:normal;font-weight:800}
 @media (min-width:900px){.dx .dxs-pin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr;align-items:center;padding:40px}}
-/* the punch */
-.dx-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;max-width:min(92vw,440px);background:#fff;color:#0b0f14;border-radius:16px;padding:10px 14px 10px 10px;font:500 13.5px/1.35 var(--font);box-shadow:0 14px 34px rgba(0,20,40,.28);transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.23,1,.32,1)}
-.dx-toast.on{opacity:1;transform:translate(-50%,0)}
-.dx-toast b{font-weight:800}
-.dxt-f{position:relative;flex:none;width:30px;height:30px;border-radius:5px;background:linear-gradient(135deg,#fff 50%,#f47b20 50%);border:1.5px solid #f47b20;display:grid;place-items:center}
-.dxt-f svg{width:18px;height:18px;position:relative;z-index:1}
-.dxt-f path{stroke-dasharray:1;stroke-dashoffset:1}
-.dx-toast.on .dxt-f{animation:dxPunch .5s cubic-bezier(.23,1,.32,1)}
-.dx-toast.on .dxt-f path{animation:dxDraw .35s .18s var(--dx-eo,ease-out) forwards}
-.dxt-f::after{content:"";position:absolute;inset:-2px;border-radius:7px;border:2.5px solid #ffe74d;opacity:0}
-.dx-toast.on .dxt-f::after{animation:dxRing7 .7s ease-out .1s}
-@keyframes dxPunch{0%{transform:scale(.7)}45%{transform:scale(1.12)}100%{transform:none}}
-@keyframes dxRing7{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
-@media (min-width:1000px){.dx-toast{bottom:28px}}
+/* the check: a navy disc with a white tick drawn in */
+.dx-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#003c68;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,40,71,.55);opacity:0;transform:translateY(8px) scale(.92);pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .3s cubic-bezier(.23,1,.32,1)}
+.dx-toast.on{opacity:1;transform:none}
+.dx-toast svg{width:28px;height:28px}
+.dx-toast path{stroke-dasharray:1;stroke-dashoffset:1}
+.dx-toast.on path{animation:dxDraw .32s .1s cubic-bezier(.23,1,.32,1) forwards}
+.dx-toast .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dx-toast{transform:none;transition:opacity .2s}.dx-toast path{stroke-dashoffset:0}.dx-toast.on path{animation:none}}
+@media (min-width:1000px){.dx-toast{bottom:36px}}
+/* the runner list: still, flat rows. No tilt, no spinning photos, no bouncing bars; a quiet tint under the pointer
+   and a soft wash on the row you just bought */
+.dx #mrows tr:not(#_),.dx #mrows tr.tilt:not(#_){transform:none!important;filter:none!important}
+.dx #mrows .av:not(#_){transform:none!important;box-shadow:none!important;transition:none!important}
+.dx #mrows .glm{display:none!important}
+.dx #mrows tr.rv:not(#_){opacity:1!important;transform:none!important;transition:none!important}
+.dx #mrows .spark rect{animation:none!important}
+.dx #mrows .who:not(#_){background:none!important}
+.dx #mrows tr td{transition:background-color .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .dx #mrows tr:not(.vsp):hover td:not(#_){background:color-mix(in srgb,#003c68 4%,var(--surface,#fff))!important;box-shadow:none!important}
+  .dx #mrows tr:hover .who{color:var(--navy,#003c68)!important}
+  .dx #mrows tr:hover .tier{animation-duration:inherit!important}
+}
+.dx #mrows tr:not(.vsp):active td:not(#_){background:color-mix(in srgb,#003c68 6%,var(--surface,#fff))!important}
+.dx #mrows tr.pop td:not(#_){animation:dxWash 1.2s cubic-bezier(.23,1,.32,1)}
+@keyframes dxWash{from{background:color-mix(in srgb,#ffe74d 45%,var(--surface,#fff))}}
+.dx .mkt .mk-act .btn{transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease}
+.dx .mkt .mk-act .btn:active:not(:disabled){transform:scale(.96)}
 /* app feel */
 @media (prefers-reduced-motion:no-preference){
-  .dx .lgl-r,.dx .lv-row,.dx .hm-top li,.dx .hm-ni,.dx #mrows tr,.dx .ev{transition:transform .14s var(--dx-eo),background-color .2s}
-  .dx .lgl-r:active,.dx .lv-row:active,.dx .hm-top li:active,.dx #mrows tr:active{transform:scale(.985)}
+  .dx .lgl-r,.dx .lv-row,.dx .hm-top li,.dx .hm-ni,.dx .ev{transition:transform .14s var(--dx-eo),background-color .2s}
+  .dx .lgl-r:active,.dx .lv-row:active,.dx .hm-top li:active{transform:scale(.985)}
 }
 @media (max-width:699px){.dx #modal .sheet::before{content:"";position:sticky;display:block;top:0;width:38px;height:4px;border-radius:4px;background:#cdd8e3;margin:-4px auto 8px;z-index:5}}
 .dx .dx-skel{display:grid;gap:8px;padding:4px 0}
@@ -4520,46 +4522,14 @@ const dxXY=(lon,lat)=>{const r=Math.PI/180;return [DX_SWE.s*lon*r+DX_SWE.t[0],DX
 const DX_PLACES=[[/^o-event\b/i,"Borås",12.94,57.72],[/^novembertävlingarna/i,"Tullinge",17.9,59.2]];
 const dxPlace=n=>{for(const p of DX_PLACES)if(p[0].test(n))return p;return null};
 function dxRound(){let x=-1;for(let q=LIVE;q<E.R;q++)if(hasStarted(q)&&!isFinal(q)&&!D.rounds[q].skip)x=q;return x>=0?x:R()}
-function dxMap(){
-  const x=dxRound(),rd=D.rounds[x],sq=(picks[x]&&picks[x].squad)||plan.squad||[],evs=new Set(rd.ev);
-  const groups=new Map();
-  comps(x).forEach(c=>{const p=dxPlace(c.n),key=p?p[1]:c.n.split(/[,–-]/)[0].trim();if(!groups.has(key))groups.set(key,{name:c.n.split(/,| - /)[0].trim(),place:p,days:new Set(),mine:new Set()});groups.get(key).days.add(c.date)});
-  sq.forEach(i=>{const names=E.hist[i].filter(h=>evs.has(h.ev)).map(h=>D.events[h.ev].name).concat(entOf(i,x).map(u=>u.name));
-    groups.forEach((g,k)=>{if(names.some(n=>(g.place?g.place[0].test(n):compName(n).startsWith(k))))g.mine.add(i)})});
-  const list=[...groups.values()].sort((a,b)=>b.mine.size-a.mine.size).slice(0,4);
-  const days=g=>[...g.days].sort().map(d=>dayName(d).slice(0,3)).join(", ");
-  const pins=list.map((g,k)=>{if(!g.place)return "";const [px,py]=dxXY(g.place[2],g.place[3]);return `<g class="dxm-pin" style="--k:${k}"><circle class="r" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5"/><circle class="d" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5"/><text x="${(px+9).toFixed(1)}" y="${(py+4).toFixed(1)}">${esc(g.place[1])}</text></g>`}).join("");
-  return `<div class="hm-img dx-map" role="img" aria-label="Karta över veckans tävlingar"><div class="dxm-in">
-   <svg class="dxm-sv" viewBox="-6 -4 230 452" aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/>${pins}</svg>
-   <div class="dxm-list"><span class="dxm-k">${hasStarted(x)?"Helgens lopp":"Veckans lopp"}</span>${list.map((g,k)=>`<div class="dxm-r" style="--k:${k}"><b>${esc(g.name)}</b><span>${g.place?esc(g.place[1])+" · ":""}${esc(days(g))}</span>${sq.length?`<em>${g.mine.size?g.mine.size+" av dina löpare":"Inga av dina löpare"}</em>`:""}</div>`).join("")||`<div class="dxm-r"><b>Inga lopp den här veckan</b></div>`}</div>
-  </div></div>`;
-}
-/* the back of a runner card: a first tap turns the card over, the button on the back opens the profile */
-function dxBack(i){
-  const r=pr(),from=Math.max(0,r-6),pts=[];for(let q=from;q<r;q++)pts.push(Math.max(0,(E.pts[q]&&E.pts[q][i])||0));
-  const mx=Math.max(1,...pts),dp=r>0?E.price(i,r)-E.price(i,r-1):0,nx=entOf(i,R()).filter(u=>u.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1)[0];
-  return `<div class="dx-back" aria-hidden="false"><b class="dxb-n">${esc(surname(nameOf(i)))}</b>
-   <span class="dxb-l">Form</span><span class="dxb-bars">${pts.map(v=>`<i style="height:${Math.max(8,Math.round(v/mx*100))}%"></i>`).join("")||"<small>inga lopp än</small>"}</span>
-   <span class="dxb-row"><span>Nästa</span><b>${nx?esc(dayName(nx.date).slice(0,3)):"–"}</b></span>
-   <span class="dxb-row"><span>Pris</span><b class="${dp>0?"up":dp<0?"dn":""}">${dp?(dp>0?"▲ ":"▼ ")+fm(Math.abs(dp)):"±0"}</b></span>
-   <button type="button" class="dxb-go" data-prof="${i}">Profil</button></div>`;
-}
-function dxFlip(w,on){
-  const lc=w.querySelector(".lc");if(!lc)return;
-  const swap=()=>{if(on){if(!w.querySelector(".dx-back"))w.insertAdjacentHTML("beforeend",dxBack(+lc.dataset.prof));const b=w.querySelector(".dx-back");
-      b.style.cssText=`left:${lc.offsetLeft}px;top:${lc.offsetTop}px;width:${lc.offsetWidth}px;height:${lc.offsetHeight}px`;w.classList.add("dxf-on")}
-    else{w.classList.remove("dxf-on");const b=w.querySelector(".dx-back");if(b)b.remove()}};
-  if(RM){swap();return}
-  const half=w.animate([{transform:"perspective(700px) rotateY(0)"},{transform:"perspective(700px) rotateY(90deg)"}],{duration:170,easing:"cubic-bezier(.55,0,1,.45)"});
-  half.onfinish=()=>{swap();w.animate([{transform:"perspective(700px) rotateY(-90deg)"},{transform:"perspective(700px) rotateY(0)"}],{duration:260,easing:"cubic-bezier(.23,1,.32,1)"})};
-}
-if(DX){
-  document.addEventListener("click",e=>{const t=e.target;if(!t.closest||t.closest("#modal,#cardZoom"))return;
-    const open=document.querySelectorAll("#view .dxf-on"),w0=t.closest(".dxf-on");
-    open.forEach(w=>{if(w!==w0)dxFlip(w,false)});
-    if(w0){if(!t.closest(".dxb-go")){e.stopPropagation();e.preventDefault();dxFlip(w0,false)}return}
-    const lc=t.closest("#view .lc[data-prof]");if(!lc)return;const w=lc.parentElement;if(!w)return;
-    e.stopPropagation();e.preventDefault();dxFlip(w,true)},true);
+function dxMap(cls){
+  const x=dxRound(),seen=new Map();
+  comps(x).forEach(c=>{const p=dxPlace(c.n);if(p&&!seen.has(p[1]))seen.set(p[1],p)});
+  const ps=[...seen.values()];if(!ps.length)return "";
+  const xy=ps.map(p=>dxXY(p[2],p[3])),W=232,H=178,cy=xy.reduce((a,q)=>a+q[1],0)/xy.length,y0=Math.max(-4,Math.min(448-H,cy-H*.55));
+  const pins=ps.map((p,k)=>{const [px,py]=xy[k],l=px>150;return `<g class="dxm-pin" style="--k:${k}"><circle class="r" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><circle class="d" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><text x="${(l?px-8:px+8).toFixed(1)}" y="${(py+3).toFixed(1)}"${l?' text-anchor="end"':""}>${esc(p[1])}</text></g>`}).join("");
+  return `<div class="${cls} dx-lmap" role="img" aria-label="Karta: ${esc(hasStarted(x)?"helgens":"veckans")} lopp i ${esc(ps.map(p=>p[1]).join(" och "))}"><span class="dxm-k" aria-hidden="true">${hasStarted(x)?"Helgens lopp":"Veckans lopp"}</span>
+   <svg viewBox="-6 ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/>${pins}</svg></div>`;
 }
 /* points fly from each runner up into the live total, which grows with every one that lands */
 let dxFlying=false;
@@ -4642,16 +4612,16 @@ if(DX){let q=0;addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(()=>
 let dxToastT=0;
 function dxToast(msg){
   let el=document.getElementById("dxToast");if(!el){el=document.createElement("div");el.id="dxToast";el.className="dx-toast";el.setAttribute("role","status");document.body.appendChild(el)}
-  el.innerHTML=`<i class="dxt-f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#003c68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></i><span>${msg}</span>`;
-  el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(dxToastT);dxToastT=setTimeout(()=>el.classList.remove("on"),2600);
+  el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="sr">${msg}</span>`;
+  el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(dxToastT);dxToastT=setTimeout(()=>el.classList.remove("on"),1300);
 }
 if(DX){
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-add],[data-sell],[data-boost]");if(!b||b.disabled)return;
     const d=b.dataset,i=+(d.add??d.sell??d.boost),had=plan.squad.includes(i),cap=plan.captain,price=E.price(i,pr());
     setTimeout(()=>{const nm=esc(surname(nameOf(i)));
-      if(d.add!==undefined&&!had&&plan.squad.includes(i))dxToast(`<b>Stämplat!</b> ${nm} är med i laget. Kvar i banken: ${fm(E.bankAfter(state,plan.squad))}`);
-      else if(d.sell!==undefined&&had&&!plan.squad.includes(i))dxToast(`<b>Sålt.</b> ${fm(price)} tillbaka i banken.`);
-      else if(d.boost!==undefined&&cap!==i&&plan.captain===i)dxToast(`<b>Boostad!</b> ${nm} får dubbelt igen den här omgången.`)},0)},true);
+      if(d.add!==undefined&&!had&&plan.squad.includes(i))dxToast(`${nm} köpt`);
+      else if(d.sell!==undefined&&had&&!plan.squad.includes(i))dxToast(`${nm} såld`);
+      else if(d.boost!==undefined&&cap!==i&&plan.captain===i)dxToast(`${nm} boostad`)},0)},true);
 }
 /* the runner's price over the year, drawn in, and where it sits between Brons, Silver and Guld */
 function dxPrice(i){
@@ -4822,6 +4792,18 @@ function renderTabs(){
   if(inUI()){const nm=mgrName||cloud.email.split("@")[0]||"Konto",tm=myTeam||"";m.className="acct";setHTML(m,`<span class="who"><b>${esc(tm||nm)}</b>${PACKS_ON?`<small class="px-pf">Din profil ›</small>`:tm?`<small>${esc(nm)}</small>`:""}</span>${myAv?`<span class="dot ph"><img src="${esc(avPublic(myAv))}" alt=""></span>`:`<span class="dot">${esc((tm||nm).slice(0,1).toUpperCase())}</span>`}${PACKS_ON?'<span class="px-pl">Profil</span>':""}${adminOn()&&pendingPhotos.length?`<span class="badge" title="Foton som väntar på godkännande">${pendingPhotos.length}</span>`:""}`);m.title="Din profil";m.setAttribute("aria-label","Din profil: "+(tm?tm+", ":"")+nm)}
   else{m.className="out";setHTML(m,"Logga in");m.title="Logga in eller skapa ett konto";m.setAttribute("aria-label","Logga in eller skapa ett konto")}
 }
+/* demo: Budget, Banken and Trupp roll from the old number to the new one when you buy or sell */
+const dxNums={};
+function dxRoll(){
+  document.querySelectorAll("#facts>div,#factsMini>div").forEach(d=>{const k=d.parentNode.id+(d.querySelector("span")||{}).textContent,b=d.querySelector("b");if(!b)return;
+    const t=b.textContent,m=t.match(/^(€?)([−-]?)(\d[\d\s\u00a0]*)(.*)$/);if(!m)return;const to=+m[3].replace(/\D/g,""),v=m[2]?-to:to,from=dxNums[k];dxNums[k]=v;
+    if(from===undefined||from===v||RM)return;const pre=m[1],suf=m[4],t0=performance.now(),dur=Math.min(900,520+Math.abs(v-from)*.12),tok=b._dxr=(b._dxr||0)+1;
+    const fmt=n=>{n=pre?Math.round(n/10)*10:Math.round(n);return pre+(n<0?"−":"")+Math.abs(n).toLocaleString("sv-SE")};
+    const f=document.getElementById("facts");if(f)f.setAttribute("aria-busy","true");
+    const step=n=>{if(!b.isConnected||b._dxr!==tok)return;const q=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-q,3);b.textContent=q<1?fmt(from+(v-from)*e)+suf:t;
+      if(q<1)requestAnimationFrame(step);else if(f)f.removeAttribute("aria-busy")};
+    requestAnimationFrame(step)});
+}
 function renderFacts(){
   if(tab!=="team"||done()){setHTML($("#facts"),"");return}
   const r=R(),bank=done()?state.bank:E.bankAfter(state,plan.squad);
@@ -4834,7 +4816,7 @@ function renderFacts(){
    <div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div>
    <div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
   setHTML($("#factsMini"),`<div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Banken</span><b class="${bank<0?"dn":""}">${fm(bank)}</b></div><div><span>Trupp</span><b>${plan.squad.length}/${D.squad}</b></div>`);
-  miniFacts();
+  miniFacts();if(DX)dxRoll();
 }
 /* when the yellow numbers strip scrolls up under the menu, a slim copy with the three that matter slides out from
    under the menu and stays there; it goes again when the strip comes back into view */
@@ -5379,7 +5361,7 @@ function homeView(){
     :n<D.squad?`Du har valt ${n} av ${D.squad} löpare till ${esc(rdThe(rd))}. Truppen låses ${esc(lockText(r))}.`
     :saved?`Ditt lag är klart för ${esc(rdThe(rd))}. Det låses ${esc(lockText(r))}, fram till dess kan du byta.`
     :`Ditt lag är fullt men inte sparat än. Det låses ${esc(lockText(r))}.`;
-  return `<section class="hm-hero" aria-labelledby="hmT">${DX?dxMap():`<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
+  return `<section class="hm-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
    <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
     <div class="hm-cta">${inUI()?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
@@ -5441,7 +5423,7 @@ function teamView(){
    ${justChip&&plan.chip&&chipSeen?`<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>`:""}
    ${justLocked&&locked?'<div class="stamp" aria-hidden="true">LÅST</div>':""}</div>
   </div>
-  <aside class="side">
+  <aside class="side">${DX?dxMap("dxm-card"):""}
    ${(()=>{const c=comps(r);return c.length&&!rd.skip?`<div class="sd-blk"><span class="sd-l">Lopp</span><div class="fixtures">${raceTags(r)}</div></div>`:""})()}
    ${(()=>{/* transfers against the free ones, the points they cost, and the chip: one row of three; the chip
      tile opens the chips menu */
@@ -6878,7 +6860,7 @@ function teamHero(){
   const rd=D.rounds[r],ms=lockAt(r)-Date.now(),d=Math.floor(ms/864e5),u=comps(r),first=u[0];
   const title=first?esc(first.n.replace(/:.*/,"").replace(/,.*/,"")):rd.launch?"Sverigepremiären":"Veckan från "+dshort(rd.start);
   const cd=isFinal(r)?"Klar":hasStarted(r)?"Pågår":ms<864e5?Math.max(1,Math.ceil(ms/36e5))+" tim":d+" dagar";
-  return `<section class="hm-hero lag-hero" aria-labelledby="lagT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>
+  return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX&&dxMap("hm-img"))||`<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
    <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
     <div class="lag-meta"><span class="lag-cd"><b>${cd}</b>${hasStarted(r)||isFinal(r)?"":" till låsning"}</span><button class="btn more" data-week="${r}">Veckokalender →</button></div></div></section>`;
 }
