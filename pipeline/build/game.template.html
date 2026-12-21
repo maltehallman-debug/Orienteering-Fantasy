@@ -3775,14 +3775,21 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
 .dx{--dx-eo:cubic-bezier(.23,1,.32,1);--dx-io:cubic-bezier(.77,0,.175,1)}
 /* helgens karta: on the team page, in place of the forest photo (narrow screens) and on top of the side column (wide) */
-.dx .dx-lmap{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 60% 30%,#0a4c80 0%,#003c68 55%,#002847 100%)}
-.dx .dx-lmap::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 62% 46%,transparent 0 26px,rgba(207,224,239,.07) 26px 27.5px);pointer-events:none}
+.dx .dx-lmap{position:relative;overflow:hidden;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+/* the map is drawn straight on the page and dissolves into it on every side, like the photos do */
+.dx .dx-lmap::before,.dx .dx-lmap svg{-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%)}
+.dx .dx-lmap::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 62% 46%,transparent 0 26px,color-mix(in srgb,#003c68 7%,transparent) 26px 27.5px);pointer-events:none}
 .dx .dx-lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dx .dxm-land{fill:#0d5690;stroke:#6f9fc8;stroke-width:.8;stroke-linejoin:round}
-.dx .dxm-pin text{fill:#fff;font:800 9px var(--font);letter-spacing:.02em;paint-order:stroke;stroke:#003c68;stroke-width:3px}
+.dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
+.dx .dxm-pin text{fill:#003c68;font:800 9px var(--font);letter-spacing:.02em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .dx .dxm-pin .d{fill:#ffe74d;stroke:#003c68;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
-.dx .dxm-pin .r{fill:none;stroke:#ffe74d;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
-.dx .dxm-k{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));top:14px;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#ffe74d}
+.dx .dxm-pin .r{fill:none;stroke:#e0a800;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
+.dx .dxm-k{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));top:14px;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#003c68}
+[data-theme="dark"] .dx .dxm-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.32)}
+[data-theme="dark"] .dx .dxm-pin text{fill:#fff;stroke:#0b1220}
+[data-theme="dark"] .dx .dxm-k{color:#ffe74d}
+[data-theme="dark"] .dx .dx-lmap::before{background:repeating-radial-gradient(ellipse at 62% 46%,transparent 0 26px,rgba(255,255,255,.05) 26px 27.5px)}
+@media (min-width:700px){.dx .lag-hero .hm-img.dx-lmap{height:clamp(260px,38vw,360px)!important;width:100%!important;align-self:stretch}}
 @media (prefers-reduced-motion:no-preference){
   .dx .dxm-pin .d{animation:dxPinIn .6s var(--dx-eo) both;animation-delay:calc(.2s + var(--k)*.12s)}
   .dx .dxm-pin text{animation:dxFade .5s var(--dx-eo) both;animation-delay:calc(.35s + var(--k)*.12s)}
@@ -3792,9 +3799,10 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @keyframes dxFade{from{opacity:0}}
 @keyframes dxRing{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(3.6);opacity:0}}
 .dx .lag-hero .hm-img.dx-lmap img{display:none}
+.dx .lag-hero .dxm-k{display:none}
 .dx .dxm-card{display:none}
 @media (min-width:1100px){
-  .dx .dxm-card{display:block;position:relative;height:230px;border-radius:18px;margin:0 0 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 10px 28px -18px rgba(0,60,104,.5)}
+  .dx .dxm-card{display:block;position:relative;height:250px;margin:-6px 0 8px}
   .dx .dxm-card .dxm-k{left:16px}
 }
 @keyframes dxGrow{from{transform:scaleY(0)}}
@@ -4364,10 +4372,10 @@ function dxMap(cls){
   const x=dxRound(),seen=new Map();
   comps(x).forEach(c=>{const p=dxPlace(c.n);if(p&&!seen.has(p[1]))seen.set(p[1],p)});
   const ps=[...seen.values()];if(!ps.length)return "";
-  const xy=ps.map(p=>dxXY(p[2],p[3])),W=232,H=178,cy=xy.reduce((a,q)=>a+q[1],0)/xy.length,y0=Math.max(-4,Math.min(448-H,cy-H*.55));
+  const xy=ps.map(p=>dxXY(p[2],p[3])),W=232,H=178,cx=xy.reduce((a,q)=>a+q[0],0)/xy.length,cy=xy.reduce((a,q)=>a+q[1],0)/xy.length,x0=cx-W/2+10,y0=Math.max(-4,Math.min(448-H,cy-H*.5));
   const pins=ps.map((p,k)=>{const [px,py]=xy[k],l=px>150;return `<g class="dxm-pin" style="--k:${k}"><circle class="r" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><circle class="d" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/><text x="${(l?px-8:px+8).toFixed(1)}" y="${(py+3).toFixed(1)}"${l?' text-anchor="end"':""}>${esc(p[1])}</text></g>`}).join("");
   return `<div class="${cls} dx-lmap" role="img" aria-label="Karta: ${esc(hasStarted(x)?"helgens":"veckans")} lopp i ${esc(ps.map(p=>p[1]).join(" och "))}"><span class="dxm-k" aria-hidden="true">${hasStarted(x)?"Helgens lopp":"Veckans lopp"}</span>
-   <svg viewBox="-6 ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/>${pins}</svg></div>`;
+   <svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/>${pins}</svg></div>`;
 }
 /* points fly from each runner up into the live total, which grows with every one that lands */
 let dxFlying=false;
