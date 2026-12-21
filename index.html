@@ -3994,7 +3994,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dx-bdgo{display:flex;justify-content:center;padding:4px 0 10px}
 @media (min-width:1100px){.dx .dx-rnd{grid-template-columns:minmax(0,560px) minmax(340px,1fr);align-items:start}.dx .dx-rb .board{margin:0!important;max-width:none!important;width:auto!important}}
 /* team */
-.dx .dx-full{margin:0 0 10px}
 /* profile */
 .dx .dx-pcol{display:grid;gap:12px;align-content:start;min-width:0}.dx .dx-pcol>.card{margin:0!important}
 .dx .dx-fbc{display:grid;gap:12px;justify-items:start}.dx .dx-fbc h3{margin:0!important}
@@ -5272,7 +5271,6 @@ function marketHtml(){
      <button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button>
     </div>`})()}
 
-  ${DX&&dbOk&&plan.squad.length>=D.squad?`<p class="note dx-full">Truppen är full. Sälj en löpare för att köpa en ny.</p>`:""}
   <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey==="name"?(sortDir<0?" ↓":" ↑"):""}</button><span aria-hidden="true"> · </span><button data-sort="price">Pris${curSort()==="price"?(sortDir<0?" ↓":" ↑"):""}</button></th><th>Nivå</th>${th("total","Poäng")}<th>Ändring</th>${th("form","Form","Snitt de senaste 3 tävlingsveckorna")}<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>${th("avg","Per vecka","Snitt de senaste 5 tävlingsveckorna")}${th("starts","Starter")}<th></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
