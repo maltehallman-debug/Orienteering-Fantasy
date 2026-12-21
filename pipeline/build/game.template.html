@@ -3859,23 +3859,33 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @media (min-width:1000px){.dx-toast{bottom:36px}}
 /* the runner list: still, flat rows. No tilt, no spinning photos, no bouncing bars; a quiet tint under the pointer
    and a soft wash on the row you just bought */
-.dx #mrows tr:not(#_),.dx #mrows tr.tilt:not(#_){transform:none!important;filter:none!important}
-.dx #mrows .av:not(#_){transform:none!important;box-shadow:none!important;transition:none!important}
+.dx #mrows tr.tilt:not(#_){transform:none;filter:none}
 .dx #mrows .glm{display:none!important}
-.dx #mrows tr.rv:not(#_){opacity:1!important;transform:none!important;transition:none!important}
-.dx #mrows .spark rect{animation:none!important}
+.dx #mrows tr.rv:not(#_){opacity:1;transform:none;transition:none}
 .dx #mrows .who:not(#_){background:none!important}
 .dx #mrows tr td{transition:background-color .2s ease}
+.dx #mrows .av:not(#_){transition:transform .28s cubic-bezier(.23,1,.32,1),box-shadow .28s ease}
 @media (hover:hover) and (pointer:fine){
   .dx #mrows tr:not(.vsp):hover td:not(#_){background:color-mix(in srgb,#003c68 4%,var(--surface,#fff))!important;box-shadow:none!important}
   .dx #mrows tr:hover .who{color:var(--navy,#003c68)!important}
   .dx #mrows tr:hover .tier{animation-duration:inherit!important}
+  .dx #mrows tr:hover .av:not(#_){transform:scale(1.07);box-shadow:0 0 0 2px #fff,0 0 0 3.5px color-mix(in srgb,#003c68 30%,transparent)}
+  .dx #mrows tr:hover .spark rect:not(#_){transform-box:fill-box;transform-origin:50% 100%;animation:dxBar .36s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--k,0) * 28ms)}
 }
+@keyframes dxBar{from{transform:scaleY(.35);opacity:.5}}
 .dx #mrows tr:not(.vsp):active td:not(#_){background:color-mix(in srgb,#003c68 6%,var(--surface,#fff))!important}
 .dx #mrows tr.pop td:not(#_){animation:dxWash 1.2s cubic-bezier(.23,1,.32,1)}
 @keyframes dxWash{from{background:color-mix(in srgb,#ffe74d 45%,var(--surface,#fff))}}
+.dx #mrows tr.pop .mk-act .btn{animation:dxBtnIn .34s cubic-bezier(.23,1,.32,1)}
+@keyframes dxBtnIn{from{transform:scale(.88);opacity:.4}}
 .dx .mkt .mk-act .btn{transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease}
 .dx .mkt .mk-act .btn:active:not(:disabled){transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.dx #mrows tr:hover .spark rect:not(#_),.dx #mrows tr.pop .mk-act .btn,.dx #mrows tr.pop td:not(#_){animation:none}.dx #mrows tr:hover .av:not(#_){transform:none}}
+/* the three floating numbers keep one width each, whatever the bank holds */
+.dx .factsmini>div:not(#_){flex:1 1 0!important;min-width:0!important;gap:5px!important}
+.dx .factsmini span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx .factsmini b{flex:none;white-space:nowrap}
+@media (max-width:480px){.dx .factsmini>div:not(#_){flex-direction:column;align-items:center;gap:3px!important;padding:6px 8px!important}.dx .factsmini span:not(#_){font-size:9px!important}.dx .factsmini b:not(#_){font-size:15px!important}}
 /* app feel */
 @media (prefers-reduced-motion:no-preference){
   .dx .lgl-r,.dx .lv-row,.dx .hm-top li,.dx .hm-ni,.dx .ev{transition:transform .14s var(--dx-eo),background-color .2s}
@@ -4466,8 +4476,17 @@ function dxPrice(i){
    ${next?`<p class="note" style="margin:8px 0 0">${fm(next[1])} kvar till ${next[0]}.</p>`:`<p class="note" style="margin:8px 0 0">Högsta nivån.</p>`}</div>`;
 }
 const dxSkel=n=>`<div class="dx-skel" aria-label="Laddar">${"<i></i>".repeat(n)}</div>`;
+/* when the list changes (a search, a filter, a new order) the rows on screen settle in one after another; scrolling
+   draws rows without any of this */
+let dxMk="";
+function dxRowsIn(){
+  const t=document.getElementById("mrows");if(!t)return;const rows=[...t.querySelectorAll("tr[data-v]")],key=rows.slice(0,10).map(r=>r.dataset.v).join();
+  if(key===dxMk)return;const first=!dxMk;dxMk=key;if(first||RM)return;let k=0;
+  rows.forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight||k>11)return;
+    r.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:280,delay:k++*24,easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"})});
+}
 let dxRT=0;
-function dxAfter(){clearTimeout(dxRT);dxRT=setTimeout(dxReplay,400);dxStoryTick()}
+function dxAfter(){dxRowsIn();clearTimeout(dxRT);dxRT=setTimeout(dxReplay,400);dxStoryTick()}
 
 const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
 /* the last game week that is over: in the live season the latest round that has ended, in a replay the round before */
@@ -4846,7 +4865,8 @@ let vRaf=0;addEventListener("scroll",()=>{if(!vRaf)vRaf=requestAnimationFrame(()
 addEventListener("resize",()=>vDraw(),{passive:true});
 function vInit(){vSeen.clear();vFresh=true;vDraw(true)}
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
-function refreshMarket(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit();const c=document.querySelector("#mkCount b");if(c)c.textContent=rows.length;const dn=document.getElementById("mkDone");if(dn)dn.textContent="Visa "+rows.length+" löpare"}
+function refreshMarket(){refreshMarket0();if(DX)dxRowsIn()}
+function refreshMarket0(){const rows=marketRows(),b=document.getElementById("mrows");if(b)b.innerHTML=marketBody(rows);vInit();const c=document.querySelector("#mkCount b");if(c)c.textContent=rows.length;const dn=document.getElementById("mkDone");if(dn)dn.textContent="Visa "+rows.length+" löpare"}
 function marketHtml(){
   const rows=marketRows();const clubs=[...new Set(D.runners.filter(x=>x.p&&x.c&&!/^\d/.test(x.c)).map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"sv"));
   const th=(k,l,t)=>`<th class="c-${k}"${t?` title="${t}"`:""}><button data-sort="${k}">${l}${curSort()===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`;
@@ -5157,7 +5177,6 @@ function guestHome(){
    <div class="row gh-cta">${up("Skapa konto",1)}${inB}</div></div>
    ${cards.length?`<div class="gh-hc"><div class="lineup gh-lineup">${cards.map((c,k)=>`<div class="lu-col" style="--c:${k};--d:${[10,18,13][k]}">${fifaCard(c,k)}</div>`).join("")}</div></div>`:""}</div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
-  ${DX?dxStory(top):""}
   <section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1,"Tio löpare för "+fm(D.budget),`${DX?DX_ILL.bank:stack}<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`)}
    ${feat(2,"Dina fem bästa får dubbla poäng",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
