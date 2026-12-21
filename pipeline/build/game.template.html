@@ -3951,6 +3951,86 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dxp-t span+span{transform:translateX(-50%)}
 .dx .dxp-t span:last-child{transform:translateX(-60%)}
 .dx .rp-bars i{animation:dxGrow .55s var(--dx-eo) both .3s}
+/* ---- the full pass over every page ---- */
+/* the demo bar: one row, also on phones; sheets keep clear of it */
+.demobar{flex-wrap:nowrap;min-height:44px;box-sizing:border-box;padding-block:6px}
+.demobar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.demobar .db-s{display:none}
+.demobar .demobar-out,.demobar a{margin-left:0!important}.demobar a{padding:8px 2px}
+@media (max-width:699px){.demobar .db-l{display:none}.demobar .db-s{display:block}.demobar{gap:6px 10px}}
+@media (max-width:640px){.dx #modal .modal .sheet:not(#_){max-height:calc(100dvh - var(--dbh,0px) - 10px)!important}}
+@media (min-width:641px){.dx #modal .modal:not(#_){padding-top:calc(var(--dbh,0px) + 16px)!important}.dx #modal .modal .sheet:not(#_){margin-top:0!important}}
+/* home */
+.dx .lv2 .lv-hd:not(#_){grid-template-columns:auto 1fr auto}.dx .lv2 .lv-live:not(#_){justify-self:start}
+.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2)))+.hm-dots{display:none!important}
+@media (max-width:699px){.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2)))>.hm-card{flex-basis:100%!important}}
+@media (min-width:700px) and (max-width:1099px){
+  .dx #view>.livecard:not(#_),.dx #view>.hm-news:not(#_){position:relative;z-index:2}
+  .dx #view>.hm-hero .hm-txt:not(#_){padding-left:32px!important;padding-right:32px!important}
+}
+@media (min-width:1100px){.dx #view>.hm-hero .hm-cta .btn:not(.on):not(#_){color:#fff!important;border:2px solid rgba(255,255,255,.85)!important;background:rgba(0,24,44,.25)!important;box-shadow:none!important}}
+/* leagues: air between a card's name and its table, the live dot belongs to the week */
+.dx .rail .card>.ev:not(#_),.dx .rail .hm-card>.ev:not(#_){padding-bottom:14px!important}
+.dx .lgt-top{margin-bottom:12px}
+.dx .lgl-h .lgl-live:not(#_){position:absolute;right:auto;left:-11px;top:50%;margin:-3px 0 0;width:6px;height:6px}
+.dx .lgl-h span:nth-child(3):not(#_){justify-self:end}
+/* leaving and deleting are quiet until you mean it */
+.dx .lg-foot2 .btn.danger:not(#_),.dx #delAcc.btn.danger:not(#_){background:none!important;color:#b3261e!important;border-color:transparent!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:700!important;min-height:44px!important}
+@media (hover:hover) and (pointer:fine){.dx .lg-foot2 .btn.danger:not(#_):hover,.dx #delAcc.btn.danger:not(#_):hover{background:#fdecea!important}}
+/* points: the round runner by runner */
+.dx .dx-rnd{display:grid;gap:16px}
+.dx .dx-sum{margin:0!important}
+.dx .dxr-g{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--ds-line,#e3e7ec);font:800 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)}
+.dx .dxr-g b{font:800 13px/1 var(--font);letter-spacing:0;color:var(--ds-ink,#0b0f14);text-transform:none}
+.dx .dxr{display:grid;grid-template-columns:auto minmax(0,1fr) auto 44px;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 0;border:0;border-bottom:1px solid var(--ds-line,#e3e7ec);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .14s cubic-bezier(.23,1,.32,1)}
+.dx .dxr:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){.dx .dxr:hover{background:rgba(0,60,104,.04)}}
+.dx .dxr .w{display:grid;gap:2px;min-width:0}.dx .dxr .w b{font:700 14.5px/1.25 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx .dxr .w small{font:500 12.5px/1.25 var(--font);color:var(--ds-ink-2,#5b6773)}
+.dx .dxr .h2h-b{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;background:#ffe74d;color:#002847;vertical-align:-3px}.dx .dxr .h2h-b svg{width:11px;height:11px;fill:currentColor}
+.dx .dxr .q{font:600 13px/1 var(--font);color:var(--ds-ink-2,#5b6773);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dx .dxr em{font:800 17px/1 var(--font);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.dx .dxr em.neg{color:#b3261e}
+.dx .dxr-t{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font:800 15px/1 var(--font)}.dx .dxr-t b{font:900 28px/1 var(--font);letter-spacing:-.02em;color:var(--ds-navy,#003c68)}.dx .dxr-t small{font-size:14px;margin-left:1px}
+.dx .dx-bdgo{display:flex;justify-content:center;padding:4px 0 10px}
+@media (min-width:1100px){.dx .dx-rnd{grid-template-columns:minmax(0,560px) minmax(340px,1fr);align-items:start}.dx .dx-rb .board{margin:0!important;max-width:none!important;width:auto!important}}
+/* team */
+.dx .dx-full{margin:0 0 10px}
+/* profile */
+.dx .dx-pcol{display:grid;gap:12px;align-content:start;min-width:0}.dx .dx-pcol>.card{margin:0!important}
+.dx .dx-fbc{display:grid;gap:12px;justify-items:start}.dx .dx-fbc h3{margin:0!important}
+.dx .sbars .nx{display:grid;justify-items:center;gap:5px;min-width:32px;color:var(--ds-ink-2,#5b6773);font:500 11px var(--mono)}
+.dx .sbars .nx i{height:26px;background:none;box-shadow:inset 0 0 0 1.5px #d5dee7}
+@media (min-width:700px){.dx .sbars:not(#_){gap:20px}}
+/* rules */
+.dx .dx-rules .rules li{color:var(--ds-ink,#0b0f14)}
+.dx .dx-ex{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 8px}
+.dx .dx-ex div{display:grid;justify-items:center;gap:5px;padding:14px 4px 12px;border-radius:14px;background:#f2f6fa;color:#003c68}
+.dx .dx-ex div.y{background:#ffe74d;color:#002847}
+.dx .dx-ex b{font:900 28px/1 var(--font);letter-spacing:-.02em}.dx .dx-ex span{font:600 12px/1.1 var(--font)}
+.dx .dx-ex i{font:800 14px/1 var(--font);font-style:normal;color:var(--ds-ink-2,#5b6773)}
+.dx .dx-more{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+/* the visitor's page */
+.dx .gh-f .dx-ill{max-height:96px}.dx .gh-ent{min-height:0}
+.dx .dx-spk{display:block;width:100%;height:76px;margin:0 0 12px}
+.dx .dx-key{display:flex;gap:16px;margin-top:10px;font:600 12.5px/1 var(--font);color:var(--ds-ink-2,#5b6773)}.dx .dx-key span{display:flex;align-items:center;gap:6px}
+.dx .dx-key i{width:10px;height:10px;border-radius:3px;background:#ffe74d}.dx .dx-key i.l{background:#003c68}
+@media (min-width:641px) and (max-width:980px){.dx .gh-grid>.gh-f:last-child:nth-child(odd){grid-column:1/-1}}
+/* the week */
+.dx .dxw-e{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.dx .dxw-e b{font-weight:600}
+/* the runner sheet */
+.dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
+.dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
+.dx .rp-hd .rp-dl.up:not(#_){color:#86efac!important}.dx .rp-hd .rp-dl.dn:not(#_){color:#fca5a5!important}
+@media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
+/* bigger touch areas, same look */
+@media (pointer:coarse){.dx .sqc-ctl button{position:relative}.dx .sqc-ctl button::after{content:"";position:absolute;inset:-8px -1px}}
+.dx .demobar-out{position:relative}.dx .demobar-out::after{content:"";position:absolute;inset:-9px -6px}
+@media (max-width:699px){
+  .dx .lc-st i:not(#_){font-size:max(7.5px,5.8cqw)}.dx .lc-club:not(#_){font-size:max(8px,6.6cqw)}.dx .lc-cap i:not(#_){font-size:max(7.5px,7cqw)}
+}
+/* the footer reaches the edges, and the bottom of the page */
+@media (min-width:641px) and (max-width:1099px){.dx body>.container>.bigpills:not(#_){margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:32px!important;padding-right:32px!important}}
+@media (max-width:1099px){.dx body>.container>.bigpills{box-shadow:0 200px 0 200px #f2f2f2;clip-path:inset(0 0 -200px 0)}}
 @media (prefers-reduced-motion:reduce){.dx *{animation-duration:0s!important;transition-duration:0s!important}}
 </style>
 </head>
@@ -4018,7 +4098,7 @@ const E=makeEngine(D);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fp=x=>String(Math.round(x/10));
-const sg=x=>(x>0?"+":"")+fp(x);
+const sg=x=>(x>0?"+":"")+(/[?&]demo=live/.test(location.search)?fp(x).replace("-","−"):fp(x));
 const tm=t=>{const s=t/100,m=Math.floor(s/60);return m+":"+String(Math.floor(s%60)).padStart(2,"0")};
 const MON=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
 const dshort=d=>{const [,m,dd]=d.split("-");return +dd+" "+MON[+m-1]};
@@ -4379,7 +4459,7 @@ const AS=D.aSize||5;
 /* money is stored in tens of euros: 172 is €1 720, the budget 1000 is €10 000 (saved teams and banks keep these units) */
 const fm=x=>"€"+Math.round(x*10).toLocaleString("sv-SE");
 const fmFull=fm;
-const fmd=x=>(x>0?"+":x<0?"-":"")+fm(Math.abs(x));
+const fmd=x=>(x>0?"+":x<0?(/[?&]demo=live/.test(location.search)?"−":"-"):"")+fm(Math.abs(x));
 const TIERS=[["gold","Guld"],["silver","Silver"],["bronze","Brons"]];
 const tierOf=(i,r)=>{const p=E.price(i,r==null?pr():r),t=D.tiers||[140,60];return p>=t[0]?0:p>=t[1]?1:2};
 /* ===================================================================================================================
@@ -4472,6 +4552,9 @@ const DX_ILL={
   bank:`<svg class="dx-ill i-bank" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="58" width="92" height="40" rx="9" fill="#003c68"/><rect x="34" y="50" width="92" height="16" rx="7" fill="#0b4f86"/><text x="80" y="86" text-anchor="middle" fill="#ffe74d" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21">€10 000</text>${[[60,32],[80,24],[100,32]].map(([x,y],k)=>`<g class="coin" style="--k:${k}"><circle cx="${x}" cy="${y}" r="12" fill="#ffe74d" stroke="#d6b400" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#003c68">€</text></g>`).join("")}</svg>`,
   club:`<svg class="dx-ill i-club" viewBox="0 0 160 110" aria-hidden="true">${[0,1,2].map(k=>`<g class="shirt" style="--k:${k}"><path transform="translate(${14+k*34},32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#003c68"/><text x="${32+k*34}" y="64" text-anchor="middle" fill="#ffe74d" font-size="11" font-weight="800">${k+1}</text></g>`).join("")}<g class="no"><path transform="translate(116,32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#9fb3c6"/><circle cx="134" cy="54" r="17" fill="none" stroke="#d93a2b" stroke-width="3.5"/><path d="M122 66l24-24" stroke="#d93a2b" stroke-width="3.5"/></g></svg>`,
   form:`<svg class="dx-ill i-form" viewBox="0 0 160 110" aria-hidden="true"><path d="M16 94H146" stroke="#c6d6e5" stroke-width="2"/><path class="ln" d="M20 86L50 76 74 80 102 52 134 34" pathLength="1" fill="none" stroke="#003c68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="134" cy="34" r="6" fill="#ffe74d" stroke="#003c68" stroke-width="2.5"/><g class="tag"><rect x="92" y="8" width="54" height="20" rx="6" fill="#ffe74d"/><text x="119" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#003c68">▲ €40</text></g></svg>`,
+  teams:`<svg class="dx-ill i-teams" viewBox="0 0 160 84" aria-hidden="true">${[[8,"#003c68",0],[48,"#cfe0ef",4]].map(([y,c,o])=>[0,1,2,3,4].map(k=>{const x=17+k*27;return `<path class="st" style="--k:${k+o}" d="M${x} ${y+4}l9-4 9 4v15l-9 6-9-6z" fill="${c}"/>`}).join("")).join("")}</svg>`,
+  boost:`<svg class="dx-ill i-boost" viewBox="0 0 160 84" aria-hidden="true"><circle cx="36" cy="42" r="22" fill="#e9f0f6"/><text x="36" y="50" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="24" fill="#003c68">28</text><path class="ln" d="M64 42H88" pathLength="1" fill="none" stroke="#003c68" stroke-width="3" stroke-linecap="round"/><path d="M82 35l7 7-7 7" fill="none" stroke="#003c68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="42" r="28" fill="#ffe74d"/><text x="122" y="52" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="31" fill="#003c68">56</text></svg>`,
+  entries:`<svg class="dx-ill i-ent" viewBox="0 0 160 84" aria-hidden="true">${[[1,62],[1,48],[0,56]].map(([on,w],k)=>`<g><circle cx="24" cy="${16+k*26}" r="9" fill="#cfe0ef"/><rect x="42" y="${12+k*26}" width="${w}" height="8" rx="4" fill="${on?"#003c68":"#cfe0ef"}"/><circle cx="136" cy="${16+k*26}" r="9" fill="${on?"#1f9d55":"#eef3f8"}"/>${on?`<path d="M131.5 ${16+k*26}l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`:""}</g>`).join("")}</svg>`,
   podium:`<svg class="dx-ill i-pod" viewBox="0 0 160 110" aria-hidden="true"><rect class="st" style="--k:1" x="22" y="58" width="38" height="40" rx="4" fill="#cfe0ef"/><rect class="st" style="--k:0" x="61" y="40" width="38" height="58" rx="4" fill="#003c68"/><rect class="st" style="--k:2" x="100" y="68" width="38" height="30" rx="4" fill="#cfe0ef"/><text x="41" y="82" text-anchor="middle" font-weight="800" font-size="16" fill="#003c68">2</text><text x="80" y="76" text-anchor="middle" font-weight="800" font-size="18" fill="#ffe74d">1</text><text x="119" y="88" text-anchor="middle" font-weight="800" font-size="15" fill="#003c68">3</text><path class="cup" d="M70 14h20v8a10 10 0 0 1-20 0zM80 32v4M74 36h12" fill="#ffe74d" stroke="#003c68" stroke-width="2.4" stroke-linejoin="round"/></svg>`
 };
 function dxRulesArt(){
@@ -4550,6 +4633,60 @@ function dxRowsIn(){
     r.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:280,delay:k++*24,easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"})});
 }
 function dxAfter(){dxRowsIn();dxReplay();dxStoryTick()}
+/* the first week the year's list is the week's list: then only one of them is shown */
+function dxSame(a,b){return DX&&b.length>0&&JSON.stringify(a)===JSON.stringify(b)}
+/* typography for the long texts: a real multiplication sign and minus, and spaced thousands */
+function dxTypo(h){return h.split(/(<[^>]*>)/).map(t=>t[0]==="<"?t:t.replace(/(^|[\s(])x(\d)/g,"$1×$2").replace(/(^|\s)-(\d)/g,"$1−$2").replace(new RegExp("\\b"+D.events.length+"\\b","g"),D.events.length.toLocaleString("sv-SE")).replace("lopp i datan","lopp vi räknar på")).join("")}
+/* the round in full: what every runner scored, times what, and what it became */
+const dxOrd=n=>n+(((n%10===1||n%10===2)&&n%100!==11&&n%100!==12)?":a":":e");
+function dxSum(L){
+  const r=L.round,evs=new Set(D.rounds[r].ev);
+  const rows=L.squad.map((i,k)=>{const m=multOf(i,L.squad,L.chip,L.capLive),runs=E.hist[i].filter(h=>evs.has(h.ev));return {i,k,m,b:i===L.capLive,runs,p:E.pts[r][i]}});
+  const li=x=>`<button type="button" class="dxr" data-prof="${x.i}">${avatar(x.i,"sm")}<span class="w"><b>${esc(nameOf(x.i))}${x.b?`<i class="h2h-b" aria-label="boostad">${BOLT}</i>`:""}</b><small>${x.runs.length?x.runs.map(h=>h.rank?dxOrd(h.rank):"ej godkänd").join(" · "):"Inget lopp"}</small></span><span class="q">${x.runs.length?`${fp(x.p).replace("-","−")} × ${x.m}`:""}</span><em class="${x.p<0?"neg":""}">${x.runs.length?fp(x.p*x.m).replace("-","−"):"–"}</em></button>`;
+  const sum=l=>l.reduce((a,x)=>a+x.p*x.m,0),A=rows.slice(0,AS),B=rows.slice(AS),off=L.total-sum(rows);
+  const grp=(t,l)=>`<div class="dxr-g"><span>${t}</span><b>${fp(sum(l))}p</b></div>${l.map(li).join("")}`;
+  return `<section class="card dx-sum"><h3>Löpare för löpare</h3>${grp("A-lag",A)}${grp("B-lag",B)}${Math.round(off/10)?`<div class="dxr-g"><span>Avdrag för byten</span><b>${fp(off).replace("-","−")}p</b></div>`:""}<div class="dxr-t"><span>Totalt</span><b>${fp(L.total)}<small>p</small></b></div></section>`;
+}
+/* the coming rounds stand as empty places after the played ones, so one bar does not float alone */
+function dxNextBars(L){
+  const last=L[L.length-1].round,n=Math.max(0,8-L.length),nx=[];for(let q=last+1;q<E.R&&nx.length<n;q++)if(!D.rounds[q].skip&&!D.rounds[q].wait)nx.push(q);
+  const no=+rdNo(D.rounds[last])||L.length;return nx.map((q,k)=>`<span class="nx" aria-hidden="true"><i></i><span>${no+k+1}</span></span>`).join("");
+}
+const dxFbCard=()=>`<div class="card dx-fbc"><h3>Hittat en bugg eller har en idé?</h3><button class="btn" id="fbOpen">Tipsa oss</button></div>`;
+const dxFbIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{bug:'<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>',idea:'<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>',other:'<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>'}[k]}</svg>`;
+/* the week: the days without races share one quiet line */
+function dxWeek(days,by){
+  const out=[],nm=d=>{const n=dayName(d);return n.charAt(0).toUpperCase()+n.slice(1)};let run=[];
+  const flush=()=>{if(run.length)out.push(`<div class="dxw-e"><b>${run.length>1?nm(run[0])+" till "+dayName(run[run.length-1]):nm(run[0])}</b><span>Inga lopp</span></div>`);run=[]};
+  days.forEach(d=>{if(!by[d]){run.push(d);return}flush();
+    out.push(`<div class="wkd"><div class="wkh"><b>${nm(d)}</b><span class="sub">${dshort(d)}</span></div>${by[d].map(x=>`<div class="wkr">${x.lr?`<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}${x.big?`<span class="tag big" title="Minst 100 anmälda">Stor tävling</span>`:""}${x.tier>1?`<span class="tag w">×${x.tier}</span>`:""}${entCount(x)?`<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>`:""}</div>`).join("")}</div>`)});
+  flush();return `<div class="wk">${out.join("")}</div>`;
+}
+/* what the colours in the visitor's week mean */
+function dxWeekKey(days,lock,race){return `<div class="dx-key">${days.includes(lock)?`<span><i class="l"></i>Laget låses</span>`:""}${days.some(d=>race.has(d))?`<span><i class="r"></i>Lopp</span>`:""}</div>`}
+/* a runner's price over the year, small */
+function dxSpark(i,r){
+  const v=[];for(let q=0;q<=r;q++){const p=E.price(i,q);if(p>0)v.push(p)}if(v.length<3||Math.min(...v)===Math.max(...v))return "";
+  const lo=Math.min(...v),hi=Math.max(...v),d=v.map((p,k)=>(k?"L":"M")+(4+k/(v.length-1)*232).toFixed(1)+","+(62-(p-lo)/(hi-lo)*50).toFixed(1)).join("");
+  return `<svg class="dx-spk" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Priset över säsongen"><path d="${d}L236,70L4,70Z" fill="#003c68" opacity=".08"/><path d="${d}" fill="none" stroke="#003c68" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+/* the rules page: pictures first, short rules, and one example worked out from start to finish */
+function dxRules(){
+  return `<h2 style="margin-top:0">Så funkar det</h2>${dxRulesArt()}
+  <div class="grid2 dx-rules"><div class="card"><h3>Ditt lag</h3><ul class="rules">
+  <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
+  <li><b>A-laget</b> är dina första fem och får dubbla poäng. <b>B-laget</b> får vanliga poäng.</li>
+  <li><b>Boosta</b> en löpare per omgång så dubblas poängen en gång till.</li>
+  <li>${D.freeTransfers} fria byten per omgång. Varje extra byte kostar ${D.penalty/10} poäng.</li>
+  <li>Stiger dina löpare i pris får du mer att handla för. Sjunker de får du mindre.</li>
+  <li>En omgång är en vecka. Laget låses kl 20:00 kvällen före veckans första stora tävling.</li></ul></div>
+  <div class="card"><h3>Poängen i korthet</h3>
+  <div class="dx-ex" role="img" aria-label="Exempel: 14 poäng blir 28 i A-laget och 56 med boost"><div><b>14</b><span>Löparen</span></div><i>×2</i><div><b>28</b><span>I A-laget</span></div><i>×2</i><div class="y"><b>56</b><span>Med boost</span></div></div>
+  <ul class="rules"><li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
+  <li>Starka startfält och mästerskap ger mer. En felstämpling kostar lite.</li>
+  <li>En bra vecka för ett helt lag är runt 100 poäng.</li></ul>
+  <div class="dx-more"><button type="button" class="btn more" data-info="points">Så räknas poängen →</button><button type="button" class="btn more" data-info="more">Chips, nivåer och ligor →</button></div></div></div>`;
+}
 
 const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
 /* the last game week that is over: in the live season the latest round that has ended, in a replay the round before */
@@ -4562,6 +4699,7 @@ const tierTag=(i,r)=>{const t=tierOf(i,r);return `<span class="tier t-${TIERS[t]
 /* the A team is plan.a (up to five runners), the rest of plan.squad is the B team; ordered squads put the A team first */
 const ordered=p=>{const a=(p.a||[]).filter(i=>p.squad.includes(i));return [...a,...p.squad.filter(i=>!a.includes(i))]};
 const CHIPINFO={wc:["Vägval","Fria byten den här omgången"],tc:["Spurt","Boostad löpare får tredubbla poäng"],ax:["Elitklass","A-laget får ×2 extra"],bb:["Stafett","B-laget får ×2"],yo:["USM","D/H16-löpare får dubbla poäng"]};
+if(DX)CHIPINFO.tc[1]="Boosten ger ×3 i stället för ×2";
 /* orienteering marks: a route choice that forks, a sprint, the elite podium, a relay baton, a championship medal */
 /* simple line icons, one idea each: the route splits, a bolt, a star, a handover, a medal */
 const CHIPICON={wc:'<path d="M12 21v-8M12 13 6.5 4.5M12 13l5.5-8.5"/>',tc:'<path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/>',ax:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',bb:'<path d="M4 9h14M14 5l4 4-4 4M20 15H6M10 11l-4 4 4 4"/>',yo:'<path d="M8.5 3 12 9.5 15.5 3"/><circle cx="12" cy="15.5" r="5"/>'};
@@ -4803,7 +4941,7 @@ function squadCard(i,k,show,locked,team){
    <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${TIERS[tierOf(i,r)][0]} ${on?"cap":""}" style="--k:${k%5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">
     <span class="lc-rate"><b>${D.runners[i].k}</b><small class="${mult>(team==="A"?2:1)?"hi":""}" title="Löparens poäng räknas ×${mult} den här omgången">×${mult}</small></span>
     <span class="lc-ph"><span class="avw">${avatar(i,"lg")}${idleTag(i)}${entTag(i)}</span></span>
-    ${on?`<span class="lc-cap"><i>Boost ×${m}</i></span>`:""}
+    ${on?`<span class="lc-cap"><i>Boost${DX?"":" ×"+m}</i></span>`:""}
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${kSuf(fm(E.price(i,r)))}</b><i>Pris</i></span><span><b>${fp(s.perWeek)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>
@@ -4962,6 +5100,7 @@ function marketHtml(){
      <button type="button" class="mk-done" id="mkDone">Visa ${rows.length} löpare</button>
     </div>`})()}
 
+  ${DX&&dbOk&&plan.squad.length>=D.squad?`<p class="note dx-full">Truppen är full. Sälj en löpare för att köpa en ny.</p>`:""}
   <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey==="name"?(sortDir<0?" ↓":" ↑"):""}</button><span aria-hidden="true"> · </span><button data-sort="price">Pris${curSort()==="price"?(sortDir<0?" ↓":" ↑"):""}</button></th><th>Nivå</th>${th("total","Poäng")}<th>Ändring</th>${th("form","Form","Snitt de senaste 3 tävlingsveckorna")}<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>${th("avg","Per vecka","Snitt de senaste 5 tävlingsveckorna")}${th("starts","Starter")}<th></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
@@ -5120,6 +5259,7 @@ const skipNote=r=>{const rd=D.rounds[r],nb=rd&&rd.wait?D.rounds.slice(r+1).find(
 function weekList(r){
   const c=comps(r),by={};c.forEach(x=>{(by[x.date]=by[x.date]||[]).push(x)});
   const rd=D.rounds[r],days=[];for(let t=Date.parse(rd.start+"T12:00:00Z");t<=Date.parse(rd.end+"T12:00:00Z");t+=864e5)days.push(new Date(t).toISOString().slice(0,10));
+  if(DX)return skipNote(r)+dxWeek(days,by);
   return `${skipNote(r)}<div class="wk">${days.map(d=>`<div class="wkd ${by[d]?"":"empty"}"><div class="wkh"><b>${(n=>n.charAt(0).toUpperCase()+n.slice(1))(dayName(d))}</b><span class="sub">${dshort(d)}</span></div>${by[d]?by[d].map(x=>`<div class="wkr">${x.eo&&EV_LINKS?`<a href="https://eventor.orientering.se/Events/Show/${x.eo}" target="_blank" rel="noopener">${esc(x.n)}</a>`:x.lr?`<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<span>${esc(x.n)}</span>`}${x.big?`<span class="tag big">Stor</span>`:""}${x.tier>1?`<span class="tag w">×${x.tier}</span>`:""}${entCount(x)?`<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>`:""}</div>`).join(""):`<div class="sub">Inga lopp</div>`}</div>`).join("")}</div>`;
 }
 let weekR=null;
@@ -5179,7 +5319,9 @@ let newsDb=null,newsF={title:"",body:"",day:""},newsBusy=false,newsMsg="";
 const NEWS_BTN=/\[([^\]\n]{1,40})\]\((\/[^\s)]*)\)/g;
 const newsBody=x=>{const btns=[];const t=String(x||"").replace(NEWS_BTN,(m,l,u)=>{btns.push(`<a class="btn on hm-nbtn" href="${esc(u)}">${esc(l)} →</a>`);return ""}).trim();
   return `${t?`<p>${esc(t)}</p>`:""}${btns.join("")}`};
-const newsList=()=>newsDb?newsDb.map(n=>[n.day,n.title,n.body,null,n.id]):NEWS;
+const newsAllDays=()=>newsDb?newsDb.map(n=>[n.day,n.title,n.body,null,n.id]):NEWS;
+/* in the demo the invitation to try the demo is left out */
+const newsList=()=>DX?newsAllDays().filter(n=>!/demo=live/.test(n[2]||"")):newsAllDays();
 async function loadNews(){if(!cloud.sb)return;try{const q=await cloud.sb.from("news").select("id,day,title,body").order("day",{ascending:false}).order("id",{ascending:false}).limit(30);if(!q.error){newsDb=q.data||[];if(tab==="home"||tab==="profile")render()}}catch(e){}}
 async function publishNews(){
   if(newsBusy)return;const f={title:newsF.title.trim(),body:newsF.body.trim(),day:newsF.day||D.asof||new Date().toISOString().slice(0,10)};
@@ -5230,9 +5372,10 @@ function guestHome(){
   const ld=D.launch&&D.launch.dates&&D.launch.dates[0],pre=ld&&TODAY<ld;
   const w=(t,i0)=>t.split(" ").map((x,k)=>`<span class="w" style="--i:${i0+k}">${esc(x)}</span>`).join(" ");
   /* the week: Monday to Sunday, the days with races in yellow and the lock on its evening */
-  const lockD=rd&&rd.lock?String(rd.lock).slice(0,10):"",raceD=new Set(rd?sched(q).map(u=>u.date):[]);
-  const days=rd?[...Array(7).keys()].map(k=>{const d=new Date(rd.start+"T12:00:00");d.setDate(d.getDate()+k);return d.toLocaleDateString("sv-SE")}):[];
-  const week=`<button class="gh-wk" data-week="${q}" aria-label="Veckokalender">${days.map((d,k)=>`<span class="${raceD.has(d)?"race":""} ${d===lockD?"lock":""}"><i>${["Mån","Tis","Ons","Tor","Fre","Lör","Sön"][k]}</i><b>${+d.slice(8)}</b></span>`).join("")}</button>`;
+  const wq=DX&&D.rounds[LIVE+1]&&!D.rounds[LIVE+1].skip?LIVE+1:q,wd=D.rounds[wq];
+  const lockD=wd&&wd.lock?String(wd.lock).slice(0,10):"",raceD=new Set(wd?sched(wq).map(u=>u.date):[]);
+  const days=wd?[...Array(7).keys()].map(k=>{const d=new Date(wd.start+"T12:00:00");d.setDate(d.getDate()+k);return d.toLocaleDateString("sv-SE")}):[];
+  const week=`<button class="gh-wk" data-week="${wq}" aria-label="Veckokalender">${days.map((d,k)=>`<span class="${raceD.has(d)?"race":""} ${d===lockD?"lock":""}"><i>${["Mån","Tis","Ons","Tor","Fre","Lör","Sön"][k]}</i><b>${+d.slice(8)}</b></span>`).join("")}</button>`;
   const stack=`<div class="gh-stack">${top.slice(0,D.squad).map(i=>avatar(i,"sm")).join("")}</div>`;
   const lists=[[wkT,wk,"Inga resultat än den här veckan."]].concat(yr.length&&JSON.stringify(wk)!==JSON.stringify(yr)?[["Årets högsta poäng",yr,""]]:[]);
   return `<div class="intro gh-intro"><div class="gh-ht">${pre?`<span class="gh-eb">Premiär ${esc(launchDates())}</span>`:""}
@@ -5242,14 +5385,14 @@ function guestHome(){
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
   <section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1,"Tio löpare för "+fm(D.budget),`${DX?DX_ILL.bank:stack+`<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`}`)}
-   ${feat(2,"Dina fem bästa får dubbla poäng",`<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
-   ${feat(3,"Ett drag som vänder veckan",`<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost ×4</b></span>${E.CHIPS.map(c=>`<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
+   ${feat(2,"Dina fem bästa får dubbla poäng",`${DX?DX_ILL.teams:""}<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
+   ${feat(3,"Ett drag som vänder veckan",`${DX?DX_ILL.boost:""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX?"":" ×4"}</b></span>${E.CHIPS.map(c=>`<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
    ${feat(4,"Poäng medan loppen pågår",liveRows.length?`<ol class="hm-top gh-live">${liveRows.map(([i,pp])=>row(i,`<b class="gh-plus">+<span data-ghn="${Math.round(pp)}" data-f="p">${fp(pp)}</span></b>`)).join("")}</ol>`:`<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
-   ${feat(5,"Se vem som springer",ents.length?`<ol class="hm-top gh-live">${ents.slice(0,3).map(i=>row(i,`<span class="entered gh-ck" aria-label="Anmäld">✓</span>`)).join("")}</ol>`:`<div class="gh-ent"><span class="entered" aria-hidden="true">✓</span><span>Anmälda löpare markeras i listan</span></div>`)}
+   ${feat(5,"Se vem som springer",ents.length?`<ol class="hm-top gh-live">${ents.slice(0,3).map(i=>row(i,`<span class="entered gh-ck" aria-label="Anmäld">✓</span>`)).join("")}</ol>`:`${DX?DX_ILL.entries:""}<div class="gh-ent"><span class="entered" aria-hidden="true">✓</span><span>Anmälda löpare markeras i listan</span></div>`)}
    ${feat(6,"Slå klubbkompisarna",`${DX?DX_ILL.podium:""}<div class="gh-lg"><div><span>1</span><b>Ditt lag</b><i>212p</i></div><div><span>2</span><b>Klubbkompisen</b><i>198p</i></div><div><span>3</span><b>Tränaren</b><i>187p</i></div></div>`)}
    ${feat(7,"Formen styr priset",risers.length?`<ol class="hm-top gh-live">${risers.map(([i,d])=>row(i,`<b class="gh-up">▲ ${fmFull(d)}</b>`)).join("")}</ol>`:`${DX?DX_ILL.form:""}<div class="gh-pills gh-tiers"><span class="g">Guld</span><span class="s">Silver</span><span class="b">Brons</span></div>`)}
-   ${feat(8,"Allt om varje löpare",stars[0]!=null?`<button class="gh-pf" data-prof="${stars[0]}">${avatar(stars[0],"sm")}<span><b>${esc(nameOf(stars[0]))}</b><i>${esc(clubOf(stars[0]))}</i></span><em>${fm(E.price(stars[0],r))}</em></button>`:"")}
-   ${feat(9,"En omgång i veckan",week)}
+   ${feat(8,"Allt om varje löpare",stars[0]!=null?`${DX?dxSpark(stars[0],r):""}<button class="gh-pf" data-prof="${stars[0]}">${avatar(stars[0],"sm")}<span><b>${esc(nameOf(stars[0]))}</b><i>${esc(clubOf(stars[0]))}</i></span><em>${fm(E.price(stars[0],r))}</em></button>`:"")}
+   ${feat(9,"En omgång i veckan",DX?week+dxWeekKey(days,lockD,raceD):week)}
   </section>
   <section class="gh-fin${lists.length>1?" three":""}" aria-label="Topplistor">
    ${lists.map(([h,L,e])=>`<div class="hm-card"><h3>${h}</h3>${topList(L,e)}</div>`).join("")}
@@ -5272,7 +5415,7 @@ function homeView(){
     :saved?`Ditt lag är klart för ${esc(rdThe(rd))}. Det låses ${esc(lockText(r))}, fram till dess kan du byta.`
     :`Ditt lag är fullt men inte sparat än. Det låses ${esc(lockText(r))}.`;
   return `<section class="hm-hero" aria-labelledby="hmT"><picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>
-   <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
+   <div class="hm-txt"><span class="hm-k">${done()||rd.skip?"Säsong 2027":esc(rdName(rd))+" · "+esc(dshort(rd.start))+" – "+esc(dshort(rd.end))}</span><h2 id="hmT">${DX&&first==="Du"?hiWord()+"!":first?hiWord()+" "+esc(first)+"!":"Välkommen!"}</h2>
     <div class="hm-cta">${inUI()?`<button class="btn on" data-tab="team">${n<D.squad?(rd.skip?"Förbered din trupp":"Välj din trupp"):"Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>`:`<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList().slice(0,newsAll?8:3).map(([d,t,x])=>`<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b>${newsBody(x)}</div></div>`).join("")}${newsList().length>3?`<button class="btn more" data-newsall="1">${newsAll?"Visa färre":"Fler nyheter →"}</button>`:""}</div>
@@ -5281,7 +5424,7 @@ function homeView(){
    ${top.length?`<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m,k)=>`<div class="lgl-r ${m.id===cloud.uid?"in":""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team&&m.mgr!==m.name?`<span class="sub">${esc(m.mgr)}</span>`:m.id===cloud.uid?'<span class="sub">du</span>':""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>`:`<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
   <section class="hm-rail" aria-label="Topplistor">
    <div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>
+   ${dxSame(wk,yr)?"":`<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>`}
   ${(()=>{const d=ownData();if(!d||d.n<3)return "";const top=(arr,n)=>Array.from(arr,(v,i)=>[i,v]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,n);
     const li=L=>`<ol class="hm-top">${L.map(([i,v],k)=>`<li><span class="hm-n">${k+1}</span>${avatar(i,"sm")}<span class="hm-who"><button class="who" data-prof="${i}">${esc(nameOf(i))}</button><span class="sub">${esc(clubOf(i))} · ${esc(D.runners[i].k||"")}</span></span><b class="hm-p">${Math.round(100*v/d.n)}<small>%</small></b></li>`).join("")}</ol>`;
     return `<div class="hm-card"><span class="eyebrow">${esc(rdName(D.rounds[d.r]))} · ${d.n} lag</span><h3>Mest valda löpare</h3>${li(top(d.own,5))}</div>
@@ -5334,7 +5477,7 @@ function teamView(){
    ${justLocked&&locked?'<div class="stamp" aria-hidden="true">LÅST</div>':""}</div>
   </div>
   <aside class="side">${DX?dxMap("dxm-card"):""}
-   ${(()=>{const c=comps(r);return c.length&&!rd.skip?`<div class="sd-blk"><span class="sd-l">Lopp</span><div class="fixtures">${raceTags(r)}</div></div>`:""})()}
+   ${(()=>{const c=comps(r);return c.length&&!rd.skip?`<div class="sd-blk"><span class="sd-l">${DX?"Lopp i "+esc(rdThe(rd)):"Lopp"}</span><div class="fixtures">${raceTags(r)}</div></div>`:""})()}
    ${(()=>{/* transfers against the free ones, the points they cost, and the chip: one row of three; the chip
      tile opens the chips menu */
      const free=!state.squad.length||rd.skip||plan.chip==="wc",F=D.freeTransfers,left=E.CHIPS.filter(c=>!state.chips[c]).length;
@@ -5350,7 +5493,7 @@ function teamView(){
   </aside>${(()=>{/* wide screens: beside the narrow panel, who scored most last week and this season */
     const last=lastScoredRound(),wk=last>=0?E.roundBest(last,5):[],yr=seasonTop(5);
     return `<div class="side2"><div class="hm-card"><span class="eyebrow">${last>=0?esc(rdName(D.rounds[last])):"Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk,"Inga resultat än den här veckan.")}</div>
-      <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div></div>`})()}</div>
+      ${dxSame(wk,yr)?"":`<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr,"Säsongens första poäng kommer efter första spelveckan.")}</div>`}</div>`})()}</div>
   ${locked?"":marketHtml()}`;
 }
 
@@ -5394,11 +5537,11 @@ function boardData(src){
 const kSuf=v=>{const m=/^€(.*)$/.exec(String(v));return m?`<x-eu><small>€</small>${m[1]}</x-eu>`:String(v)};
 function fifaCard(c,k){
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost?"cap":""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
-    <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small><small>×${c.m}</small></span>
+    <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small>${DX&&c.pts[0]==="×"?"":`<small>×${c.m}</small>`}</span>
     <span class="lc-ph">${avatar(c.i,"lg")}</span>
-    ${c.boost?`<span class="lc-cap"><i>Boost ×${c.boostX}</i></span>`:""}
+    ${c.boost?`<span class="lc-cap"><i>Boost${DX?"":" ×"+c.boostX}</i></span>`:""}
     <b class="lc-name">${esc(c.name)}</b>
-    <span class="lc-st"><span><b>${kSuf(c.price)}</b><i>Pris</i></span><span><b>${c.avg}</b><i>P / v</i></span></span><span class="lc-club">${esc(c.club)}</span></button></span>`;
+    <span class="lc-st"><span><b>${kSuf(c.price)}</b><i>Pris</i></span><span><b>${DX&&c.avg==="0"?"–":c.avg}</b><i>P / v</i></span></span><span class="lc-club">${esc(c.club)}</span></button></span>`;
 }
 function weekBoard(src){
   const b=boardData(src);if(!b)return "";const {w,weeks,prevW,nextW,x,r,rd}=b,arr=b.own?"data-round":"data-mround";
@@ -5409,7 +5552,7 @@ function weekBoard(src){
    <div class="bd-stats"><div><span>Byten</span><b>${b.tr}</b></div><div><span>Totalt</span><b>${fp(b.total)}</b></div><div><span>Spelare</span><b>${b.players||"–"}</b></div><div><span>Högsta</span><b>${b.best!==null?fp(b.best):"–"}</b></div></div></div>
    <div class="bd-week"><button class="bd-arr" ${arr}="${prevW?prevW.k:""}" ${prevW?"":"disabled"} aria-label="Föregående omgång">‹</button><div><b>${rdName(rd)}</b><span>${[b.when,x&&x.chip?esc(CHIPINFO[x.chip][0]):"",x&&x.carried?"förra truppen spelade":""].filter(Boolean).join(" · ")}</span></div><button class="bd-arr" ${arr}="${nextW?nextW.k:""}" ${nextW?"":"disabled"} aria-label="Nästa omgång">›</button></div>
    <div class="bd-tabs"><button data-lteam="A" class="${lpTeam!=="B"?"on":""}">A-lag <small>×2</small></button><button data-lteam="B" class="${lpTeam==="B"?"on":""}">B-lag <small>×1</small></button></div>
-   ${b.cards.length?`<div class="lineup">${[[0,3],[2],[1,4]].map(col=>`<div class="lu-col">${col.filter(k=>b.cards[k]).map(k=>fifaCard(b.cards[k],k)).join("")}</div>`).join("")}</div>`:`<p class="bd-empty">${x?"":"Välj alla "+D.squad+" löpare under Lag så syns de här."}</p>`}
+   ${b.cards.length?`<div class="lineup">${[[0,3],[2],[1,4]].map(col=>`<div class="lu-col">${col.filter(k=>b.cards[k]).map(k=>fifaCard(b.cards[k],k)).join("")}</div>`).join("")}</div>`:`<p class="bd-empty">${x?"":"Välj alla "+D.squad+" löpare under Lag så syns de här."}</p>${DX&&!x&&b.own?`<div class="dx-bdgo"><button class="btn on" data-tab="team">Välj dina löpare</button></div>`:""}`}
   </section>
   ${b.cards.length?`<div class="bd-share"><button class="btn on" ${b.own?'id="shareBoard"':'data-sharemgr="1"'} ${shareBusy?"disabled":""}>${SHAREIC}${shareBusy?"Skapar bilden…":"Dela "+(b.team==="B"?"B-laget":"A-laget")+" och poäng"}</button>${shareMsg?`<span class="note">${esc(shareMsg)}</span>`:""}</div>`:""}`;
 }
@@ -5531,6 +5674,7 @@ function roundsView(){
   let li=Math.min(viewRound,state.log.length-1);while(li>0&&D.rounds[state.log[li].round].skip)li--;const L=state.log[li],rd=L.round;
   if(viewRound>=state.log.length||D.rounds[rd].skip)return board;
   /* the board shows the week; only a note when the squad from the week before played, and the way to the next week */
+  if(DX)return `<div class="dx-rnd"><div class="dx-rb">${board}${L.carried?`<p class="note" style="margin:12px 0 0">Förra omgångens trupp spelade.</p>`:""}</div>${dxSum(L)}</div>`;
   return `${board}${L.carried?`<p class="note" style="margin:12px 0 0">Förra omgångens trupp spelade.</p>`:""}
   `;
 }
@@ -5782,7 +5926,7 @@ function profileView(){
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin?`<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin?"checked":""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin?"Visas":"Dolda"}</span></span></label>`:""}
   ${inviteCard()}${adminGameCard()}${igCard()}${reviewCard()}
-  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best?fp(best.total):"–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter(c=>!state.chips[c]).length}</b></div></div>
+  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best?fp(best.total):"–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter(c=>!state.chips[c]).length}${DX?"/"+E.CHIPS.length:""}</b></div></div>
   ${L.length?seasonBars():""}
   <div class="grid2" style="margin-top:12px">
    <div class="card"><h3>Ditt lag</h3>
@@ -5794,10 +5938,10 @@ function profileView(){
     <p class="note" id="cloudstat" style="margin:10px 0 0">${esc(cloudMsg||"")}</p>
     <div class="g-link-row">${cloud.google?`<span class="g-linked"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span><b>Google kopplat</b><small>${esc(cloud.google)}</small></span></span>`:`<button class="g-goog" type="button" data-glink="1"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Koppla till Google</button><small class="note">Logga in med Google i stället för lösenord.</small>`}${glMsg?`<p class="note" style="margin:6px 0 0;color:var(--warn)">${esc(glMsg)}</p>`:""}</div>
     <div class="row" style="margin-top:12px"><button class="btn" id="authOut">Logga ut</button></div></div>
-   <div class="card"><h3>Dina ligor</h3>${myLeagues.length?`<div class="lglist">${myLeagues.map(c=>`<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}${myOwn[c]?'<span class="host">Värd</span>':""}</span><span class="sub">Öppna →</span></button>`).join("")}</div>`:`<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>
+   ${DX?'<div class="dx-pcol">':""}<div class="card"><h3>Dina ligor</h3>${myLeagues.length?`<div class="lglist">${myLeagues.map(c=>`<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}${myOwn[c]?'<span class="host">Värd</span>':""}</span><span class="sub">Öppna →</span></button>`).join("")}</div>`:`<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>${DX?dxFbCard()+privacyCard()+"</div>":""}
   </div>
-  <div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
-  ${practiceCard()}${privacyCard()}`;
+  ${DX?"":`<div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
+  ${practiceCard()}${privacyCard()}`}`;
 }
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard(){
@@ -5810,7 +5954,7 @@ function privacyCard(){
 function seasonBars(){
   /* weeks without play are not rounds: they are left out of the bars */
   const L=state.log.filter(l=>!D.rounds[l.round].skip);if(!L.length)return "";const mx=Math.max(100,...L.map(l=>l.total));
-  return `<div class="card"><span class="eyebrow">Poäng per omgång</span><div class="sbars">${L.map(l=>`<button data-tab="rounds" data-round="${state.log.indexOf(l)}" title="${rdName(D.rounds[l.round])}: ${fp(l.total)}"><span class="v">${Math.round(l.total/10)}</span><i style="--k:${state.log.indexOf(l)};height:${Math.max(2,Math.round(Math.max(0,l.total)/mx*90))}px"></i><span>${rdNo(D.rounds[l.round])}</span></button>`).join("")}</div></div>`;
+  return `<div class="card"><span class="eyebrow">Poäng per omgång</span><div class="sbars">${L.map(l=>`<button data-tab="rounds" data-round="${state.log.indexOf(l)}" title="${rdName(D.rounds[l.round])}: ${fp(l.total)}"><span class="v">${Math.round(l.total/10)}</span><i style="--k:${state.log.indexOf(l)};height:${Math.max(2,Math.round(Math.max(0,l.total)/mx*90))}px"></i><span>${rdNo(D.rounds[l.round])}</span></button>`).join("")}${DX?dxNextBars(L):""}</div></div>`;
 }
 function themeCard(){
   return `<div class="card" style="margin-top:12px"><h3>Tema</h3><div class="themes">${THEMES.map(([k,l,,c])=>`<button data-theme="${k}" aria-pressed="${curTheme()===k}"><span class="sw" style="background:${c[0]}"><i style="left:14px;top:12px;width:40px;height:40px;border:3px solid ${c[1]}"></i><i style="left:24px;top:22px;width:20px;height:20px;border:3px solid ${c[1]}"></i><i style="right:16px;top:16px;width:28px;height:28px;border:3.5px solid ${c[2]}"></i><i style="right:54px;bottom:8px;width:14px;height:14px;background:${c[3]};opacity:.85"></i></span><b>${l}</b></button>`).join("")}</div></div>`;
@@ -6136,7 +6280,7 @@ function liveCard(){
   const BOLT='<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show=liveAll?rows:rows.slice(0,5);
   return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot/10)}"><span class="lc-n">${liveCounted?fp(tot):0}</span><small>p</small></span></div>
-   <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?h.rank+":a":"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
+   <div class="lv-list">${show.map(x=>{const races=x.runs.map(h=>`<span class="${h.pts<0?"neg":""}" title="${esc(raceShort(D.events[h.ev].name))}">${h.rank?(DX?dxOrd(h.rank):h.rank+":a"):"ej godk."} ${sg(h.pts*x.mu)}</span>`).concat(x.wait.map(u=>`<span class="wait" title="${esc(raceShort(u.name))}">${dayName(u.date).slice(0,3)}</span>`));
      return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i===p.captain?BOLT:""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts<0?"neg":x.runs.length?"pos":"sub"}">${x.runs.length?sg(x.pts):"–"}</b></div>`}).join("")}</div>
    ${rows.length>5?`<button type="button" class="lv-more" data-liveall="1">${liveAll?"Visa färre":"Visa hela laget"}</button>`:""}</div>`;
 }
@@ -6233,7 +6377,8 @@ function leaguesView(){
   ${adminOn()?`<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>`:""}`;
 }
 function rulesView(){
-  return `<h2 style="margin-top:0">Så funkar det</h2>${DX?dxRulesArt():""}
+  if(DX)return dxRules();
+  return `<h2 style="margin-top:0">Så funkar det</h2>
   <div class="grid2"><div class="card"><h3>Ditt lag</h3><ul class="rules">
   <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
   <li>Alla börjar med ${fm(D.budget)} vid Sverigepremiären. Sedan är budgeten vad ditt lag är värt efter veckans prisändringar, plus det som finns kvar i banken. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.</li>
@@ -6316,7 +6461,7 @@ function infoSheet(k){
    <div class="field"><label for="rmContact">E-post eller telefon om du vill ha svar${rmF.kind==="rights"?"":" (frivilligt)"}</label><input class="name" id="rmContact" maxlength="200" value="${esc(rmF.contact)}" autocomplete="email"></div>
    <div class="row" style="margin-top:10px"><button class="btn on" id="rmSend" ${rmBusy?"disabled":""}>Skicka</button>${rmStat?`<span class="note">${esc(rmStat)}</span>`:""}</div>
    <p class="note" style="margin:14px 0 0">${lk("privacy","Integritetspolicy")} · ${lk("terms","Användarvillkor")}</p></div>`;
-  showSheet("info|"+k,"Regler",(body[k]||body.points)());
+  const h=(body[k]||body.points)();showSheet("info|"+k,"Regler",DX?dxTypo(h):h);
 }
 /* cards glide from where they were to where they are now (swaps between A and B, adds, removals) */
 let flipFrom=null;
@@ -6383,7 +6528,7 @@ function profile(i){
    ${v===5?"":facts}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${DX?dxPrice(i):""}
-   ${bars?`<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
+   ${bars&&!(DX&&(bars.match(/<small>/g)||[]).length<2)?`<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/,"").replace(/<\/section>$/,"")}</div>`:""}
    ${v===5?stats:""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
@@ -7099,6 +7244,7 @@ const egg=(()=>{let el=null,t=null;
 /* the header menu: every page, then rules and contact */
 const HM_ITEMS=[["home","Hem"],["team","Lag"],["rounds","Poäng"],["leagues","Ligor"],["profile","Profil"]];
 const HM_ICON={home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',team:'<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/>',rounds:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',leagues:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',profile:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>',rules:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',contact:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'};
+if(DX)HM_ICON.team='<circle cx="12" cy="8" r="3"/><path d="M6.8 19.5v-1.2a5.2 5.2 0 0 1 10.4 0v1.2"/><path d="M6.6 10.6a2.4 2.4 0 1 1 .9-4.4M17.4 10.6a2.4 2.4 0 1 0-.9-4.4M2.5 17.5c0-2 1-3.5 2.8-4M21.5 17.5c0-2-1-3.5-2.8-4"/>';
 HM_ICON.out='<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
 const hmSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open){const b=$("#hmenu"),p=$("#hmenuPop");if(!b||!p)return;
@@ -7127,7 +7273,7 @@ addEventListener("resize",fitFooter,{passive:true});
 
 /* ?demo=live: a made-up team and league on a live round, a bar on top that says so, nothing saved */
 /* the demo's sign-out: the same live week, seen by a visitor */
-function demoOut(){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;const b=document.querySelector(".demobar-out");if(b)b.textContent="Logga in igen";
+function demoOut(){dbOk=false;cloud.uid=null;resetLocal();myLgn={};lgOpen=null;const b=document.querySelector(".demobar-out");if(b)b.textContent="Logga in";
   document.documentElement.classList.remove("gated");if(tab!=="team")nav(()=>{tab="team"});else render()}
 function demoLive(){
   dbOk=true;cloud.uid="me";mgrName="Du";myTeam="Ditt lag";
@@ -7137,17 +7283,17 @@ function demoLive(){
   /* the demo's next week falls in the winter pause in the real calendar: make it an ordinary game week, with the
      season opener's races as the example, so the team page has races and the chips can be picked */
   const nx=D.rounds[r+1];if(nx&&(nx.skip||nx.wait)){nx.skip=0;nx.wait=0;nx.final=0;nx.forced="on";if(nx.no==null&&D.rounds[r].no!=null)nx.no=D.rounds[r].no+1;
-    const day=k=>{const d=new Date(nx.start+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)},nm=(D.launch&&D.launch.name)||"Sverigepremiären";
+    const day=k=>{const d=new Date(nx.start+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)},nm=(D.launch&&D.launch.name)||"Sverigepremiären";nx.lock=day(3)+"T20:00:00+01:00";
     D.upcoming=D.upcoming.filter(u=>u.date<nx.start||u.date>nx.end).concat([[4,"medeldistans"],[5,"långdistans"],[6,"sprint"]].map(([k,x])=>({name:nm+", "+x,date:day(k),big:1})))}
   const mine=team(1);picks={};picks[r]={squad:mine,captain:mine[0],chip:null};state=E.newState(LIVE);liveSync();
   const people=[["me","Ditt lag","Du",1,null],["b","Kurvlinjen FC","Ella",0,null],["c","Vägvalet","Hugo",3,"tc"],["d","Höjdkurvan","Saga",5,null],["e","Felstämplarna","Oskar",8,null]];
   const rows=people.map(([id,tm,mgr,seed,chip])=>{const sq=id==="me"?mine:team(seed),pk={};pk[r]={squad:sq,captain:sq[0],chip};const sim=E.season(pk,LIVE,r),by={};sim.rounds.forEach(x=>by[x.round]=x);return {id,name:tm,mgr,team:tm,av:null,sim,by,total:sim.state.total}});
   myLeagues=["DEMO-LIGA"];myLgn={"DEMO-LIGA":"Demoligan"};leagueRows["DEMO-LIGA"]=rows;leagueRows.GLOBAL=rows.slice();
   const old=document.querySelector(".demobar");if(old)old.remove();
-  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Förhandsvisning av en livevecka</b><span>Lördag kväll, dag 1 och 2 körda. Påhittat lag och liga, inget sparas.</span><button type="button" class="demobar-out">Logga ut</button><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>bar.remove();
+  const bar=document.createElement("div");bar.className="demobar";bar.innerHTML='<b>Demo</b><span class="db-l">Lördag kväll i en livevecka. Laget och ligan är påhittade, inget sparas.</span><span class="db-s">Inget sparas</span><button type="button" class="demobar-out">Logga ut</button><a href="/">Avsluta</a><button type="button" class="demobar-x" aria-label="Stäng rutan">×</button>';bar.querySelector(".demobar-x").onclick=()=>{bar.remove();document.documentElement.style.setProperty("--dbh","0px")};
   /* see the live week as a visitor who is not signed in, and back */
   bar.querySelector(".demobar-out").onclick=()=>{if(dbOk)demoOut();else{demoLive();if(tab!=="home")nav(()=>{tab="home"})}};
-  document.body.prepend(bar);render()}
+  document.body.prepend(bar);const dbh=()=>{if(bar.isConnected)document.documentElement.style.setProperty("--dbh",bar.offsetHeight+"px")};dbh();addEventListener("resize",dbh,{passive:true});render()}
 const toTop=()=>{if(leaving)return;try{window.scrollTo(0,0)}catch(e){}};
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-ctrl]");
@@ -7665,7 +7811,7 @@ const FBK={bug:["🐞","Bugg","Vad hände, och vad hade du väntat dig? Var i sp
 function fbSheet(){const t=($("#fbText")||{}).value;
   $("#modal").innerHTML=`<div class="modal" data-close="1"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Tipsa oss">
     <h2>Tipsa oss</h2><p>Det du skickar går direkt till oss som gör spelet.</p>
-    <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK).map(([k,[ic,l]])=>`<button type="button" role="radio" aria-checked="${fbKind===k}" data-fbkind="${k}"><i aria-hidden="true">${ic}</i>${l}</button>`).join("")}</div>
+    <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK).map(([k,[ic,l]])=>`<button type="button" role="radio" aria-checked="${fbKind===k}" data-fbkind="${k}"><i aria-hidden="true">${DX?dxFbIc(k):ic}</i>${l}</button>`).join("")}</div>
     <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t||"")}</textarea></div>
     <p class="note" id="fbMsg" style="margin:8px 0 0;color:var(--warn)">${esc(fbMsg)}</p>
     <div class="row"><button class="btn on" id="fbSend" ${fbBusy?"disabled":""}>${fbBusy?"Skickar…":"Skicka"}</button><button class="btn" data-close="1">Avbryt</button></div></div></div>`;
