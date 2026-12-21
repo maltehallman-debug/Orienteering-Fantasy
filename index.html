@@ -3777,15 +3777,19 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* helgens karta: on the team page, in place of the forest photo (narrow screens) and on top of the side column (wide) */
 .dx .dx-lmap{position:relative;overflow:hidden;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 /* the map is drawn straight on the page and dissolves into it on every side, like the photos do */
-.dx .dx-lmap svg{-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%)}
+.dx .dx-lmap svg.dxm-bg{-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%)}
 .dx .dx-lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
-.dx .dxm-pin text{fill:#003c68;font:800 9px var(--font);letter-spacing:.02em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+/* the names are set at 36px and scaled down, with the halo as a layer of its own underneath: Safari draws an outlined
+   text letter by letter, so each letter's halo would cover the one before it, and it rounds the spacing of tiny text */
+.dx .dxm-pin text{fill:#003c68;stroke:none;font:800 36px var(--font);letter-spacing:.02em;text-rendering:geometricPrecision}
+.dx .dxm-pin text.h{fill:#fff;stroke:#fff;stroke-width:12px;stroke-linejoin:round}
 .dx .dxm-pin .d{fill:#ffe74d;stroke:#003c68;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
 .dx .dxm-pin .r{fill:none;stroke:#e0a800;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
 .dx .dxm-k{position:relative;z-index:1;display:block;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#003c68}
 [data-theme="dark"] .dx .dxm-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.32)}
-[data-theme="dark"] .dx .dxm-pin text{fill:#fff;stroke:#0b1220}
+[data-theme="dark"] .dx .dxm-pin text{fill:#fff}
+[data-theme="dark"] .dx .dxm-pin text.h{fill:#0b1220;stroke:#0b1220}
 [data-theme="dark"] .dx .dxm-k{color:#ffe74d}
 @media (min-width:700px){.dx .lag-hero .hm-img.dx-lmap{height:clamp(260px,38vw,360px)!important;width:100%!important;align-self:stretch}}
 /* the race places: they drop onto the map one by one, then pulse; each one is a button that opens its competition */
@@ -3916,6 +3920,11 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .factsmini span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx .factsmini b{flex:none;white-space:nowrap}
 @media (max-width:480px){.dx .factsmini span:not(#_){font-size:9px!important;letter-spacing:.06em!important}.dx .factsmini b:not(#_){font-size:14px!important}}
+/* a runner's whole row on Home opens the profile */
+.dx .lv2 .lv-row{position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dx .lv2 .lv-row::before{content:"";position:absolute;z-index:-1;inset:2px -10px;border-radius:12px;background:#003c68;opacity:0;transition:opacity .15s ease}
+.dx .lv2 .lv-row:active::before{opacity:.07}
+@media (hover:hover) and (pointer:fine){.dx .lv2 .lv-row:hover::before{opacity:.045}.dx .lv2 .lv-row:active::before{opacity:.08}}
 /* app feel */
 @media (prefers-reduced-motion:no-preference){
   .dx .lgl-r,.dx .lv-row,.dx .hm-top li,.dx .hm-ni,.dx .ev{transition:transform .14s var(--dx-eo),background-color .2s}
@@ -3926,9 +3935,12 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dx-skel i{height:44px;border-radius:12px;background:linear-gradient(90deg,#e6edf4 25%,#f3f7fa 50%,#e6edf4 75%) 0 0/200% 100%;animation:dxShim 1.1s linear infinite}
 @keyframes dxShim{to{background-position:-200% 0}}
 /* living data */
-.dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible}
-.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:dxDraw 1.3s var(--dx-io) both .25s}
-.dx .dx-price .ar{fill:#003c68;opacity:.08;animation:dxFade .6s both 1s}
+/* line and area are uncovered together from the left. (Dashes cannot draw this line: with a stroke that keeps its
+   width in a stretched drawing they are measured on screen, and the line stops short of the curve.) */
+.dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
+@keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
+.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dx .dx-price .ar{fill:#003c68;opacity:.08}
 @keyframes dxFade{from{opacity:0}}
 .dx .dxp-lim{display:flex;justify-content:space-between;font:700 12px var(--font);color:var(--muted,#5a6b7d);margin-top:4px}
 .dx .dxp-m{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
@@ -4567,9 +4579,10 @@ function dxMap(cls){
   comps(x).forEach(c=>{const p=dxPlace(c.n);if(p&&!seen.has(p[1]))seen.set(p[1],p)});
   const ps=[...seen.values()];if(!ps.length)return "";
   const xy=ps.map(p=>dxXY(p[2],p[3])),W=232,H=178,cx=xy.reduce((a,q)=>a+q[0],0)/xy.length,cy=xy.reduce((a,q)=>a+q[1],0)/xy.length,x0=cx-W/2+10,y0=Math.max(-4,Math.min(448-H,cy-H*.5));
-  const pins=ps.map((p,k)=>{const [px,py]=xy[k],l=px>150,X=px.toFixed(1),Y=py.toFixed(1);return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="16"/><circle class="r" cx="${X}" cy="${Y}" r="4"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="4"/><text x="${(l?px-8:px+8).toFixed(1)}" y="${(py+3).toFixed(1)}"${l?' text-anchor="end"':""}>${esc(p[1])}</text></g></g>`}).join("");
+  const pins=ps.map((p,k)=>{const [px,py]=xy[k],l=px>150,X=px.toFixed(1),Y=py.toFixed(1);return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="16"/><circle class="r" cx="${X}" cy="${Y}" r="4"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="4"/><g transform="translate(${(l?px-8:px+8).toFixed(1)} ${(py+3).toFixed(1)}) scale(.25)"${l?' text-anchor="end"':""}><text class="h" aria-hidden="true">${esc(p[1])}</text><text>${esc(p[1])}</text></g></g></g>`}).join("");
+  const vb=`viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x)?"Helgens lopp":"Veckans lopp"}</span>
-   <svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-label="Karta över ${esc(hasStarted(x)?"helgens":"veckans")} lopp"><path class="dxm-land" d="${DX_SWE.d}" aria-hidden="true"/>${pins}</svg></div>`;
+   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x)?"helgens":"veckans"} lopp">${pins}</svg></div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name){
@@ -4589,6 +4602,8 @@ function dxPlaceSheet(name){
 if(DX){
   const go=e=>{const g=e.target.closest&&e.target.closest("[data-dxplace]");if(!g)return false;e.preventDefault();e.stopPropagation();dxPlaceSheet(g.dataset.dxplace);return true};
   document.addEventListener("click",go,true);
+  /* a tap anywhere on a runner's row in the live list counts as a tap on the name */
+  document.addEventListener("click",e=>{const r=e.target.closest&&!e.target.closest("button,a")&&e.target.closest(".lv2 .lv-row"),b=r&&r.querySelector("[data-prof]");if(b)b.click()});
   document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-dxplace]"))go(e)},true);
 }
 /* the live total and each runner's points count up together, once */
@@ -4605,21 +4620,23 @@ function dxFly(){
   if(n())n().textContent=0;rows.forEach(r=>r.t.textContent=r.pre+"0"+r.suf);requestAnimationFrame(step);
 }
 /* a league table replays the week once: it starts in the order before this week's points and glides into today's */
-const dxReplayed=new Set();
+const dxReplayed=new Map(),DX_RP=1500,DX_HOLD=300; /* the glide, and the pause on last week's order before it */
 function dxReplay(){
   document.querySelectorAll("#view .lgl:not(.bywk)").forEach((tb,ti)=>{
     const rows=[...tb.querySelectorAll(":scope>.lgl-r")];if(rows.length<3||rows[0].children.length<4)return;
-    const key=tab+"|"+(lgOpen||"")+"|"+ti+"|"+rows.length;if(dxReplayed.has(key))return;dxReplayed.add(key);
+    const key=tab+"|"+(lgOpen||"")+"|"+ti+"|"+rows.length;const now=performance.now();
+    /* a redraw in the middle picks the replay up where it was; the page change must not cut it short (see settlePage) */
+    if(rows[0]._dxr===key)return;if(!dxReplayed.has(key))dxReplayed.set(key,now);const gone=now-dxReplayed.get(key);if(gone>DX_HOLD+DX_RP)return;rows.forEach(r=>r._dxr=key);
     const num=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."))||0;
     const data=rows.map((r,k)=>{const c=r.children,w=num(c[2].textContent),t=num(c[3].textContent);return {r,k,w,t,p:t-w,name:(r.querySelector(".nmt")||r).textContent}});
     if(!data.some(x=>x.w))return;
     const prev=data.slice().sort((a,b)=>b.p-a.p||a.name.localeCompare(b.name,"sv"));
-    const h=rows[1].offsetTop-rows[0].offsetTop;if(!h||RM)return;const delay=0;
-    const ease="cubic-bezier(.77,0,.175,1)";
+    const h=rows[1].offsetTop-rows[0].offsetTop;if(!h||RM)return;const delay=DX_HOLD-gone;
+    const ease="cubic-bezier(.45,.05,.2,1)";
     data.forEach(x=>{const pi=prev.indexOf(x),b=x.r.children[3].querySelector("b")||x.r.children[3],fin=b.textContent;
-      if(pi!==x.k)x.r.animate([{transform:`translateY(${(pi-x.k)*h}px)`,position:"relative",zIndex:x.r.classList.contains("in")?2:1},{transform:"none",position:"relative",zIndex:1}],{duration:900,delay,easing:ease,fill:"backwards"});
+      if(pi!==x.k)x.r.animate([{transform:`translateY(${(pi-x.k)*h}px)`,position:"relative",zIndex:x.r.classList.contains("in")?2:1},{transform:"none",position:"relative",zIndex:1}],{id:"dxM-replay",duration:DX_RP,delay,easing:ease,fill:"backwards"});
       const p0=Math.round(x.p),p1=Math.round(x.t),t0=performance.now()+delay;b.textContent=p0+"p";
-      const cnt=t=>{if(!b.isConnected)return;const u=Math.max(0,Math.min(1,(t-t0)/900)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;b.textContent=u>=1?fin:Math.round(p0+(p1-p0)*e)+"p";if(u<1)requestAnimationFrame(cnt)};requestAnimationFrame(cnt)});
+      const cnt=t=>{if(!b.isConnected)return;const u=Math.max(0,Math.min(1,(t-t0)/DX_RP)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;b.textContent=u>=1?fin:Math.round(p0+(p1-p0)*e)+"p";if(u<1)requestAnimationFrame(cnt)};requestAnimationFrame(cnt)});
   });
 }
 /* drawings that explain the rules, in the site's navy and yellow */
@@ -4688,7 +4705,7 @@ function dxPrice(i){
   const W=320,H=96,X=k=>(4+k/(pts.length-1)*(W-8)).toFixed(1),Y=v=>(H-6-(v-a)/(b-a)*(H-14)).toFixed(1);
   const d=pts.map(([q,v],k)=>(k?"L":"M")+X(k)+","+Y(v)).join(""),top=Math.max(t[0]*1.45,p*1.08),at=v=>Math.min(100,v/top*100).toFixed(1);
   const next=p<t[1]?["Silver",t[1]-p]:p<t[0]?["Guld",t[0]-p]:null;
-  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length-1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}" pathLength="1"/></svg>
+  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length-1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div>
@@ -4704,8 +4721,7 @@ function dxRowsIn(){
   rows.forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight||k>11)return;
     r.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:280,delay:k++*24,easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"})});
 }
-let dxRT=0;
-function dxAfter(){dxRowsIn();clearTimeout(dxRT);dxRT=setTimeout(dxReplay,60);dxStoryTick()}
+function dxAfter(){dxRowsIn();dxReplay();dxStoryTick()}
 
 const GEM=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
 /* the last game week that is over: in the live season the latest round that has ended, in a replay the round before */
@@ -6957,7 +6973,7 @@ function countUp(){
 let leaving=false,leaveAnim=null,navNext=false;
 /* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end */
 const PAGE_SEL="#view,#hero,#facts,#course,.bigpills,.fanline";
-function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;if(!t||!t.closest||!t.closest(PAGE_SEL)||a.animationName==="ghLine"||DX&&/^dxM/.test(a.animationName||""))return;
+function settlePage(){try{document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;if(!t||!t.closest||!t.closest(PAGE_SEL)||a.animationName==="ghLine"||DX&&/^dxM/.test(a.animationName||a.id||""))return;
   const it=a.effect.getTiming().iterations;if(it===Infinity)return;try{a.finish()}catch(e){}})}catch(e){}}
 let blinkQ=0;
 function syncBlink(){try{document.getAnimations().forEach(a=>{if(a.animationName==="blink"&&a.startTime!==0)a.startTime=0})}catch(e){}}
