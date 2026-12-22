@@ -36,7 +36,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
   be used from anywhere; a top-level `const` or statement only from later files. Keep the numbers in the order.
 - **Order is the cascade in `src/css/site`**: later files win. `090-design-system.css` has the tokens (`--ds-*`); use
   them. Change the rule that wins today instead of adding another override at the end.
-- **The theme is the map** (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course, its title stands
+- **The map theme** is on where `MAP` is (`030-demo-design.js`; the demo for now), every rule under `.map` (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course, its title stands
   on the navy map and its first box overlaps the edge (`STAGE_BOX`). A new page needs a control in `STAGE_TAB`. What stands
   on the map uses `--map-*`. Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
 - Everything under `.dx` (`src/css/demo.css`, `src/js/030-demo-design.js`, `DX` in the code) shows only in the demo.

@@ -1237,7 +1237,7 @@ nav.tabs .ind.on{opacity:1}
 .fbcard h3{margin:0 0 4px}
 .fbkind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
 .fbkind button{border:0;border-radius:16px;padding:12px 8px;background:var(--surface-2);color:var(--text);font:600 14px/1.2 var(--font);display:grid;justify-items:center;gap:6px;cursor:pointer}
-.fbkind button i{display:grid;place-items:center;height:26px}.fbkind svg{width:24px;height:24px}
+.fbkind button i{font-style:normal;font-size:22px;line-height:1}
 .fbkind button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
 .fbitem .sub{display:block;margin-top:2px}
 #fbText{font:500 16px/1.45 var(--font);letter-spacing:0;text-transform:none}
@@ -3374,131 +3374,132 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   }
 }
 /* =====================================================================================================================
-   THE MAP. One theme for every page: the top of the page lies on a night map (#stage, drawn by js/142-map-stage.js) and
+   THE MAP. Shown where html has the class map (MAP in js/030-demo-design.js): the demo for now.
+   One theme for every page: the top of the page lies on a night map (#stage, drawn by js/142-map-stage.js) and
    the first box overlaps its edge. What stands on the map is white and yellow, what stands below it is on white boxes.
    The bottom band closes the page with the same map. Motion follows the scroll (view timelines), so it runs both ways
    and never holds anything up; browsers without view timelines simply show everything.
    ===================================================================================================================== */
-:root{--map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
+:root.map{--map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
   --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
-#stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--map-bg);border-radius:0 0 28px 28px;opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
-#stage.on{opacity:1}
-#stage canvas{position:absolute;top:0;left:0;display:block}
+.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--map-bg);border-radius:0 0 28px 28px;opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+.map #stage.on{opacity:1}
+.map #stage canvas{position:absolute;top:0;left:0;display:block}
 /* the lines sink into the dark at the lower edge, where the first box lies */
-#stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,rgba(0,35,63,0),rgba(0,35,63,.75))}
-@media (min-width:1100px){#stage{left:var(--sbw);border-radius:0}}
+.map #stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,rgba(0,35,63,0),rgba(0,35,63,.75))}
+@media (min-width:1100px){.map #stage{left:var(--sbw);border-radius:0}}
 
 /* ---------- the header: part of the map at the top, dark glass once the page has scrolled ---------- */
-.nav .topbar{background:#002a4a!important}
+.map .nav .topbar{background:#002a4a!important}
 @media (max-width:1099px){
-  header.nav:not(#_){background:rgba(0,48,84,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;transition:background-color .3s ease,box-shadow .3s ease}
-  .on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .map header.nav:not(#_){background:rgba(0,48,84,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;transition:background-color .3s ease,box-shadow .3s ease}
+  .map.on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
-@media (min-width:1100px){header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
+@media (min-width:1100px){.map header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
 
 /* ---------- what stands on the map ---------- */
-#hero .intro h1,#hero .intro h1 em,.gh-intro h1,.gh-intro h1 em,#view>h2:not(#_),.hm-txt h2:not(#_),.pf-hero h2:not(#_){color:var(--map-ink)!important}
-.gh-intro h1 em:not(#_),#hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
-.gh-intro h1 em::after,#hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
-#view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
-.hm-txt h2:not(#_){font-size:clamp(36px,5.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important;text-wrap:balance}
-.hm-k:not(#_){color:var(--ds-yellow)!important}
-.pf-hero .sub:not(#_){color:var(--map-ink-2)!important}
+.map #hero .intro h1,.map #hero .intro h1 em,.map .gh-intro h1,.map .gh-intro h1 em,.map #view>h2:not(#_),.map .hm-txt h2:not(#_),.map .pf-hero h2:not(#_){color:var(--map-ink)!important}
+.map .gh-intro h1 em:not(#_),.map #hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
+.map .gh-intro h1 em::after,.map #hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
+.map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
+.map .hm-txt h2:not(#_){font-size:clamp(36px,5.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important;text-wrap:balance}
+.map .hm-k:not(#_){color:var(--ds-yellow)!important}
+.map .pf-hero .sub:not(#_){color:var(--map-ink-2)!important}
 /* the heroes give up their own pictures and backgrounds: the map is the picture */
-.hm-hero:not(#_)::before,.hm-hero:not(#_)::after{display:none!important}
-#view .hm-hero:not(#_),#hero .hm-hero:not(#_){background:none!important;box-shadow:none!important;overflow:visible!important;min-height:0!important}
-.hm-hero:not(:has(.dx-lmap)) .hm-txt:not(#_){margin-top:0!important;padding-top:58px!important;padding-bottom:22px!important}
+.map .hm-hero:not(#_)::before,.map .hm-hero:not(#_)::after{display:none!important}
+.map #view .hm-hero:not(#_),.map #hero .hm-hero:not(#_){background:none!important;box-shadow:none!important;overflow:visible!important;min-height:0!important}
+.map .hm-hero:not(:has(.dx-lmap)) .hm-txt:not(#_){margin-top:0!important;padding-top:58px!important;padding-bottom:22px!important}
 @media (min-width:1100px){
-  #view>.hm-hero:not(#_) .hm-txt{padding:52px 0 34px!important}
+  .map #view>.hm-hero:not(#_) .hm-txt{padding:52px 0 34px!important}
 }
 /* buttons and links on the map */
-.hm-hero .btn:not(.on):not(.more):not(#_),#hero .intro .btn:not(.go):not(#_){background:var(--map-glass)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
-.hm-hero .btn.more:not(#_),.gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
-.lag-cd:not(#_){background:var(--ds-yellow)!important;color:var(--ds-ink)!important}
-@media (hover:hover) and (pointer:fine){.hm-hero .btn:not(.on):not(.more):not(#_):hover,#hero .intro .btn:not(.go):not(#_):hover{background:#fff!important;color:var(--ds-navy)!important}}
+.map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){background:var(--map-glass)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+.map .hm-hero .btn.more:not(#_),.map .gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
+.map .lag-cd:not(#_){background:var(--ds-yellow)!important;color:var(--ds-ink)!important}
+@media (hover:hover) and (pointer:fine){.map .hm-hero .btn:not(.on):not(.more):not(#_):hover,.map #hero .intro .btn:not(.go):not(#_):hover{background:#fff!important;color:var(--ds-navy)!important}}
 /* number tiles on the map: one row of dark glass */
-.gh-stats>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.gh-stats>div:not(#_)::after{display:none}
-#view .pf-hero~.kv>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
-.pf-hero~.kv>div span:not(#_){color:var(--map-ink-2)!important}.pf-hero~.kv>div b:not(#_){color:#fff!important}
+.map .gh-stats>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.map .gh-stats>div:not(#_)::after{display:none}
+.map #view .pf-hero~.kv>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+.map .pf-hero~.kv>div span:not(#_){color:var(--map-ink-2)!important}.map .pf-hero~.kv>div b:not(#_){color:#fff!important}
 
 /* (from 1280px the player's team page has them beside the squad, on white) */
-body>.container:not(:has(#hero .lag-hero)) .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
-body>.container:not(:has(#hero .lag-hero)) .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}
-body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important}
+.map body>.container:not(:has(#hero .lag-hero)) .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+.map body>.container:not(:has(#hero .lag-hero)) .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}
+.map body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important}
 @media (max-width:1279px){
-  .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
-  .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}.facts b:not(#_){color:#fff!important}.facts b.dn:not(#_){color:#ff9c9c!important}
+  .map .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+  .map .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}.map .facts b:not(#_){color:#fff!important}.map .facts b.dn:not(#_){color:#ff9c9c!important}
 }
 /* the points board is a narrow column: its title starts where the board does */
-@media (min-width:1100px){#view:has(>.board)>h2:not(#_){width:100%;max-width:560px;margin-left:auto!important;margin-right:auto!important}}
+@media (min-width:1100px){.map #view:has(>.board)>h2:not(#_){width:100%;max-width:560px;margin-left:auto!important;margin-right:auto!important}}
 
 /* ---------- boxes: they lie on the map, so they carry a shadow ---------- */
-#view>.card:not(#_),#view>.board:not(#_),#view .grid2>.card:not(#_),#view .hm-card:not(#_),#view .squad-panel:not(#_),#view .gh-f:not(#_),#view .side:not(#_){box-shadow:0 0 0 1px rgba(0,40,71,.06),0 2px 4px rgba(0,40,71,.04),0 22px 44px -26px rgba(0,40,71,.34)!important}
+.map #view>.card:not(#_),.map #view>.board:not(#_),.map #view .grid2>.card:not(#_),.map #view .hm-card:not(#_),.map #view .squad-panel:not(#_),.map #view .gh-f:not(#_),.map #view .side:not(#_){box-shadow:0 0 0 1px rgba(0,40,71,.06),0 2px 4px rgba(0,40,71,.04),0 22px 44px -26px rgba(0,40,71,.34)!important}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  #view .gh-f,#view .hm-card{transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s cubic-bezier(.23,1,.32,1)}
-  #view .gh-f:not(#_):hover,#view .hm-card:not(#_):hover{box-shadow:0 0 0 1px rgba(0,40,71,.06),0 4px 8px rgba(0,40,71,.05),0 34px 60px -28px rgba(0,40,71,.46)!important}
+  .map #view .gh-f,.map #view .hm-card{transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s cubic-bezier(.23,1,.32,1)}
+  .map #view .gh-f:not(#_):hover,.map #view .hm-card:not(#_):hover{box-shadow:0 0 0 1px rgba(0,40,71,.06),0 4px 8px rgba(0,40,71,.05),0 34px 60px -28px rgba(0,40,71,.46)!important}
 }
 
-#view .squad-panel>h2:not(#_){margin-top:4px!important}
+.map #view .squad-panel>h2:not(#_){margin-top:4px!important}
 
 /* ---------- the visitor's page: two of the boxes are signs, one yellow and one navy ---------- */
-.gh-f:nth-child(3):not(#_){background:var(--ds-yellow)!important}
-.gh-f:nth-child(3) .gh-mv span:not(#_){background:rgba(255,255,255,.62)}
-.gh-f:nth-child(3) .gh-mv .y:not(#_){background:var(--ds-navy);color:#fff}
-.gh-f:nth-child(3) .gh-mv .y i:not(#_){background:var(--ds-yellow);color:var(--ds-navy)}
-.gh-f:nth-child(4):not(#_){background:var(--map-bg)!important}
-.gh-f:nth-child(4) h3:not(#_),.gh-f:nth-child(4) .who:not(#_){color:#fff!important}
-.gh-f:nth-child(4) .sub:not(#_){color:var(--map-ink-2)!important}
-.gh-f:nth-child(4) li:not(#_){border-color:rgba(255,255,255,.14)!important}
-.gh-f:nth-child(4) .gh-plus:not(#_){color:var(--ds-yellow)}
-.gh-end:not(#_){background:var(--map-bg)!important}
+.map .gh-f:nth-child(3):not(#_){background:var(--ds-yellow)!important}
+.map .gh-f:nth-child(3) .gh-mv span:not(#_){background:rgba(255,255,255,.62)}
+.map .gh-f:nth-child(3) .gh-mv .y:not(#_){background:var(--ds-navy);color:#fff}
+.map .gh-f:nth-child(3) .gh-mv .y i:not(#_){background:var(--ds-yellow);color:var(--ds-navy)}
+.map .gh-f:nth-child(4):not(#_){background:var(--map-bg)!important}
+.map .gh-f:nth-child(4) h3:not(#_),.map .gh-f:nth-child(4) .who:not(#_){color:#fff!important}
+.map .gh-f:nth-child(4) .sub:not(#_){color:var(--map-ink-2)!important}
+.map .gh-f:nth-child(4) li:not(#_){border-color:rgba(255,255,255,.14)!important}
+.map .gh-f:nth-child(4) .gh-plus:not(#_){color:var(--ds-yellow)}
+.map .gh-end:not(#_){background:var(--map-bg)!important}
 
 /* ---------- sheets: the same round close button everywhere (the word stays for screen readers) ---------- */
-.sheet .hd>.btn[data-close]:not(#_),.sheet .mgr-top>.btn[data-close]:not(#_){position:relative;flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;font-size:0!important;background:var(--ds-tint)!important;box-shadow:none!important;color:var(--ds-ink)!important}
-.sheet .hd>.btn[data-close]::before,.sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
-@media (hover:hover) and (pointer:fine){.sheet .hd>.btn[data-close]:not(#_):hover,.sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
+.map .sheet .hd>.btn[data-close]:not(#_),.map .sheet .mgr-top>.btn[data-close]:not(#_){position:relative;flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;font-size:0!important;background:var(--ds-tint)!important;box-shadow:none!important;color:var(--ds-ink)!important}
+.map .sheet .hd>.btn[data-close]::before,.map .sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.map .sheet .hd>.btn[data-close]:not(#_):hover,.map .sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
 
 /* ---------- the tab bar: frosted enough to read the icons over anything ---------- */
 @media (max-width:760px){
-  html:is(.glass,.gbar) .tabbar:not(#_){background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}
-  html:is(.glass,.gbar) .tabbar:not(#_) .ind{background:rgba(0,60,104,.1)}
+  html.map:is(.glass,.gbar) .tabbar:not(#_){background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}
+  html.map:is(.glass,.gbar) .tabbar:not(#_) .ind{background:rgba(0,60,104,.1)}
 }
 
 /* ---------- the bottom band: the map again, the end of the course ---------- */
-.bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;background:var(--map-bg)!important}
-.bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
-.bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.bigpills>*:hover i{transform:translate(3px,-3px)}}
+.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;background:var(--map-bg)!important}
+.map .bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
+.map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.map .bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
 /* on phones it reaches down behind the tab bar, to the end of the page */
-@media (max-width:760px){.bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
+@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
 
 /* ---------- the gate stands on the map too ---------- */
-#gate #stage{position:fixed;inset:0;z-index:0;border-radius:0}
-#gate .g-in{position:relative;z-index:1}
+.map #gate #stage{position:fixed;inset:0;z-index:0;border-radius:0}
+.map #gate .g-in{position:relative;z-index:1}
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* page titles rise out of the map */
-  .enter #view>h2:not(#_),.enter .pf-hero h2:not(#_){animation:mapTitle .8s cubic-bezier(.23,1,.32,1) both}
+  .map .enter #view>h2:not(#_),.map .enter .pf-hero h2:not(#_){animation:mapTitle .8s cubic-bezier(.23,1,.32,1) both}
   /* the visitor's three cards hang in the air */
-  .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
-  .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
-  .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
+  .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
+  .map .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
-    #view .hm-news:not(#_),#view .hm-lg:not(#_),.gh-stack,#view .gh-f,#view .board{overflow:clip!important}
+    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    #view>.card,#view>.board,#view .hm-card,#view .gh-f,#view .gh-end,#view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
-    #view .hm-top li,#view .hm-ni,#view .lgl-r,#view .gh-lg>div,#view .gh-mv span{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
-    #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
-    #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
-    #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
-    .gh-wk span:nth-child(2){--w:1}.gh-wk span:nth-child(3){--w:2}.gh-wk span:nth-child(4){--w:3}.gh-wk span:nth-child(5){--w:4}.gh-wk span:nth-child(6){--w:5}.gh-wk span:nth-child(7){--w:6}
+    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
+    .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
+    .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
     /* the side-scrolling rows move as one: their boxes have a scroll area of their own */
-    #view .hm-rail>*,#view .rail>*,#view .hm-rail li,#view .rail .lgl-r{animation:none!important}
-    #view .hm-rail,#view .rail{animation:mapBox linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
-    .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
+    .map #view .hm-rail>*,.map #view .rail>*,.map #view .hm-rail li,.map #view .rail .lgl-r{animation:none!important}
+    .map #view .hm-rail,.map #view .rail{animation:mapBox linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+    .map .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
   }
 }
 @keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
@@ -3511,11 +3512,11 @@ body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important
 @keyframes mapPop{from{opacity:0;scale:.5}}
 /* clearer surfaces for those who ask for them */
 @media (prefers-reduced-transparency:reduce){
-  :root{--map-glass:#0b4a7c}
-  @media (max-width:1099px){header.nav:not(#_){background:#003054!important}}
-  @media (max-width:760px){html:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
+  :root.map{--map-glass:#0b4a7c}
+  @media (max-width:1099px){.map header.nav:not(#_){background:#003054!important}}
+  @media (max-width:760px){html.map:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
 }
-@media (prefers-contrast:more){:root{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}#stage canvas{opacity:.45}}
+@media (prefers-contrast:more){:root.map{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}.map #stage canvas{opacity:.45}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -3738,6 +3739,7 @@ body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important
 .dx .dxw-e{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.dx .dxw-e b{font-weight:600}
 /* the runner sheet */
 .dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
+.dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
 .dx .rp-hd .rp-dl.up:not(#_){color:#86efac!important}.dx .rp-hd .rp-dl.dn:not(#_){color:#fca5a5!important}
 @media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
 /* bigger touch areas, same look */
@@ -5163,6 +5165,9 @@ const tierOf = (i, r) => {
    =================================================================================================================== */
 const DX = /[?&]demo=live/.test(location.search);
 if (DX) document.documentElement.classList.add("dx");
+/* the map theme (142-map-stage.js, css/site/150-map-stage.css): in the demo for now. `const MAP = true` gives it to the whole site */
+const MAP = DX;
+if (MAP) document.documentElement.classList.add("map");
 /* Sweden, Natural Earth 1:50m, Mercator fitted to 200×440 (scale and offset kept to place the races) */
 const DX_SWE = {
   d: "M120.9,373.5L119.7,374.1L119.0,376.1L118.0,376.4L117.1,377.1L116.7,383.2L118.4,385.5L117.5,385.8L116.6,386.5L116.0,387.5L115.4,389.7L113.0,391.0L112.1,391.9L110.8,393.9L110.1,396.9L108.8,398.1L107.2,398.4L108.1,396.0L109.3,394.0L108.2,392.7L107.5,390.5L106.6,388.9L107.3,387.1L107.0,384.1L107.1,381.2L108.1,379.6L109.2,378.4L111.0,375.6L113.0,373.6L115.7,372.7L116.9,373.5L117.4,371.7L118.3,371.3L119.1,371.7ZM83.5,415.2L82.7,416.6L82.0,416.5L81.6,414.7L81.5,410.1L81.7,407.9L85,399.6L86.4,398.9L88.4,393.8L88.9,391.6L89.8,389.5L90.3,387.7L90.8,386.9L91.7,387.3L92.1,387.6L91.1,388.7L91.2,390.1L91.2,390.7L88.7,396.7L88.0,400.6L87.1,401.5ZM7.9,339.7L9.1,343.4L10.2,343.8L11.7,342.9L12.7,340.3L13.3,336.3L13.9,332.5L13.2,328.4L12.3,324.8L12.2,323.7L14.5,320.7L15.2,318.2L15.9,315.8L16.8,315.0L18.0,314.8L19.4,314.4L21.2,312.8L22.8,310.6L24.1,308.7L24.5,304.8L24.5,302.8L25.0,301.4L25.5,298.5L25.1,295.7L23.4,291.4L21.5,285.2L21.2,281.9L22.1,281.3L23.8,280.7L27.0,280.6L27.3,280.2L27.6,278.7L28.3,276.7L29.1,275.2L29.6,273.1L29.8,271.2L28.0,268.4L25.6,265.4L24.1,264.5L21.2,262.0L19.2,259.9L20.3,251.9L21.2,245.9L21.4,244.5L21.4,242.2L18.6,232.5L18.7,230.3L19.0,228.3L18.7,224.9L18.5,221.9L19.0,221.0L20.1,219.3L19.0,216.7L18.9,216.5L16.9,209.9L20.0,203.3L19.4,199.9L21.4,197.3L24.7,191.6L26.6,188.4L27.0,187.9L28.5,186.4L31.4,184.7L34.6,183.9L36.0,183.9L41.5,185.1L45.7,185.9L46.3,185.1L47.2,183.2L48.4,180.6L48.4,177.6L48.1,173.3L47.4,170.7L44.4,169.0L41.1,166.7L45.2,159.3L48.0,154.1L51.5,146.3L52.6,143.0L53.4,141.7L54.4,129.5L55.1,126.1L55.6,124.3L55.6,122.4L55.3,119.3L54.3,112.1L59.8,111.2L61.6,110.8L63.3,109.9L66.5,107.7L68.1,105.7L67.2,99.0L69.2,96.7L74.0,88.6L79.2,80.9L81.6,77.9L81.9,76.4L82.1,74.1L81.0,70.4L79.8,68.1L77.5,63.8L78.5,60.8L80.2,60.2L82.4,59.0L84.1,56.3L84.3,56.0L87.2,45.6L92.9,40.4L95.2,37.5L98.7,39.6L103.8,42.9L106.2,38.1L106.9,36.3L107.7,33.6L107.4,29.0L107.2,23.0L107.5,20.6L109.6,19.5L110.7,19.2L116.4,21.7L117.9,21.7L120.6,22.0L123.6,23.1L129.9,26.0L132.6,27.2L134.1,27.5L135.3,26.1L138.0,22.6L134.0,20.0L136.6,17.4L138.0,14.7L139.2,11.5L139.6,7.6L139.4,5.6L138.6,4.1L136.2,0.6L141.7,0.1L143.6,0L147.6,2.3L147.8,2.8L147.8,4.0L148.0,5.3L151.9,8.5L153.0,10.1L155.4,12.7L156.0,14.0L158.2,15.6L159.8,17.3L161.7,18.7L163.8,20.9L166.7,22.6L169.2,23.2L175.4,26.1L176.4,27.0L178.2,29.1L180.0,31.4L181.2,36.2L183.3,36.4L183.8,38.1L185.5,40.9L188.0,43.3L187.9,44.1L186.0,46.4L185.7,49.5L185.9,53.4L186.5,56.5L186.4,57.5L186.0,58.6L185.4,60.3L185.2,61.8L185.3,62.5L185.4,62.9L186.5,62.9L188.3,63.2L189.3,63.9L190.0,67.5L189.8,68.2L188.2,69.8L187.8,71.1L187.7,73.0L188.0,75.0L188.5,77.4L189.7,79.8L191.4,82.4L192.4,84.5L192.9,86.0L193.1,87.0L192.4,88.3L191.7,90.9L191.6,93.8L191.3,95.8L189.9,98.4L188.9,99.3L188.6,100.7L188.4,103.0L188.8,105.8L188.9,107.6L189.2,109.0L189.6,109.9L191.9,111.5L193.2,114.6L194.0,117.2L195.5,123.8L191.7,124.6L188.7,123.0L187.3,123.8L184.7,123.9L181.8,124.5L180.8,125.8L180.1,126.3L177.4,124.5L174.8,121.5L173.0,123.8L171.8,124.2L170.7,122.1L169.8,121.8L169.2,122.5L168.8,124.3L168.1,125.8L167.9,126.7L167.8,130.4L167.6,131.3L165.2,130.8L165.3,131.8L165.8,132.2L166.1,132.9L165.2,133.7L162.7,133.5L162.5,134.4L163.2,135.8L162.6,136.9L162.1,137.4L159.2,138.2L157.5,138.0L157.0,138.7L156.9,139.7L157.2,140.7L157.9,141.2L158.2,141.8L158.1,143.1L157.5,143.3L155.7,141.0L155.2,141.1L155.6,142.4L156.6,143.7L157.2,145.1L157.7,146.6L157.6,147.9L155.4,151.8L153.5,154.3L152.0,156.5L151.2,158.9L152.2,160.1L153.3,161.8L154.1,165.1L154.9,168.0L156.8,170.7L156.4,172.3L156.0,173.6L152.9,176.3L149.4,180.4L145.7,190.8L144.4,192.2L141.1,193.9L139.9,195.7L137.5,197.7L133.2,199.4L131.2,201.8L130.4,204.2L129.4,204.4L128.4,203.4L127.2,202.7L127.0,204.3L127.1,205.5L125.0,203.8L124.0,205.4L123.3,208.0L120.3,211.6L117.1,211.0L116.7,211.6L117.6,212.1L117.7,212.6L117.1,212.9L116.2,212.9L114.9,213.6L114.0,213.5L113.6,215.2L112.9,217.3L111.1,218.2L110.1,218.3L109.7,219.5L112.5,219.7L112.3,220.7L112.2,221.6L111.9,222.7L108.7,224.2L108.2,225.4L107.6,226.1L106.2,226.1L106.2,225.4L106.4,224.7L104.4,224.7L103.7,223.0L103.3,223.4L103.5,224.8L104.1,226.2L104.7,228.3L104.2,229.7L103.7,230.3L104.1,230.9L105.2,231.4L105.6,232.2L104.3,232.9L102.6,235.3L100.9,235.4L99.9,236.9L98.8,236.9L97.9,235.9L96.4,235.1L96.0,236.6L95.9,237.7L96.7,240.6L98.2,242.9L99.7,243.9L98.7,244.5L97.9,245.9L97.0,250.5L96.4,252.3L95.9,255.3L96.2,258.0L96.5,259.3L97.2,261.0L95.3,260.8L93.3,259.8L93.6,261.9L92.3,264.4L92.5,266.5L92.8,268.0L92.4,270.3L93.0,271.1L93.3,272.5L92.8,273.5L93.0,274.4L93.1,277.5L93.5,282.4L93.4,283.4L94.5,287.6L94.2,289.2L94.1,291.0L95.7,292.8L97.1,292.8L98.5,292.8L99.1,293.2L99.7,294.5L100.1,296.0L101.3,295.9L103.2,294.6L104.4,294.3L105.3,296.7L107.5,299.8L108.8,301.2L111.0,301.9L113.3,304.3L112.9,307.3L113.9,308.3L116.6,309.5L117.6,311.1L118.1,312.4L118.8,313.5L119.7,316.9L119.3,318.9L118.2,319.7L115.6,321.9L114.5,323.5L113.6,324.5L111.0,326.7L110.0,327.1L109.1,328.2L108.3,328.7L107.5,328.4L104.6,330.5L104.8,331.4L107.0,331.7L108.2,331.3L109.1,330.3L110.0,330.0L110.9,330.2L111.8,329.4L112.6,329.1L113.3,329.5L114.2,331.4L112.4,332.4L111.2,332.5L110.6,335.7L109.8,337.0L109.3,337.7L106.5,339.0L104.7,340.7L102.6,342.1L101.6,341.8L100.2,343.2L97.1,344.8L95.5,347.1L91.9,349.0L90.1,350.6L85.1,350.7L80.3,350.3L78.8,351.1L80.3,351.3L81.4,352.1L82.7,351.8L85.7,352.2L87.3,352.6L89.3,355.2L87.8,356.1L85.3,356.8L86.2,360.5L87.0,363.0L86.0,364.5L85.9,371.2L84.5,371.3L83.8,374.1L84.3,375.5L84.3,378.8L84.6,380.8L85.3,382.7L85,384.6L82.7,389.1L82.7,391.2L83.2,392.5L83.5,394.4L82.4,398.2L81.7,401.5L80.8,404.1L78.9,407.3L77.9,409.7L75.6,417.0L74.5,418.5L73.2,419.6L71.6,418.6L70.2,418.0L68.5,418.1L65.8,418.9L61.7,418.4L57.8,418.6L56.8,419.4L57.4,422.0L55.9,422.4L54.5,421.6L53.3,422.5L52.2,423.5L50.1,425.9L49.4,427.3L49.3,430.0L50.3,432.4L51.3,435.2L48.9,438.6L47.5,438.7L43.5,437.8L36.3,440L29.9,438.2L30.7,436.4L30.7,435.1L31.0,433.1L31.2,430.9L31.2,429.5L30.7,428.0L29.2,426.0L25.6,419.3L24.6,416.4L23.8,415.2L24.4,415.2L27.3,416.7L28.0,416.5L28.7,415.9L27.8,413.8L27.1,412.8L26.5,411.3L28.3,410.9L29.5,411.0L30.4,409.3L29.9,406.6L28.5,405.7L27.4,405.4L25.3,401.0L23.1,398.8L19.1,390.2L17.7,384.2L16.3,384.7L15.7,382.1L15.2,379.6L15.1,377.8L13.0,376.7L12.9,375.4L12.5,369.7L10.3,368.9L8.8,365.6L8.5,359.4L7.1,358.3L5.9,358.7L5.9,357.1L6.2,355.6L5.5,349.9L5.3,344.6L4.7,343.0L4.4,341.1L4.6,339.5L5.1,338.5L6.5,338.3ZM122.1,371.1L121.8,372.8L121.0,372.7L120.3,371.4L121.8,369.4L123.9,369.5L124.6,370.0ZM111.2,339.9L110.6,340.2L110.2,340.1L110.6,338.8L110.9,338.3L111.9,337.7L112.2,337.8ZM113.8,327.3L113.5,328.2L113.1,327.1L113.3,326.8L113.5,325.7L114.2,325.1L115.3,325.4L115.3,325.7L114.3,326.7Z",
@@ -5569,6 +5574,8 @@ function dxNextBars(L) {
 }
 const dxFbCard = () =>
   `<div class="card dx-fbc"><h3>Hittat en bugg eller har en idé?</h3><button class="btn" id="fbOpen">Tipsa oss</button></div>`;
+const dxFbIc = (k) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
 /* the week: the days without races share one quiet line */
 function dxWeek(days, by) {
   const out = [],
@@ -7114,7 +7121,7 @@ function homeView() {
     rd = D.rounds[r],
     n = plan.squad.length;
 
-  return `<section class="hm-hero" aria-labelledby="hmT">
+  return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
    <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
@@ -11083,7 +11090,7 @@ function teamHero() {
       ? "Sverigepremiären"
       : "Veckan från " + dshort(rd.start);
   const cd = isFinal(r) ? "Klar" : hasStarted(r) ? "Pågår" : ms < 864e5 ? Math.max(1, Math.ceil(ms / 36e5)) + " tim" : d + " dagar";
-  return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${DX ? dxMap("hm-img") : ""}
+  return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX && dxMap("hm-img")) || (MAP && " ") || `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
    <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
     <div class="lag-meta"><span class="lag-cd"><b>${cd}</b>${hasStarted(r) || isFinal(r) ? "" : " till låsning"}</span><button class="btn more" data-week="${r}">Veckokalender →</button></div></div></section>`;
 }
@@ -11481,7 +11488,7 @@ function render() {
       : tab === "team"
         ? teamView()
         : tab === "rounds"
-          ? `<h2 style="margin-top:0">Poäng</h2>${roundsView()}`
+          ? (MAP ? `<h2 style="margin-top:0">Poäng</h2>` : "") + roundsView()
           : tab === "leagues"
             ? leaguesView()
             : tab === "profile"
@@ -11515,13 +11522,14 @@ function render() {
   vInit();
   ghFx();
   if (DX) dxAfter();
-  stageSync();
+  if (MAP) stageSync();
 }
 /* ---------- the map stage ----------
    The site is an orienteering course and every page is a control on it: Hem is the start, Lag 1, Poäng 2, Ligor 3,
    Profil 4 and the rules the finish. One canvas behind the top of the page draws a living contour map. When the page
    changes, the camera runs along the course to the next control. The ground rises under the pointer, and a press
    sends a wave through it. The gate uses the same stage: each field you reach is a control.
+   Shown where MAP is on (030-demo-design.js): the demo for now.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 const STAGE_CTRL = [
   [0, 0],
@@ -11534,332 +11542,338 @@ const STAGE_CTRL = [
 const STAGE_TAB = { home: 0, team: 1, rounds: 2, leagues: 3, profile: 4, rules: 5, ch: 5 };
 /* the first box of the page: the stage ends a little below its top edge, so the box overlaps the map */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
-const stage = (() => {
-  const box = document.createElement("div"),
-    cv = document.createElement("canvas"),
-    root = document.documentElement;
-  box.id = "stage";
-  box.setAttribute("aria-hidden", "true");
-  box.appendChild(cv);
-  document.querySelector(".terrain").after(box);
-  const g = cv.getContext("2d");
-  let W = 0,
-    H = 0,
-    p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2 */,
-    v = 0,
-    goal = 0,
-    first = true,
-    raf = 0,
-    last = 0,
-    t = 0,
-    seen = true,
-    gate = false;
-  const lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
-    waves = [];
+const stage =
+  MAP &&
+  (() => {
+    const box = document.createElement("div"),
+      cv = document.createElement("canvas"),
+      root = document.documentElement;
+    box.id = "stage";
+    box.setAttribute("aria-hidden", "true");
+    box.appendChild(cv);
+    document.querySelector(".terrain").after(box);
+    const g = cv.getContext("2d");
+    let W = 0,
+      H = 0,
+      p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2 */,
+      v = 0,
+      goal = 0,
+      first = true,
+      raf = 0,
+      last = 0,
+      t = 0,
+      seen = true,
+      gate = false;
+    const lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
+      waves = [];
 
-  const at = (q) => {
-    const k = Math.max(0, Math.min(STAGE_CTRL.length - 2, Math.floor(q))),
-      f = q - k,
-      a = STAGE_CTRL[k],
-      b = STAGE_CTRL[k + 1];
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-  };
-  /* where on the stage the current control stands: beside the text, never under it */
-  const spot = () => {
-    if (gate) return [W * 0.8, Math.min(H * 0.16, 130)];
-    if (W < 700)
-      return [
-        W * 0.83,
-        document.querySelector(".intro") ? 128 : Math.max(document.querySelector("body>.container").offsetTop + 26, Math.min(H * 0.42, 190)),
-      ];
-    return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(H * 0.46, 190)];
-  };
-  const ground = (x, y) =>
-    Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.11)) +
-    0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.09)) +
-    0.4 * Math.sin((x - y) * 0.0117 + t * 0.13);
+    const at = (q) => {
+      const k = Math.max(0, Math.min(STAGE_CTRL.length - 2, Math.floor(q))),
+        f = q - k,
+        a = STAGE_CTRL[k],
+        b = STAGE_CTRL[k + 1];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    };
+    /* where on the stage the current control stands: beside the text, never under it */
+    const spot = () => {
+      if (gate) return [W * 0.8, Math.min(H * 0.16, 130)];
+      if (W < 700)
+        return [
+          W * 0.83,
+          Math.max(
+            document.querySelector("body>.container").offsetTop + 26,
+            document.querySelector(".intro") ? 128 : Math.min(H * 0.42, 190),
+          ),
+        ];
+      return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(H * 0.46, 190)];
+    };
+    const ground = (x, y) =>
+      Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.11)) +
+      0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.09)) +
+      0.4 * Math.sin((x - y) * 0.0117 + t * 0.13);
 
-  function draw() {
-    if (!W || !H) return;
-    const [ax, ay] = spot(),
-      c = at(p),
-      ox = c[0] - ax,
-      oy = c[1] - ay,
-      G = W < 700 ? 11 : 15,
-      nx = Math.ceil(W / G) + 1,
-      ny = Math.ceil(H / G) + 1,
-      h = new Float32Array(nx * ny);
-    for (let j = 0; j < ny; j++)
-      for (let i = 0; i < nx; i++) {
-        const x = i * G,
-          y = j * G;
-        let z = ground(x + ox, y + oy);
-        if (lamp.a > 0.01) {
-          const d = (x - lamp.x) ** 2 + (y - lamp.y) ** 2;
-          if (d < 90000) z += lamp.a * 1.15 * Math.exp(-d / 11000);
+    function draw() {
+      if (!W || !H) return;
+      const [ax, ay] = spot(),
+        c = at(p),
+        ox = c[0] - ax,
+        oy = c[1] - ay,
+        G = W < 700 ? 11 : 15,
+        nx = Math.ceil(W / G) + 1,
+        ny = Math.ceil(H / G) + 1,
+        h = new Float32Array(nx * ny);
+      for (let j = 0; j < ny; j++)
+        for (let i = 0; i < nx; i++) {
+          const x = i * G,
+            y = j * G;
+          let z = ground(x + ox, y + oy);
+          if (lamp.a > 0.01) {
+            const d = (x - lamp.x) ** 2 + (y - lamp.y) ** 2;
+            if (d < 90000) z += lamp.a * 1.15 * Math.exp(-d / 11000);
+          }
+          for (const w of waves) {
+            const d = Math.hypot(x - w.x, y - w.y) - w.r;
+            if (d > -90 && d < 90) z += w.a * Math.exp(-(d * d) / 1400);
+          }
+          h[j * nx + i] = z;
         }
-        for (const w of waves) {
-          const d = Math.hypot(x - w.x, y - w.y) - w.r;
-          if (d > -90 && d < 90) z += w.a * Math.exp(-(d * d) / 1400);
-        }
-        h[j * nx + i] = z;
-      }
-    /* the contour lines (marching squares), every fifth one bolder */
-    const step = 0.2,
-      thin = new Path2D(),
-      bold = new Path2D();
-    for (let j = 0; j < ny - 1; j++)
-      for (let i = 0; i < nx - 1; i++) {
-        const a = h[j * nx + i],
-          b = h[j * nx + i + 1],
-          d = h[(j + 1) * nx + i + 1],
-          e = h[(j + 1) * nx + i],
-          lo = Math.ceil(Math.min(a, b, d, e) / step),
-          hi = Math.floor(Math.max(a, b, d, e) / step);
-        for (let L = lo; L <= hi; L++) {
-          const z = L * step,
-            q = [];
-          if (a > z !== b > z) q.push((i + (z - a) / (b - a)) * G, j * G);
-          if (b > z !== d > z) q.push((i + 1) * G, (j + (z - b) / (d - b)) * G);
-          if (e > z !== d > z) q.push((i + (z - e) / (d - e)) * G, (j + 1) * G);
-          if (a > z !== e > z) q.push(i * G, (j + (z - a) / (e - a)) * G);
-          const P = L % 5 === 0 ? bold : thin;
-          for (let k = 0; k + 3 < q.length; k += 4) {
-            P.moveTo(q[k], q[k + 1]);
-            P.lineTo(q[k + 2], q[k + 3]);
+      /* the contour lines (marching squares), every fifth one bolder */
+      const step = 0.2,
+        thin = new Path2D(),
+        bold = new Path2D();
+      for (let j = 0; j < ny - 1; j++)
+        for (let i = 0; i < nx - 1; i++) {
+          const a = h[j * nx + i],
+            b = h[j * nx + i + 1],
+            d = h[(j + 1) * nx + i + 1],
+            e = h[(j + 1) * nx + i],
+            lo = Math.ceil(Math.min(a, b, d, e) / step),
+            hi = Math.floor(Math.max(a, b, d, e) / step);
+          for (let L = lo; L <= hi; L++) {
+            const z = L * step,
+              q = [];
+            if (a > z !== b > z) q.push((i + (z - a) / (b - a)) * G, j * G);
+            if (b > z !== d > z) q.push((i + 1) * G, (j + (z - b) / (d - b)) * G);
+            if (e > z !== d > z) q.push((i + (z - e) / (d - e)) * G, (j + 1) * G);
+            if (a > z !== e > z) q.push(i * G, (j + (z - a) / (e - a)) * G);
+            const P = L % 5 === 0 ? bold : thin;
+            for (let k = 0; k + 3 < q.length; k += 4) {
+              P.moveTo(q[k], q[k + 1]);
+              P.lineTo(q[k + 2], q[k + 3]);
+            }
           }
         }
-      }
-    const dpr = cv.width / W;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-    const ink = (far, near) => {
-      const l = g.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, 280);
-      l.addColorStop(0, `rgba(255,236,150,${far + (near - far) * lamp.a})`);
-      l.addColorStop(1, `rgba(168,208,240,${far})`);
-      return l;
-    };
-    g.lineWidth = 1;
-    g.strokeStyle = ink(0.15, 0.55);
-    g.stroke(thin);
-    g.lineWidth = 1.7;
-    g.strokeStyle = ink(0.26, 0.8);
-    g.stroke(bold);
-    /* the demo's team page has a map of its own there: Sweden with the week's races */
-    if (!document.querySelector("#hero .dx-lmap")) course(ox, oy);
-  }
-  /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
-  function course(ox, oy) {
-    const R = W < 700 ? 17 : 22,
-      n = STAGE_CTRL.length,
-      Y = "255,231,77",
-      here = at(p),
-      /* the legs are clear near the runner and fade away from there, so they never compete with the text */
-      leg = g.createRadialGradient(here[0] - ox, here[1] - oy, R, here[0] - ox, here[1] - oy, W < 700 ? 190 : 420);
-    leg.addColorStop(0, `rgba(${Y},.8)`);
-    leg.addColorStop(1, `rgba(${Y},.07)`);
-    g.lineCap = "round";
-    g.lineWidth = 2;
-    for (let k = 0; k < n - 1; k++) {
-      const a = STAGE_CTRL[k],
-        b = STAGE_CTRL[k + 1],
-        len = Math.hypot(b[0] - a[0], b[1] - a[1]),
-        ux = (b[0] - a[0]) / len,
-        uy = (b[1] - a[1]) / len,
-        gap = R + 7,
-        seg = (from, to, run) => {
-          if (to <= from) return;
-          g.setLineDash(run ? [] : [2, 9]);
-          g.strokeStyle = leg;
-          g.globalAlpha = run ? 1 : 0.7;
-          g.beginPath();
-          g.moveTo(a[0] - ox + ux * from, a[1] - oy + uy * from);
-          g.lineTo(a[0] - ox + ux * to, a[1] - oy + uy * to);
-          g.stroke();
-        },
-        done = Math.max(0, Math.min(1, p - k)) * len;
-      seg(gap, Math.min(done, len - gap), true);
-      seg(Math.max(gap, done), len - gap, false);
+      const dpr = cv.width / W;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, W, H);
+      const ink = (far, near) => {
+        const l = g.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, 280);
+        l.addColorStop(0, `rgba(255,236,150,${far + (near - far) * lamp.a})`);
+        l.addColorStop(1, `rgba(168,208,240,${far})`);
+        return l;
+      };
+      g.lineWidth = 1;
+      g.strokeStyle = ink(0.15, 0.55);
+      g.stroke(thin);
+      g.lineWidth = 1.7;
+      g.strokeStyle = ink(0.26, 0.8);
+      g.stroke(bold);
+      /* the demo's team page has a map of its own there: Sweden with the week's races */
+      if (!document.querySelector("#hero .dx-lmap")) course(ox, oy);
     }
-    g.setLineDash([]);
-    g.globalAlpha = 1;
-    for (let k = 0; k < n; k++) {
-      const x = STAGE_CTRL[k][0] - ox,
-        y = STAGE_CTRL[k][1] - oy,
-        near = Math.max(0, 1 - Math.abs(p - k) * 2.2);
-      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
-      g.strokeStyle = `rgba(${Y},${0.45 + 0.55 * near})`;
-      g.lineWidth = 2 + near;
-      if (near > 0.01) {
-        const l = g.createRadialGradient(x, y, 0, x, y, R * 3.4);
-        l.addColorStop(0, `rgba(${Y},${0.3 * near})`);
-        l.addColorStop(1, `rgba(${Y},0)`);
-        g.fillStyle = l;
-        g.fillRect(x - R * 4, y - R * 4, R * 8, R * 8);
+    /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
+    function course(ox, oy) {
+      const R = W < 700 ? 17 : 22,
+        n = STAGE_CTRL.length,
+        Y = "255,231,77",
+        here = at(p),
+        /* the legs are clear near the runner and fade away from there, so they never compete with the text */
+        leg = g.createRadialGradient(here[0] - ox, here[1] - oy, R, here[0] - ox, here[1] - oy, W < 700 ? 190 : 420);
+      leg.addColorStop(0, `rgba(${Y},.8)`);
+      leg.addColorStop(1, `rgba(${Y},.07)`);
+      g.lineCap = "round";
+      g.lineWidth = 2;
+      for (let k = 0; k < n - 1; k++) {
+        const a = STAGE_CTRL[k],
+          b = STAGE_CTRL[k + 1],
+          len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+          ux = (b[0] - a[0]) / len,
+          uy = (b[1] - a[1]) / len,
+          gap = R + 7,
+          seg = (from, to, run) => {
+            if (to <= from) return;
+            g.setLineDash(run ? [] : [2, 9]);
+            g.strokeStyle = leg;
+            g.globalAlpha = run ? 1 : 0.7;
+            g.beginPath();
+            g.moveTo(a[0] - ox + ux * from, a[1] - oy + uy * from);
+            g.lineTo(a[0] - ox + ux * to, a[1] - oy + uy * to);
+            g.stroke();
+          },
+          done = Math.max(0, Math.min(1, p - k)) * len;
+        seg(gap, Math.min(done, len - gap), true);
+        seg(Math.max(gap, done), len - gap, false);
       }
-      g.beginPath();
-      if (k === 0) {
-        const r = R * 1.2,
-          to = Math.atan2(STAGE_CTRL[1][1], STAGE_CTRL[1][0]);
-        for (let q = 0; q < 3; q++) {
-          const f = to + (q * Math.PI * 2) / 3;
-          g[q ? "lineTo" : "moveTo"](x + Math.cos(f) * r, y + Math.sin(f) * r);
+      g.setLineDash([]);
+      g.globalAlpha = 1;
+      for (let k = 0; k < n; k++) {
+        const x = STAGE_CTRL[k][0] - ox,
+          y = STAGE_CTRL[k][1] - oy,
+          near = Math.max(0, 1 - Math.abs(p - k) * 2.2);
+        if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+        g.strokeStyle = `rgba(${Y},${0.45 + 0.55 * near})`;
+        g.lineWidth = 2 + near;
+        if (near > 0.01) {
+          const l = g.createRadialGradient(x, y, 0, x, y, R * 3.4);
+          l.addColorStop(0, `rgba(${Y},${0.3 * near})`);
+          l.addColorStop(1, `rgba(${Y},0)`);
+          g.fillStyle = l;
+          g.fillRect(x - R * 4, y - R * 4, R * 8, R * 8);
         }
-        g.closePath();
-      } else {
-        g.arc(x, y, R, 0, 7);
-        if (k === n - 1) {
-          g.moveTo(x + R * 0.62, y);
-          g.arc(x, y, R * 0.62, 0, 7);
+        g.beginPath();
+        if (k === 0) {
+          const r = R * 1.2,
+            to = Math.atan2(STAGE_CTRL[1][1], STAGE_CTRL[1][0]);
+          for (let q = 0; q < 3; q++) {
+            const f = to + (q * Math.PI * 2) / 3;
+            g[q ? "lineTo" : "moveTo"](x + Math.cos(f) * r, y + Math.sin(f) * r);
+          }
+          g.closePath();
+        } else {
+          g.arc(x, y, R, 0, 7);
+          if (k === n - 1) {
+            g.moveTo(x + R * 0.62, y);
+            g.arc(x, y, R * 0.62, 0, 7);
+          }
+        }
+        g.stroke();
+        if (k && k < n - 1) {
+          g.fillStyle = `rgba(${Y},${0.5 + 0.5 * near})`;
+          g.font = `800 ${W < 700 ? 17 : 21}px "Barlow Condensed",sans-serif`;
+          g.fillText(k, x + R + 7, y - R + 4);
         }
       }
-      g.stroke();
-      if (k && k < n - 1) {
-        g.fillStyle = `rgba(${Y},${0.5 + 0.5 * near})`;
-        g.font = `800 ${W < 700 ? 17 : 21}px "Barlow Condensed",sans-serif`;
-        g.fillText(k, x + R + 7, y - R + 4);
+      if (Math.abs(p - goal) > 0.004) {
+        g.fillStyle = "#fff";
+        g.beginPath();
+        g.arc(here[0] - ox, here[1] - oy, 5, 0, 7);
+        g.fill();
       }
     }
-    if (Math.abs(p - goal) > 0.004) {
-      g.fillStyle = "#fff";
-      g.beginPath();
-      g.arc(here[0] - ox, here[1] - oy, 5, 0, 7);
-      g.fill();
-    }
-  }
 
-  const busy = () => Math.abs(p - goal) > 0.0005 || Math.abs(v) > 0.001 || Math.abs(lamp.a - lamp.ta) > 0.01 || lamp.ta > 0 || waves.length;
-  function frame(now) {
-    raf = 0;
-    if (!seen || document.hidden) return;
-    /* full speed while something is going on, half speed while the ground only breathes */
-    if (!busy() && now - last < 32) return wake();
-    const dt = Math.min(0.04, (now - last) / 1000 || 0.016);
-    last = now;
-    t += dt;
-    /* a critically damped spring: it can be sent somewhere else at any time and carries its speed with it */
-    const w = 6.4;
-    v += (w * w * (goal - p) - 2 * w * v) * dt;
-    p += v * dt;
-    const k = 1 - Math.exp(-dt * 11);
-    lamp.x += (lamp.tx - lamp.x) * k;
-    lamp.y += (lamp.ty - lamp.y) * k;
-    lamp.a += (lamp.ta - lamp.a) * (1 - Math.exp(-dt * 6));
-    for (let q = waves.length; q--; ) {
-      const wv = waves[q];
-      wv.r += 430 * dt;
-      wv.a *= Math.exp(-dt * 2.6);
-      if (wv.a < 0.03) waves.splice(q, 1);
-    }
-    draw();
-    wake();
-  }
-  function wake() {
-    if (!raf && !RM && seen && !document.hidden) raf = requestAnimationFrame(frame);
-  }
-  const wave = (x, y, a) => {
-    if (!RM && waves.length < 4) waves.push({ x, y, r: 0, a });
-    wake();
-  };
-  /* from the layout, not from the screen: a page that is still sliding in must not move the edge */
-  const docTop = (el) => {
-    let y = 0;
-    for (; el; el = el.offsetParent) y += el.offsetTop;
-    return y;
-  };
-  function fit() {
-    const on = root.classList.contains("gated"),
-      host = on ? document.getElementById("gate") : document.body;
-    if (host && box.parentElement !== host) on ? host.prepend(box) : document.querySelector(".terrain").after(box);
-    gate = on;
-    if (!on) {
-      const b = document.querySelector(STAGE_BOX),
-        y = b ? docTop(b) : 200;
-      box.style.height = Math.round(Math.max(190, Math.min(y + (innerWidth < 700 ? 56 : 72), 1100))) + "px";
-    } else box.style.height = "";
-    const w = box.clientWidth,
-      h = on ? box.clientHeight : parseInt(box.style.height, 10),
-      dpr = Math.min(devicePixelRatio || 1, 2);
-    if (w && (w !== W || h !== H || !cv.width)) {
-      W = w;
-      H = h;
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
-      cv.style.width = W + "px";
-      cv.style.height = H + "px";
-      if (!lamp.a) [lamp.x, lamp.y] = spot();
+    const busy = () =>
+      Math.abs(p - goal) > 0.0005 || Math.abs(v) > 0.001 || Math.abs(lamp.a - lamp.ta) > 0.01 || lamp.ta > 0 || waves.length;
+    function frame(now) {
+      raf = 0;
+      if (!seen || document.hidden) return;
+      /* full speed while something is going on, half speed while the ground only breathes */
+      if (!busy() && now - last < 32) return wake();
+      const dt = Math.min(0.04, (now - last) / 1000 || 0.016);
+      last = now;
+      t += dt;
+      /* a critically damped spring: it can be sent somewhere else at any time and carries its speed with it */
+      const w = 6.4;
+      v += (w * w * (goal - p) - 2 * w * v) * dt;
+      p += v * dt;
+      const k = 1 - Math.exp(-dt * 11);
+      lamp.x += (lamp.tx - lamp.x) * k;
+      lamp.y += (lamp.ty - lamp.y) * k;
+      lamp.a += (lamp.ta - lamp.a) * (1 - Math.exp(-dt * 6));
+      for (let q = waves.length; q--; ) {
+        const wv = waves[q];
+        wv.r += 430 * dt;
+        wv.a *= Math.exp(-dt * 2.6);
+        if (wv.a < 0.03) waves.splice(q, 1);
+      }
       draw();
+      wake();
     }
-    box.classList.add("on");
-    edge();
-    wake();
-  }
-  /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
-  function edge() {
-    root.classList.toggle("on-map", !gate && scrollY < 8);
-  }
-  function go(k) {
-    if (k === undefined || (k === goal && !first)) return;
-    goal = k;
-    if (first || RM) {
-      p = RM ? k : Math.max(0, k - 0.6);
-      v = 0;
+    function wake() {
+      if (!raf && !RM && seen && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    first = false;
-    draw();
-    wake();
-  }
+    const wave = (x, y, a) => {
+      if (!RM && waves.length < 4) waves.push({ x, y, r: 0, a });
+      wake();
+    };
+    /* from the layout, not from the screen: a page that is still sliding in must not move the edge */
+    const docTop = (el) => {
+      let y = 0;
+      for (; el; el = el.offsetParent) y += el.offsetTop;
+      return y;
+    };
+    function fit() {
+      const on = root.classList.contains("gated"),
+        host = on ? document.getElementById("gate") : document.body;
+      if (host && box.parentElement !== host) on ? host.prepend(box) : document.querySelector(".terrain").after(box);
+      gate = on;
+      if (!on) {
+        const b = document.querySelector(STAGE_BOX),
+          y = b ? docTop(b) : 200;
+        box.style.height = Math.round(Math.max(190, Math.min(y + (innerWidth < 700 ? 56 : 72), 1100))) + "px";
+      } else box.style.height = "";
+      const w = box.clientWidth,
+        h = on ? box.clientHeight : parseInt(box.style.height, 10),
+        dpr = Math.min(devicePixelRatio || 1, 2);
+      if (w && (w !== W || h !== H || !cv.width)) {
+        W = w;
+        H = h;
+        cv.width = Math.round(W * dpr);
+        cv.height = Math.round(H * dpr);
+        cv.style.width = W + "px";
+        cv.style.height = H + "px";
+        if (!lamp.a) [lamp.x, lamp.y] = spot();
+        draw();
+      }
+      box.classList.add("on");
+      edge();
+      wake();
+    }
+    /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
+    function edge() {
+      root.classList.toggle("on-map", !gate && scrollY < 8);
+    }
+    function go(k) {
+      if (k === undefined || (k === goal && !first)) return;
+      goal = k;
+      if (first || RM) {
+        p = RM ? k : Math.max(0, k - 0.6);
+        v = 0;
+      }
+      first = false;
+      draw();
+      wake();
+    }
 
-  new IntersectionObserver((es) => {
-    seen = es[es.length - 1].isIntersecting;
-    wake();
-  }).observe(box);
-  document.addEventListener("visibilitychange", wake);
-  addEventListener("scroll", edge, { passive: true });
-  if ("ResizeObserver" in window) new ResizeObserver(() => fit()).observe(document.querySelector("body>.container"));
-  addEventListener("resize", fit, { passive: true });
-  new MutationObserver(() => root.classList.contains("gated") !== gate && fit()).observe(root, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  const point = (e, press) => {
-    const b = box.getBoundingClientRect(),
-      x = e.clientX - b.left,
-      y = e.clientY - b.top,
-      inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height;
-    lamp.ta = inside && (press || e.pointerType === "mouse") ? 1 : 0;
-    if (!inside) return;
-    if (lamp.a < 0.03) {
-      lamp.x = x;
-      lamp.y = y;
+    new IntersectionObserver((es) => {
+      seen = es[es.length - 1].isIntersecting;
+      wake();
+    }).observe(box);
+    document.addEventListener("visibilitychange", wake);
+    addEventListener("scroll", edge, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(() => fit()).observe(document.querySelector("body>.container"));
+    addEventListener("resize", fit, { passive: true });
+    new MutationObserver(() => root.classList.contains("gated") !== gate && fit()).observe(root, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    const point = (e, press) => {
+      const b = box.getBoundingClientRect(),
+        x = e.clientX - b.left,
+        y = e.clientY - b.top,
+        inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height;
+      lamp.ta = inside && (press || e.pointerType === "mouse") ? 1 : 0;
+      if (!inside) return;
+      if (lamp.a < 0.03) {
+        lamp.x = x;
+        lamp.y = y;
+      }
+      lamp.tx = x;
+      lamp.ty = y;
+      if (press) wave(x, y, 0.75);
+      wake();
+    };
+    if (!RM) {
+      addEventListener("pointermove", (e) => point(e, e.pointerType !== "mouse" && lamp.ta > 0), { passive: true });
+      addEventListener("pointerdown", (e) => point(e, true), { passive: true });
+      ["pointerup", "pointercancel"].forEach((n) =>
+        addEventListener(
+          n,
+          (e) => {
+            if (e.pointerType !== "mouse") lamp.ta = 0;
+          },
+          { passive: true },
+        ),
+      );
+      root.addEventListener("pointerleave", () => (lamp.ta = 0));
     }
-    lamp.tx = x;
-    lamp.ty = y;
-    if (press) wave(x, y, 0.75);
-    wake();
-  };
-  if (!RM) {
-    addEventListener("pointermove", (e) => point(e, e.pointerType !== "mouse" && lamp.ta > 0), { passive: true });
-    addEventListener("pointerdown", (e) => point(e, true), { passive: true });
-    ["pointerup", "pointercancel"].forEach((n) =>
-      addEventListener(
-        n,
-        (e) => {
-          if (e.pointerType !== "mouse") lamp.ta = 0;
-        },
-        { passive: true },
-      ),
-    );
-    root.addEventListener("pointerleave", () => (lamp.ta = 0));
-  }
-  /* the gate: name, e-mail and password are controls, the button is the last one */
-  document.addEventListener("focusin", (e) => {
-    if (!gate) return;
-    const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
-    if (k) go(k);
-  });
-  return { fit, go };
-})();
+    /* the gate: name, e-mail and password are controls, the button is the last one */
+    document.addEventListener("focusin", (e) => {
+      if (!gate) return;
+      const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
+      if (k) go(k);
+    });
+    return { fit, go };
+  })();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
   stage.fit();
@@ -14831,8 +14845,6 @@ const FBK = {
   idea: ["💡", "Idé", "Vad skulle göra spelet bättre?"],
   other: ["💬", "Annat", "Skriv vad du vill."],
 };
-const fbIc = (k) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
 function fbSheet() {
   const t = ($("#fbText") || {}).value;
   $("#modal").innerHTML =
@@ -14840,8 +14852,8 @@ function fbSheet() {
     <h2>Tipsa oss</h2><p>Det du skickar går direkt till oss som gör spelet.</p>
     <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK)
       .map(
-        ([k, [, l]]) =>
-          `<button type="button" role="radio" aria-checked="${fbKind === k}" data-fbkind="${k}"><i aria-hidden="true">${fbIc(k)}</i>${l}</button>`,
+        ([k, [ic, l]]) =>
+          `<button type="button" role="radio" aria-checked="${fbKind === k}" data-fbkind="${k}"><i aria-hidden="true">${DX ? dxFbIc(k) : ic}</i>${l}</button>`,
       )
       .join("")}</div>
     <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t || "")}</textarea></div>

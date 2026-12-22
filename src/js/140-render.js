@@ -371,7 +371,7 @@ function render() {
       : tab === "team"
         ? teamView()
         : tab === "rounds"
-          ? `<h2 style="margin-top:0">Poäng</h2>${roundsView()}`
+          ? (MAP ? `<h2 style="margin-top:0">Poäng</h2>` : "") + roundsView()
           : tab === "leagues"
             ? leaguesView()
             : tab === "profile"
@@ -405,5 +405,5 @@ function render() {
   vInit();
   ghFx();
   if (DX) dxAfter();
-  stageSync();
+  if (MAP) stageSync();
 }

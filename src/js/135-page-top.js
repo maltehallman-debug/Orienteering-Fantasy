@@ -27,7 +27,7 @@ function teamHero() {
       ? "Sverigepremiären"
       : "Veckan från " + dshort(rd.start);
   const cd = isFinal(r) ? "Klar" : hasStarted(r) ? "Pågår" : ms < 864e5 ? Math.max(1, Math.ceil(ms / 36e5)) + " tim" : d + " dagar";
-  return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${DX ? dxMap("hm-img") : ""}
+  return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX && dxMap("hm-img")) || (MAP && " ") || `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
    <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
     <div class="lag-meta"><span class="lag-cd"><b>${cd}</b>${hasStarted(r) || isFinal(r) ? "" : " till låsning"}</span><button class="btn more" data-week="${r}">Veckokalender →</button></div></div></section>`;
 }
