@@ -54,9 +54,12 @@
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
-/* a little air round every card; the smallest phones need the whole width */
-@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
+/* air round every card; the smallest phones need almost the whole width */
+.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:94%;margin-inline:auto}
+@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:78%}}
+@media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
+@media (max-width:760px){.map .squadwrap .squad.ab:not(#_){row-gap:22px!important}}
 .map #cardZoom .cz-card{width:min(70vw,300px,calc((100dvh - 180px) * .7))}
 /* a photo without its background stands free, with a soft shadow on the metal behind it */
 .map .pc-cut:not(#_){left:26cqw;top:7cqw;width:70cqw;height:70cqw;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
@@ -77,3 +80,26 @@
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
+/* ---------- moving a card between the teams (162-card-drag.js) ---------- */
+.map .sqc-sh{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:translate .42s cubic-bezier(.22,1.1,.36,1),opacity .2s,scale .3s cubic-bezier(.22,1.1,.36,1)}
+.map .sqc-sh img{-webkit-user-drag:none}
+@media (hover:hover) and (pointer:fine){.map .sqc:has(.sw:not([disabled])) .sqc-sh .lc{cursor:grab}}
+.map .dg-card:not(#_){position:fixed;z-index:60;margin:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 22px 18px rgba(0,26,48,.34));transition:filter .3s}
+.map .dg-card.dg-down:not(#_){filter:drop-shadow(0 0 0 rgba(0,26,48,0))}
+.map .dg-card .sqc-sh:not(#_){width:100%!important;margin:0!important;animation:none}
+.map.dg-on,.map.dg-on *{cursor:grabbing!important}
+.map .dg-src .sqc-sh:not(#_){opacity:0!important;transition:none}
+.map.dg-on .sqc-ctl{opacity:.25;transition:opacity .2s}
+.map.dg-on .sqc:not(.dg-ok,.dg-card) .sqc-sh:not(#_),.map .sqc.off .sqc-sh:not(#_){opacity:.4}
+/* the places the card can go to: a yellow outline in the card's shape */
+.map .dg-ok:not(#_){position:relative}
+.map :is(.dg-ok .lc-shd,.sqc.tgt .lc-shd):not(#_)::after{background:var(--gul,#ffe74d);scale:1.06;translate:none}
+.map .dg-over:not(#_){z-index:4}
+.map .dg-ok .sqc-slot:not(#_){box-shadow:0 0 0 2.5px var(--gul,#ffe74d);transition:scale .25s}.map .dg-over .sqc-slot:not(#_){scale:1.06;background:#fffbe0}
+/* the same with the button: the picked card is lifted, the others take it with a tap anywhere on them */
+.map .sqc.sel:not(#_){transform:none}.map .sqc.sel .sqc-sh:not(#_){filter:none;scale:1.08;translate:0 -6px}
+.map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
+.map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
+.map .dg-hint{display:flex;align-items:center;gap:8px;margin:-6px 0 14px;font:500 13px/1.35 var(--font);color:var(--ds-ink-2)}
+.map .dg-hint svg{width:16px;height:16px;flex:none}
+@media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}

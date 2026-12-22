@@ -104,6 +104,7 @@
 .dx .factsmini span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx .factsmini b{flex:none;white-space:nowrap}
 @media (max-width:480px){.dx .factsmini span:not(#_){font-size:9px!important;letter-spacing:.06em!important}.dx .factsmini b:not(#_){font-size:14px!important}}
+@media (max-width:340px){.dx .factsmini>div:not(#_){padding:6px 5px!important;gap:4px!important}.dx .factsmini span:not(#_){letter-spacing:0!important}.dx .factsmini b:not(#_){font-size:13px!important}}
 /* a runner's whole row on Home opens the profile */
 .dx .lv2 .lv-row{position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dx .lv2 .lv-row::before{content:"";position:absolute;z-index:-1;inset:2px -10px;border-radius:12px;background:#003c68;opacity:0;transition:opacity .15s ease}

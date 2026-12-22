@@ -363,15 +363,7 @@ document.addEventListener("click", (ev) => {
       i = swapSel;
     buzz("ok");
     swapSel = null;
-    if (i !== null && i !== j) {
-      const ia = plan.a.includes(i),
-        ja = plan.a.includes(j);
-      if (ia !== ja) {
-        if (ia) plan.a[plan.a.indexOf(i)] = j;
-        else plan.a[plan.a.indexOf(j)] = i;
-        save();
-      }
-    }
+    if (i !== null) swapTeams(i, j);
     render();
     return;
   }
@@ -379,13 +371,7 @@ document.addEventListener("click", (ev) => {
     const i = swapSel;
     buzz("ok");
     swapSel = null;
-    if (i !== null) {
-      if (d.moveto === "A" && !plan.a.includes(i) && plan.a.length < AS) plan.a.push(i);
-      else if (d.moveto === "B" && plan.a.includes(i) && plan.squad.length - plan.a.length < D.squad - AS)
-        plan.a = plan.a.filter((x) => x !== i);
-      fixLeaders();
-      save();
-    }
+    if (i !== null) moveToTeam(i, d.moveto);
     render();
     return;
   }

@@ -3650,7 +3650,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
 .map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d)!important}
 .map .factsmini span:not(#_){color:var(--ds-ink)!important}
-@media (max-width:340px){.map .factsmini span:not(#_){letter-spacing:0!important;font-size:10px!important}.map .factsmini>div:not(#_){padding-inline:8px!important;gap:5px!important}}
 /* the tab bar is cut to its shape and would cut its own shadow off: .tb-rim (142-map-stage.js) lies on it, the same shape */
 .tb-rim{display:none}
 @media (max-width:760px){
@@ -3715,9 +3714,12 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
-/* a little air round every card; the smallest phones need the whole width */
-@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
+/* air round every card; the smallest phones need almost the whole width */
+.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:94%;margin-inline:auto}
+@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:78%}}
+@media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
+@media (max-width:760px){.map .squadwrap .squad.ab:not(#_){row-gap:22px!important}}
 .map #cardZoom .cz-card{width:min(70vw,300px,calc((100dvh - 180px) * .7))}
 /* a photo without its background stands free, with a soft shadow on the metal behind it */
 .map .pc-cut:not(#_){left:26cqw;top:7cqw;width:70cqw;height:70cqw;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
@@ -3738,6 +3740,29 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
+/* ---------- moving a card between the teams (162-card-drag.js) ---------- */
+.map .sqc-sh{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:translate .42s cubic-bezier(.22,1.1,.36,1),opacity .2s,scale .3s cubic-bezier(.22,1.1,.36,1)}
+.map .sqc-sh img{-webkit-user-drag:none}
+@media (hover:hover) and (pointer:fine){.map .sqc:has(.sw:not([disabled])) .sqc-sh .lc{cursor:grab}}
+.map .dg-card:not(#_){position:fixed;z-index:60;margin:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 22px 18px rgba(0,26,48,.34));transition:filter .3s}
+.map .dg-card.dg-down:not(#_){filter:drop-shadow(0 0 0 rgba(0,26,48,0))}
+.map .dg-card .sqc-sh:not(#_){width:100%!important;margin:0!important;animation:none}
+.map.dg-on,.map.dg-on *{cursor:grabbing!important}
+.map .dg-src .sqc-sh:not(#_){opacity:0!important;transition:none}
+.map.dg-on .sqc-ctl{opacity:.25;transition:opacity .2s}
+.map.dg-on .sqc:not(.dg-ok,.dg-card) .sqc-sh:not(#_),.map .sqc.off .sqc-sh:not(#_){opacity:.4}
+/* the places the card can go to: a yellow outline in the card's shape */
+.map .dg-ok:not(#_){position:relative}
+.map :is(.dg-ok .lc-shd,.sqc.tgt .lc-shd):not(#_)::after{background:var(--gul,#ffe74d);scale:1.06;translate:none}
+.map .dg-over:not(#_){z-index:4}
+.map .dg-ok .sqc-slot:not(#_){box-shadow:0 0 0 2.5px var(--gul,#ffe74d);transition:scale .25s}.map .dg-over .sqc-slot:not(#_){scale:1.06;background:#fffbe0}
+/* the same with the button: the picked card is lifted, the others take it with a tap anywhere on them */
+.map .sqc.sel:not(#_){transform:none}.map .sqc.sel .sqc-sh:not(#_){filter:none;scale:1.08;translate:0 -6px}
+.map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
+.map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
+.map .dg-hint{display:flex;align-items:center;gap:8px;margin:-6px 0 14px;font:500 13px/1.35 var(--font);color:var(--ds-ink-2)}
+.map .dg-hint svg{width:16px;height:16px;flex:none}
+@media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -3846,6 +3871,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .factsmini span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dx .factsmini b{flex:none;white-space:nowrap}
 @media (max-width:480px){.dx .factsmini span:not(#_){font-size:9px!important;letter-spacing:.06em!important}.dx .factsmini b:not(#_){font-size:14px!important}}
+@media (max-width:340px){.dx .factsmini>div:not(#_){padding:6px 5px!important;gap:4px!important}.dx .factsmini span:not(#_){letter-spacing:0!important}.dx .factsmini b:not(#_){font-size:13px!important}}
 /* a runner's whole row on Home opens the profile */
 .dx .lv2 .lv-row{position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dx .lv2 .lv-row::before{content:"";position:absolute;z-index:-1;inset:2px -10px;border-radius:12px;background:#003c68;opacity:0;transition:opacity .15s ease}
@@ -6519,7 +6545,7 @@ function squadCard(i, k, show, locked, team) {
     hit = chipHits(i, team, show),
     other = swapSel !== null && swapSel !== i && plan.a.includes(swapSel) !== (team === "A");
   /* the same FIFA card as the week board: class and multiplier up top, price och poäng per week big at the bottom */
-  return `<div class="sqc ${other ? "tgt" : ""} ${on ? "boosted" : ""} ${justAdded === i ? "pop" : ""} ${justBoosted === i ? "zap" : ""} ${swapSel === i ? "sel" : ""} ${hit && show.chip ? "chipped" : ""} ${hit && justChip ? "hit" : ""}" style="--i:${k}" data-card="${i}">
+  return `<div class="sqc ${other ? "tgt" : ""} ${on ? "boosted" : ""} ${justAdded === i ? "pop" : ""} ${justBoosted === i ? "zap" : ""} ${swapSel === i ? "sel" : MAP && swapSel !== null && !other ? "off" : ""} ${hit && show.chip ? "chipped" : ""} ${hit && justChip ? "hit" : ""}" style="--i:${k}" data-card="${i}">
    <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc ${MAP ? "pc " : ""}fifa-${TIERS[tierOf(i, r)][0]} ${on ? "cap" : ""}" style="--k:${k % 5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">${
      MAP
        ? mapCard(i, {
@@ -6535,7 +6561,7 @@ function squadCard(i, k, show, locked, team) {
     <span class="lc-st"><span><b>${kSuf(fm(E.price(i, r)))}</b><i>Pris</i></span><span><b>${fp(s.perWeek)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
-   }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>` : ""}</div>
+   }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}${MAP ? "" : "Byt hit"}</span></button>` : ""}</div>
    <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
 </div>`;
 }
@@ -7524,7 +7550,7 @@ function teamView() {
 
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   <div class="squadwrap">
+   ${MAP && !locked && A.length && B.length ? `<p class="dg-hint">${SWAP}<span>Håll in och dra ett kort för att byta lag</span></p>` : ""}<div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
    <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
@@ -10232,7 +10258,7 @@ function infoSheet(k) {
 /* cards glide from where they were to where they are now (swaps between A and B, adds, removals) */
 let flipFrom = null;
 function flipCapture() {
-  if (RM || tab !== "team") return;
+  if (RM || flipSkip || tab !== "team") return;
   flipFrom = new Map();
   document.querySelectorAll("#view [data-card]").forEach((el) => flipFrom.set(el.dataset.card, el.getBoundingClientRect()));
 }
@@ -14346,15 +14372,7 @@ document.addEventListener("click", (ev) => {
       i = swapSel;
     buzz("ok");
     swapSel = null;
-    if (i !== null && i !== j) {
-      const ia = plan.a.includes(i),
-        ja = plan.a.includes(j);
-      if (ia !== ja) {
-        if (ia) plan.a[plan.a.indexOf(i)] = j;
-        else plan.a[plan.a.indexOf(j)] = i;
-        save();
-      }
-    }
+    if (i !== null) swapTeams(i, j);
     render();
     return;
   }
@@ -14362,13 +14380,7 @@ document.addEventListener("click", (ev) => {
     const i = swapSel;
     buzz("ok");
     swapSel = null;
-    if (i !== null) {
-      if (d.moveto === "A" && !plan.a.includes(i) && plan.a.length < AS) plan.a.push(i);
-      else if (d.moveto === "B" && plan.a.includes(i) && plan.squad.length - plan.a.length < D.squad - AS)
-        plan.a = plan.a.filter((x) => x !== i);
-      fixLeaders();
-      save();
-    }
+    if (i !== null) moveToTeam(i, d.moveto);
     render();
     return;
   }
@@ -14963,6 +14975,231 @@ document.addEventListener("change", (ev) => {
     render();
   }
 });
+/* ---- moving a runner between the A and the B team (the map theme): lift the card and drag it onto a card or an empty
+   place in the other team. A finger holds the card for a moment first, so the page can still be scrolled from a card; a
+   mouse just drags. The card you hover over glides to the place that is left, so you see the swap before you let go.
+   The button under the card does the same with two taps (data-swap in 160-events.js). ---- */
+let flipSkip = false /* the drag has moved the cards itself: no glide after the next render */,
+  dragHinted = false;
+/* the two changes: change places with a runner in the other team, or move to an empty place there */
+function swapTeams(i, j) {
+  const ia = plan.a.includes(i);
+  if (i === j || ia === plan.a.includes(j)) return false;
+  if (ia) plan.a[plan.a.indexOf(i)] = j;
+  else plan.a[plan.a.indexOf(j)] = i;
+  /* the B team stands in the squad's order, so they change places there too and each lands where the other was */
+  if (MAP) plan.squad = plan.squad.map((k) => (k === i ? j : k === j ? i : k));
+  save();
+  return true;
+}
+const canMoveTo = (i, team) =>
+  team === "A" ? !plan.a.includes(i) && plan.a.length < AS : plan.a.includes(i) && plan.squad.length - plan.a.length < D.squad - AS;
+function moveToTeam(i, team) {
+  if (!canMoveTo(i, team)) return false;
+  if (team === "A") plan.a.push(i);
+  else plan.a = plan.a.filter((x) => x !== i);
+  fixLeaders();
+  save();
+  return true;
+}
+if (MAP) {
+  const HOLD = 260,
+    root = document.documentElement;
+  let press = null /* a finger or the mouse is down on a card */,
+    drag = null,
+    quiet = 0; /* the click that follows a drag is not a click */
+  const cardEl = (i) => document.querySelector(`#view .sqc[data-card="${i}"]`),
+    mid = (r) => [r.left + r.width / 2, r.top + r.height / 2],
+    hold = (e) => drag && e.cancelable && e.preventDefault();
+  const targets = (i) => {
+    const mine = plan.a.includes(i),
+      box = document.querySelector(mine ? "#view .sq-b" : "#view .sq-a");
+    if (!box) return [];
+    const free = canMoveTo(i, mine ? "B" : "A");
+    return [...box.children].filter((el) => el.dataset.card !== undefined || (free && el.matches(".sqc-e")));
+  };
+  function unpress() {
+    if (!press) return;
+    clearTimeout(press.t);
+    press.el.removeEventListener("touchmove", hold);
+    press = null;
+  }
+  function lift() {
+    const { i, x, y } = press,
+      src = cardEl(i),
+      sh = src && src.querySelector(".sqc-sh");
+    if (!sh || drag) return;
+    const r = sh.getBoundingClientRect(),
+      g = document.createElement("div");
+    g.className = "sqc dg-card";
+    g.setAttribute("aria-hidden", "true");
+    g.append(sh.cloneNode(true));
+    g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    document.body.append(g);
+    src.classList.add("dg-src");
+    const list = targets(i);
+    list.forEach((el) => el.classList.add("dg-ok"));
+    root.classList.add("dg-on");
+    drag = { i, g, r, x0: x, y0: y, x, y, vx: 0, list, over: null, raf: 0 };
+    buzz("tap");
+    drag.raf = requestAnimationFrame(step);
+  }
+  /* the card you are over leaves its place for the one that is free */
+  function hover(el) {
+    const d = drag;
+    if (d.over === el) return;
+    if (d.over) {
+      d.over.classList.remove("dg-over");
+      const s = d.over.querySelector(".sqc-sh");
+      if (s) s.style.translate = "";
+    }
+    d.over = el;
+    if (!el) return;
+    buzz("tap");
+    el.classList.add("dg-over");
+    const s = el.querySelector(".sqc-sh"),
+      src = cardEl(d.i);
+    if (s && src) {
+      const a = src.getBoundingClientRect(),
+        b = el.getBoundingClientRect();
+      s.style.translate = `${a.left - b.left}px ${a.top - b.top}px`;
+    }
+  }
+  function step() {
+    const d = drag;
+    if (!d) return;
+    /* near the top or the bottom the page scrolls, so the other team can always be reached */
+    const top = 130,
+      low = innerHeight - 110,
+      s = d.y < top ? (d.y - top) / 9 : d.y > low ? (d.y - low) / 9 : 0;
+    if (s) scrollBy({ top: Math.max(-13, Math.min(13, s)), behavior: "instant" });
+    d.vx *= 0.86;
+    d.g.style.transform = `translate3d(${d.x - d.x0}px,${d.y - d.y0}px,0) rotate(${Math.max(-9, Math.min(9, d.vx * 0.5)).toFixed(2)}deg) scale(1.1)`;
+    const cx = d.r.left + d.r.width / 2 + d.x - d.x0,
+      cy = d.r.top + d.r.height / 2 + d.y - d.y0;
+    let best = null,
+      near = d.r.width * 0.72;
+    for (const el of d.list) {
+      const [mx, my] = mid((el.querySelector(".sqc-slot") || el).getBoundingClientRect()),
+        q = Math.hypot(mx - cx, (my - cy) * 0.75);
+      if (q < near) {
+        near = q;
+        best = el;
+      }
+    }
+    hover(best);
+    d.raf = requestAnimationFrame(step);
+  }
+  function drop(cancel) {
+    const d = drag;
+    if (!d) return;
+    cancelAnimationFrame(d.raf);
+    drag = null;
+    quiet = performance.now() + 400;
+    const el = cancel ? null : d.over,
+      j = el && el.dataset.card,
+      team = el && el.closest(".sq-a") ? "A" : "B";
+    document.querySelectorAll(".dg-ok,.dg-over,.dg-src").forEach((n) => n.classList.remove("dg-ok", "dg-over", "dg-src"));
+    root.classList.remove("dg-on");
+    if (d.over) {
+      const s = d.over.querySelector(".sqc-sh");
+      if (s) {
+        /* a swap leaves it where it is: the page is drawn again with the two in each other's places */
+        if (el) s.style.transition = "none";
+        s.style.translate = "";
+        if (el) requestAnimationFrame(() => (s.style.transition = ""));
+      }
+    }
+    if (el) {
+      flipSkip = true;
+      if (j !== undefined ? swapTeams(d.i, +j) : moveToTeam(d.i, team)) buzz("ok");
+      render();
+      flipSkip = false;
+    }
+    /* the lifted card lands in its place, and the real one takes over */
+    const home = cardEl(d.i),
+      sh = home && home.querySelector(".sqc-sh");
+    if (!sh || RM) return d.g.remove();
+    const b = sh.getBoundingClientRect();
+    sh.style.visibility = "hidden";
+    const end = () => {
+      sh.style.visibility = "";
+      d.g.remove();
+    };
+    const a = d.g.animate(
+      [
+        { transform: d.g.style.transform },
+        { transform: `translate3d(${b.left - d.r.left}px,${b.top - d.r.top}px,0) rotate(0deg) scale(1)` },
+      ],
+      {
+        duration: 380,
+        easing: "cubic-bezier(.22,1.15,.36,1)",
+        fill: "forwards",
+      },
+    );
+    d.g.classList.add("dg-down");
+    a.onfinish = a.oncancel = end;
+  }
+  document.addEventListener("pointerdown", (e) => {
+    if (drag || !e.isPrimary || e.button || swapSel !== null || tab !== "team") return;
+    const c = e.target.closest && e.target.closest("#view .sqc-sh"),
+      box = c && c.closest(".sqc[data-card]");
+    if (!box || !box.querySelector(".sw:not([disabled])")) return;
+    unpress();
+    press = { i: +box.dataset.card, el: c, x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse", t: 0 };
+    if (press.touch) {
+      c.addEventListener("touchmove", hold, { passive: false });
+      press.t = setTimeout(lift, HOLD);
+    }
+  });
+  addEventListener("pointermove", (e) => {
+    if (drag) {
+      drag.vx += e.clientX - drag.x;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    } else if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > (press.touch ? 9 : 6)) press.touch ? unpress() : lift();
+  });
+  addEventListener("pointerup", () => {
+    drop();
+    unpress();
+  });
+  ["pointercancel", "blur"].forEach((n) =>
+    addEventListener(n, () => {
+      drop(true);
+      unpress();
+    }),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (drag) drop(true);
+    else if (swapSel !== null) {
+      swapSel = null;
+      render();
+    }
+  });
+  /* no picture menu and no browser drag from a card that is held */
+  document.addEventListener("contextmenu", (e) => press && e.preventDefault());
+  document.addEventListener("dragstart", (e) => e.target.closest && e.target.closest(".sqc-sh") && e.preventDefault());
+  addEventListener(
+    "click",
+    (e) => {
+      if (performance.now() < quiet) {
+        quiet = 0;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      /* with a card picked by its button, a tap anywhere else puts it down again */
+      if (swapSel !== null && tab === "team" && !e.target.closest("[data-swap],[data-swapwith],[data-moveto]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        swapSel = null;
+        render();
+      }
+    },
+    true,
+  );
+}
 /* what the email link brought back: a session (confirmed) or an error such as an expired link */
 const AUTH_BACK = (() => {
   try {

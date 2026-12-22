@@ -1,7 +1,7 @@
 /* cards glide from where they were to where they are now (swaps between A and B, adds, removals) */
 let flipFrom = null;
 function flipCapture() {
-  if (RM || tab !== "team") return;
+  if (RM || flipSkip || tab !== "team") return;
   flipFrom = new Map();
   document.querySelectorAll("#view [data-card]").forEach((el) => flipFrom.set(el.dataset.card, el.getBoundingClientRect()));
 }

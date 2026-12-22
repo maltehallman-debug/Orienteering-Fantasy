@@ -76,6 +76,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 145-site-config | settings from the dashboard, and the bridge to it |
 | 150-haptics-eggs-menu, 155-demo-live | header menu, easter eggs, demo league |
 | 160-events | the page's main click, key and input handlers (`data-*` attributes) |
+| 162-card-drag | dragging a runner's card between the A and the B team (map theme) |
 | 170-cloud, 175-gate, 180-auth-feedback | Supabase sync, beta gate, sign-in, passwords, feedback, joining leagues |
 | 185-boot | start |
 

@@ -84,7 +84,6 @@
 .map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
 .map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d)!important}
 .map .factsmini span:not(#_){color:var(--ds-ink)!important}
-@media (max-width:340px){.map .factsmini span:not(#_){letter-spacing:0!important;font-size:10px!important}.map .factsmini>div:not(#_){padding-inline:8px!important;gap:5px!important}}
 /* the tab bar is cut to its shape and would cut its own shadow off: .tb-rim (142-map-stage.js) lies on it, the same shape */
 .tb-rim{display:none}
 @media (max-width:760px){
