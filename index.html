@@ -3800,7 +3800,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
 .map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}
-/* ---------- ads (062-ads.js), only in the demo: their own dark colour, so nobody takes them for a part of the game ---------- */
+/* ---------- ads (062-ads.js). CourseCraft's (demo only) have their own dark colour, so nobody takes them for a part of the game ---------- */
 .ad-box,.ad-line{display:flex;overflow:hidden;background:#131722;color:#fff!important;text-decoration:none!important;border-radius:20px;box-shadow:0 5px 0 #05070c,0 22px 44px -26px rgba(0,40,71,.5);transition:translate .1s ease-out,box-shadow .1s ease-out}
 .ad-box:active,.ad-line:active{translate:0 3px;box-shadow:0 2px 0 #05070c}
 .ad-box:focus-visible,.ad-line:focus-visible{outline:3px solid #ffe74d;outline-offset:3px}
@@ -7374,10 +7374,10 @@ function homeView() {
 `;
 }
 let newsAll = false;
-/* ---------- ads, only in the demo. ?demo=live&reklam=1: an experiment with unpaid ads for CourseCraft (coursecraft.se).
-   ?demo=live&reklam=2: for the game itself, in the same two places: find your own card, put your photo on it, tell a friend ----------
+/* ---------- the game's own ad, for every player who has not sent a photo: find your own card, put your photo on it, tell a
+   friend. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
-const ADS_US = !!window.__DEMO && /[?&]reklam=2/.test(location.search);
+const adOwn = () => !PHOTOS_OFF && inUI() && !myPhotos.some((x) => x.status === "approved" || x.status === "pending");
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
@@ -7402,7 +7402,10 @@ function adFind() {
 }
 async function adTell() {
   const url = "https://www.fantasyorientering.se/",
-    text = "Kolla om du är med i Fantasy Orientering och lägg till din bild på kortet!";
+    text =
+      Date.now() < PUBLIC_MS
+        ? "Du kan finnas som kort i Fantasy Orientering! Spelet öppnar för alla 1 mars, då kan du lägga till din bild."
+        : "Kolla om du är med i Fantasy Orientering och lägg till din bild på kortet!";
   try {
     if (navigator.share) return await navigator.share({ title: "Fantasy Orientering", text, url });
     await navigator.clipboard.writeText(text + " " + url);
@@ -7418,7 +7421,7 @@ const adHome = () =>
         "ad-box",
         `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
-    : ADS_US
+    : adOwn()
       ? adUs()
       : "";
 /* team page: one line under the week's races */
@@ -7428,7 +7431,7 @@ const adLine = () =>
         "ad-line",
         `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
-    : ADS_US
+    : adOwn()
       ? adUsLine()
       : "";
 function teamView() {

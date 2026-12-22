@@ -1,7 +1,7 @@
-/* ---------- ads, only in the demo. ?demo=live&reklam=1: an experiment with unpaid ads for CourseCraft (coursecraft.se).
-   ?demo=live&reklam=2: for the game itself, in the same two places: find your own card, put your photo on it, tell a friend ----------
+/* ---------- the game's own ad, for every player who has not sent a photo: find your own card, put your photo on it, tell a
+   friend. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
-const ADS_US = !!window.__DEMO && /[?&]reklam=2/.test(location.search);
+const adOwn = () => !PHOTOS_OFF && inUI() && !myPhotos.some((x) => x.status === "approved" || x.status === "pending");
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
@@ -26,7 +26,10 @@ function adFind() {
 }
 async function adTell() {
   const url = "https://www.fantasyorientering.se/",
-    text = "Kolla om du är med i Fantasy Orientering och lägg till din bild på kortet!";
+    text =
+      Date.now() < PUBLIC_MS
+        ? "Du kan finnas som kort i Fantasy Orientering! Spelet öppnar för alla 1 mars, då kan du lägga till din bild."
+        : "Kolla om du är med i Fantasy Orientering och lägg till din bild på kortet!";
   try {
     if (navigator.share) return await navigator.share({ title: "Fantasy Orientering", text, url });
     await navigator.clipboard.writeText(text + " " + url);
@@ -42,7 +45,7 @@ const adHome = () =>
         "ad-box",
         `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
-    : ADS_US
+    : adOwn()
       ? adUs()
       : "";
 /* team page: one line under the week's races */
@@ -52,6 +55,6 @@ const adLine = () =>
         "ad-line",
         `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
-    : ADS_US
+    : adOwn()
       ? adUsLine()
       : "";

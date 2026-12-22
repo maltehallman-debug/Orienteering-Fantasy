@@ -1,4 +1,4 @@
-/* ---------- ads (062-ads.js), only in the demo: their own dark colour, so nobody takes them for a part of the game ---------- */
+/* ---------- ads (062-ads.js). CourseCraft's (demo only) have their own dark colour, so nobody takes them for a part of the game ---------- */
 .ad-box,.ad-line{display:flex;overflow:hidden;background:#131722;color:#fff!important;text-decoration:none!important;border-radius:20px;box-shadow:0 5px 0 #05070c,0 22px 44px -26px rgba(0,40,71,.5);transition:translate .1s ease-out,box-shadow .1s ease-out}
 .ad-box:active,.ad-line:active{translate:0 3px;box-shadow:0 2px 0 #05070c}
 .ad-box:focus-visible,.ad-line:focus-visible{outline:3px solid #ffe74d;outline-offset:3px}
