@@ -3501,8 +3501,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   /* the visitor's three cards hang in the air */
   .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
   .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
-  .map .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
-  .map .go-ar{animation:mapGo 1.5s cubic-bezier(.45,0,.55,1) infinite}
+  .map .gh-intro .gh-cta .btn.go::after,.map .go-ar{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
@@ -3528,7 +3527,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
-@keyframes mapGo{0%,100%{transform:none}50%{transform:translateX(7px)}}
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
 @keyframes mapRow{from{opacity:0;translate:0 22px}}
 @keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
@@ -9449,7 +9447,7 @@ function leagueDetail(code) {
   const st = standings(code);
   const head = `<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
    <div class="lgtitle"><h2 style="margin:0">${code === "GLOBAL" && lgSort === "w" ? "Veckans manager" : esc(lgName(code))}</h2>${myOwn[code] ? `<span class="host">Du är värd</span>` : ""}</div>
-   ${code === "DEMO" ? `<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length - 1]].end)}. Syns bara för dig och sparas inte.</p>` : code === "GLOBAL" ? `${(leagueRows.GLOBAL || []).length ? `<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>` : ""}` : ""}
+   ${code === "DEMO" ? `<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length - 1]].end)}. Syns bara för dig och sparas inte.</p>` : code === "GLOBAL" ? `${!DX && (leagueRows.GLOBAL || []).length ? `<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>` : ""}` : ""}
    ${dbOk && !myTeam ? `<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>` : ""}
 </div>`;
   const priv = code !== "GLOBAL" && code !== "DEMO";
@@ -9882,11 +9880,11 @@ function leaguesView() {
       h,
       e,
       rows,
-    ) => `<div class="card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${e}</span><h3 style="margin:2px 0 0">${h}</h3></div><span class="btn more">Hela tabellen →</span></div>
+    ) => `<div class="card"><div class="ev" style="border:0;padding:0"><div>${e ? `<span class="eyebrow">${e}</span>` : ""}<h3 style="margin:2px 0 0">${h}</h3></div><span class="btn more">Hela tabellen →</span></div>
       <div class="lgl"><div class="lgl-h"><span>#</span><span>Lag</span><span>Vecka</span><span>Total</span></div>${rows.map(([t, m, w, tot], k) => `<div class="lgl-r"><span class="pl">${k + 1}</span><span class="tm"><span class="mdot t${k % 4}">${t[0]}</span><span><b class="nmb"><span class="nmt">${t}</span></b><span class="sub">${m}</span></span></span><span class="n">${w}p</span><span class="n"><b>${tot}p</b></span></div>`).join("")}</div></div>`;
     return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}<div class="lg-locked"><div class="lg-blur" aria-hidden="true">${tbl("Veckans manager", "Topp 5 · Omgång 1", fake)}${tbl(
       "Demoligan",
-      "5 spelare",
+      DX ? "" : "5 spelare",
       fake
         .slice()
         .reverse()
@@ -9901,8 +9899,10 @@ function leaguesView() {
   <section class="rail" aria-label="Dina ligor">
   ${myLeagues
     .map((c) => {
-      const n = (leagueRows[c] || []).length;
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${n ? n + " spelare" : "Liga"}${myOwn[c] ? " · du är värd" : ""}</span><h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+      const n = (leagueRows[c] || []).length,
+        own = myOwn[c] ? "du är värd" : "",
+        eye = DX ? own : (n ? n + " spelare" : "Liga") + (own && " · " + own);
+      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
     ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
     })
     .join("")}

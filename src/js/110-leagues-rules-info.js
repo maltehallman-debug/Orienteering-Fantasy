@@ -14,11 +14,11 @@ function leaguesView() {
       h,
       e,
       rows,
-    ) => `<div class="card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${e}</span><h3 style="margin:2px 0 0">${h}</h3></div><span class="btn more">Hela tabellen →</span></div>
+    ) => `<div class="card"><div class="ev" style="border:0;padding:0"><div>${e ? `<span class="eyebrow">${e}</span>` : ""}<h3 style="margin:2px 0 0">${h}</h3></div><span class="btn more">Hela tabellen →</span></div>
       <div class="lgl"><div class="lgl-h"><span>#</span><span>Lag</span><span>Vecka</span><span>Total</span></div>${rows.map(([t, m, w, tot], k) => `<div class="lgl-r"><span class="pl">${k + 1}</span><span class="tm"><span class="mdot t${k % 4}">${t[0]}</span><span><b class="nmb"><span class="nmt">${t}</span></b><span class="sub">${m}</span></span></span><span class="n">${w}p</span><span class="n"><b>${tot}p</b></span></div>`).join("")}</div></div>`;
     return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}<div class="lg-locked"><div class="lg-blur" aria-hidden="true">${tbl("Veckans manager", "Topp 5 · Omgång 1", fake)}${tbl(
       "Demoligan",
-      "5 spelare",
+      DX ? "" : "5 spelare",
       fake
         .slice()
         .reverse()
@@ -33,8 +33,10 @@ function leaguesView() {
   <section class="rail" aria-label="Dina ligor">
   ${myLeagues
     .map((c) => {
-      const n = (leagueRows[c] || []).length;
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div><span class="eyebrow">${n ? n + " spelare" : "Liga"}${myOwn[c] ? " · du är värd" : ""}</span><h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+      const n = (leagueRows[c] || []).length,
+        own = myOwn[c] ? "du är värd" : "",
+        eye = DX ? own : (n ? n + " spelare" : "Liga") + (own && " · " + own);
+      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
     ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
     })
     .join("")}
