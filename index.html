@@ -3815,14 +3815,14 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .ad-us{margin:20px 0 25px;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(80% 90% at 30% 0%,#0d5990,rgba(13,89,144,0)),linear-gradient(#003c68,#002a4b);box-shadow:0 5px 0 #001c34,0 22px 44px -26px rgba(0,40,71,.6)}
 .ad-fan{position:relative;height:205px;max-width:350px;margin:0 auto}
 .ad-c{position:absolute;top:44px;width:104px;filter:drop-shadow(0 10px 10px rgba(0,12,30,.45))}.ad-c .lc{display:block;position:relative;width:100%}
-.ad-c:nth-child(1){left:7%;rotate:-9deg}.ad-c:nth-child(3){right:7%;rotate:9deg}.ad-c:nth-child(2){left:50%;top:22px;width:126px;margin-left:-63px;z-index:1}
+.ad-fan .ad-c:nth-child(1){left:7%;rotate:-9deg}.ad-fan .ad-c:nth-child(3){right:7%;rotate:9deg}.ad-fan .ad-c:nth-child(2){left:50%;top:22px;width:126px;margin-left:-63px;z-index:1}
 .map .ad-c .pc-name:not(#_){top:auto;bottom:19cqw}.map .ad-c .pc-face{left:17cqw;width:66cqw;height:72cqw;top:14cqw}.map .ad-c .pc-bust{width:66cqw;height:66cqw}
 .map .ad-c .pc-boost:not(#_){right:auto;left:50%;top:80cqw;translate:-50% 0;white-space:nowrap}.map .ad-c .pc-boost svg{fill:none;stroke:currentColor;stroke-width:2.4;width:10cqw;height:10cqw}
 .ad-us .ad-t{padding:14px 20px 22px}.ad-us .ad-t>b{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}.ad-us .ad-t>span{font-size:15px;line-height:1.45;color:#d5e4f2}
 .ad-us .ad-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ad-usl{width:100%;border:0;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(#003c68,#002a4b);box-shadow:0 3px 0 #001c34}.ad-usl i{flex:none;align-self:center;display:grid;place-items:center;width:46px;height:46px;margin:10px 0 10px 14px;border-radius:12px;background:#ffe74d;color:#002847}.ad-usl i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+.ad-usl{width:100%;border:0;text-align:left;font:inherit;cursor:pointer}.ad-usl .ad-c{position:relative;top:auto;flex:none;align-self:center;width:50px;margin:10px 4px 10px 18px;filter:none}
 @media (min-width:761px){.ad-us{display:flex;align-items:center}.ad-fan{flex:0 0 44%;margin:0;height:220px}.ad-us .ad-t{padding:24px 28px 24px 10px}}
-@media (max-width:760px){.map .ad-b .btn:not(#_){flex:1 1 140px;padding-inline:6px!important;white-space:nowrap}.map .ad-c:nth-child(1){left:3%}.map .ad-c:nth-child(3){right:3%}}
+@media (max-width:760px){.map .ad-b .btn:not(#_){flex:1 1 140px;padding-inline:6px!important;white-space:nowrap}.map .ad-fan .ad-c:nth-child(1){left:3%}.map .ad-fan .ad-c:nth-child(3){right:3%}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -7387,18 +7387,25 @@ const adCard = (tier, d, name, you) =>
 const adUs = () =>
   `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
 const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1"><i aria-hidden="true">${PH_CAM}</i><span class="ad-t"><b>Är du med i spelet?</b><span>Lägg till din bild på kortet</span></span></button>`;
-/* the runner list, ready to type a name in */
+  `<button type="button" class="ad-line ad-usl" data-adfind="1">${adCard("gold", 0, "")}<span class="ad-t"><b>Din bild på kortet ↗</b><span>Sök upp dig och lägg till</span></span></button>`;
+/* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
-  nav(() => {
-    tab = "team";
-  });
-  setTimeout(() => {
-    const q = document.getElementById("q");
-    if (!q) return;
-    q.focus({ preventScroll: true });
-    q.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
-  }, 350);
+  if (tab !== "team")
+    nav(() => {
+      tab = "team";
+    });
+  const q = () => document.getElementById("q");
+  if (!q()) return;
+  q().focus({ preventScroll: true });
+  /* near the top, so the names found show above the keyboard; once more when the page has settled */
+  const go = (how) => {
+    const e = q();
+    if (!e) return;
+    if (document.activeElement !== e) e.focus({ preventScroll: true });
+    window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 135, behavior: RM ? "auto" : how });
+  };
+  go("smooth");
+  setTimeout(go, 450, "smooth");
 }
 async function adTell() {
   const url = "https://www.fantasyorientering.se/",

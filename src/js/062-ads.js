@@ -11,18 +11,25 @@ const adCard = (tier, d, name, you) =>
 const adUs = () =>
   `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
 const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1"><i aria-hidden="true">${PH_CAM}</i><span class="ad-t"><b>Är du med i spelet?</b><span>Lägg till din bild på kortet</span></span></button>`;
-/* the runner list, ready to type a name in */
+  `<button type="button" class="ad-line ad-usl" data-adfind="1">${adCard("gold", 0, "")}<span class="ad-t"><b>Din bild på kortet ↗</b><span>Sök upp dig och lägg till</span></span></button>`;
+/* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
-  nav(() => {
-    tab = "team";
-  });
-  setTimeout(() => {
-    const q = document.getElementById("q");
-    if (!q) return;
-    q.focus({ preventScroll: true });
-    q.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
-  }, 350);
+  if (tab !== "team")
+    nav(() => {
+      tab = "team";
+    });
+  const q = () => document.getElementById("q");
+  if (!q()) return;
+  q().focus({ preventScroll: true });
+  /* near the top, so the names found show above the keyboard; once more when the page has settled */
+  const go = (how) => {
+    const e = q();
+    if (!e) return;
+    if (document.activeElement !== e) e.focus({ preventScroll: true });
+    window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 135, behavior: RM ? "auto" : how });
+  };
+  go("smooth");
+  setTimeout(go, 450, "smooth");
 }
 async function adTell() {
   const url = "https://www.fantasyorientering.se/",
