@@ -72,7 +72,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 115-runner-sheet, 118-photo-cutout, 120-photos-avatar | runner profile, removing a photo's background in the browser (`vendor/selfie-segmentation-*`; demo only: the `runner-photos` bucket takes JPEG, a cut-out is WebP or PNG), photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
 | 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |
-| 142-map-stage | the map behind the top of every page: contours, the course, the camera |
+| 142-map-stage | the map behind the top of every page: contours, the course, the runner (an arrow with a trail), the camera |
 | 145-site-config | settings from the dashboard, and the bridge to it |
 | 150-haptics-eggs-menu, 155-demo-live | header menu, easter eggs, demo league |
 | 160-events | the page's main click, key and input handlers (`data-*` attributes) |

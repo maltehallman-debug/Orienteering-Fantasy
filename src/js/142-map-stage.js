@@ -67,9 +67,11 @@ const stage =
     let W = 0,
       H = 0,
       top = 0 /* where the first box starts */,
-      p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2 */,
+      p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2, -1 where the maps are */,
       v = 0,
       goal = 0,
+      begun = 0 /* where this run started, */,
+      tail = 0 /* and where its trail starts: glides there when a new run begins */,
       first = true,
       raf = 0,
       last = 0,
@@ -107,6 +109,21 @@ const stage =
         a = L[k],
         b = L[Math.min(k + 1, L.length - 1)];
       return [a[0] + (b[0] - a[0]) * (q - k), a[1] + (b[1] - a[1]) * (q - k)];
+    };
+    /* where the maps are handed out: a little before the start. On the course it is -1 */
+    const maps = (L) => [L[0][0] - 112, L[0][1] - 12];
+    /* the way the runner takes: a route choice that bends off the straight leg and meets it again at the controls */
+    const way = (L, q) => {
+      const k = Math.max(-1, Math.min(L.length - 2, Math.floor(q))),
+        u = Math.max(0, Math.min(1, q - k)),
+        f = u * Math.PI,
+        a = k < 0 ? maps(L) : L[k],
+        b = L[k + 1],
+        dx = b[0] - a[0],
+        dy = b[1] - a[1],
+        len = Math.hypot(dx, dy) || 1,
+        o = ((k % 2 ? 1 : -1) * Math.min(len * 0.12, 34) * (0.75 * Math.sin(f) + 0.5 * Math.sin(2 * f) + 0.28 * Math.sin(3 * f))) / len;
+      return [a[0] + dx * u - dy * o, a[1] + dy * u + dx * o];
     };
     /* every control's place where the races have places of their own: they stand still, the runner comes to them */
     const layout = (P) =>
@@ -183,7 +200,7 @@ const stage =
     /* where everything stands now: on its way from the places it had on the page before */
     function places() {
       const a = spot(),
-        c = at(p),
+        c = at(Math.max(0, p)),
         o = [c[0] - a[0], c[1] - a[1]],
         L = pins && pins.length === races() ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - o[0], y - o[1]]);
       return [...L, o];
@@ -370,7 +387,7 @@ const stage =
     function course(g, W, H, pts, Y, word, halo, say = 1, floor = H) {
       const R = W < 700 ? 17 : races() > 2 ? 18 : 22,
         n = pts.length,
-        here = along(pts, p),
+        here = way(pts, p),
         own = names.length ? races() : 0,
         tags = own && say > 0 ? tagsOf(g, W, floor, pts, R) : [],
         /* the legs are clear near the runner and fade away from there, so they never compete with the text */
@@ -400,8 +417,27 @@ const stage =
         seg(gap, Math.min(done, len - gap), true);
         seg(Math.max(gap, done), len - gap, false);
       }
-      g.setLineDash([]);
+      /* from the maps to the start: a bar across the way, then the marked route */
+      const m = maps(pts),
+        mx = pts[0][0] - m[0],
+        my = pts[0][1] - m[1],
+        ml = Math.hypot(mx, my),
+        to = 1 - (R * 1.2 + 5) / ml;
+      g.strokeStyle = `rgba(${Y},${0.06 + 0.84 * (1 - Math.max(0, Math.min(1, p)))})`;
       g.globalAlpha = 1;
+      g.lineWidth = 2.5;
+      g.setLineDash([7, 7]);
+      g.beginPath();
+      g.moveTo(...m);
+      g.lineTo(m[0] + mx * to, m[1] + my * to);
+      g.stroke();
+      g.setLineDash([]);
+      g.lineWidth = 3.5;
+      g.beginPath();
+      g.moveTo(m[0] - (my / ml) * 12, m[1] + (mx / ml) * 12);
+      g.lineTo(m[0] + (my / ml) * 12, m[1] - (mx / ml) * 12);
+      g.stroke();
+      trail(g, pts, here, Y, halo, W < 700 ? 260 : 460);
       for (let k = 0; k < n; k++) {
         const [x, y] = pts[k],
           near = Math.max(0, 1 - Math.abs(p - k) * 2.2),
@@ -473,17 +509,55 @@ const stage =
           g.globalAlpha = 1;
         }
       }
-      if (Math.abs(p - goal) > 0.004 || route.length) {
-        g.fillStyle = Y === "0,60,104" ? `rgb(${Y})` : "#fff";
-        g.beginPath();
-        g.arc(here[0], here[1], 5, 0, 7);
-        g.fill();
-      }
+      arrow(g, pts, here, Y, halo);
+    }
+    /* the trail behind the runner, as in a GPS replay: wider than the leg, with a dark edge, fading out far behind */
+    function trail(g, pts, here, Y, halo, reach) {
+      const d = p - tail,
+        n = Math.ceil(Math.abs(d) * 36);
+      if (n < 1) return;
+      const l = g.createRadialGradient(here[0], here[1], 0, here[0], here[1], reach),
+        e = g.createRadialGradient(here[0], here[1], 0, here[0], here[1], reach);
+      l.addColorStop(0, `rgba(${Y},.95)`);
+      l.addColorStop(0.5, `rgba(${Y},.5)`);
+      l.addColorStop(1, `rgba(${Y},0)`);
+      e.addColorStop(0, `rgba(${halo},.9)`);
+      e.addColorStop(1, `rgba(${halo},0)`);
+      const t = new Path2D();
+      for (let k = 0; k <= n; k++) t.lineTo(...way(pts, tail + (d * k) / n));
+      g.lineJoin = "round";
+      g.strokeStyle = e;
+      g.lineWidth = 8.5;
+      g.stroke(t);
+      g.strokeStyle = l;
+      g.lineWidth = 5;
+      g.stroke(t);
+    }
+    /* the runner: an arrow that points the way it runs. It stays at the control it ran to */
+    function arrow(g, pts, here, Y, halo) {
+      const [x, y] = way(pts, Math.max(-1, p - (p < begun ? -0.05 : 0.05)));
+      g.save();
+      g.translate(...here);
+      g.rotate(Math.atan2(here[1] - y, here[0] - x));
+      g.beginPath();
+      g.moveTo(11, 0);
+      g.lineTo(-8, 7.5);
+      g.lineTo(-4.5, 0);
+      g.lineTo(-8, -7.5);
+      g.closePath();
+      g.lineJoin = "round";
+      g.strokeStyle = `rgb(${halo})`;
+      g.lineWidth = 4;
+      g.stroke();
+      g.fillStyle = `rgb(${Y})`;
+      g.fill();
+      g.restore();
     }
 
     const busy = () =>
       Math.abs(p - goal) > 0.0005 ||
       Math.abs(v) > 0.001 ||
+      Math.abs(tail - begun) > 0.003 ||
       Math.abs(lamp.a - lamp.ta) > 0.01 ||
       lamp.ta > 0 ||
       waves.length ||
@@ -501,6 +575,7 @@ const stage =
       const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 + 0.8 * Math.max(0, races() - 2) : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
+      tail += (begun - tail) * (1 - Math.exp(-dt * 6));
       bv += (-49 * b - 14 * bv) * dt;
       b += bv * dt;
       if (b < 0.0005) b = bv = 0;
@@ -651,11 +726,13 @@ const stage =
       hit = false;
       if (on.length) to.forEach((k) => (punched[k] = 0));
       if (first) {
-        p = Math.max(0, goal - 0.6);
+        p = tail = goal ? goal - 0.6 : -1;
         v = 0;
       }
+      begun = p;
       if (RM) {
         p = goal = to[to.length - 1];
+        begun = tail = to[0] - 1;
         route = [];
         to.forEach((k) => (punched[k] = -9));
       }
