@@ -9,9 +9,9 @@ function demoOut() {
   const b = document.querySelector(".demobar-out");
   if (b) b.textContent = "Logga in";
   document.documentElement.classList.remove("gated");
-  if (tab !== "team")
+  if (tab !== "home")
     nav(() => {
-      tab = "team";
+      tab = "home";
     });
   else render();
 }

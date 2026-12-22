@@ -25,7 +25,7 @@ function stageCourse() {
 /* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
 const STAGE_FADE = 190;
-const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,#hero .intro .btn,.bigpills>*";
+const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,.gh-intro .gh-cta .btn,#hero .intro .btn,.bigpills>*";
 const stage =
   MAP &&
   (() => {

@@ -1,0 +1,57 @@
+/* ---------- depth (the map theme) ----------
+   Everything is a thing with a thickness, lit from above: a bright top edge, a darker side below (--edge) and a shadow on
+   the ground. What can be pressed goes down when it is pressed; what is filled in or slid along is sunk into the surface.
+   Four materials: white, yellow, navy and the map's glass. */
+:root.map{
+  --d-hi:rgba(255,255,255,.95);--d-line:rgba(0,40,71,.13);--d-face:linear-gradient(180deg,#fff,#edf2f7);--d-edge:#b7c4d1;--d-ground:rgba(0,34,62,.34);
+  --d-card:#d3dde7;--d-sunk:inset 0 2px 5px rgba(0,34,62,.17),inset 0 0 0 1px rgba(0,40,71,.13),0 1px 0 #fff;
+  --d-gold:linear-gradient(180deg,#fff4a6,#ffe74d 46%,#ffd81c);--d-gold-edge:#c79f00;
+  --d-navy:linear-gradient(180deg,#1a6aa8,#00477c 48%,#003c68);--d-navy-edge:#00213c;--h:3px}
+
+/* boxes: slabs lying on the map */
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){
+  box-shadow:inset 0 1px 0 var(--d-hi),0 0 0 1px rgba(0,40,71,.05),0 var(--h) 0 var(--d-card),0 8px 14px -4px rgba(0,34,62,.12),0 26px 44px -20px var(--d-ground)!important}
+.map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+
+/* white: buttons, tiles, round controls */
+.map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost:not(.on),.bd-arr:disabled,.fbkind button,.phpick .phc,.rp-act,.shr-ic,.dxp-r):not(#_){
+  background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
+.map :is(.sw,.rm,.boost,.bd-arr,.mk-pill,.shr-ic):not(#_){--h:2px}
+.map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.chm-r,.wkbtn,.px-card):not(#_#_),.map #modal :is(.chm-r,.card,.kv>div,.dxp-st li):not(#_#_){
+  background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 5px) 12px -5px var(--d-ground)!important}
+@media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
+
+/* yellow: what to do next, and what is chosen */
+.map :is(.btn.on,.btn.go,.btn.light,.boost.on,.lag-cd,.bd-tabs button.on,.seg button.on,#mgr.out,.sd-chip.on):not(#_),.map #view .side .sd-chip[class*="sd-chip"]:not(.on):not(#_#_#_){
+  background:var(--d-gold)!important;color:var(--ds-ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(150,115,0,.16),0 var(--h) 0 var(--d-gold-edge),0 calc(var(--h) + 5px) 13px -4px rgba(70,52,0,.5)!important}
+.map :is(.bd-tabs,.seg) button.on:not(#_){--h:1px}
+.map .btn.danger:not(#_){background:linear-gradient(180deg,#f25a50,#d6261c 50%,#c21b12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 var(--h) 0 #7d0f09,0 9px 14px -4px rgba(80,0,0,.45)!important}
+
+/* navy: tags and the demo bar's button */
+.map :is(.demobar-out,.sqh .x:not(.b),.tag.big):not(#_),.map .squad-panel .x:not(.b):not(#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 5px 9px -3px var(--d-ground)!important}
+.map .squad-panel .x.b:not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge)!important}
+
+.map :is(.bd-arr:not(:disabled),.fbkind button[aria-checked="true"]):not(#_#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--d-navy-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
+@media (min-width:1100px){.map :is(header.nav #mgr.acct,#sbLive,#tabs button[aria-selected="true"]):not(#_#_){box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,20,40,.3),0 3px 0 rgba(0,24,46,.6),0 12px 20px -10px rgba(0,12,26,.7)!important}}
+
+/* glass on the map: a thick pane, its lower side in shade */
+:root.map{--map-rim:inset 0 1px .5px rgba(255,255,255,.75),inset 0 -5px 8px -5px rgba(0,22,44,.5),inset 0 -1px .5px rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.42),0 3px 0 rgba(0,28,54,.62),0 14px 24px -8px rgba(0,16,32,.6)}
+.map .gh-intro .gh-cta .btn:not(.go):not(#_#_),.map .hm-hero .btn:not(.on):not(.more):not(#_#_),.map #hero .intro .btn:not(.go):not(.on):not(#_#_){--lens:1;background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens)}
+
+/* faces and dots: slightly domed */
+.map :is(.mdot,.av.sil,.h2h-b):not(.lc *):not(.rc *):not(#_){box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 3px rgba(0,34,62,.14),0 1px 2px rgba(0,34,62,.22)}
+
+/* sunk: fields, tracks and empty places */
+.map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.wkd,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
+.map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
+
+/* pressed: down onto its own side */
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.chm-r,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.chm-r,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
+  transform:translateY(var(--h))!important;transition-duration:.06s!important;box-shadow:inset 0 2px 5px rgba(0,20,40,.24),inset 0 0 0 1px rgba(0,40,71,.14),0 0 0 rgba(0,0,0,0)!important}
+@media (prefers-contrast:more){:root.map{--d-line:#0b0f14;--d-edge:#0b0f14;--d-card:#5b6773}}
+@media print{:root.map{--h:0px}}
+/* the swipeable rows are scroll areas and would cut the shadows off: room for them below, taken back outside */
+@media (max-width:1099px){.map #view :is(.rail,.hm-rail):not(#_#_){padding-bottom:44px!important;margin-bottom:-36px!important}.map .hm-dots{position:relative;z-index:1}}
+.map .gh-intro .gh-cta .btn:not(.go):not(#_#_){padding:0 18px!important;text-decoration:none!important;white-space:nowrap;min-width:0!important}
+@media (max-width:640px){.map .gh-intro .gh-cta .btn:not(.go):not(#_#_){flex:0 0 auto}}

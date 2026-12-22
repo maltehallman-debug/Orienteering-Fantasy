@@ -27,9 +27,14 @@ function teamHero() {
       ? "Sverigepremiären"
       : "Veckan från " + dshort(rd.start);
   const cd = isFinal(r) ? "Klar" : hasStarted(r) ? "Pågår" : ms < 864e5 ? Math.max(1, Math.ceil(ms / 36e5)) + " tim" : d + " dagar";
+  /* the map theme says it shorter: "5 Dagar" and a padlock */
+  const soon = !hasStarted(r) && !isFinal(r),
+    left = MAP
+      ? `<b>${cd.replace(/[a-z]/, (c) => c.toUpperCase())}</b>${soon ? `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 0 1 9 0v2.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4.6" y="10" width="14.8" height="11" rx="3" fill="currentColor"/></svg><span class="sr"> till låsning</span>` : ""}`
+      : `<b>${cd}</b>${soon ? " till låsning" : ""}`;
   return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX && dxMap("hm-img")) || (MAP && " ") || `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
    <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
-    <div class="lag-meta"><span class="lag-cd"><b>${cd}</b>${hasStarted(r) || isFinal(r) ? "" : " till låsning"}</span><button class="btn more" data-week="${r}">Veckokalender →</button></div></div></section>`;
+    <div class="lag-meta"><span class="lag-cd">${left}</span><button class="btn more" data-week="${r}">Veckokalender ${MAP ? `<i class="go-ar" aria-hidden="true">→</i>` : "→"}</button></div></div></section>`;
 }
 function renderHero() {
   const show = tab === "team" && !inUI() && isLive();

@@ -38,7 +38,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
   them. Change the rule that wins today instead of adding another override at the end.
 - **The map theme** is on where `MAP` is (`030-demo-design.js`; the demo for now), every rule under `.map` (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course (the week's races are the first ones, `dxStops()`), its title stands
   on the navy map, which fades into the white page from its first box down (`STAGE_BOX`). A new page needs a control in `STAGE_TAB`. What stands
-  on the map uses `--map-*`. Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
+  on the map uses `--map-*`. `155-depth.css` gives every element its thickness (`--d-*`, pressed = down by `--h`). Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
 - Everything under `.dx` (`src/css/demo.css`, `src/js/030-demo-design.js`, `DX` in the code) shows only in the demo.
 - User text always goes through `esc()` before it becomes HTML.
 - `src/engine.js` is also run by the nightly scripts (`pipeline/scripts/supabase.js`): scoring must give the same

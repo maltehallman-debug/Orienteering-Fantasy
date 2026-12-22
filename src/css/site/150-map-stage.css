@@ -43,6 +43,9 @@
 /* buttons and links on the map */
 .map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);color:#fff!important;box-shadow:var(--map-rim)!important}
 .map .hm-hero .btn.more:not(#_),.map .gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
+.map .lag-cd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.map .go-ar{display:inline-block;font-style:normal}
+.map .lag-cd .lk{width:15px;height:15px;align-self:center;margin-top:-2px}
 .map .lag-cd:not(#_){background:var(--ds-yellow)!important;color:var(--ds-ink)!important}
 @media (hover:hover) and (pointer:fine){.map .hm-hero .btn:not(.on):not(.more):not(#_):hover,.map #hero .intro .btn:not(.go):not(#_):hover{background:#fff!important;color:var(--ds-navy)!important}}
 /* number tiles on the map: liquid glass (--lens:1 asks 142-map-stage.js for the tab bar's lens) */
@@ -114,7 +117,7 @@
   /* the visitor's three cards hang in the air */
   .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
   .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
-  .map .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  .map .gh-intro .gh-cta .btn.go::after,.map .go-ar{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
