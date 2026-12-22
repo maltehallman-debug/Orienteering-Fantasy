@@ -28,6 +28,8 @@
     for(var k in o)if(/^(orienteering-fantasy|of-)/.test(k)&&typeof o[k]=="string")localStorage.setItem(k,o[k])}}catch(e){}
   history.replaceState(null,"",location.pathname+location.search)})();
 </script>
+<!-- the browser's offer to install the game can come before the game has started: it is kept for the button (064-app-rival.js) -->
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__inst=e});</script>
 <!-- Vercel Web Analytics: page views counted without cookies or anything that identifies a visitor -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>

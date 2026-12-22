@@ -422,12 +422,10 @@ function dxPrice(i) {
   const d = pts.map(([q, v], k) => (k ? "L" : "M") + X(k) + "," + Y(v)).join(""),
     top = Math.max(t[0] * 1.45, p * 1.08),
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
-  const next = p < t[1] ? ["Silver", t[1] - p] : p < t[0] ? ["Guld", t[0] - p] : null;
   return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
-   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div>
-   ${next ? `<p class="note" style="margin:8px 0 0">${fm(next[1])} kvar till ${next[0]}.</p>` : `<p class="note" style="margin:8px 0 0">Högsta nivån.</p>`}</div>`;
+   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div></div>`;
 }
 const dxSkel = (n) => `<div class="dx-skel" aria-label="Laddar">${"<i></i>".repeat(n)}</div>`;
 /* when the list changes (a search, a filter, a new order) the rows on screen settle in one after another; scrolling

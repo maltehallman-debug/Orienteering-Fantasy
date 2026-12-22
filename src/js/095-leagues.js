@@ -196,7 +196,7 @@ function shareSheet(code) {
 function leagueDetail(code) {
   const st = standings(code);
   const head = `<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
-   <div class="lgtitle"><h2 style="margin:0">${code === "GLOBAL" && lgSort === "w" ? "Veckans manager" : esc(lgName(code))}</h2>${myOwn[code] ? `<span class="host">Du är värd</span>` : ""}</div>
+   <div class="lgtitle"><h2 style="margin:0">${code === "GLOBAL" && lgSort === "w" ? "Veckans manager" : esc(lgName(code))}</h2>${lgPen(code)}</div>
    ${code === "DEMO" ? `<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length - 1]].end)}. Syns bara för dig och sparas inte.</p>` : code === "GLOBAL" ? `${!DX && (leagueRows.GLOBAL || []).length ? `<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>` : ""}` : ""}
    ${dbOk && !myTeam ? `<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>` : ""}
 </div>`;

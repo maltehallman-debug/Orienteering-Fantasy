@@ -65,13 +65,14 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 055-races-launch | races of a week, countdown, launch and legal constants |
 | 058-week-calendar | the week calendar: the days as a course, races, coming rounds (look in `170-week-calendar.css`) |
 | 060-home | start page (visitor and player), news |
-| 062-ads | "add your photo to your card", for every player; the demo can show CourseCraft there instead (`?demo=live&reklam=1`) |
+| 062-ads, 063-ad-boxes, 064-app-rival | the tips that take turns in the boxes (`tips(place, "box"/"line")`: photo, rival, app); installing the game, choosing a rival; the demo can show CourseCraft instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |
 | 080-packs | challenges and card packs (demo only) |
 | 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
 | 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
+| 096-league-edit | the pen on a league you made: rename it, take a member out, delete it (the rules are in `supabase/migrations/20261222_league_owner.sql`) |
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
 | 112-rules-page | the rules page as a course, and the points calculator (look in `180-rules.css`, also for the rules and terms sheets in 110) |
 | 117-card-flight | the card that flies from the squad or the list into the runner's profile and home again |

@@ -34,9 +34,8 @@ function leaguesView() {
   ${myLeagues
     .map((c) => {
       const n = (leagueRows[c] || []).length,
-        own = myOwn[c] ? "du är värd" : "",
-        eye = DX ? own : (n ? n + " spelare" : "Liga") + (own && " · " + own);
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+        eye = DX ? "" : n ? n + " spelare" : "Liga";
+      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}${lgPen(c)}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
     ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
     })
     .join("")}
@@ -45,7 +44,7 @@ function leaguesView() {
     <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
     ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}</div>
   </section>
-  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
+  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}${tips("leagues", "box")}`;
 }
 /* the details live in small sheets so the rules page stays short */
 const INFO_IC = {

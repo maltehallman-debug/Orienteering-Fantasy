@@ -28,6 +28,8 @@
     for(var k in o)if(/^(orienteering-fantasy|of-)/.test(k)&&typeof o[k]=="string")localStorage.setItem(k,o[k])}}catch(e){}
   history.replaceState(null,"",location.pathname+location.search)})();
 </script>
+<!-- the browser's offer to install the game can come before the game has started: it is kept for the button (064-app-rival.js) -->
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__inst=e});</script>
 <!-- Vercel Web Analytics: page views counted without cookies or anything that identifies a visitor -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -799,6 +801,14 @@ h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 .st{font:600 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:var(--surface-3)}
 .st.approved{color:var(--good)}.st.pending{color:var(--warn)}
 
+/* the pen on a league you made, and its sheet (096-league-edit.js) */
+.lg-pen{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;margin:-6px 0 -6px 8px;padding:0;border:0;border-radius:50%;vertical-align:middle;color:#003c68;background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);cursor:pointer;transition:translate .1s,box-shadow .1s}
+.lg-pen svg{width:17px;height:17px}.lg-pen:active{translate:0 2px;box-shadow:inset 0 0 0 1px var(--d-line)}.lg-pen:focus-visible{outline:3px solid #ffe74d;outline-offset:2px}
+.lgtitle .lg-pen{width:42px;height:42px;margin:0 0 0 4px;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.2),0 3px 0 rgba(0,20,40,.5)}.lgtitle .lg-pen svg{width:20px;height:20px}.lgtitle .lg-pen:active{translate:0 3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.lge label{display:block;margin:0 0 7px;font:700 15px/1.3 var(--font);color:#002847}.lge h3:not(#_){margin:24px 0 8px}.lge-m{margin:10px 0 0;font:600 15px/1.4 var(--font);color:#003c68}
+.lge ul{list-style:none;margin:0;padding:0}.lge li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0}.lge li+li{border-top:1px solid var(--line)}
+.lge li b,.lge li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lge li b{font:700 16px/1.3 var(--font);color:#002847}.lge li small{font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67)}
+.lge li .btn{min-width:104px}.lge-d{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.lge-d p{margin:0 0 12px;font:500 15px/1.5 var(--font);color:#33414e}
 /* ---------- photos ---------- */
 .phbox{margin-top:16px;padding:16px;border-radius:var(--r);background:var(--surface-2);display:grid;gap:12px}
 .phbox h3{margin:0}
@@ -2594,7 +2604,7 @@ html.cfg-picking *{cursor:crosshair!important}
 @media (prefers-reduced-motion:no-preference){
   .rp-fl{animation:rpFloat 6s ease-in-out infinite}
   .rp-gl{animation:rpShade 6s ease-in-out infinite}
-  @keyframes rpFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-7px,0) rotate(1deg)}}
+  @keyframes rpFloat{0%,100%{transform:none}50%{transform:translate3d(0,-7px,0) rotate(1.5deg)}}
   @keyframes rpShade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
   .rp-fc .lc{animation:rpCardIn .6s var(--ease-out,cubic-bezier(.23,1,.32,1)) both;transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
   @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
@@ -3726,11 +3736,11 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
 .map .pc-club{left:10cqw;right:10cqw;top:115.5cqw;font:600 calc(max(8.5px,7.4cqw)*var(--fit,1))/max(10.2px,8.9cqw) var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
-.map :is(.sqc-sh,.lc-w):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
-.map :is(.sqc-sh,.lc-w):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
+.map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
+.map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
@@ -3750,7 +3760,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* the top of the profile: the card stands on a hill of contour lines, lit from behind. --rp-w the card's width, --rp-x its centre */
 .map .rp-v5{--rp-w:100px;--rp-x:68px}
 .map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),var(--map-lines) calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
-.map .rp-v5 .rp-fc{width:var(--rp-w)}
+.map .rp-v5 .rp-fc{width:var(--rp-w)}.map .rp-fl>.lc-shd:not(#_){display:block}
 @media (min-width:641px){.map .rp-v5{--rp-w:140px;--rp-x:110px}.map .rp-v5 .rp-hd:not(#_){padding:44px 40px 44px 40px;gap:36px}}
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
@@ -3791,24 +3801,52 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .ad-line b{font-size:15px;line-height:1.3}.ad-line .ad-t>span{font-size:13px;line-height:1.35;color:#dde2ec}
 @media (min-width:761px){.ad-box{flex-direction:row}.ad-box img{width:48%;flex:none;align-self:center}.ad-box .ad-t{align-self:center;padding:22px 28px}}
 /* the game's own: navy like the map, with the runner cards */
-.ad-us{margin:20px 0 25px;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(80% 90% at 30% 0%,#0d5990,rgba(13,89,144,0)),linear-gradient(#003c68,#002a4b);box-shadow:0 5px 0 #001c34,0 22px 44px -26px rgba(0,40,71,.6)}
+.ad-us{margin:20px 0 25px;border:0;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(80% 90% at 30% 0%,#0d5990,rgba(13,89,144,0)),linear-gradient(#003c68,#002a4b);box-shadow:0 5px 0 #001c34,0 22px 44px -26px rgba(0,40,71,.6)}
 .ad-fan{position:relative;height:205px;max-width:350px;margin:0 auto}
 .ad-c{position:absolute;top:44px;width:104px;filter:drop-shadow(0 10px 10px rgba(0,12,30,.45))}.ad-c .lc{display:block;position:relative;width:100%}
 .ad-fan .ad-c:nth-child(1){left:7%;rotate:-9deg}.ad-fan .ad-c:nth-child(3){right:7%;rotate:9deg}.ad-fan .ad-c:nth-child(2){left:50%;top:22px;width:126px;margin-left:-63px;z-index:1}
 .map .ad-c .pc-name:not(#_){top:auto;bottom:19cqw}.map .ad-c .pc-face{left:17cqw;width:66cqw;height:72cqw;top:14cqw}.map .ad-c .pc-bust{width:66cqw;height:66cqw}
 .map .ad-c .pc-boost:not(#_){right:auto;left:50%;top:80cqw;translate:-50% 0;white-space:nowrap}.map .ad-c .pc-boost svg{fill:none;stroke:currentColor;stroke-width:2.4;width:10cqw;height:10cqw}
-.ad-us .ad-t{padding:14px 20px 22px}.ad-us .ad-t>b{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}.ad-us .ad-t>span{font-size:15px;line-height:1.45;color:#d5e4f2}
+.ad-us .ad-t{padding:14px 20px 40px}.ad-us .ad-t>b{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}.ad-us .ad-t>span{font-size:15px;line-height:1.45;color:#d5e4f2}
 .ad-us .ad-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ad-usl{width:100%;border:0;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(#003c68,#002a4b);box-shadow:0 3px 0 #001c34}.ad-usl:active{box-shadow:0 1px 0 #001c34}
+.ad-ln{margin-top:18px;border-radius:14px;color:#fff;background:linear-gradient(#003c68,#002a4b);box-shadow:0 3px 0 #001c34;transition:translate .1s ease-out,box-shadow .1s ease-out}.ad-ln:has(button:active){translate:0 2px;box-shadow:0 1px 0 #001c34}
+.ad-usl,.ad-usl:active{width:100%;height:100%;margin:0;border:0;text-align:left;font:inherit;cursor:pointer;background:none;box-shadow:none;translate:none}.ad-usl .ad-t{padding-right:30px}
 .ad-ph{position:relative;flex:none;align-self:center;width:70px;height:58px;margin:11px 2px 11px 14px}
 .ad-ph i{position:absolute;top:4px;width:40px;height:48px;padding:3px 3px 9px;box-sizing:border-box;background:#fff;border-radius:3px;box-shadow:0 4px 8px rgba(0,12,30,.45)}.ad-ph i:first-child{left:2px;rotate:-10deg}.ad-ph i:last-child{right:3px;top:3px;rotate:7deg}
 .map .ad-ph .pc-bust{width:34px;height:36px;border-radius:1px;--pc-s1:#2c6b9d;--pc-s2:#0d5590;--pc-s3:#002847;background:linear-gradient(#ffe74d,#ffd21f)}.map .ad-ph i:first-child .pc-bust{background:linear-gradient(#cfe4f5,#93bfe0)}
-@media (min-width:761px){.ad-us{display:flex;align-items:center}.ad-fan{flex:0 0 44%;margin:0;height:220px}.ad-us .ad-t{padding:24px 28px 24px 10px}}
+@media (min-width:761px){.ad-us .ad-s{display:flex;align-items:center}.ad-fan{flex:0 0 44%;margin:0;height:220px}.ad-us .ad-t{padding:26px 28px 38px 10px}}
 @media (max-width:760px){.map .ad-b .btn:not(#_){flex:1 1 140px;padding-inline:6px!important;white-space:nowrap}.map .ad-fan .ad-c:nth-child(1){left:3%}.map .ad-fan .ad-c:nth-child(3){right:3%}}
+/* the tips take turns (063-ad-boxes.js): they lie on each other, --x is how far each is from the middle. The picture moves a little more than the words */
+.ad-r{position:relative;display:grid;overflow:clip;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.ad-s{grid-area:1/1;min-width:0;align-self:center;transform:translateX(calc(var(--x)*100%));opacity:calc(1 - max(var(--x),-1*var(--x))*.7)}.ad-ln .ad-s{align-self:stretch}
+.ad-s :is(.ad-fan,.ad-ph){transform:translateX(calc(var(--x)*34%))}
+.ad-us .ad-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;pointer-events:none}.ad-dots button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.ad-dots button::before,.ad-dots i{content:"";display:block;width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.42);transition:width .3s cubic-bezier(.2,.9,.3,1),height .3s cubic-bezier(.2,.9,.3,1),background .3s}.ad-dots button[aria-current=true]::before{width:20px;background:#ffe74d}
+.ad-dots button:focus-visible{outline:2px solid #ffe74d;outline-offset:-3px;border-radius:9px}
+.ad-ln .ad-dots{position:absolute;right:13px;top:0;bottom:0;display:grid;align-content:center;gap:5px;pointer-events:none}.ad-ln .ad-dots i{width:5px;height:5px}.ad-ln .ad-dots [aria-current=true]{height:13px;background:#ffe74d}
+/* the duel */
+.map .ad-duel .ad-c:nth-child(n):not(#_){top:30px;width:120px;margin:0}.map .ad-duel .ad-c:nth-child(1):not(#_){left:calc(50% - 134px);right:auto;rotate:-7deg}.map .ad-duel .ad-c:nth-child(2):not(#_){left:calc(50% + 14px);rotate:7deg}
+.ad-duel em{position:absolute;z-index:2;left:50%;top:88px;display:grid;place-items:center;width:52px;height:52px;margin-left:-26px;border-radius:50%;font:800 21px/1 "Barlow Condensed",var(--font);color:#002847;background:linear-gradient(180deg,#fff4a6,#ffe74d 46%,#ffd81c);box-shadow:inset 0 1px 0 #fff,0 4px 0 #a98600,0 10px 16px rgba(0,12,30,.5)}
+.ad-ph em{position:absolute;z-index:1;left:50%;bottom:-3px;display:grid;place-items:center;width:23px;height:23px;margin-left:-11px;border-radius:50%;font:800 11px/1 "Barlow Condensed",var(--font);color:#002847;background:#ffe74d;box-shadow:0 2px 0 #a98600}
+.ad-ph img{position:absolute;left:9px;top:3px;width:52px;height:52px;border-radius:13px;box-shadow:0 3px 0 #001326,0 7px 12px rgba(0,12,30,.5)}
+/* a phone with the game among the other apps */
+.ad-phone{overflow:clip}.ad-phone>span{position:absolute;left:50%;top:24px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;align-items:center;justify-items:center;gap:15px 10px;width:186px;height:300px;margin-left:-93px;padding:38px 17px 0;border:7px solid #0a1622;border-bottom:0;border-radius:34px 34px 0 0;background:radial-gradient(90% 60% at 70% 10%,#6fb6e8,#2c7ab4 60%,#1a5c91);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3),0 0 0 1.5px #51687e,0 18px 30px rgba(0,10,24,.55)}
+.ad-phone>span::before{content:"";position:absolute;top:10px;left:50%;width:50px;height:13px;margin-left:-25px;border-radius:9px;background:#0a1622}
+.ad-phone i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ad-phone img{width:56px;height:56px;margin:-10px;border-radius:14px;box-shadow:0 4px 0 #001a30,0 12px 18px rgba(0,12,30,.55)}
+/* the steps to the app, and the list of rivals */
+.aps{list-style:none;margin:0;padding:0;display:grid;gap:18px}.aps li{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:15px}
+.aps svg{box-sizing:border-box;width:50px;height:50px;padding:12px;border-radius:15px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--d-navy-edge)}
+.aps b{display:block;font:700 17px/1.3 var(--font);color:#002847}.aps span>span{display:block;margin-top:2px;font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#4d5a67)}
+.riv ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:11px}.riv li[hidden]{display:none}
+.riv li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px 15px 11px 12px;border:0;border-radius:16px;text-align:left;color:#002847;background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge);cursor:pointer;transition:translate .12s,box-shadow .12s}.riv li button:active{translate:0 3px;box-shadow:inset 0 0 0 1px var(--d-line)}
+.riv b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.3 var(--font)}.riv small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67)}.riv em{font:700 14px/1 var(--font);color:#003c68}
+.riv li button[aria-pressed=true]{background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 3px 0 #a98600}.riv [aria-pressed=true] :is(small,em){color:#002847}.riv li button:focus-visible{outline:3px solid #003c68;outline-offset:2px}
+.riv-no{margin:0;font:500 16px/1.5 var(--font);color:#33414e}.riv-no b{font-size:18px;white-space:normal}.riv-no p{margin:6px 0 16px}
+.map #view .rival.wait{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:default}.rival.wait h3:not(#_){margin:0 0 3px}.rival.wait .note{margin:0}.rival.wait .btn{flex:none}
 /* the photo button on the profile, for who came from the ad: yellow, and a ring that goes out from it */
 .map .rp-addph.pulse:not(#_){position:relative;background:#ffe74d;color:#002847;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #c79a00}
 .rp-addph.pulse::after{content:"";position:absolute;inset:0;border-radius:99px;border:3px solid #ffe74d;opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.map .rp-addph.pulse{animation:adBeat 1.5s cubic-bezier(.4,0,.2,1) .5s infinite}.rp-addph.pulse::after{animation:adRing 1.5s cubic-bezier(.2,.6,.3,1) .5s infinite}}
+@media (prefers-reduced-motion:no-preference){.map .rp-addph.pulse{animation:adBeat 1.5s cubic-bezier(.4,0,.2,1) .5s 3}.rp-addph.pulse::after{animation:adRing 1.5s cubic-bezier(.2,.6,.3,1) .5s 3}}
 @keyframes adBeat{0%,45%,100%{scale:1}18%{scale:1.06}}
 @keyframes adRing{0%,12%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(1.16,1.6)}}
 /* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
@@ -3858,8 +3896,13 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .sqc.lean .lc-shd:not(#_),.lc-w:has(.lc.lean) .lc-shd:not(#_){translate:none;transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-3px)) scale(calc(1 + var(--lf,0)*.055));transition:none}
 .sqc-sh:has(.lc.fly) .lc-shd:not(#_),.lc-w:has(.lc.fly) .lc-shd:not(#_){visibility:hidden}
 .fly:not(#_){visibility:hidden!important}
-.fly-card{position:fixed;left:0;top:0;z-index:400;pointer-events:none;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 20px 18px rgba(0,20,38,.4))}
-.fly-card .lc:not(#_){animation:none;width:100%;margin:0}
+.fly-card{position:fixed;left:0;top:0;z-index:400;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+.fly-card :is(.lc,.lc-shd,.rp-fl,.rp-gl):not(#_#_){animation:none;transition:none}.fly-card .lc:not(#_){display:block;width:100%;margin:0;transform:none}.fly-card .lc:not(#_)::after{animation:none!important}
+.fly-a,.fly-b{isolation:isolate}.fly-a{position:absolute;left:50%;top:50%;translate:-50% -50%}.fly-b{position:relative}
+/* the shadow it throws while it is high up */
+.fly-sh{position:absolute;inset:6% 4% -8%;translate:0 16%;border-radius:22%;background:#001d38;filter:blur(13px);opacity:0}
+.fly-card.down :is(.fly-sh,.lc-shd,.rp-gl):not(#_#_){visibility:hidden}
+.rp-fc.fly .rp-fl,.rp-fc.fly .rp-gl{animation:none}
 /* a row of one box has no next box to peek at */
 @media (max-width:999px){.rail>.card:only-child:not(#_){flex-basis:100%}}
 /* ---------- the rules page (112-rules-page.js): a course of six controls, a calculator, and the way on ---------- */
@@ -5886,12 +5929,10 @@ function dxPrice(i) {
   const d = pts.map(([q, v], k) => (k ? "L" : "M") + X(k) + "," + Y(v)).join(""),
     top = Math.max(t[0] * 1.45, p * 1.08),
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
-  const next = p < t[1] ? ["Silver", t[1] - p] : p < t[0] ? ["Guld", t[0] - p] : null;
   return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
-   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div>
-   ${next ? `<p class="note" style="margin:8px 0 0">${fm(next[1])} kvar till ${next[0]}.</p>` : `<p class="note" style="margin:8px 0 0">Högsta nivån.</p>`}</div>`;
+   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div></div>`;
 }
 const dxSkel = (n) => `<div class="dx-skel" aria-label="Laddar">${"<i></i>".repeat(n)}</div>`;
 /* when the list changes (a search, a filter, a new order) the rows on screen settle in one after another; scrolling
@@ -7188,10 +7229,10 @@ function wkRace(x, r) {
       : ""
   }</li>`;
 }
-/* what a week without listed races says; a week that is not played has the photo ad instead */
+/* what a week without listed races says; a week that is not played has the tips instead */
 function wkEmpty(r) {
   const rd = D.rounds[r];
-  if (rd.skip) return adOwn() ? adUsLine() : "";
+  if (rd.skip) return tips("week", "line");
   return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
 }
 /* the next rounds that are played, whichever week is shown */
@@ -7600,34 +7641,30 @@ function homeView() {
 `;
 }
 let newsAll = false;
-/* ---------- the game's own ad, for every player: find your own card, put your photo on it. It is the
-   same whether or not a photo has been sent. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
+/* ---------- the made-up cards in the tips (063-ad-boxes.js), the way to your own card, and the demo's experiment: on the
+   start page and the team page it can show unpaid ads for CourseCraft instead of the tips (?demo=live&reklam=1) ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
-const adOwn = () => !PHOTOS_OFF && inUI();
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
 /* a made-up card: the headlamp figure, and on your own the mark where the photo goes */
 const adCard = (tier, d, name, you) =>
   `<span class="ad-c"><span class="lc pc fifa-${tier}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${pcBust(d)}</span>${you ? `<span class="pc-boost">${PH_CAM}Din bild</span>` : ""}<b class="pc-name">${name}</b></span></span>`;
-const adUs = () =>
-  `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
-/* two photo prints, a friend and you, and an arrow that moves like the other ones */
-const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>Din bild på kortet ${goAr()}</b><span>Sök upp dig och lägg till</span></span></button>`;
-/* who came from the ad sees "Lägg till foto" pulse on the runner's profile, until it is pressed or five minutes have gone */
+/* who came from the ad sees "Lägg till foto" beat three times on the runner's profile, until it is pressed or five minutes have gone */
 let adAt = 0;
 const adSeek = () => Date.now() - adAt < 3e5;
+/* a sheet closes without a step back in the history, which would scroll the page back */
+function sheetAway() {
+  if (!document.querySelector("#modal .modal")) return;
+  try {
+    history.replaceState({ ...history.state, sheet: 0 }, "");
+  } catch (e) {}
+  closeModal();
+}
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
   adAt = Date.now();
-  /* pressed in a sheet: it closes without a step back in the history, which would scroll the page back */
-  if (document.querySelector("#modal .modal")) {
-    try {
-      history.replaceState({ ...history.state, sheet: 0 }, "");
-    } catch (e) {}
-    closeModal();
-  }
+  sheetAway();
   if (tab !== "team")
     nav(() => {
       tab = "team";
@@ -7666,9 +7703,7 @@ const adHome = () =>
         "ad-box",
         `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
-    : adOwn()
-      ? adUs()
-      : "";
+    : tips("home", "box");
 /* team page: one line under the week's races */
 const adLine = () =>
   ADS_ON
@@ -7676,9 +7711,329 @@ const adLine = () =>
         "ad-line",
         `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
-    : adOwn()
-      ? adUsLine()
-      : "";
+    : tips("team", "line");
+/* ---------- the tips in the boxes: they take turns ----------
+   Your photo on the card, the game as an app, a friend as a rival. A big box stands where a page has room to spare, a
+   small one on the team page. Each place has its own turn. They change by themselves while in view, follow a finger that
+   pulls them sideways, and wait while someone points at them. What is already done (the app is installed, a rival is
+   chosen) is not asked for again. */
+const TIPS = {
+  photo: {
+    ok: () => !PHOTOS_OFF,
+    box: () =>
+      `<div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div>${tipText("Sätt ditt ansikte på kortet", "Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt.", ["adfind", "Hitta ditt kort"], ["adtell", "Tipsa en kompis"])}`,
+    line: () => tipLine("adfind", `<i>${pcBust(1)}</i><i>${pcBust(0)}</i>`, "Din bild på kortet", "Sök upp dig och lägg till"),
+  },
+  rival: {
+    ok: () => !rivalId(),
+    box: () =>
+      `<div class="ad-fan ad-duel" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du")}<em>VS</em></div>${tipText("Utmana en kompis", "Välj en kompis som rival och följ er duell på Hem, omgång för omgång.", ["rivals", "Välj rival"], ["adtell", "Bjud in en kompis"])}`,
+    line: () => tipLine("rivals", `<i>${pcBust(1)}</i><i>${pcBust(0)}</i><em>VS</em>`, "Utmana en kompis", "Välj din rival"),
+  },
+  app: {
+    ok: () => !isApp(),
+    box: () =>
+      `<div class="ad-fan ad-phone" aria-hidden="true"><span>${"<i></i>".repeat(4)}<img src="icons/icon-192.png" width="192" height="192" alt="" draggable="false">${"<i></i>".repeat(4)}</span></div>${tipText("Ha spelet på hemskärmen", "Lägg till Fantasy Orientering som app, så är laget ett tryck bort.", ["install", "Lägg till appen"])}`,
+    line: () =>
+      tipLine(
+        "install",
+        `<img src="icons/icon-192.png" width="192" height="192" alt="" draggable="false">`,
+        "Spelet som app",
+        "Lägg till på hemskärmen",
+      ),
+  },
+};
+const tipText = (h, p, ...b) =>
+  `<div class="ad-t"><b>${h}</b><span>${p}</span><div class="ad-b">${b.map(([a, l], k) => `<button type="button" class="btn${k ? "" : " on"}" data-${a}="1">${l}</button>`).join("")}</div></div>`;
+const tipLine = (a, pic, h, p) =>
+  `<button type="button" class="ad-line ad-usl" data-${a}="1"><span class="ad-ph" aria-hidden="true">${pic}</span><span class="ad-t"><b>${h} ${goAr()}</b><span>${p}</span></span></button>`;
+
+/* where each place is in its turn, in hundredths of a step; the pages do not all begin with the same one */
+const tipAt = {};
+const TIP_FIRST = { home: 0, team: 0, week: 0, leagues: 1, rounds: 1, profile: 2 };
+const TIP_MS = 7000;
+function tipPlace(w) {
+  if (!tipAt[w]) tipAt[w] = { x: TIP_FIRST[w] * 100, goal: TIP_FIRST[w] * 100, due: 0, s: null };
+  return tipAt[w];
+}
+/* how far a tip stands from the middle: 0 is in view, 1 the next one, -1 the one before. They go round */
+function tipStyle(w, k, n) {
+  let o = (((k - tipPlace(w).x / 100) % n) + n) % n;
+  if (o > n / 2) o -= n;
+  return Math.abs(o) < 0.995 ? `--x:${+o.toFixed(4)}` : "--x:1;visibility:hidden";
+}
+const tipOn = (w, n) => ((Math.round(tipPlace(w).goal / 100) % n) + n) % n;
+/* kind: "box" or "line" */
+function tips(w, kind) {
+  const L = inUI() ? Object.keys(TIPS).filter((k) => TIPS[k].ok()) : [],
+    n = L.length;
+  if (!n) return "";
+  const on = tipOn(w, n);
+  return `<section class="ad-r ${kind === "box" ? "ad-us" : "ad-ln"}" data-tips="${w}" aria-label="Tips">${L.map((k, j) => `<div class="ad-s" style="${tipStyle(w, j, n)}"${j === on ? "" : " inert"}>${TIPS[k][kind]()}</div>`).join("")}${
+    n > 1
+      ? `<div class="ad-dots"${kind === "box" ? "" : ' aria-hidden="true"'}>${L.map((k, j) => (kind === "box" ? `<button type="button" data-tipto="${j}" aria-label="Tips ${j + 1} av ${n}" aria-current="${j === on}"></button>` : `<i aria-current="${j === on}"></i>`)).join("")}</div>`
+      : ""
+  }</section>`;
+}
+function tipDraw(w) {
+  document.querySelectorAll(`[data-tips="${w}"]`).forEach((r) => {
+    const S = r.querySelectorAll(".ad-s"),
+      on = tipOn(w, S.length);
+    S.forEach((s, k) => {
+      s.setAttribute("style", tipStyle(w, k, S.length));
+      s.inert = k !== on;
+    });
+    r.querySelectorAll(".ad-dots>*").forEach((d, k) => d.setAttribute("aria-current", k === on));
+  });
+}
+/* to a step (counted on, so the last goes forward to the first), with the speed the finger had */
+function tipGo(w, step, wait, v) {
+  const t = tipPlace(w);
+  t.goal = step * 100;
+  t.due = Date.now() + (wait || TIP_MS);
+  if (RM) {
+    t.x = t.goal;
+    return tipDraw(w);
+  }
+  if (t.s) t.s.stop();
+  t.s = spring([t.x], 11, 1, ([x]) => {
+    t.x = x;
+    tipDraw(w);
+  });
+  t.s.to([t.goal], v ? [v] : undefined);
+}
+if (!RM)
+  setInterval(() => {
+    if (document.hidden || tipDrag) return;
+    const md = document.querySelector("#modal .modal");
+    document.querySelectorAll("[data-tips]").forEach((r) => {
+      const w = r.dataset.tips,
+        t = tipPlace(w),
+        b = r.getBoundingClientRect(),
+        mid = b.top + b.height / 2,
+        busy =
+          r.querySelectorAll(".ad-s").length < 2 ||
+          mid < 0 ||
+          mid > innerHeight ||
+          (md && !md.contains(r)) ||
+          r.matches(":hover,:has(:focus-visible)");
+      /* the time counts from when the box came into view */
+      if (busy || !t.due) t.due = Math.max(t.due, Date.now() + (busy ? 3000 : TIP_MS));
+      else if (Date.now() > t.due) tipGo(w, Math.round(t.goal / 100) + 1);
+    });
+  }, 500);
+/* pulled sideways: it lies under the finger, and goes on the way it was sent when let go */
+let tipDrag = null,
+  tipDragged = 0;
+document.addEventListener("pointerdown", (e) => {
+  const r = e.isPrimary && !e.button && e.target.closest("[data-tips]");
+  if (!r || r.querySelectorAll(".ad-s").length < 2) return;
+  const t = tipPlace(r.dataset.tips);
+  tipDrag = { r, w: r.dataset.tips, id: e.pointerId, x: e.clientX, y: e.clientY, from: t.x, on: false, l: [[e.timeStamp, e.clientX]] };
+});
+document.addEventListener("pointermove", (e) => {
+  const d = tipDrag;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x,
+    t = tipPlace(d.w);
+  if (!d.on) {
+    if (Math.hypot(dx, e.clientY - d.y) < 8) return;
+    if (Math.abs(dx) < Math.abs(e.clientY - d.y)) return void (tipDrag = null);
+    d.on = true;
+    d.x = e.clientX;
+    if (t.s) t.s.stop();
+    d.from = t.x;
+    try {
+      d.r.setPointerCapture(d.id);
+    } catch (err) {}
+    return;
+  }
+  d.l.push([e.timeStamp, e.clientX]);
+  if (d.l.length > 5) d.l.shift();
+  t.x = d.from - (dx / d.r.offsetWidth) * 100;
+  tipDraw(d.w);
+});
+function tipDrop(e) {
+  const d = tipDrag;
+  if (!d || e.pointerId !== d.id) return;
+  tipDrag = null;
+  if (!d.on) return;
+  tipDragged = Date.now();
+  const [t0, x0] = d.l[0],
+    dt = e.timeStamp - t0,
+    v = e.type === "pointerup" && dt > 0 && dt < 200 ? (-(e.clientX - x0) / dt / d.r.offsetWidth) * 1e5 : 0,
+    at = Math.round(d.from / 100),
+    to = Math.round((tipPlace(d.w).x + v * 0.18) / 100);
+  tipGo(d.w, Math.max(at - 1, Math.min(at + 1, to)), TIP_MS * 2, v);
+}
+document.addEventListener("pointerup", tipDrop);
+document.addEventListener("pointercancel", tipDrop);
+document.addEventListener(
+  "click",
+  (e) => {
+    const r = e.target.closest("[data-tips]");
+    if (!r) return;
+    /* the end of a pull is not a press */
+    if (Date.now() - tipDragged < 80) {
+      e.preventDefault();
+      return e.stopPropagation();
+    }
+    const b = e.target.closest("[data-tipto]");
+    if (!b) return;
+    const w = r.dataset.tips,
+      n = r.querySelectorAll(".ad-s").length;
+    let by = +b.dataset.tipto - tipOn(w, n);
+    if (by > n / 2) by -= n;
+    if (by < -n / 2) by += n;
+    tipGo(w, Math.round(tipPlace(w).goal / 100) + by, TIP_MS * 2);
+  },
+  true,
+);
+/* ---------- the game as an app ----------
+   Chrome and Edge offer their own question (kept by the head script in page.html); elsewhere the steps are shown. */
+const isApp = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || window.__app === true;
+async function appAdd() {
+  const q = window.__inst;
+  if (!q) return appSheet();
+  window.__inst = null; /* it can be asked once */
+  try {
+    await q.prompt();
+    if ((await q.userChoice).outcome === "accepted") window.__app = true;
+  } catch (e) {
+    return appSheet();
+  }
+  render();
+}
+addEventListener("appinstalled", () => {
+  window.__app = true;
+  render();
+});
+const APP_IC = {
+  share: '<path d="M12 15V3.5M8 7l4-4 4 4M7 11H5.5v9.5h13V11H17"/>',
+  add: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+  ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  more: '<path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.4"/>',
+  open: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+};
+function appSteps() {
+  const ua = navigator.userAgent,
+    ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1),
+    inside = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly/.test(ua);
+  if (ios)
+    return [
+      ...(inside ? [["open", "Öppna sidan i Safari", "Tryck på ••• och välj att öppna i webbläsaren."]] : []),
+      ["share", "Tryck på Dela", "Knappen med en pil upp. Syns den inte ligger den under •••."],
+      ["add", "Välj Lägg till på hemskärmen", "Dra listan uppåt om du inte ser det."],
+      ["ok", "Tryck på Lägg till", "Öppna spelet från hemskärmen och logga in en gång."],
+    ];
+  if (/Android/.test(ua))
+    return [
+      ...(inside ? [["open", "Öppna sidan i Chrome", "Tryck på menyn och välj att öppna i webbläsaren."]] : []),
+      ["more", "Öppna webbläsarens meny", "De tre prickarna, oftast uppe till höger."],
+      ["add", "Välj Lägg till på startskärmen", "Det kan också heta Installera app."],
+      ["ok", "Tryck på Installera", "Spelet lägger sig bland dina appar."],
+    ];
+  if (/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua))
+    return [
+      ["share", "Tryck på Dela i Safari", "Uppe till höger."],
+      ["add", "Välj Lägg till i Dock", "Klicka sedan på Lägg till."],
+    ];
+  return [
+    ["more", "Öppna webbläsarens meny", "Uppe till höger i Chrome eller Edge."],
+    ["add", "Välj att installera sidan som app", "I Chrome ligger det under Casta, spara och dela."],
+  ];
+}
+function appSheet() {
+  showSheet(
+    "app",
+    "Lägg till appen",
+    `<header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Lägg till appen</h2></header>
+   <ol class="aps">${appSteps()
+     .map(
+       ([ic, h, p]) =>
+         `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${APP_IC[ic]}</svg><span><b>${h}</b><span>${p}</span></span></li>`,
+     )
+     .join("")}</ol>`,
+  );
+}
+
+/* ---------- choosing a rival ----------
+   Everyone in your own leagues, then those the top list has names for. The rival is kept in this browser (RIVK), and the
+   duel is the card on the start page (rivalCard). */
+function rivalPool() {
+  const L = [],
+    seen = new Set([cloud.uid]),
+    add = (code) =>
+      (leagueRows[code] || []).forEach((m) => {
+        if (seen.has(m.id) || (code === "GLOBAL" && !window.__DEMO && !pfCache.has(m.id))) return;
+        seen.add(m.id);
+        L.push({ m, of: lgName(code) });
+      });
+  myLeagues.forEach(add);
+  add("GLOBAL");
+  return L.sort((a, b) => a.m.name.localeCompare(b.m.name, "sv"));
+}
+let rivWait = false;
+function rivalSheet() {
+  const L = rivalPool(),
+    id = rivalId(),
+    miss = cloud.sb ? myLeagues.filter((c) => !leagueRows[c]) : [];
+  if (miss.length && !rivWait) {
+    rivWait = true;
+    Promise.all(miss.map(fetchLeague)).then(() => {
+      if (document.querySelector('#modal .sheet[data-key="rival"]')) rivalSheet();
+      rivWait = false;
+    });
+  }
+  const list = L.map(
+      ({ m, of }) =>
+        `<li data-name="${esc((m.name + " " + m.mgr).toLowerCase())}"><button type="button" data-rivpick="${esc(m.id)}" aria-pressed="${m.id === id}">${mgrDot(m)}<span><b>${esc(m.name)}</b><small>${esc(m.mgr !== m.name ? m.mgr + " · " + of : of)}</small></span><em>${m.id === id ? "Din rival" : "Välj"}</em></button></li>`,
+    ).join(""),
+    none =
+      miss.length && rivWait
+        ? `<p class="riv-no">Hämtar dina ligor…</p>`
+        : `<div class="riv-no"><b>Börja med en liga ihop</b><p>När ni är med i samma liga kan du välja kompisen här.</p><div class="row"><button type="button" class="btn on" data-rivlg="1">Till ligorna</button><button type="button" class="btn" data-adtell="1">Bjud in en kompis</button></div></div>`;
+  showSheet(
+    "rival",
+    "Välj din rival",
+    `<header class="ih"><div class="hd"><span class="wkc-k">Duell</span><button class="btn" data-close="1">Stäng</button></div><h2>Välj din rival</h2></header>
+   <div class="riv">${L.length > 7 ? `<label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="rivQ" placeholder="Sök lag eller manager" aria-label="Sök lag eller manager" autocomplete="off" autocorrect="off"></label>` : ""}${L.length ? `<ul>${list}</ul>` : none}</div>`,
+  );
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "rivQ") return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".riv li").forEach((x) => (x.hidden = !x.dataset.name.includes(q)));
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-install],[data-rivals],[data-rivpick],[data-rivlg]");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.install) return void appAdd();
+  if (d.rivals) return rivalSheet();
+  if (d.rivlg) {
+    sheetAway();
+    if (tab !== "leagues" || lgOpen)
+      nav(() => {
+        tab = "leagues";
+        lgOpen = null;
+      });
+    return;
+  }
+  const off = d.rivpick === rivalId();
+  try {
+    off ? localStorage.removeItem(RIVK) : localStorage.setItem(RIVK, d.rivpick);
+  } catch (err) {}
+  if (!off) setSay("Duellen syns på Hem");
+  const q = document.getElementById("rivQ"),
+    was = q && q.value;
+  rivalSheet();
+  render();
+  if (was) {
+    document.getElementById("rivQ").value = was;
+    document.getElementById("rivQ").dispatchEvent(new Event("input", { bubbles: true }));
+  }
+});
 function teamView() {
   if (done())
     return `<div class="card"><h2 style="margin-top:0">Säsongen är slut</h2><p>Du slutade på <b>${fp(state.total)}</b> poäng.</p><button class="btn on" data-tab="profile">Se din säsong</button></div>`;
@@ -8165,7 +8520,7 @@ function hiWord() {
 }
 function roundsView() {
   const board = weekBoard();
-  if (!state.log.length) return board || `<div class="card">Inga spelade omgångar än.</div>`;
+  if (!state.log.length) return (board || `<div class="card">Inga spelade omgångar än.</div>`) + tips("rounds", "box");
   let li = Math.min(viewRound, state.log.length - 1);
   while (li > 0 && D.rounds[state.log[li].round].skip) li--;
   const L = state.log[li],
@@ -9436,14 +9791,14 @@ function profileView() {
     <p class="note" id="cloudstat" style="margin:10px 0 0">${esc(cloudMsg || "")}</p>
     <div class="g-link-row">${cloud.google ? `<span class="g-linked"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span><b>Google kopplat</b><small>${esc(cloud.google)}</small></span></span>` : `<button class="g-goog" type="button" data-glink="1"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Koppla till Google</button><small class="note">Logga in med Google i stället för lösenord.</small>`}${glMsg ? `<p class="note" style="margin:6px 0 0;color:var(--warn)">${esc(glMsg)}</p>` : ""}</div>
     <div class="row" style="margin-top:12px"><button class="btn" id="authOut">Logga ut</button></div></div>
-   ${DX ? '<div class="dx-pcol">' : ""}<div class="card"><h3>Dina ligor</h3>${myLeagues.length ? `<div class="lglist">${myLeagues.map((c) => `<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}${myOwn[c] ? '<span class="host">Värd</span>' : ""}</span><span class="sub">Öppna →</span></button>`).join("")}</div>` : `<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>${DX ? dxFbCard() + privacyCard() + "</div>" : ""}
+   ${DX ? '<div class="dx-pcol">' : ""}<div class="card"><h3>Dina ligor</h3>${myLeagues.length ? `<div class="lglist">${myLeagues.map((c) => `<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}</span><span class="sub">Öppna →</span></button>`).join("")}</div>` : `<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>${DX ? dxFbCard() + privacyCard() + "</div>" : ""}
   </div>
   ${
     DX
       ? ""
       : `<div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
   ${practiceCard()}${privacyCard()}`
-  }`;
+  }${tips("profile", "box")}`;
 }
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard() {
@@ -10029,7 +10384,7 @@ function shareSheet(code) {
 function leagueDetail(code) {
   const st = standings(code);
   const head = `<div class="lghead"><button class="btn quiet" data-lgback="1">← Alla ligor</button>
-   <div class="lgtitle"><h2 style="margin:0">${code === "GLOBAL" && lgSort === "w" ? "Veckans manager" : esc(lgName(code))}</h2>${myOwn[code] ? `<span class="host">Du är värd</span>` : ""}</div>
+   <div class="lgtitle"><h2 style="margin:0">${code === "GLOBAL" && lgSort === "w" ? "Veckans manager" : esc(lgName(code))}</h2>${lgPen(code)}</div>
    ${code === "DEMO" ? `<p class="note" style="margin:6px 0 0"><span class="host">Admin</span> Påhittade managers med riktiga resultat från ${dshort(D.rounds[demoRs[0]].start)} till ${dshort(D.rounds[demoRs[demoRs.length - 1]].end)}. Syns bara för dig och sparas inte.</p>` : code === "GLOBAL" ? `${!DX && (leagueRows.GLOBAL || []).length ? `<p class="note" style="margin:6px 0 0">${leagueRows.GLOBAL.length} spelare</p>` : ""}` : ""}
    ${dbOk && !myTeam ? `<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>` : ""}
 </div>`;
@@ -10043,6 +10398,109 @@ function leagueDetail(code) {
 /* a league-mate's team, shown the way your own is under Omgångar: the board with the score, the week's lineup and the
    arrows through the rounds; below it who came in and went out, and how they did against you */
 let mgrOpen = null;
+/* ---------- changing a league: the pen, for the one who made it ----------
+   A new name, a member taken out, the league deleted. The database lets only the owner do it. */
+const PEN =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg>';
+const lgPen = (c) =>
+  myOwn[c] ? `<button type="button" class="lg-pen" data-lgedit="${esc(c)}" aria-label="Ändra ${esc(lgName(c))}">${PEN}</button>` : "";
+/* ask: the member (or "*", the league) whose button has been pressed once */
+let lgEd = null;
+/* the league leaves this page: left, deleted, or its owner took you out */
+function dropLeague(c) {
+  myLeagues = myLeagues.filter((x) => x !== c);
+  delete myLgn[c];
+  delete myOwn[c];
+  delete leagueRows[c];
+  if (lgOpen === c) lgOpen = null;
+  if (leagueUnsubs[c]) leagueUnsubs[c]();
+  delete leagueUnsubs[c];
+  save();
+}
+function lgEditSheet() {
+  const { code, name, ask, msg, busy } = lgEd,
+    others = (leagueRows[code] || []).filter((m) => m.id !== cloud.uid).sort((a, b) => a.name.localeCompare(b.name, "sv")),
+    off = busy ? " disabled" : "";
+  showSheet(
+    "lgedit",
+    "Ändra ligan",
+    `<header class="ih"><div class="hd"><span class="wkc-k">Din liga</span><button class="btn" data-close="1">Stäng</button></div><h2>Ändra ligan</h2></header>
+   <div class="lge"><label for="lgeName">Namn</label><div class="lg-f"><input class="name" id="lgeName" maxlength="24" value="${esc(name)}" autocomplete="off"><button type="button" class="btn on" data-lge="name"${off}>Spara</button></div>
+   ${msg ? `<p class="lge-m" role="status">${esc(msg)}</p>` : ""}
+   <h3>Medlemmar</h3>${
+     others.length
+       ? `<ul>${others
+           .map(
+             (m) =>
+               `<li>${mgrDot(m)}<span><b>${esc(m.name)}</b>${m.mgr !== m.name ? `<small>${esc(m.mgr)}</small>` : ""}</span><button type="button" class="btn${ask === m.id ? " danger" : ""}" data-lge="kick" data-who="${esc(m.id)}" aria-label="${ask === m.id ? "Ja, ta bort" : "Ta bort"} ${esc(m.name)}"${off}>${ask === m.id ? "Säker?" : "Ta bort"}</button></li>`,
+           )
+           .join("")}</ul>`
+       : `<p class="note">Det är bara du här än.</p>`
+   }
+   <div class="lge-d">${ask === "*" ? `<p><b>Radera ligan för alla?</b> Det går inte att ångra.</p><div class="row"><button type="button" class="btn danger" data-lge="del"${off}>Ja, radera</button><button type="button" class="btn" data-lge="no">Avbryt</button></div>` : `<button type="button" class="btn danger" data-lge="del"${off}>Radera ligan</button>`}</div></div>`,
+  );
+}
+/* a write the rules refuse gives no error, only no rows */
+async function lgWrite(q) {
+  if (!cloud.sb) return true;
+  try {
+    const r = await q(cloud.sb);
+    return !r.error && r.data.length > 0;
+  } catch (e) {
+    return false;
+  }
+}
+async function lgEditDo(what, who) {
+  const e = lgEd,
+    c = e.code,
+    name = e.name.trim();
+  e.msg = "";
+  if (what === "no") e.ask = null;
+  else if (what === "name" && !name) e.msg = "Ge ligan ett namn först.";
+  else if ((what === "kick" && e.ask !== who) || (what === "del" && e.ask !== "*")) e.ask = what === "del" ? "*" : who;
+  else {
+    e.busy = true;
+    lgEditSheet();
+    const ok = await lgWrite((sb) =>
+      what === "name"
+        ? sb.from("leagues").update({ name }).eq("code", c).select("code")
+        : what === "kick"
+          ? sb.from("league_members").delete().eq("code", c).eq("user_id", who).select("user_id")
+          : sb.from("leagues").delete().eq("code", c).select("code"),
+    );
+    e.busy = false;
+    e.ask = null;
+    if (!ok) e.msg = "Det gick inte. Försök igen.";
+    else if (what === "name") {
+      myLgn[c] = name;
+      e.msg = "Namnet är sparat.";
+      save();
+    } else if (what === "kick") leagueRows[c] = (leagueRows[c] || []).filter((m) => m.id !== who);
+    else {
+      if (lgEd === e && document.querySelector('#modal .sheet[data-key="lgedit"]')) sheetAway();
+      dropLeague(c);
+      lgEd = null;
+      render();
+      return;
+    }
+    render();
+  }
+  if (lgEd === e && document.querySelector('#modal .sheet[data-key="lgedit"]')) lgEditSheet();
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id === "lgeName" && lgEd) lgEd.name = e.target.value;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.id === "lgeName" && lgEd && !lgEd.busy) lgEditDo("name");
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lgedit],[data-lge]");
+  if (!b) return;
+  if (b.dataset.lge) return void (lgEd && !lgEd.busy && lgEditDo(b.dataset.lge, b.dataset.who));
+  const code = b.dataset.lgedit;
+  lgEd = { code, name: lgName(code), ask: null, msg: "", busy: false };
+  lgEditSheet();
+});
 /* ---- badges ---- */
 const BDG_TIER = {
   navy: ["#0a5a96", "#003c68", "#ffe74d"],
@@ -10360,15 +10818,33 @@ function recapCard() {
    <div class="rc-grid">${best ? `<div><span class="sub">Bästa val</span><b>${esc(nameOf(best.i))}</b><span class="pos">${sg(best.p)}</span></div>` : ""}${worst ? `<div><span class="sub">Sämsta val</span><b>${esc(nameOf(worst.i))}</b><span class="${worst.p < 0 ? "neg" : ""}">${sg(worst.p)}</span></div>` : ""}<div><span class="sub">Sprang inte</span><b>${idle} av ${rows.length}</b><span class="sub">${l.penalty ? "avdrag " + fp(l.penalty) : "inget avdrag"}</span></div></div>
    ${shareMsg ? `<p class="note" style="margin:10px 0 0">${esc(shareMsg)}</p>` : ""}</div>`;
 }
+let rivAsked = "";
 function rivalCard() {
   const id = rivalId();
-  if (!id || !leagueRows.GLOBAL) return "";
-  const G = leagueRows.GLOBAL,
+  if (!id) return "";
+  const G = leagueRows.GLOBAL || [],
     me = G.find((x) => x.id === cloud.uid),
     rv = G.find((x) => x.id === id);
-  if (!me || !rv) return "";
-  const rs = startedRounds().filter((q) => !D.rounds[q].skip && me.by[q] && rv.by[q]);
-  if (!rs.length) return "";
+  const rs = me && rv ? startedRounds().filter((q) => !D.rounds[q].skip && me.by[q] && rv.by[q]) : [];
+  if (!rs.length) {
+    /* chosen, but no round played by both yet */
+    const m =
+        rv ||
+        Object.values(leagueRows)
+          .flat()
+          .find((x) => x.id === id),
+      nm = m ? m.name : (pfCache.get(id) || {}).team || (pfCache.get(id) || {}).name;
+    if (!nm) {
+      if (cloud.sb && rivAsked !== id) {
+        rivAsked = id;
+        profilesFor([id])
+          .then(() => tab === "home" && render())
+          .catch(() => {});
+      }
+      return "";
+    }
+    return `<div class="card rival wait"><div><h3>Du mot ${esc(nm)}</h3><p class="note">Duellen börjar när ni båda har spelat en omgång.</p></div><button type="button" class="btn" data-rivals="1">Byt rival</button></div>`;
+  }
   const r = rs[rs.length - 1],
     a = me.by[r].total,
     b = rv.by[r].total,
@@ -10489,9 +10965,8 @@ function leaguesView() {
   ${myLeagues
     .map((c) => {
       const n = (leagueRows[c] || []).length,
-        own = myOwn[c] ? "du är värd" : "",
-        eye = DX ? own : (n ? n + " spelare" : "Liga") + (own && " · " + own);
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+        eye = DX ? "" : n ? n + " spelare" : "Liga";
+      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}${lgPen(c)}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
     ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
     })
     .join("")}
@@ -10500,7 +10975,7 @@ function leaguesView() {
     <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
     ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}</div>
   </section>
-  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
+  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}${tips("leagues", "box")}`;
 }
 /* the details live in small sheets so the rules page stays short */
 const INFO_IC = {
@@ -11021,7 +11496,9 @@ if (document.fonts) {
 }
 /* ---------- the card's flight ----------
    A runner's profile opens from the card, row or picture that was pressed: the card leaves its place there, turns in the
-   air and lands in the profile. When the profile closes it flies home, if home is still on the screen. */
+   air and lands in the profile. When the profile closes it flies home, if home is still on the screen.
+   The two cards are not quite alike (their size, so their smallest texts, and their shadows). Both fly, one on the other,
+   and one becomes the other in the air: at each end it looks exactly like the card that stands there. */
 let flyHomeOf = null /* where the open profile's card came from: { i, el, r: its place then, small } */,
   flyPress = null;
 document.addEventListener(
@@ -11036,36 +11513,49 @@ document.addEventListener(
   true,
 );
 const flyPose = (r, w) => [r.left + r.width / 2, r.top + r.height / 2, w];
-/* `from` and `to` give a middle and a width in every frame, since both may move meanwhile */
-function flyCard(fc, from, to, home, done) {
-  const lc = fc.querySelector(".lc"),
-    w = fc.offsetWidth,
-    g = document.createElement("div");
-  g.className = "fly-card rp-zc";
+const flyEase = (q, a, b) => {
+  const k = Math.max(0, Math.min(1, (q - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
+/* `from` and `to` give a middle and a width in every frame, since both may move meanwhile; `el` is the card at home */
+function flyCard(fc, el, from, to, home, done) {
+  const w = fc.offsetWidth,
+    g = document.createElement("div"),
+    wa = flyHomeOf.small ? 0 : el.offsetWidth;
+  g.className = "fly-card";
   g.setAttribute("aria-hidden", "true");
   g.style.width = w + "px";
-  g.innerHTML = lc.outerHTML;
+  g.innerHTML =
+    `<i class="fly-sh"></i>` +
+    (wa ? `<span class="fly-a lc-w" style="width:${wa}px;scale:${(w / wa).toFixed(4)}">${el.parentNode.innerHTML}</span>` : "") +
+    `<div class="fly-b">${fc.innerHTML}</div>`;
+  g.querySelectorAll(".fly").forEach((x) => x.classList.remove("fly"));
   document.body.append(g);
   const h = g.offsetHeight,
-    side = Math.sign(to()[0] - from()[0]) || 1;
-  const draw = ([q]) => {
-    const a = from(),
+    side = Math.sign(to()[0] - from()[0]) || 1,
+    [sh, A, B] = [".fly-sh", ".fly-a", ".fly-b"].map((x) => g.querySelector(x));
+  const draw = ([x]) => {
+    const q = x / 100,
+      a = from(),
       b = to(),
       air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
       mix = (k) => a[k] + (b[k] - a[k]) * q,
-      tilt = home ? 1 - q : q;
-    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(1)}px,${(mix(1) - h / 2 - air * 26).toFixed(1)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(1)}deg) rotateX(${(-air * 10).toFixed(1)}deg) rotate(${(-7 * tilt).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(3)})`;
-    /* a card that comes from a small picture grows out of it */
-    const small = home ? flyHomeOf && flyHomeOf.small && 1 - q : flyHomeOf && flyHomeOf.small && q;
-    g.style.opacity = small === false || small === null ? 1 : Math.max(0, Math.min(1, small * 3.4)).toFixed(2);
+      there = home ? 1 - q : q; /* 0 at home, 1 in the profile */
+    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - air * 26).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(2)}deg) rotateX(${(-air * 10).toFixed(2)}deg) rotate(${(-7 * there).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(4)})`;
+    sh.style.opacity = (air * 0.5).toFixed(3);
+    if (A) {
+      B.style.opacity = flyEase(there, 0.15, 0.6).toFixed(3);
+      A.style.opacity = (1 - flyEase(there, 0.6, 0.95)).toFixed(3);
+    } else g.style.opacity = Math.max(0, Math.min(1, there * 3.4)).toFixed(2); /* a small picture: the card grows out of it */
   };
   draw([0]);
   const s = spring([0], home ? 15 : 12.5, home ? 0.95 : 0.8, draw, () => {
     done();
-    /* the real card is drawn before this one goes: never a frame with neither */
+    /* the real card is drawn before this one goes: never a frame with neither, and never two shadows */
+    g.classList.add("down");
     requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
   });
-  s.to([1]);
+  s.to([100]);
 }
 function flyIn(i) {
   const p = flyPress;
@@ -11083,6 +11573,7 @@ function flyIn(i) {
   const w = fc.offsetWidth;
   flyCard(
     fc,
+    p.el,
     () => flyPose(p.r, p.r.width),
     () => flyPose(fl.isConnected ? fl.getBoundingClientRect() : p.r, w),
     false,
@@ -11109,6 +11600,7 @@ function flyOut() {
   if (!p.small) el.classList.add("fly");
   flyCard(
     fc,
+    el,
     () => from,
     () => {
       const b = el.isConnected ? el.getBoundingClientRect() : r;
@@ -15949,7 +16441,7 @@ document.addEventListener("click", (ev) => {
       "leave|" + c,
       "Lämna " + lgName(c),
       `<div class="hd"><div><span class="eyebrow">Lämna ligan</span><h2 style="margin:2px 0 0">Lämna ${esc(lgName(c))}?</h2></div></div>
-      <p class="note" style="margin:10px 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då är du fortfarande värd" : ""}.</p>
+      <p class="note" style="margin:10px 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
       <div class="lg-actions"><button class="btn danger" data-leaveok="${esc(c)}">Ja, lämna ligan</button><button class="btn" data-close="1">Avbryt</button></div>`,
     );
     return;
@@ -15957,15 +16449,7 @@ document.addEventListener("click", (ev) => {
   if (d.leaveok) {
     const c = d.leaveok;
     $("#modal").innerHTML = "";
-    if (lgOpen === c) lgOpen = null;
-    myLeagues = myLeagues.filter((x) => x !== c);
-    delete myLgn[c];
-    if (leagueUnsubs[c]) {
-      try {
-        leagueUnsubs[c]();
-      } catch (e) {}
-      delete leagueUnsubs[c];
-    }
+    dropLeague(c);
     if (cloud.sb && cloud.uid)
       cloud.sb
         .from("league_members")
@@ -15974,7 +16458,6 @@ document.addEventListener("click", (ev) => {
         .eq("user_id", cloud.uid)
         .then(() => {});
     leagueMsg = "";
-    save();
     render();
     return;
   }
@@ -16831,9 +17314,10 @@ async function fetchGlobal() {
     }
     if (!(await ensureRounds())) return;
     const rows = buildRows(sqUsers()).sort((a, b) => b.total - a.total);
-    /* names only for the top 20, anyone level with 20th, and you */
+    /* names only for the top 20, anyone level with 20th, your rival and you */
     const cut = rows.length > 20 ? rows[19].total : -Infinity,
-      show = rows.filter((m, k) => k < 20 || m.total === cut || m.id === cloud.uid).map((m) => m.id);
+      rv = rivalId(),
+      show = rows.filter((m, k) => k < 20 || m.total === cut || m.id === cloud.uid || m.id === rv).map((m) => m.id);
     if (!(await profilesFor(show))) return;
     leagueRows.GLOBAL = buildRows(rows.map((m) => m.id));
     if (tab === "leagues" && !(document.activeElement && document.activeElement.matches("input"))) render();
@@ -16850,7 +17334,14 @@ async function fetchLeague(code) {
     ]);
     if (m.error) return;
     const ids = m.data.map((x) => x.user_id);
-    if (lg.data && lg.data.name && !myLgn[code]) myLgn[code] = String(lg.data.name).slice(0, 24);
+    /* deleted, or its owner took you out */
+    if (!lg.error && myLeagues.includes(code) && ids.length < 500 && !ids.includes(cloud.uid)) {
+      leagueMsg = "Du är inte längre med i " + lgName(code) + ".";
+      dropLeague(code);
+      render();
+      return;
+    }
+    if (lg.data && lg.data.name) myLgn[code] = String(lg.data.name).slice(0, 24);
     if (lg.data) myOwn[code] = lg.data.owner === cloud.uid;
     if (!ids.length) {
       leagueRows[code] = [];
@@ -16971,7 +17462,9 @@ async function onSession(session) {
       throw new Error("lineups");
     }
     if (isLive()) liveSync();
-    (mb.data || []).forEach((r) => {
+    /* the memberships are the truth: a league may have been deleted, or its owner may have taken you out */
+    myLeagues = myLeagues.filter((c) => mb.data.some((r) => r.code === c));
+    mb.data.forEach((r) => {
       if (!myLeagues.includes(r.code)) myLeagues.push(r.code);
     });
     try {

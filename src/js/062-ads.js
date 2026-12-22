@@ -1,31 +1,27 @@
-/* ---------- the game's own ad, for every player: find your own card, put your photo on it. It is the
-   same whether or not a photo has been sent. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
+/* ---------- the made-up cards in the tips (063-ad-boxes.js), the way to your own card, and the demo's experiment: on the
+   start page and the team page it can show unpaid ads for CourseCraft instead of the tips (?demo=live&reklam=1) ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
-const adOwn = () => !PHOTOS_OFF && inUI();
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
 /* a made-up card: the headlamp figure, and on your own the mark where the photo goes */
 const adCard = (tier, d, name, you) =>
   `<span class="ad-c"><span class="lc pc fifa-${tier}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${pcBust(d)}</span>${you ? `<span class="pc-boost">${PH_CAM}Din bild</span>` : ""}<b class="pc-name">${name}</b></span></span>`;
-const adUs = () =>
-  `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
-/* two photo prints, a friend and you, and an arrow that moves like the other ones */
-const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>Din bild på kortet ${goAr()}</b><span>Sök upp dig och lägg till</span></span></button>`;
-/* who came from the ad sees "Lägg till foto" pulse on the runner's profile, until it is pressed or five minutes have gone */
+/* who came from the ad sees "Lägg till foto" beat three times on the runner's profile, until it is pressed or five minutes have gone */
 let adAt = 0;
 const adSeek = () => Date.now() - adAt < 3e5;
+/* a sheet closes without a step back in the history, which would scroll the page back */
+function sheetAway() {
+  if (!document.querySelector("#modal .modal")) return;
+  try {
+    history.replaceState({ ...history.state, sheet: 0 }, "");
+  } catch (e) {}
+  closeModal();
+}
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
   adAt = Date.now();
-  /* pressed in a sheet: it closes without a step back in the history, which would scroll the page back */
-  if (document.querySelector("#modal .modal")) {
-    try {
-      history.replaceState({ ...history.state, sheet: 0 }, "");
-    } catch (e) {}
-    closeModal();
-  }
+  sheetAway();
   if (tab !== "team")
     nav(() => {
       tab = "team";
@@ -64,9 +60,7 @@ const adHome = () =>
         "ad-box",
         `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
-    : adOwn()
-      ? adUs()
-      : "";
+    : tips("home", "box");
 /* team page: one line under the week's races */
 const adLine = () =>
   ADS_ON
@@ -74,6 +68,4 @@ const adLine = () =>
         "ad-line",
         `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
-    : adOwn()
-      ? adUsLine()
-      : "";
+    : tips("team", "line");

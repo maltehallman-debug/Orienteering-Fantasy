@@ -163,7 +163,7 @@ function hiWord() {
 }
 function roundsView() {
   const board = weekBoard();
-  if (!state.log.length) return board || `<div class="card">Inga spelade omgångar än.</div>`;
+  if (!state.log.length) return (board || `<div class="card">Inga spelade omgångar än.</div>`) + tips("rounds", "box");
   let li = Math.min(viewRound, state.log.length - 1);
   while (li > 0 && D.rounds[state.log[li].round].skip) li--;
   const L = state.log[li],

@@ -134,15 +134,33 @@ function recapCard() {
    <div class="rc-grid">${best ? `<div><span class="sub">Bästa val</span><b>${esc(nameOf(best.i))}</b><span class="pos">${sg(best.p)}</span></div>` : ""}${worst ? `<div><span class="sub">Sämsta val</span><b>${esc(nameOf(worst.i))}</b><span class="${worst.p < 0 ? "neg" : ""}">${sg(worst.p)}</span></div>` : ""}<div><span class="sub">Sprang inte</span><b>${idle} av ${rows.length}</b><span class="sub">${l.penalty ? "avdrag " + fp(l.penalty) : "inget avdrag"}</span></div></div>
    ${shareMsg ? `<p class="note" style="margin:10px 0 0">${esc(shareMsg)}</p>` : ""}</div>`;
 }
+let rivAsked = "";
 function rivalCard() {
   const id = rivalId();
-  if (!id || !leagueRows.GLOBAL) return "";
-  const G = leagueRows.GLOBAL,
+  if (!id) return "";
+  const G = leagueRows.GLOBAL || [],
     me = G.find((x) => x.id === cloud.uid),
     rv = G.find((x) => x.id === id);
-  if (!me || !rv) return "";
-  const rs = startedRounds().filter((q) => !D.rounds[q].skip && me.by[q] && rv.by[q]);
-  if (!rs.length) return "";
+  const rs = me && rv ? startedRounds().filter((q) => !D.rounds[q].skip && me.by[q] && rv.by[q]) : [];
+  if (!rs.length) {
+    /* chosen, but no round played by both yet */
+    const m =
+        rv ||
+        Object.values(leagueRows)
+          .flat()
+          .find((x) => x.id === id),
+      nm = m ? m.name : (pfCache.get(id) || {}).team || (pfCache.get(id) || {}).name;
+    if (!nm) {
+      if (cloud.sb && rivAsked !== id) {
+        rivAsked = id;
+        profilesFor([id])
+          .then(() => tab === "home" && render())
+          .catch(() => {});
+      }
+      return "";
+    }
+    return `<div class="card rival wait"><div><h3>Du mot ${esc(nm)}</h3><p class="note">Duellen börjar när ni båda har spelat en omgång.</p></div><button type="button" class="btn" data-rivals="1">Byt rival</button></div>`;
+  }
   const r = rs[rs.length - 1],
     a = me.by[r].total,
     b = rv.by[r].total,

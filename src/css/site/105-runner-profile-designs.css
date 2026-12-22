@@ -97,7 +97,7 @@
 @media (prefers-reduced-motion:no-preference){
   .rp-fl{animation:rpFloat 6s ease-in-out infinite}
   .rp-gl{animation:rpShade 6s ease-in-out infinite}
-  @keyframes rpFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-7px,0) rotate(1deg)}}
+  @keyframes rpFloat{0%,100%{transform:none}50%{transform:translate3d(0,-7px,0) rotate(1.5deg)}}
   @keyframes rpShade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
   .rp-fc .lc{animation:rpCardIn .6s var(--ease-out,cubic-bezier(.23,1,.32,1)) both;transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
   @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}

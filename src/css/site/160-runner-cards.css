@@ -45,11 +45,11 @@
 .map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
 .map .pc-club{left:10cqw;right:10cqw;top:115.5cqw;font:600 calc(max(8.5px,7.4cqw)*var(--fit,1))/max(10.2px,8.9cqw) var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
-.map :is(.sqc-sh,.lc-w):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
-.map :is(.sqc-sh,.lc-w):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
+.map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
+.map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
@@ -69,7 +69,7 @@
 /* the top of the profile: the card stands on a hill of contour lines, lit from behind. --rp-w the card's width, --rp-x its centre */
 .map .rp-v5{--rp-w:100px;--rp-x:68px}
 .map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),var(--map-lines) calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
-.map .rp-v5 .rp-fc{width:var(--rp-w)}
+.map .rp-v5 .rp-fc{width:var(--rp-w)}.map .rp-fl>.lc-shd:not(#_){display:block}
 @media (min-width:641px){.map .rp-v5{--rp-w:140px;--rp-x:110px}.map .rp-v5 .rp-hd:not(#_){padding:44px 40px 44px 40px;gap:36px}}
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */

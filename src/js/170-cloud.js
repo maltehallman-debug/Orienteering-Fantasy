@@ -259,9 +259,10 @@ async function fetchGlobal() {
     }
     if (!(await ensureRounds())) return;
     const rows = buildRows(sqUsers()).sort((a, b) => b.total - a.total);
-    /* names only for the top 20, anyone level with 20th, and you */
+    /* names only for the top 20, anyone level with 20th, your rival and you */
     const cut = rows.length > 20 ? rows[19].total : -Infinity,
-      show = rows.filter((m, k) => k < 20 || m.total === cut || m.id === cloud.uid).map((m) => m.id);
+      rv = rivalId(),
+      show = rows.filter((m, k) => k < 20 || m.total === cut || m.id === cloud.uid || m.id === rv).map((m) => m.id);
     if (!(await profilesFor(show))) return;
     leagueRows.GLOBAL = buildRows(rows.map((m) => m.id));
     if (tab === "leagues" && !(document.activeElement && document.activeElement.matches("input"))) render();
@@ -278,7 +279,14 @@ async function fetchLeague(code) {
     ]);
     if (m.error) return;
     const ids = m.data.map((x) => x.user_id);
-    if (lg.data && lg.data.name && !myLgn[code]) myLgn[code] = String(lg.data.name).slice(0, 24);
+    /* deleted, or its owner took you out */
+    if (!lg.error && myLeagues.includes(code) && ids.length < 500 && !ids.includes(cloud.uid)) {
+      leagueMsg = "Du är inte längre med i " + lgName(code) + ".";
+      dropLeague(code);
+      render();
+      return;
+    }
+    if (lg.data && lg.data.name) myLgn[code] = String(lg.data.name).slice(0, 24);
     if (lg.data) myOwn[code] = lg.data.owner === cloud.uid;
     if (!ids.length) {
       leagueRows[code] = [];
@@ -399,7 +407,9 @@ async function onSession(session) {
       throw new Error("lineups");
     }
     if (isLive()) liveSync();
-    (mb.data || []).forEach((r) => {
+    /* the memberships are the truth: a league may have been deleted, or its owner may have taken you out */
+    myLeagues = myLeagues.filter((c) => mb.data.some((r) => r.code === c));
+    mb.data.forEach((r) => {
       if (!myLeagues.includes(r.code)) myLeagues.push(r.code);
     });
     try {
