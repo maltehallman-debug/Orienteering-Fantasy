@@ -38,6 +38,8 @@ function dxRound() {
   for (let q = LIVE; q < E.R; q++) if (hasStarted(q) && !isFinal(q) && !D.rounds[q].skip) x = q;
   return x >= 0 ? x : R();
 }
+/* the arrow after "Veckokalender": in the map theme it nudges */
+const goAr = () => (MAP ? `<i class="go-ar" aria-hidden="true">→</i>` : "→");
 /* the week's places in the order they are raced: controls 1, 2 ... on the course */
 function dxStops() {
   const seen = new Map();
@@ -58,7 +60,8 @@ function dxMap(cls) {
     cy = xy.reduce((a, q) => a + q[1], 0) / xy.length,
     x0 = cx - W / 2 + 10,
     y0 = Math.max(-4, Math.min(448 - H, cy - H * 0.5));
-  /* only the land and the places to press: the course itself is drawn by the map stage (142-map-stage.js), as on every page */
+  /* the course is drawn by the map stage (142-map-stage.js), as on every page; at the top of the page the land is too, so
+     only the places to press are left here. The card beside the squad has its own land */
   const pins = ps
     .map(
       (p, k) =>
@@ -67,7 +70,7 @@ function dxMap(cls) {
     .join("");
   const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x) ? "Helgens lopp" : "Veckans lopp"}</span>
-   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg>${cls === "dxm-card" ? `<canvas class="dxm-c" aria-hidden="true"></canvas>` : ""}</div>`;
+   ${cls === "dxm-card" ? `<svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg>` : ""}<svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg>${cls === "dxm-card" ? `<canvas class="dxm-c" aria-hidden="true"></canvas>` : ""}</div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name) {

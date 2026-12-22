@@ -7,13 +7,21 @@
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
 let STAGE_CTRL = [],
-  STAGE_TAB = {};
+  STAGE_TAB = {},
+  STAGE_GEO = []; /* the races' places on the map of Sweden (DX_SWE) */
+const STAGE_KM = 1.7; /* how big Sweden is on the course */
 function stageCourse() {
-  const n = Math.max(1, dxStops().length);
-  if (STAGE_CTRL.length === n + 5) return;
-  const more = (n - 1) * 170;
-  STAGE_CTRL = [[0, 0]];
-  for (let k = 0; k < n; k++) STAGE_CTRL.push([430 + k * 170, 250 - (k % 2) * 46]);
+  const geo = dxStops().map((q) => dxXY(q[2], q[3])),
+    n = Math.max(1, geo.length);
+  if (STAGE_CTRL.length === n + 5 && geo.join() === STAGE_GEO.join()) return;
+  STAGE_GEO = geo;
+  /* the races lie as they do in Sweden, on every page: that is what lets the land follow them */
+  STAGE_CTRL = [
+    [0, 0],
+    [430, 250],
+  ];
+  geo.slice(1).forEach((q) => STAGE_CTRL.push([430 + (q[0] - geo[0][0]) * STAGE_KM, 250 + (q[1] - geo[0][1]) * STAGE_KM]));
+  const more = STAGE_CTRL[n][0] - 430;
   [
     [980, 40],
     [1370, 390],
@@ -25,7 +33,7 @@ function stageCourse() {
 /* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
 const STAGE_FADE = 190;
-const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,.gh-intro .gh-cta .btn,#hero .intro .btn,.bigpills>*";
+const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,.gh-intro .gh-cta .btn,#hero .intro .btn";
 const stage =
   MAP &&
   (() => {
@@ -37,6 +45,23 @@ const stage =
     box.setAttribute("aria-hidden", "true");
     box.appendChild(cv);
     document.querySelector(".terrain").after(box);
+    /* the same ground on the white page: one canvas somewhat taller than the screen, which moves with the page and is laid
+       out again before its edge is reached. Both are drawn from the same lines, so the blue and the white are one map */
+    const sheet = document.createElement("div"),
+      pc = document.createElement("canvas"),
+      pg = pc.getContext("2d");
+    sheet.id = "paper";
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.appendChild(pc);
+    box.before(sheet);
+    let P = 0 /* where on the page it starts */,
+      PH = 0;
+    const lay = () => {
+      const h = innerHeight,
+        far = Math.max(0, scrollY - P < h * 0.1 && P ? 1 : 0, P + PH - scrollY - h < h * 0.1 ? 1 : 0);
+      if (far) P = Math.max(0, Math.floor((scrollY - h * 0.35) / 165) * 165);
+      return far;
+    };
     const g = cv.getContext("2d");
     let W = 0,
       H = 0,
@@ -104,9 +129,9 @@ const stage =
       return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(top * 0.46 + 33, 190)];
     };
     const ground = (x, y) =>
-      Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.11)) +
-      0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.09)) +
-      0.4 * Math.sin((x - y) * 0.0117 + t * 0.13);
+      Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.034)) +
+      0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.028)) +
+      0.4 * Math.sin((x - y) * 0.0117 + t * 0.04);
 
     /* a stone in water: rings follow each other out from where it fell, further and further apart, and die away.
        `s` counts rings back from the front (0 is the first crest, -1 the next) */
@@ -161,6 +186,29 @@ const stage =
         L = pins && pins.length === races() ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - o[0], y - o[1]]);
       return [...L, o];
     }
+    /* Sweden, laid under the races: placed and sized from where they stand in this very frame, so it can never come apart
+       from them. It belongs to the team page and fades as the runner leaves */
+    let sweden = null;
+    function land(pts) {
+      const a = 1 - Math.min(1, Math.abs(p - stay()) * 1.25),
+        n = STAGE_GEO.length;
+      if (gate || a < 0.01 || !n) return;
+      sweden = sweden || new Path2D(DX_SWE.d);
+      const u = STAGE_GEO[0],
+        z = STAGE_GEO[n - 1],
+        far = Math.hypot(z[0] - u[0], z[1] - u[1]),
+        s = far > 1 ? Math.hypot(pts[n][0] - pts[1][0], pts[n][1] - pts[1][1]) / far : STAGE_KM;
+      g.save();
+      g.translate(pts[1][0] - u[0] * s, pts[1][1] - u[1] * s);
+      g.scale(s, s);
+      g.lineJoin = "round";
+      g.fillStyle = `rgba(255,255,255,${0.1 * a})`;
+      g.fill(sweden);
+      g.lineWidth = 1.3 / s;
+      g.strokeStyle = `rgba(255,255,255,${0.45 * a})`;
+      g.stroke(sweden);
+      g.restore();
+    }
     function draw(keep) {
       if (!W || !H) return;
       const all = places();
@@ -168,13 +216,14 @@ const stage =
       if (keep) shown = all.map((q) => [...q]);
       const [ox, oy] = all.pop(),
         G = W < 700 ? 11 : 15,
+        y0 = gate ? 0 : P,
         nx = Math.ceil(W / G) + 1,
-        ny = Math.ceil(H / G) + 1,
+        ny = Math.ceil((gate ? H : PH) / G) + 1,
         h = new Float32Array(nx * ny);
       for (let j = 0; j < ny; j++)
         for (let i = 0; i < nx; i++) {
           const x = i * G,
-            y = j * G;
+            y = y0 + j * G;
           /* seen through water: a passing ring bends the lines under it */
           let bx = 0,
             by = 0;
@@ -206,18 +255,30 @@ const stage =
           for (let L = lo; L <= hi; L++) {
             const z = L * step,
               q = [];
-            if (a > z !== b > z) q.push((i + (z - a) / (b - a)) * G, j * G);
-            if (b > z !== d > z) q.push((i + 1) * G, (j + (z - b) / (d - b)) * G);
-            if (e > z !== d > z) q.push((i + (z - e) / (d - e)) * G, (j + 1) * G);
-            if (a > z !== e > z) q.push(i * G, (j + (z - a) / (e - a)) * G);
-            const P = L % 5 === 0 ? bold : thin;
+            if (a > z !== b > z) q.push((i + (z - a) / (b - a)) * G, y0 + j * G);
+            if (b > z !== d > z) q.push((i + 1) * G, y0 + (j + (z - b) / (d - b)) * G);
+            if (e > z !== d > z) q.push((i + (z - e) / (d - e)) * G, y0 + (j + 1) * G);
+            if (a > z !== e > z) q.push(i * G, y0 + (j + (z - a) / (e - a)) * G);
+            const to = L % 5 === 0 ? bold : thin;
             for (let k = 0; k + 3 < q.length; k += 4) {
-              P.moveTo(q[k], q[k + 1]);
-              P.lineTo(q[k + 2], q[k + 3]);
+              to.moveTo(q[k], q[k + 1]);
+              to.lineTo(q[k + 2], q[k + 3]);
             }
           }
         }
       const dpr = cv.width / W;
+      if (!gate) {
+        pc.style.top = P + "px";
+        pg.setTransform(dpr, 0, 0, dpr, 0, -P * dpr);
+        pg.clearRect(0, P, W, PH);
+        pg.lineWidth = 1;
+        pg.strokeStyle = "rgba(0,60,104,.1)";
+        pg.stroke(thin);
+        pg.lineWidth = 1.7;
+        pg.strokeStyle = "rgba(0,60,104,.17)";
+        pg.stroke(bold);
+        if (!seen) return card();
+      }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
       const ink = (far, near) => {
@@ -232,6 +293,7 @@ const stage =
       g.lineWidth = 1.7;
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
+      land(all);
       rings();
       course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8));
       card();
@@ -386,9 +448,9 @@ const stage =
       t - (punched[goal] || -9) < 1.3;
     function frame(now) {
       raf = 0;
-      if (!seen || document.hidden) return;
-      /* full speed while something is going on, half speed while the ground only breathes */
-      if (!busy() && now - last < 32) return wake();
+      if (document.hidden) return;
+      /* full speed while something is going on, slower while the ground only breathes */
+      if (!busy() && now - last < (seen ? 48 : 90)) return wake();
       const dt = Math.min(0.04, (now - last) / 1000 || 0.016);
       last = now;
       t += dt;
@@ -425,7 +487,7 @@ const stage =
       wake();
     }
     function wake() {
-      if (!raf && !RM && seen && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && !RM && !document.hidden) raf = requestAnimationFrame(frame);
     }
     const wave = (x, y, a) => {
       if (RM) return;
@@ -486,19 +548,25 @@ const stage =
       const w = box.clientWidth,
         h = on ? box.clientHeight : parseInt(box.style.height, 10),
         dpr = Math.min(devicePixelRatio || 1, 2);
-      /* on phones they are where the map of Sweden has them, on wide screens in a row beside the title */
+      /* on phones they are where the map of Sweden has them, on wide screens beside the title */
       const m = document.querySelector("#hero .dx-lmap"),
         n = races();
       pins = null;
       if (!on && m && m.offsetWidth) pins = pinsOf(m, box);
       else if (!on && w >= 700 && tab === "team" && !document.querySelector(".intro") && dxStops().length)
-        pins = STAGE_CTRL.slice(1, n + 1).map((_, k) => [
-          w * 0.74 + k * Math.min(170, (w * 0.2) / Math.max(1, n - 1)),
-          Math.min(top * 0.46 + 33, 190) - (k % 2) * 46,
+        pins = STAGE_CTRL.slice(1, n + 1).map((q) => [
+          w * 0.74 + q[0] - STAGE_CTRL[1][0],
+          Math.min(top * 0.58 + 33, 190) + q[1] - STAGE_CTRL[1][1],
         ]);
-      if (w && (w !== W || h !== H || !cv.width)) {
+      if (w && (w !== W || h !== H || !cv.width || PH < innerHeight * 1.3)) {
         W = w;
         H = h;
+        PH = Math.max(PH, Math.ceil((innerHeight * 1.7) / 165) * 165);
+        pc.width = Math.round(W * dpr);
+        pc.height = Math.round(PH * dpr);
+        pc.style.width = W + "px";
+        pc.style.height = PH + "px";
+        lay();
         cv.width = Math.round(W * dpr);
         cv.height = Math.round(H * dpr);
         cv.style.width = W + "px";
@@ -515,10 +583,9 @@ const stage =
     /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
       root.classList.toggle("on-map", !gate && scrollY < 8);
-      /* the tab bar's icons: white while the map or the bottom band is behind them */
-      const y = scrollY + innerHeight - 40,
-        band = document.querySelector(".bigpills");
-      root.classList.toggle("tb-dark", !gate && (y < top - 10 || (!!band && y > docTop(band) + 78)));
+      /* the tab bar's icons: white while the map is behind them */
+      root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);
+      if (!gate && lay()) draw();
     }
     /* run to a control, or to several in turn: each is punched on the way. `on` are the names of the week's races, on their page */
     function go(to, on = []) {
@@ -558,6 +625,7 @@ const stage =
 
     new IntersectionObserver((es) => {
       seen = es[es.length - 1].isIntersecting;
+      if (seen) draw();
       wake();
     }).observe(box);
     document.addEventListener("visibilitychange", wake);

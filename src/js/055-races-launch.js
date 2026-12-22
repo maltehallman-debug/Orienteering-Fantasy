@@ -199,7 +199,7 @@ function raceTags(r) {
   const c = comps(r);
   if (!c.length)
     return (
-      `<button class="btn quiet wkbtn" data-week="${r}">Veckokalender →</button>` +
+      `<button class="btn quiet wkbtn" data-week="${r}">Veckokalender ${goAr()}</button>` +
       `<span class="note">Inga lopp listade än. De dyker upp på liveresultat några dagar innan.</span>`
     );
   /* stages of one competition (O-Event dag 1, 2, 3; Kapr 52 - E1, E2; Novembertävlingarna, medel and lång) become one
@@ -246,6 +246,6 @@ function raceTags(r) {
           `<span class="tag ${x.tier > 1 ? "w" : ""}"><span class="fx-n">${esc(x.n)}${x.tier > 1 ? `<i class="fx-x">×${x.tier}</i>` : ""}</span><span class="fx-d">${when(x)}</span></span>`,
       )
       .join("") +
-    `<button class="btn quiet wkbtn" data-week="${r}">${all.length > 5 ? "Se alla " + c.length + " lopp" : "Veckokalender"} →</button>`
+    `<button class="btn quiet wkbtn" data-week="${r}">${all.length > 5 ? "Se alla " + c.length + " lopp" : "Veckokalender"} ${goAr()}</button>`
   );
 }

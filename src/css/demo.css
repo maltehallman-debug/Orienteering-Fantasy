@@ -3,10 +3,9 @@
 /* helgens karta: on the team page, in place of the forest photo (narrow screens) and on top of the side column (wide) */
 .dx .dx-lmap{position:relative;overflow:hidden;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 /* the map is drawn straight on the page and dissolves into it on every side, like the photos do */
-.dx .dx-lmap svg.dxm-bg{-webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 66% at 50% 48%,#000 45%,transparent 100%)}
+.dx .dx-lmap svg.dxm-bg{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 34%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent 2%,#000 34%,#000 84%,transparent)}
 .dx .dx-lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* on narrow screens it lies on the night map (150-map-stage.css): light land, white names */
-.dx .lag-hero .dxm-land{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.45)}
 .dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
 /* the names are set at 36px and scaled down, with the halo as a layer of its own underneath: Safari draws an outlined
    text letter by letter, so each letter's halo would cover the one before it, and it rounds the spacing of tiny text */
@@ -211,5 +210,4 @@
 }
 /* the footer reaches the edges, and the bottom of the page */
 @media (min-width:641px) and (max-width:1099px){.dx body>.container>.bigpills:not(#_){margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:32px!important;padding-right:32px!important}}
-@media (max-width:1099px){.dx body>.container>.bigpills{box-shadow:0 200px 0 200px #f2f2f2;clip-path:inset(0 0 -200px 0)}}
 @media (prefers-reduced-motion:reduce){.dx *{animation-duration:0s!important;transition-duration:0s!important}}

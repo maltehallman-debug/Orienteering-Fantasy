@@ -12,15 +12,23 @@
   --map-lens:blur(5px) saturate(190%) brightness(1.06);
   --map-rim:inset 0 1px .5px rgba(255,255,255,.7),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.42),0 10px 24px -10px rgba(0,18,36,.55),0 2px 5px rgba(0,18,36,.14);
   --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
-.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(90% 60% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(80% 44% at 78% 62%,#0d5990 0%,rgba(13,89,144,0) 72%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+/* the white page's own contour lines, the same ones as on the blue (142-map-stage.js) */
+.map body{position:relative;min-height:100svh}
+.map .terrain svg{display:none}
+.map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
+.map.gated #paper{display:none}
+.map #paper canvas{position:absolute;left:0;top:0}
+@media (min-width:1100px){.map #paper{left:var(--sbw)}}
 .map #stage.on{opacity:1}
 .map #stage canvas{position:absolute;top:0;left:0;display:block}
 @media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
-/* ---------- the header: part of the map at the top, dark glass once the page has scrolled ---------- */
+/* ---------- the header: one blue all the time. At the top the map shows through it, and there the map has that same blue ---------- */
 .map .nav .topbar{background:#002a4a!important}
 @media (max-width:1099px){
-  .map header.nav:not(#_){background:rgba(0,48,84,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;transition:background-color .3s ease,box-shadow .3s ease}
+  .map header.nav:not(#_){background:#003c68!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .2s ease,box-shadow .3s ease}
+  .map header.nav .topbar:not(#_){background:#003c68!important}
   .map.on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 @media (min-width:1100px){.map header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
@@ -98,13 +106,11 @@
   .map.tb-dark:is(.glass,.gbar) .tabbar button[aria-selected="true"]:not(#_) svg{color:var(--ds-yellow)!important}
 }
 
-/* ---------- the bottom band: the map again, the end of the course ---------- */
-.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;padding-top:120px;background:linear-gradient(180deg,rgba(11,85,144,0) 0,rgba(11,85,144,.16) 32px,rgba(11,85,144,.5) 62px,rgba(9,78,133,.88) 92px,#084a7f 116px,#003c68 100%)!important}
-.map .bigpills>*:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important;color:#fff!important}
+/* ---------- the end of the page: white, like the rest of it ---------- */
+.map .bigpills:not(#_){background:none!important;overflow:visible!important}
+.map .bigpills:not(#_)::before,.map .bigpills:not(#_)::after{background:none!important;box-shadow:none!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.map .bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
-/* on phones it reaches down behind the tab bar, to the end of the page */
-@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
+@media (hover:hover) and (pointer:fine){.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
 
 /* ---------- the gate stands on the map too ---------- */
 .map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
@@ -117,7 +123,8 @@
   /* the visitor's three cards hang in the air */
   .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
   .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
-  .map .gh-intro .gh-cta .btn.go::after,.map .go-ar{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  .map .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  .map .go-ar{animation:mapGo 1.5s cubic-bezier(.45,0,.55,1) infinite}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
@@ -143,6 +150,7 @@
 @keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
+@keyframes mapGo{0%,100%{transform:none}50%{transform:translateX(7px)}}
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
 @keyframes mapRow{from{opacity:0;translate:0 22px}}
 @keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
@@ -157,7 +165,6 @@
 /* clearer surfaces for those who ask for them */
 @media (prefers-reduced-transparency:reduce){
   :root.map{--map-glass:#0b4a7c;--map-lens:none}
-  @media (max-width:1099px){.map header.nav:not(#_){background:#003054!important}}
   @media (max-width:760px){html.map:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
 }
 @media (prefers-contrast:more){:root.map{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}.map #stage canvas{opacity:.45}}
