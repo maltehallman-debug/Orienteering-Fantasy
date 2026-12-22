@@ -3714,10 +3714,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
-/* air round every card; the smallest phones need almost the whole width */
-.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:94%;margin-inline:auto}
-@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:78%}}
-@media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%}}
+/* air round every card; the smallest phones need the whole width */
+@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
 @media (max-width:760px){.map .squadwrap .squad.ab:not(#_){row-gap:22px!important}}
 .map #cardZoom .cz-card{width:min(70vw,300px,calc((100dvh - 180px) * .7))}
