@@ -826,6 +826,10 @@ h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 .review .it{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:var(--r-sm);background:var(--surface-2)}
 .review .it img{width:72px;height:72px;border-radius:50%;object-fit:cover}
 .review .it .row{margin-left:auto}
+/* the photo as it is on the card */
+.review .it img.ct{border-radius:12px;background:linear-gradient(#e8edf3,#b4c0cf)}
+.map .review .it:not(#_){border-radius:16px}
+.cutl{margin-top:12px}.cutl summary{cursor:pointer;font-weight:600;padding:8px 0}
 
 /* ---------- email-link landing ---------- */
 .welcome{text-align:center;padding:12px 6px 4px}
@@ -4355,7 +4359,7 @@ const SIL = `<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path cl
 const phSeen = new Set();
 function avatar(i, cls) {
   /* small round pictures keep the photo's background; only the card has the cut-out */
-  const ph = photoFull.get(D.runners[i].id) || runnerPhoto(i),
+  const ph = photoPlain(i),
     fig = MAP ? pcBust(D.runners[i].k[0] === "D", " silh") : SIL; /* the same figure as on the card */
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
@@ -4369,7 +4373,10 @@ const photoUrl = new Map(),
 /* runner photos can be switched off (true): every runner then shows initials and the photo upload is hidden. */
 const PHOTOS_OFF = false;
 const runnerPhoto = (i) => (PHOTOS_OFF ? null : photoUrl.get(D.runners[i].id) || D.runners[i].ph || null);
+/* the photo with its background: everywhere but on the card */
+const photoPlain = (i) => (!PHOTOS_OFF && photoFull.get(D.runners[i].id)) || runnerPhoto(i);
 let myPhotos = [],
+  okPhotos = [] /* the approved photo of each runner, for the admin */,
   pendingPhotos = [],
   phForm = null,
   phMsg = "",
@@ -7478,7 +7485,7 @@ function boardData(src) {
       played = !!x,
       st = E.stats(i, pr(), LIVE),
       races = played ? E.hist[i].filter((h) => rd.ev.includes(h.ev)) : [];
-    const ph = runnerPhoto(i);
+    const ph = photoPlain(i);
     return {
       i,
       m,
@@ -10294,8 +10301,41 @@ function cutRefine(px, m, w, h) {
   }
   return o;
 }
-/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head
-   near the top, and `full`, the same square with the background left in */
+/* bits of other people at the side go: what does not hang together with the biggest figure is cleared, unless it is
+   a good part of its size (people next to each other) */
+function cutAlone(al, w, h) {
+  const id = new Int32Array(w * h),
+    size = [0],
+    st = [];
+  for (let k = 0; k < id.length; k++) {
+    if (id[k] || al[k] < 0.5) continue;
+    const n = size.length;
+    size.push(0);
+    id[k] = n;
+    st.push(k);
+    while (st.length) {
+      const q = st.pop(),
+        x = q % w;
+      size[n]++;
+      for (const t of [x ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w])
+        if (t >= 0 && t < id.length && !id[t] && al[t] >= 0.5) {
+          id[t] = n;
+          st.push(t);
+        }
+    }
+  }
+  const min = Math.max(...size) * 0.35,
+    r = Math.max(2, Math.round(w / 120)),
+    keep = cutBox(
+      Float32Array.from(id, (n) => (n && size[n] >= min ? 1 : 0)),
+      w,
+      h,
+      r,
+    ); /* with the soft edge round it */
+  for (let k = 0; k < al.length; k++) if (keep[k] <= 0 || (id[k] && size[id[k]] < min)) al[k] = 0;
+}
+/* a file in, a square picture of the person out: { cut, url } with a see-through background, the head
+   near the top, and { blob, full }, the same square with the background left in (a file, and small for the lists) */
 async function cutPhoto(file) {
   const m = await cutWait(cutLoad(), 25000);
   const u = URL.createObjectURL(file),
@@ -10328,6 +10368,7 @@ async function cutPhoto(file) {
       raw = new Float32Array(w * h);
     for (let k = 0; k < raw.length; k++) raw[k] = M[k * 4 + 3] / 255;
     const al = cutRefine(D0.data, raw, w, h);
+    cutAlone(al, w, h);
     /* where the person is: rows and columns with enough of them in */
     let x0 = w,
       x1 = 0,
@@ -10371,18 +10412,23 @@ async function cutPhoto(file) {
         hs += v;
       }
     const cx = hs ? hx / hs : (x0 + x1) / 2,
-      o = document.createElement("canvas"),
-      Z = 512;
-    o.width = o.height = Z;
-    o.getContext("2d").drawImage(c, cx - side / 2, y0 - side * 0.05, side, side, 0, 0, Z, Z);
-    /* Safari cannot write WebP: it gives PNG instead, which is see-through too */
-    const blob = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
-    if (!blob) throw new Error("encode");
+      o = document.createElement("canvas");
+    /* Safari cannot write WebP: it gives PNG instead, which is see-through too but bigger, so it may have to be smaller to
+       fit in the photo store (400 kB) */
+    let cut = null;
+    for (const Z of [512, 400, 300]) {
+      o.width = o.height = Z;
+      o.getContext("2d").drawImage(c, cx - side / 2, y0 - side * 0.05, side, side, 0, 0, Z, Z);
+      cut = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
+      if (!cut) throw new Error("encode");
+      if (cut.size < 390000) break;
+    }
+    if (cut.size >= 390000) throw new Error("size");
     /* the same part of the photo with its background, for the small round pictures */
     const n = Math.min(side, w, h),
       z = img.naturalWidth / w,
       bg = document.createElement("canvas");
-    bg.width = bg.height = 256;
+    bg.width = bg.height = 512;
     bg.getContext("2d").drawImage(
       img,
       Math.max(0, Math.min(w - n, cx - n / 2)) * z,
@@ -10391,10 +10437,12 @@ async function cutPhoto(file) {
       n * z,
       0,
       0,
-      256,
-      256,
+      512,
+      512,
     );
-    return { blob, url: o.toDataURL("image/webp", 0.88), full: bg.toDataURL("image/jpeg", 0.86), cut: true };
+    const blob = await new Promise((ok) => bg.toBlob(ok, "image/jpeg", 0.86));
+    if (!blob) throw new Error("encode");
+    return { cut, url: o.toDataURL("image/webp", 0.88), blob, full: bg.toDataURL("image/jpeg", 0.86) };
   } finally {
     URL.revokeObjectURL(u);
   }
@@ -10556,22 +10604,28 @@ async function loadPhotos1() {
   if (!sb) return;
   const before = JSON.stringify([[...photoUrl], myPhotos, pendingPhotos]);
   try {
-    const a = await sb.from("photo_submissions").select("runner_id,path,reviewed_at").eq("status", "approved");
+    const a = await sb.from("photo_submissions").select("id,runner_id,path,cut,reviewed_at").eq("status", "approved");
     if (!a.error) {
+      const now = new Map();
       photoUrl.clear();
+      photoFull.clear();
       (a.data || [])
         .sort((x, y) => String(x.reviewed_at).localeCompare(String(y.reviewed_at)))
         .forEach((x) => {
           const i = RI.get(x.runner_id);
-          if (i !== undefined) photoUrl.set(D.runners[i].id, photoPublic(x.path));
+          if (i === undefined) return;
+          now.set(i, x);
+          photoUrl.set(D.runners[i].id, photoPublic(x.cut || x.path));
+          x.cut ? photoFull.set(D.runners[i].id, photoPublic(x.path)) : photoFull.delete(D.runners[i].id);
         });
+      okPhotos = [...now.values()];
     }
     if (cloud.uid) {
-      const m = await sb.from("photo_submissions").select("id,runner_id,path,status,created_at").eq("user_id", cloud.uid);
+      const m = await sb.from("photo_submissions").select("id,runner_id,path,cut,status,created_at").eq("user_id", cloud.uid);
       if (!m.error) myPhotos = m.data || [];
     } else myPhotos = [];
     if (cloud.admin) {
-      const q = await sb.from("photo_submissions").select("id,runner_id,path,relation,created_at").eq("status", "pending");
+      const q = await sb.from("photo_submissions").select("id,runner_id,path,cut,relation,created_at").eq("status", "pending");
       if (!q.error) pendingPhotos = (q.data || []).sort((x, y) => String(x.created_at).localeCompare(String(y.created_at)));
     } else pendingPhotos = [];
   } catch (e) {}
@@ -10579,6 +10633,68 @@ async function loadPhotos1() {
   if (!(document.activeElement && document.activeElement.matches("input"))) render();
   const pi = document.querySelector(".modal [data-phopen],.modal #phSignIn,.modal .phbox");
   if (pi && profileOpen !== null) profile(profileOpen);
+}
+/* the see-through picture is stored next to its photo (the database checks the name); "" if it could not be */
+async function sendCut(path, blob) {
+  const name = path.replace(/\.[a-z]+$/, "") + "-cut-" + uuid().slice(0, 8) + (blob.type === "image/webp" ? ".webp" : ".png");
+  const up = await cloud.sb.storage.from("runner-photos").upload(name, blob, { contentType: blob.type, upsert: false });
+  return up.error ? "" : name;
+}
+/* admin: the background goes on a photo that is already on the site. true, or false when nobody was found in it */
+let cutRun = null; /* while it works: { n, of } */
+async function cutStored(x) {
+  const r = await fetch(photoPublic(x.path));
+  if (!r.ok) throw new Error("fetch");
+  let c = null;
+  try {
+    c = await cutPhoto(await r.blob());
+  } catch (e) {
+    if (e.message !== "nobody") throw e;
+  }
+  const cut = c ? await sendCut(x.path, c.cut) : "";
+  if (c && !cut) throw new Error("upload");
+  const u = await cloud.sb.from("photo_submissions").update({ cut }).eq("id", x.id).select("id");
+  if (u.error || !u.data.length) {
+    if (cut) await cloud.sb.storage.from("runner-photos").remove([cut]);
+    throw new Error("save");
+  }
+  return !!cut;
+}
+async function cutMany(list) {
+  if (cutRun || !list.length) return;
+  let none = 0,
+    bad = 0;
+  cutRun = { n: 0, of: list.length };
+  for (const x of list) {
+    cutRun.n++;
+    cutMsg = `Tar bort bakgrunden, foto ${cutRun.n} av ${cutRun.of}. Låt sidan vara öppen.`;
+    render();
+    try {
+      if (!(await cutStored(x))) none++;
+    } catch (e) {
+      bad++;
+    }
+  }
+  cutRun = null;
+  cutMsg = `Klart: ${list.length - none - bad} av ${list.length}.${none ? ` ${none} har kvar bakgrunden, ingen person hittades.` : ""}${bad ? ` ${bad} gick inte att spara, försök igen.` : ""}`;
+  await loadPhotos(true);
+  render();
+}
+let cutMsg = "";
+const cutOld = () => cutMany(okPhotos.filter((x) => x.cut == null));
+/* admin: one photo, with its background or without */
+async function toggleCut(id) {
+  const x = okPhotos.find((y) => y.id === id);
+  if (!x || cutRun) return;
+  if (!x.cut) return cutMany([x]);
+  const u = await cloud.sb.from("photo_submissions").update({ cut: "" }).eq("id", id);
+  if (u.error) cutMsg = "Kunde inte spara. Försök igen.";
+  else {
+    cutMsg = "";
+    await cloud.sb.storage.from("runner-photos").remove([x.cut]);
+  }
+  await loadPhotos(true);
+  render();
 }
 async function sendPhoto() {
   const f = phForm;
@@ -10601,9 +10717,12 @@ async function sendPhoto() {
   try {
     const up = await st.upload(path, f.blob, { contentType: "image/jpeg", upsert: false });
     if (up.error) throw up.error;
-    const ins = await cloud.sb.from("photo_submissions").insert({ runner_id: D.runners[f.i].id, path, relation: f.rel, consent: true });
+    const cut = f.cut ? await sendCut(path, f.cut) : "";
+    const ins = await cloud.sb
+      .from("photo_submissions")
+      .insert({ runner_id: D.runners[f.i].id, path, cut, relation: f.rel, consent: true });
     if (ins.error) {
-      await st.remove([path]);
+      await st.remove(cut ? [path, cut] : [path]);
       throw ins.error;
     }
     phForm = null;
@@ -10622,7 +10741,7 @@ async function dropPhoto(id, asAdmin) {
   const x = (asAdmin ? pendingPhotos : myPhotos).find((y) => y.id === id);
   if (!x) return;
   try {
-    await cloud.sb.storage.from("runner-photos").remove([x.path]);
+    await cloud.sb.storage.from("runner-photos").remove(x.cut ? [x.path, x.cut] : [x.path]);
     await cloud.sb.from("photo_submissions").delete().eq("id", id);
   } catch (e) {}
   await loadPhotos(true);
@@ -11357,7 +11476,7 @@ async function igCards(r, story) {
       pts: fp(x.p * (bo ? 4 : 2)),
       price: fm(E.price(i, Math.min(r, E.R - 1))),
       avg: fp(st.perWeek),
-      ph: runnerPhoto(i),
+      ph: photoPlain(i),
       ini: nameOf(i)
         .split(/\s+/)
         .filter(Boolean)
@@ -11466,11 +11585,26 @@ function reviewCard() {
      pendingPhotos
        .map((x) => {
          const i = byId.get(x.runner_id);
-         return `<div class="it"><img src="${esc(photoPublic(x.path))}" alt=""><div><b>${esc(i !== undefined ? nameOf(i) : x.runner_id)}</b><div class="sub">${i !== undefined ? esc(D.runners[i].k + ", " + clubOf(i)) : "Löparen finns inte i nuvarande data"}</div><div class="sub">${{ self: "Skickat av löparen", guardian: "Skickat av en förälder eller vårdnadshavare", admin: "Tillagt av en admin" }[x.relation] || ""}, ${dshort(String(x.created_at).slice(0, 10))}</div></div>
+         return `<div class="it"><img src="${esc(photoPublic(x.path))}" alt="">${x.cut ? `<img class="ct" src="${esc(photoPublic(x.cut))}" alt="På kortet">` : ""}<div><b>${esc(i !== undefined ? nameOf(i) : x.runner_id)}</b><div class="sub">${i !== undefined ? esc(D.runners[i].k + ", " + clubOf(i)) : "Löparen finns inte i nuvarande data"}</div><div class="sub">${{ self: "Skickat av löparen", guardian: "Skickat av en förälder eller vårdnadshavare", admin: "Tillagt av en admin" }[x.relation] || ""}, ${dshort(String(x.created_at).slice(0, 10))}</div></div>
      <div class="row"><button class="btn on" data-phok="${esc(x.id)}">Godkänn</button><button class="btn" data-phno="${esc(x.id)}">Neka</button></div></div>`;
        })
        .join("") || `<p class="note" style="margin:0">Inget att granska.</p>`
-   }</div></div>`;
+   }</div></div>${cutCard()}`;
+}
+/* admin: the photos on the cards, and taking the background away on those that were sent before that was done for new ones */
+function cutCard() {
+  if (!okPhotos.length) return "";
+  const left = okPhotos.filter((x) => x.cut == null).length;
+  return `<div class="card"><h3>Foton på korten (${okPhotos.length})</h3>
+   <p class="note" style="margin:0 0 10px">Nya foton får bakgrunden borttagen när de skickas in. Blev ett kort fel kan du ta tillbaka bakgrunden här.</p>
+   ${left ? `<button class="btn on" data-phcut="1" ${cutRun ? "disabled" : ""}>Ta bort bakgrunden på ${left} foto${left === 1 ? "" : "n"}</button>` : ""}
+   ${cutMsg ? `<p class="note" role="status" style="margin:10px 0 0">${esc(cutMsg)}</p>` : ""}
+   <details class="cutl" ${document.querySelector(".cutl[open]") ? "open" : ""}><summary>Visa alla foton</summary><div class="review">${okPhotos
+     .map((x) => {
+       const i = RI.get(x.runner_id);
+       return `<div class="it"><img class="ct" loading="lazy" src="${esc(photoPublic(x.cut || x.path))}" alt=""><div><b>${esc(nameOf(i))}</b><div class="sub">${x.cut ? "Utan bakgrund" : "Med bakgrund"}</div></div><div class="row"><button class="btn" data-phbg="${esc(x.id)}" ${cutRun ? "disabled" : ""}>${x.cut ? "Visa bakgrunden" : "Ta bort bakgrunden"}</button></div></div>`;
+     })
+     .join("")}</div></details></div>`;
 }
 function teamHero() {
   let r = R();
@@ -14482,6 +14616,14 @@ document.addEventListener("click", (ev) => {
     if (confirm("Ta bort fotot?")) dropPhoto(d.phdel, false);
     return;
   }
+  if (d.phcut) {
+    cutOld();
+    return;
+  }
+  if (d.phbg) {
+    toggleCut(d.phbg);
+    return;
+  }
   if (d.phok) {
     approvePhoto(d.phok);
     return;
@@ -14669,7 +14811,6 @@ document.addEventListener("change", (ev) => {
     const fi = phForm.i,
       cut = async () => {
         const r = await cropPhoto(fl);
-        if (!window.__DEMO) return r; /* the photo store takes JPEG only, which can't be see-through */
         phBusy = true;
         phMsg = "Tar bort bakgrunden…";
         profile(fi);
@@ -14688,6 +14829,7 @@ document.addEventListener("change", (ev) => {
       (r) => {
         if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
+        phForm.cut = r.cut || null;
         phForm.url = r.url;
         phForm.full = r.full;
         profile(phForm.i);

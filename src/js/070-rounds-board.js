@@ -50,7 +50,7 @@ function boardData(src) {
       played = !!x,
       st = E.stats(i, pr(), LIVE),
       races = played ? E.hist[i].filter((h) => rd.ev.includes(h.ev)) : [];
-    const ph = runnerPhoto(i);
+    const ph = photoPlain(i);
     return {
       i,
       m,

@@ -155,22 +155,28 @@ async function loadPhotos1() {
   if (!sb) return;
   const before = JSON.stringify([[...photoUrl], myPhotos, pendingPhotos]);
   try {
-    const a = await sb.from("photo_submissions").select("runner_id,path,reviewed_at").eq("status", "approved");
+    const a = await sb.from("photo_submissions").select("id,runner_id,path,cut,reviewed_at").eq("status", "approved");
     if (!a.error) {
+      const now = new Map();
       photoUrl.clear();
+      photoFull.clear();
       (a.data || [])
         .sort((x, y) => String(x.reviewed_at).localeCompare(String(y.reviewed_at)))
         .forEach((x) => {
           const i = RI.get(x.runner_id);
-          if (i !== undefined) photoUrl.set(D.runners[i].id, photoPublic(x.path));
+          if (i === undefined) return;
+          now.set(i, x);
+          photoUrl.set(D.runners[i].id, photoPublic(x.cut || x.path));
+          x.cut ? photoFull.set(D.runners[i].id, photoPublic(x.path)) : photoFull.delete(D.runners[i].id);
         });
+      okPhotos = [...now.values()];
     }
     if (cloud.uid) {
-      const m = await sb.from("photo_submissions").select("id,runner_id,path,status,created_at").eq("user_id", cloud.uid);
+      const m = await sb.from("photo_submissions").select("id,runner_id,path,cut,status,created_at").eq("user_id", cloud.uid);
       if (!m.error) myPhotos = m.data || [];
     } else myPhotos = [];
     if (cloud.admin) {
-      const q = await sb.from("photo_submissions").select("id,runner_id,path,relation,created_at").eq("status", "pending");
+      const q = await sb.from("photo_submissions").select("id,runner_id,path,cut,relation,created_at").eq("status", "pending");
       if (!q.error) pendingPhotos = (q.data || []).sort((x, y) => String(x.created_at).localeCompare(String(y.created_at)));
     } else pendingPhotos = [];
   } catch (e) {}
@@ -178,6 +184,68 @@ async function loadPhotos1() {
   if (!(document.activeElement && document.activeElement.matches("input"))) render();
   const pi = document.querySelector(".modal [data-phopen],.modal #phSignIn,.modal .phbox");
   if (pi && profileOpen !== null) profile(profileOpen);
+}
+/* the see-through picture is stored next to its photo (the database checks the name); "" if it could not be */
+async function sendCut(path, blob) {
+  const name = path.replace(/\.[a-z]+$/, "") + "-cut-" + uuid().slice(0, 8) + (blob.type === "image/webp" ? ".webp" : ".png");
+  const up = await cloud.sb.storage.from("runner-photos").upload(name, blob, { contentType: blob.type, upsert: false });
+  return up.error ? "" : name;
+}
+/* admin: the background goes on a photo that is already on the site. true, or false when nobody was found in it */
+let cutRun = null; /* while it works: { n, of } */
+async function cutStored(x) {
+  const r = await fetch(photoPublic(x.path));
+  if (!r.ok) throw new Error("fetch");
+  let c = null;
+  try {
+    c = await cutPhoto(await r.blob());
+  } catch (e) {
+    if (e.message !== "nobody") throw e;
+  }
+  const cut = c ? await sendCut(x.path, c.cut) : "";
+  if (c && !cut) throw new Error("upload");
+  const u = await cloud.sb.from("photo_submissions").update({ cut }).eq("id", x.id).select("id");
+  if (u.error || !u.data.length) {
+    if (cut) await cloud.sb.storage.from("runner-photos").remove([cut]);
+    throw new Error("save");
+  }
+  return !!cut;
+}
+async function cutMany(list) {
+  if (cutRun || !list.length) return;
+  let none = 0,
+    bad = 0;
+  cutRun = { n: 0, of: list.length };
+  for (const x of list) {
+    cutRun.n++;
+    cutMsg = `Tar bort bakgrunden, foto ${cutRun.n} av ${cutRun.of}. Låt sidan vara öppen.`;
+    render();
+    try {
+      if (!(await cutStored(x))) none++;
+    } catch (e) {
+      bad++;
+    }
+  }
+  cutRun = null;
+  cutMsg = `Klart: ${list.length - none - bad} av ${list.length}.${none ? ` ${none} har kvar bakgrunden, ingen person hittades.` : ""}${bad ? ` ${bad} gick inte att spara, försök igen.` : ""}`;
+  await loadPhotos(true);
+  render();
+}
+let cutMsg = "";
+const cutOld = () => cutMany(okPhotos.filter((x) => x.cut == null));
+/* admin: one photo, with its background or without */
+async function toggleCut(id) {
+  const x = okPhotos.find((y) => y.id === id);
+  if (!x || cutRun) return;
+  if (!x.cut) return cutMany([x]);
+  const u = await cloud.sb.from("photo_submissions").update({ cut: "" }).eq("id", id);
+  if (u.error) cutMsg = "Kunde inte spara. Försök igen.";
+  else {
+    cutMsg = "";
+    await cloud.sb.storage.from("runner-photos").remove([x.cut]);
+  }
+  await loadPhotos(true);
+  render();
 }
 async function sendPhoto() {
   const f = phForm;
@@ -200,9 +268,12 @@ async function sendPhoto() {
   try {
     const up = await st.upload(path, f.blob, { contentType: "image/jpeg", upsert: false });
     if (up.error) throw up.error;
-    const ins = await cloud.sb.from("photo_submissions").insert({ runner_id: D.runners[f.i].id, path, relation: f.rel, consent: true });
+    const cut = f.cut ? await sendCut(path, f.cut) : "";
+    const ins = await cloud.sb
+      .from("photo_submissions")
+      .insert({ runner_id: D.runners[f.i].id, path, cut, relation: f.rel, consent: true });
     if (ins.error) {
-      await st.remove([path]);
+      await st.remove(cut ? [path, cut] : [path]);
       throw ins.error;
     }
     phForm = null;
@@ -221,7 +292,7 @@ async function dropPhoto(id, asAdmin) {
   const x = (asAdmin ? pendingPhotos : myPhotos).find((y) => y.id === id);
   if (!x) return;
   try {
-    await cloud.sb.storage.from("runner-photos").remove([x.path]);
+    await cloud.sb.storage.from("runner-photos").remove(x.cut ? [x.path, x.cut] : [x.path]);
     await cloud.sb.from("photo_submissions").delete().eq("id", id);
   } catch (e) {}
   await loadPhotos(true);

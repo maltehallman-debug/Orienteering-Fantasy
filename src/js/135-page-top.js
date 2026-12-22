@@ -7,11 +7,26 @@ function reviewCard() {
      pendingPhotos
        .map((x) => {
          const i = byId.get(x.runner_id);
-         return `<div class="it"><img src="${esc(photoPublic(x.path))}" alt=""><div><b>${esc(i !== undefined ? nameOf(i) : x.runner_id)}</b><div class="sub">${i !== undefined ? esc(D.runners[i].k + ", " + clubOf(i)) : "Löparen finns inte i nuvarande data"}</div><div class="sub">${{ self: "Skickat av löparen", guardian: "Skickat av en förälder eller vårdnadshavare", admin: "Tillagt av en admin" }[x.relation] || ""}, ${dshort(String(x.created_at).slice(0, 10))}</div></div>
+         return `<div class="it"><img src="${esc(photoPublic(x.path))}" alt="">${x.cut ? `<img class="ct" src="${esc(photoPublic(x.cut))}" alt="På kortet">` : ""}<div><b>${esc(i !== undefined ? nameOf(i) : x.runner_id)}</b><div class="sub">${i !== undefined ? esc(D.runners[i].k + ", " + clubOf(i)) : "Löparen finns inte i nuvarande data"}</div><div class="sub">${{ self: "Skickat av löparen", guardian: "Skickat av en förälder eller vårdnadshavare", admin: "Tillagt av en admin" }[x.relation] || ""}, ${dshort(String(x.created_at).slice(0, 10))}</div></div>
      <div class="row"><button class="btn on" data-phok="${esc(x.id)}">Godkänn</button><button class="btn" data-phno="${esc(x.id)}">Neka</button></div></div>`;
        })
        .join("") || `<p class="note" style="margin:0">Inget att granska.</p>`
-   }</div></div>`;
+   }</div></div>${cutCard()}`;
+}
+/* admin: the photos on the cards, and taking the background away on those that were sent before that was done for new ones */
+function cutCard() {
+  if (!okPhotos.length) return "";
+  const left = okPhotos.filter((x) => x.cut == null).length;
+  return `<div class="card"><h3>Foton på korten (${okPhotos.length})</h3>
+   <p class="note" style="margin:0 0 10px">Nya foton får bakgrunden borttagen när de skickas in. Blev ett kort fel kan du ta tillbaka bakgrunden här.</p>
+   ${left ? `<button class="btn on" data-phcut="1" ${cutRun ? "disabled" : ""}>Ta bort bakgrunden på ${left} foto${left === 1 ? "" : "n"}</button>` : ""}
+   ${cutMsg ? `<p class="note" role="status" style="margin:10px 0 0">${esc(cutMsg)}</p>` : ""}
+   <details class="cutl" ${document.querySelector(".cutl[open]") ? "open" : ""}><summary>Visa alla foton</summary><div class="review">${okPhotos
+     .map((x) => {
+       const i = RI.get(x.runner_id);
+       return `<div class="it"><img class="ct" loading="lazy" src="${esc(photoPublic(x.cut || x.path))}" alt=""><div><b>${esc(nameOf(i))}</b><div class="sub">${x.cut ? "Utan bakgrund" : "Med bakgrund"}</div></div><div class="row"><button class="btn" data-phbg="${esc(x.id)}" ${cutRun ? "disabled" : ""}>${x.cut ? "Visa bakgrunden" : "Ta bort bakgrunden"}</button></div></div>`;
+     })
+     .join("")}</div></details></div>`;
 }
 function teamHero() {
   let r = R();

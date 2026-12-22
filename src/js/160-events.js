@@ -698,6 +698,14 @@ document.addEventListener("click", (ev) => {
     if (confirm("Ta bort fotot?")) dropPhoto(d.phdel, false);
     return;
   }
+  if (d.phcut) {
+    cutOld();
+    return;
+  }
+  if (d.phbg) {
+    toggleCut(d.phbg);
+    return;
+  }
   if (d.phok) {
     approvePhoto(d.phok);
     return;
@@ -885,7 +893,6 @@ document.addEventListener("change", (ev) => {
     const fi = phForm.i,
       cut = async () => {
         const r = await cropPhoto(fl);
-        if (!window.__DEMO) return r; /* the photo store takes JPEG only, which can't be see-through */
         phBusy = true;
         phMsg = "Tar bort bakgrunden…";
         profile(fi);
@@ -904,6 +911,7 @@ document.addEventListener("change", (ev) => {
       (r) => {
         if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
+        phForm.cut = r.cut || null;
         phForm.url = r.url;
         phForm.full = r.full;
         profile(phForm.i);

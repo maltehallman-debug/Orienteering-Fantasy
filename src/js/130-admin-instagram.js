@@ -315,7 +315,7 @@ async function igCards(r, story) {
       pts: fp(x.p * (bo ? 4 : 2)),
       price: fm(E.price(i, Math.min(r, E.R - 1))),
       avg: fp(st.perWeek),
-      ph: runnerPhoto(i),
+      ph: photoPlain(i),
       ini: nameOf(i)
         .split(/\s+/)
         .filter(Boolean)

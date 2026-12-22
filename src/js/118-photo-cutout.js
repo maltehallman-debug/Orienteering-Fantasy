@@ -75,8 +75,41 @@ function cutRefine(px, m, w, h) {
   }
   return o;
 }
-/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head
-   near the top, and `full`, the same square with the background left in */
+/* bits of other people at the side go: what does not hang together with the biggest figure is cleared, unless it is
+   a good part of its size (people next to each other) */
+function cutAlone(al, w, h) {
+  const id = new Int32Array(w * h),
+    size = [0],
+    st = [];
+  for (let k = 0; k < id.length; k++) {
+    if (id[k] || al[k] < 0.5) continue;
+    const n = size.length;
+    size.push(0);
+    id[k] = n;
+    st.push(k);
+    while (st.length) {
+      const q = st.pop(),
+        x = q % w;
+      size[n]++;
+      for (const t of [x ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w])
+        if (t >= 0 && t < id.length && !id[t] && al[t] >= 0.5) {
+          id[t] = n;
+          st.push(t);
+        }
+    }
+  }
+  const min = Math.max(...size) * 0.35,
+    r = Math.max(2, Math.round(w / 120)),
+    keep = cutBox(
+      Float32Array.from(id, (n) => (n && size[n] >= min ? 1 : 0)),
+      w,
+      h,
+      r,
+    ); /* with the soft edge round it */
+  for (let k = 0; k < al.length; k++) if (keep[k] <= 0 || (id[k] && size[id[k]] < min)) al[k] = 0;
+}
+/* a file in, a square picture of the person out: { cut, url } with a see-through background, the head
+   near the top, and { blob, full }, the same square with the background left in (a file, and small for the lists) */
 async function cutPhoto(file) {
   const m = await cutWait(cutLoad(), 25000);
   const u = URL.createObjectURL(file),
@@ -109,6 +142,7 @@ async function cutPhoto(file) {
       raw = new Float32Array(w * h);
     for (let k = 0; k < raw.length; k++) raw[k] = M[k * 4 + 3] / 255;
     const al = cutRefine(D0.data, raw, w, h);
+    cutAlone(al, w, h);
     /* where the person is: rows and columns with enough of them in */
     let x0 = w,
       x1 = 0,
@@ -152,18 +186,23 @@ async function cutPhoto(file) {
         hs += v;
       }
     const cx = hs ? hx / hs : (x0 + x1) / 2,
-      o = document.createElement("canvas"),
-      Z = 512;
-    o.width = o.height = Z;
-    o.getContext("2d").drawImage(c, cx - side / 2, y0 - side * 0.05, side, side, 0, 0, Z, Z);
-    /* Safari cannot write WebP: it gives PNG instead, which is see-through too */
-    const blob = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
-    if (!blob) throw new Error("encode");
+      o = document.createElement("canvas");
+    /* Safari cannot write WebP: it gives PNG instead, which is see-through too but bigger, so it may have to be smaller to
+       fit in the photo store (400 kB) */
+    let cut = null;
+    for (const Z of [512, 400, 300]) {
+      o.width = o.height = Z;
+      o.getContext("2d").drawImage(c, cx - side / 2, y0 - side * 0.05, side, side, 0, 0, Z, Z);
+      cut = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
+      if (!cut) throw new Error("encode");
+      if (cut.size < 390000) break;
+    }
+    if (cut.size >= 390000) throw new Error("size");
     /* the same part of the photo with its background, for the small round pictures */
     const n = Math.min(side, w, h),
       z = img.naturalWidth / w,
       bg = document.createElement("canvas");
-    bg.width = bg.height = 256;
+    bg.width = bg.height = 512;
     bg.getContext("2d").drawImage(
       img,
       Math.max(0, Math.min(w - n, cx - n / 2)) * z,
@@ -172,10 +211,12 @@ async function cutPhoto(file) {
       n * z,
       0,
       0,
-      256,
-      256,
+      512,
+      512,
     );
-    return { blob, url: o.toDataURL("image/webp", 0.88), full: bg.toDataURL("image/jpeg", 0.86), cut: true };
+    const blob = await new Promise((ok) => bg.toBlob(ok, "image/jpeg", 0.86));
+    if (!blob) throw new Error("encode");
+    return { cut, url: o.toDataURL("image/webp", 0.88), blob, full: bg.toDataURL("image/jpeg", 0.86) };
   } finally {
     URL.revokeObjectURL(u);
   }

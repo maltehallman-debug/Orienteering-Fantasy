@@ -86,7 +86,7 @@ const SIL = `<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path cl
 const phSeen = new Set();
 function avatar(i, cls) {
   /* small round pictures keep the photo's background; only the card has the cut-out */
-  const ph = photoFull.get(D.runners[i].id) || runnerPhoto(i),
+  const ph = photoPlain(i),
     fig = MAP ? pcBust(D.runners[i].k[0] === "D", " silh") : SIL; /* the same figure as on the card */
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
@@ -100,7 +100,10 @@ const photoUrl = new Map(),
 /* runner photos can be switched off (true): every runner then shows initials and the photo upload is hidden. */
 const PHOTOS_OFF = false;
 const runnerPhoto = (i) => (PHOTOS_OFF ? null : photoUrl.get(D.runners[i].id) || D.runners[i].ph || null);
+/* the photo with its background: everywhere but on the card */
+const photoPlain = (i) => (!PHOTOS_OFF && photoFull.get(D.runners[i].id)) || runnerPhoto(i);
 let myPhotos = [],
+  okPhotos = [] /* the approved photo of each runner, for the admin */,
   pendingPhotos = [],
   phForm = null,
   phMsg = "",
