@@ -2950,12 +2950,16 @@ body:has(#hmenu[aria-expanded="true"]) :is(.tabbar,.tb-rim):not(#_){opacity:0;vi
   .hdr-r{gap:2px!important}#hmenu{width:34px;height:34px}#hmenu svg{width:22px;height:22px}
   #mgr.out{padding:8px 12px!important;font-size:11.5px!important}
 }
-#hmenuPop .hm-who{gap:12px;padding:14px;border-radius:22px 22px 0 0;color:#fff;background:var(--map-lines) 60% 30%/520px,linear-gradient(160deg,#0d5990,#002c50)}
+/* the head fades into the white menu, as the map does into the page */
+#hmenuPop .hm-who{position:relative;isolation:isolate;gap:12px;padding:14px 14px 50px;margin-bottom:-14px;border-radius:22px 22px 0 0;color:#fff}
+#hmenuPop .hm-who::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--map-lines) 60% 30%/520px,linear-gradient(180deg,#003c68,#0a4f82);-webkit-mask-image:linear-gradient(#000 0,#000 50%,rgba(0,0,0,.86) 58%,rgba(0,0,0,.5) 74%,rgba(0,0,0,.16) 89%,transparent);mask-image:linear-gradient(#000 0,#000 50%,rgba(0,0,0,.86) 58%,rgba(0,0,0,.5) 74%,rgba(0,0,0,.16) 89%,transparent)}
+.hm-who+.hm-l{position:relative}
 #hmenuPop .hm-who .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--font);background:#ffe74d;color:#002847;box-shadow:0 0 0 2px #fff;flex:none;overflow:hidden}
 #hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}#hmenuPop .hm-who>span+span{min-width:0}
 #hmenuPop .hm-who b{display:block;font:800 16px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hmenuPop .hm-who small{display:block;margin-top:2px;font:500 13px/1.3 var(--font);color:#cfe0ee}
 /* the narrowest phones, signed out: "Logga in" needs the room, so the name stands down and the mark stays */
 @media (max-width:359px){header.nav:has(#mgr.out) .logo b{display:none!important}}
+@media (max-height:720px){#hmenuPop .hm-l button{min-height:40px}#hmenuPop hr{margin-block:4px}#hmenuPop{max-height:calc(100dvh - 118px)}}
 /* ---------- desktop (1100 px and wider): the header becomes a navy sidebar on the left; the page uses the rest ---------- */
 @media (min-width:1100px){
   :root{--sbw:272px}
