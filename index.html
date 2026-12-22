@@ -3786,10 +3786,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
-/* the first three in a top list: the cards' gold, silver and bronze */
-.map .hm-n:not(#_){width:24px;font-variant-numeric:tabular-nums}
-.map .hm-top li:nth-child(-n+3) .hm-n:not(#_){display:grid;place-items:center;height:30px;clip-path:var(--pc-shape);font:800 16px/1 var(--display);color:#002847;background:linear-gradient(150deg,#fff3b8,#e9c04c 45%,#c9962b)}
-.map .hm-top li:nth-child(2) .hm-n:not(#_){background:linear-gradient(150deg,#fff,#c9d2dc 45%,#9aa8b7)}.map .hm-top li:nth-child(3) .hm-n:not(#_){background:linear-gradient(150deg,#ffe6d0,#dc9a69 45%,#b97043)}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
@@ -3874,6 +3870,15 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (prefers-reduced-motion:no-preference){.map .rp-addph.pulse{animation:adBeat 1.5s cubic-bezier(.4,0,.2,1) .5s 3}.rp-addph.pulse::after{animation:adRing 1.5s cubic-bezier(.2,.6,.3,1) .5s 3}}
 @keyframes adBeat{0%,45%,100%{scale:1}18%{scale:1.06}}
 @keyframes adRing{0%,12%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(1.16,1.6)}}
+/* in the card for a new league the tip fills the room that is left: a smaller picture, the title and one button */
+.lg-new{display:flex;flex-direction:column}
+.lg-new .ad-us{flex:1 0 auto;margin:12px 0 0;border-radius:16px;touch-action:auto;box-shadow:0 3px 0 #001c34}
+.lg-new .ad-us .ad-s:not(#_){display:block}
+.lg-new .ad-fan:not(#_){zoom:.6;width:350px;max-width:none;height:205px;margin:0 auto}
+.lg-new .ad-us .ad-t:not(#_){padding:10px 14px 32px;text-align:center}
+.lg-new .ad-us .ad-t>b{font-size:18px;margin:0}.lg-new .ad-us .ad-t>span,.lg-new .ad-b .btn+.btn{display:none}
+.lg-new .ad-us .ad-b{justify-content:center;margin-top:10px}.map .lg-new .ad-b .btn:not(#_){flex:0 0 auto;padding-inline:20px!important}
+@media (min-width:761px){.lg-new .ad-fan:not(#_){zoom:.8}.lg-new .ad-us .ad-t>b{font-size:20px}}
 /* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
 :is(.wkc-top,.ih){--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
 :is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
@@ -7784,7 +7789,7 @@ const tipLine = (a, pic, h, p) =>
 /* where each place is in its turn, in hundredths of a step. The count of each place is kept for the next visit */
 const tipAt = {},
   TIPK = "of-tips",
-  TIP_FIRST = { home: 0, team: 1, leagues: 2, rounds: 0, profile: 1, week: 2 };
+  TIP_FIRST = { home: 0, team: 1, leagues: 2, rounds: 0, week: 2 };
 let tipPage = null /* the page whose tip is up: a redraw of it keeps the tip */,
   tipKept = true;
 const tipPlace = (w) => tipAt[w] || (tipAt[w] = { x: TIP_FIRST[w] * 100, goal: TIP_FIRST[w] * 100, s: null });
@@ -7871,7 +7876,8 @@ let tipDrag = null,
   tipDragged = 0;
 document.addEventListener("pointerdown", (e) => {
   const r = e.isPrimary && !e.button && e.target.closest("[data-tips]");
-  if (!r || r.querySelectorAll(".ad-s").length < 2) return;
+  /* in a row of cards a pull moves the row; there the dots change the tip */
+  if (!r || r.closest(".rail") || r.querySelectorAll(".ad-s").length < 2) return;
   const t = tipPlace(r.dataset.tips);
   tipDrag = { r, w: r.dataset.tips, id: e.pointerId, x: e.clientX, y: e.clientY, from: t.x, on: false, l: [[e.timeStamp, e.clientX]] };
 });
@@ -9842,7 +9848,7 @@ function profileView() {
       ? ""
       : `<div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
   ${practiceCard()}${privacyCard()}`
-  }${tips("profile", "box")}`;
+  }`;
 }
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard() {
@@ -11017,9 +11023,9 @@ function leaguesView() {
    <div class="card lg-new"><h3>${myLeagues.length ? "Ny liga" : "Starta din första liga"}</h3>
     <div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
     <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
-    ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}</div>
+    ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}${tips("leagues", "box")}</div>
   </section>
-  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}${tips("leagues", "box")}`;
+  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
 }
 /* the details live in small sheets so the rules page stays short */
 const INFO_IC = {

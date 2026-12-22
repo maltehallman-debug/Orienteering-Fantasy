@@ -54,7 +54,7 @@ function profileView() {
       ? ""
       : `<div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
   ${practiceCard()}${privacyCard()}`
-  }${tips("profile", "box")}`;
+  }`;
 }
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard() {

@@ -58,3 +58,12 @@
 @media (prefers-reduced-motion:no-preference){.map .rp-addph.pulse{animation:adBeat 1.5s cubic-bezier(.4,0,.2,1) .5s 3}.rp-addph.pulse::after{animation:adRing 1.5s cubic-bezier(.2,.6,.3,1) .5s 3}}
 @keyframes adBeat{0%,45%,100%{scale:1}18%{scale:1.06}}
 @keyframes adRing{0%,12%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(1.16,1.6)}}
+/* in the card for a new league the tip fills the room that is left: a smaller picture, the title and one button */
+.lg-new{display:flex;flex-direction:column}
+.lg-new .ad-us{flex:1 0 auto;margin:12px 0 0;border-radius:16px;touch-action:auto;box-shadow:0 3px 0 #001c34}
+.lg-new .ad-us .ad-s:not(#_){display:block}
+.lg-new .ad-fan:not(#_){zoom:.6;width:350px;max-width:none;height:205px;margin:0 auto}
+.lg-new .ad-us .ad-t:not(#_){padding:10px 14px 32px;text-align:center}
+.lg-new .ad-us .ad-t>b{font-size:18px;margin:0}.lg-new .ad-us .ad-t>span,.lg-new .ad-b .btn+.btn{display:none}
+.lg-new .ad-us .ad-b{justify-content:center;margin-top:10px}.map .lg-new .ad-b .btn:not(#_){flex:0 0 auto;padding-inline:20px!important}
+@media (min-width:761px){.lg-new .ad-fan:not(#_){zoom:.8}.lg-new .ad-us .ad-t>b{font-size:20px}}

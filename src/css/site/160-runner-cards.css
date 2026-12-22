@@ -84,10 +84,6 @@
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
-/* the first three in a top list: the cards' gold, silver and bronze */
-.map .hm-n:not(#_){width:24px;font-variant-numeric:tabular-nums}
-.map .hm-top li:nth-child(-n+3) .hm-n:not(#_){display:grid;place-items:center;height:30px;clip-path:var(--pc-shape);font:800 16px/1 var(--display);color:#002847;background:linear-gradient(150deg,#fff3b8,#e9c04c 45%,#c9962b)}
-.map .hm-top li:nth-child(2) .hm-n:not(#_){background:linear-gradient(150deg,#fff,#c9d2dc 45%,#9aa8b7)}.map .hm-top li:nth-child(3) .hm-n:not(#_){background:linear-gradient(150deg,#ffe6d0,#dc9a69 45%,#b97043)}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}

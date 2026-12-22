@@ -37,7 +37,7 @@ const tipLine = (a, pic, h, p) =>
 /* where each place is in its turn, in hundredths of a step. The count of each place is kept for the next visit */
 const tipAt = {},
   TIPK = "of-tips",
-  TIP_FIRST = { home: 0, team: 1, leagues: 2, rounds: 0, profile: 1, week: 2 };
+  TIP_FIRST = { home: 0, team: 1, leagues: 2, rounds: 0, week: 2 };
 let tipPage = null /* the page whose tip is up: a redraw of it keeps the tip */,
   tipKept = true;
 const tipPlace = (w) => tipAt[w] || (tipAt[w] = { x: TIP_FIRST[w] * 100, goal: TIP_FIRST[w] * 100, s: null });
@@ -124,7 +124,8 @@ let tipDrag = null,
   tipDragged = 0;
 document.addEventListener("pointerdown", (e) => {
   const r = e.isPrimary && !e.button && e.target.closest("[data-tips]");
-  if (!r || r.querySelectorAll(".ad-s").length < 2) return;
+  /* in a row of cards a pull moves the row; there the dots change the tip */
+  if (!r || r.closest(".rail") || r.querySelectorAll(".ad-s").length < 2) return;
   const t = tipPlace(r.dataset.tips);
   tipDrag = { r, w: r.dataset.tips, id: e.pointerId, x: e.clientX, y: e.clientY, from: t.x, on: false, l: [[e.timeStamp, e.clientX]] };
 });

@@ -42,9 +42,9 @@ function leaguesView() {
    <div class="card lg-new"><h3>${myLeagues.length ? "Ny liga" : "Starta din första liga"}</h3>
     <div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
     <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
-    ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}</div>
+    ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}${tips("leagues", "box")}</div>
   </section>
-  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}${tips("leagues", "box")}`;
+  ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
 }
 /* the details live in small sheets so the rules page stays short */
 const INFO_IC = {
