@@ -35,7 +35,7 @@ function leaguesView() {
     .map((c) => {
       const n = (leagueRows[c] || []).length,
         eye = DX ? "" : n ? n + " spelare" : "Liga";
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}${lgPen(c)}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
     ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
     })
     .join("")}
