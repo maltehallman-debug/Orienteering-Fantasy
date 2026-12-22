@@ -10,7 +10,8 @@ let reelEnd = 0;
   try {
     seen = localStorage.getItem("of-reel");
   } catch (e) {}
-  if (seen === today || RM || /access_token|error=|join=|sandbox=1|edit=1/.test(location.href)) {
+  /* not in the demo: its start page is the welcome */
+  if (window.__DEMO || seen === today || RM || /access_token|error=|join=|sandbox=1|edit=1/.test(location.href)) {
     unc();
     return;
   }

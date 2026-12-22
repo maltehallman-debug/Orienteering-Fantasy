@@ -257,7 +257,7 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 </style>
 <script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
 try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
-  if(_rs!==_rd&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
+  if(_rs!==_rd&&!window.__DEMO&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
 <style>html.reel-pre::after{content:"";position:fixed;inset:0;z-index:99;background:#003c68}</style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
@@ -3494,6 +3494,28 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
 .map #gate .g-in{position:relative;z-index:1}
 
+/* ---------- the welcome on the start page ---------- */
+.map .gh-hi:not(#_){margin:18px 0 0;font:700 19px/1.3 var(--font);color:#fff}
+.map .gh-hi+h1:not(#_){margin-top:10px!important}
+.map .gh-lead:not(#_),.map .hm-lead:not(#_){margin:20px 0 0;max-width:34em;font:500 17px/1.5 var(--font);color:var(--map-ink-2);text-wrap:pretty}
+.map .hm-lead:not(#_){margin:12px 0 22px}.map .hm-lead b{color:var(--ds-yellow);font-weight:800}
+.map #hmT:not(#_){font-size:clamp(44px,6vw,68px)!important}
+.map .gh-lead+.gh-cta{margin-top:26px}
+.gh-how{padding:28px;border-radius:24px;background:#fff}
+.map .gh-how h2:not(#_){margin:0 0 22px!important;padding:0!important;font:800 24px/1.15 var(--font)!important;letter-spacing:-.02em;color:var(--ds-ink)!important}
+.gh-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
+.gh-how li{position:relative;display:grid;gap:14px;align-content:start}
+.gh-how svg{width:52px;height:52px;fill:none;stroke:var(--ds-navy);stroke-width:3;stroke-linejoin:round}
+.gh-how li:not(:last-child)::after{content:"";position:absolute;left:64px;right:-16px;top:26px;border-top:3px dotted rgba(0,60,104,.35)}
+.gh-how h3{margin:0;font:800 18px/1.25 var(--font);color:var(--ds-ink)}
+.gh-how p{margin:6px 0 0;font:500 15px/1.5 var(--font);color:#4a5a68;text-wrap:pretty}
+@media (max-width:760px){
+  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}.map .gh-lead:not(#_),.map .hm-lead:not(#_){font-size:16px}.map .gh-lead:not(#_){margin-top:16px}
+  .map .gh-lead+.gh-cta:not(#_){margin-top:20px}
+  .gh-how{padding:22px 20px}.gh-how ol{grid-template-columns:1fr;gap:24px}.gh-how li{grid-template-columns:44px 1fr;gap:16px}.gh-how svg{width:44px;height:44px}
+  .gh-how li:not(:last-child)::after{left:21px;right:auto;top:52px;bottom:-16px;border-top:0;border-left:3px dotted rgba(0,60,104,.35)}
+}
+
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* page titles rise out of the map */
@@ -3506,10 +3528,10 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .map #hero.still .go-ar:not(#_){animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite!important}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
-    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
+    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
-    .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
     .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
@@ -3558,7 +3580,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   --ds-ink-3:#616e7b;--ds-good:#117a38}
 
 /* boxes: slabs lying on the map, as thick as the buttons and of the same white */
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
   box-shadow:inset 0 2px 0 var(--d-hi),inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--e),0 6px 0 rgba(0,40,71,.1),0 14px 20px -6px rgba(0,34,62,.26),0 30px 46px -20px var(--d-ground)!important}
 .map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival):not(.tbl):not(.dx-art):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
@@ -4432,7 +4454,8 @@ let reelEnd = 0;
   try {
     seen = localStorage.getItem("of-reel");
   } catch (e) {}
-  if (seen === today || RM || /access_token|error=|join=|sandbox=1|edit=1/.test(location.href)) {
+  /* not in the demo: its start page is the welcome */
+  if (window.__DEMO || seen === today || RM || /access_token|error=|join=|sandbox=1|edit=1/.test(location.href)) {
     unc();
     return;
   }
@@ -7166,6 +7189,29 @@ function nextPlayed(r) {
 }
 /* the home page for visitors who are not signed in: every part of the game, shown with real runners. Headlines only,
    each with a live example from the game; the examples in a row are about the same height, so no card has a hole in it */
+/* the welcome (map theme): what the game is in three steps, drawn as a course from the start to the finish */
+function ghHow() {
+  const mark = [
+      '<path d="M22 7 37 33H7z"/>',
+      '<circle cx="22" cy="22" r="15"/>',
+      '<circle cx="22" cy="22" r="16"/><circle cx="22" cy="22" r="10"/>',
+    ],
+    li = (k, h, t) =>
+      `<li style="--k:${k}"><svg viewBox="0 0 44 44" aria-hidden="true">${mark[k]}</svg><div><h3>${h}</h3><p>${t}</p></div></li>`;
+  return `<section class="gh-how" aria-labelledby="howT"><h2 id="howT">Så funkar det</h2><ol>
+   ${li(0, "Välj ditt lag", `Tio löpare för ${fm(D.budget)}. Favoriter, klubbkompisar eller rena chansningar.`)}
+   ${li(1, "Följ loppen", "Dina löpare tävlar på riktigt. Går det bra för dem får du poäng.")}
+   ${li(2, "Utmana dina vänner", "Starta en liga och se vem som leder när helgen är slut.")}
+  </ol></section>`;
+}
+/* one line under the greeting: how it stands for you right now */
+function hmLead(n) {
+  const l = liveNow();
+  if (l) return `Ditt lag är igång och har <b>${fp(l.tot)}p</b> hittills.`;
+  if (!n) return `Kul att du är här. Börja med att välja dina tio löpare.`;
+  if (n < D.squad) return `Du har ${n} av ${D.squad} löpare. Fyll på innan laget låses.`;
+  return "Ditt lag är klart. Nu väntar vi på nästa lopp.";
+}
 function guestHome() {
   const r = pr(),
     q = R(),
@@ -7259,12 +7305,12 @@ function guestHome() {
   const lists = [[wkT, wk, "Inga resultat än den här veckan."]].concat(
     yr.length && JSON.stringify(wk) !== JSON.stringify(yr) ? [["Årets högsta poäng", yr, ""]] : [],
   );
-  return `<div class="intro gh-intro"><div class="gh-ht">${pre ? `<span class="gh-eb">Premiär ${esc(launchDates())}</span>` : ""}
-   <h1>${w("Ditt lag.", 0)}<br>${w("Riktiga lopp.", 2)}<br><em>${w("Varje helg.", 4)}</em></h1>
+  return `<div class="intro gh-intro"><div class="gh-ht">${pre ? `<span class="gh-eb">Premiär ${esc(launchDates())}</span>` : ""}${MAP ? `<p class="gh-hi">Välkommen till Fantasy Orientering</p>` : ""}
+   <h1>${w("Ditt lag.", 0)}<br>${w("Riktiga lopp.", 2)}<br><em>${w("Varje helg.", 4)}</em></h1>${MAP ? `<p class="gh-lead">Välj tio orienterare och samla poäng när de tävlar på riktigt. Det är gratis att vara med.</p>` : ""}
    <div class="row gh-cta">${up("Skapa konto", 1)}${inB}</div></div>
    ${cards.length ? `<div class="gh-hc"><div class="lineup gh-lineup">${cards.map((c, k) => `<div class="lu-col" style="--c:${k};--d:${[10, 18, 13][k]}">${fifaCard(c, k)}</div>`).join("")}</div></div>` : ""}</div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
-  <section class="gh-grid" aria-label="Allt i spelet">
+  ${MAP ? ghHow() : ""}<section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1, "Tio löpare för " + fm(D.budget), `${DX ? DX_ILL.bank : stack + `<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`}`)}
    ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
    ${feat(3, "Ett drag som vänder veckan", `${DX ? DX_ILL.boost : ""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX ? "" : " ×4"}</b></span>${E.CHIPS.map((c) => `<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
@@ -7316,7 +7362,7 @@ function homeView() {
     n = plan.squad.length;
 
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
+   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>${MAP ? `<p class="hm-lead">${hmLead(n)}</p>` : ""}
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()
@@ -9676,13 +9722,14 @@ function h2h(me, m, r) {
    <div class="h2h-cols"><div><div class="h2h-sep">A-lag</div>${side(a)}</div><div><div class="h2h-sep">A-lag</div>${side(b)}</div></div>
    <button class="btn ${riv ? "" : "on"}" data-rival="${riv ? "" : esc(m.id)}" style="margin-top:12px">${riv ? "Sluta följa som rival" : "Följ som rival på Hem"}</button></div>`;
 }
-function liveCard() {
-  if (!isLive()) return "";
+/* your team in the week being run: every runner's races and points so far, and the total. null when none is on */
+function liveNow() {
+  if (!isLive()) return null;
   let r = -1;
   for (let q = LIVE; q < E.R; q++) if (hasStarted(q) && !isFinal(q) && !D.rounds[q].skip) r = q;
-  if (r < 0) return "";
+  if (r < 0) return null;
   const p = picks[r] || (lock && lock.round === r ? lock : null);
-  if (!p || !p.squad || !p.squad.length) return "";
+  if (!p || !p.squad || !p.squad.length) return null;
   const evs = new Set(D.rounds[r].ev),
     cap = E.starts[r][p.captain] > 0 ? p.captain : null;
   const rows = p.squad
@@ -9693,7 +9740,12 @@ function liveCard() {
       return { i, k, mu, runs, wait, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
     })
     .sort((a, b) => b.pts - a.pts || a.k - b.k);
-  const tot = rows.reduce((a, x) => a + x.pts, 0);
+  return { r, p, rows, tot: rows.reduce((a, x) => a + x.pts, 0) };
+}
+function liveCard() {
+  const l = liveNow();
+  if (!l) return "";
+  const { r, p, rows, tot } = l;
   const BOLT =
     '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show = liveAll ? rows : rows.slice(0, 5);
@@ -11761,7 +11813,7 @@ function stageCourse() {
   STAGE_TAB = { home: 0, team: 1, rounds: n + 1, leagues: n + 2, profile: n + 3, rules: n + 4, ch: n + 4 };
 }
 /* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
-const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
+const STAGE_BOX = "#view .gh-how,#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
 const STAGE_FADE = 190;
 const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,.gh-intro .gh-cta .btn,#hero .intro .btn";
 const stage =
@@ -15824,8 +15876,10 @@ document.addEventListener("click", (e) => {
 });
 render();
 launchTick();
-if (window.__DEMO) demoLive();
-else initCloud();
+if (window.__DEMO) {
+  demoLive();
+  launchTick(); /* the demo's own week, at once */
+} else initCloud();
 /* the deadline reminders are gone: drop the service worker they used */
 try {
   if ("serviceWorker" in navigator)

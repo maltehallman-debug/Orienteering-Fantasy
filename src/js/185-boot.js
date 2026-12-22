@@ -1,7 +1,9 @@
 render();
 launchTick();
-if (window.__DEMO) demoLive();
-else initCloud();
+if (window.__DEMO) {
+  demoLive();
+  launchTick(); /* the demo's own week, at once */
+} else initCloud();
 /* the deadline reminders are gone: drop the service worker they used */
 try {
   if ("serviceWorker" in navigator)

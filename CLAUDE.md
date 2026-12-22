@@ -55,7 +55,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | File | Contents |
 |---|---|
 | 005-core | `$`, `esc`, number and date formats, avatars |
-| 010-theme-terrain, 015-opening, 020-motion | contour background, opening titles, scroll and press effects |
+| 010-theme-terrain, 015-opening, 020-motion | contour background, opening titles (not in the demo), scroll and press effects |
 | 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
 | 030-demo-design | the `DX` demo look |
 | 035-plan | A/B order, chips, boost, auto-save |

@@ -32,13 +32,14 @@ function h2h(me, m, r) {
    <div class="h2h-cols"><div><div class="h2h-sep">A-lag</div>${side(a)}</div><div><div class="h2h-sep">A-lag</div>${side(b)}</div></div>
    <button class="btn ${riv ? "" : "on"}" data-rival="${riv ? "" : esc(m.id)}" style="margin-top:12px">${riv ? "Sluta följa som rival" : "Följ som rival på Hem"}</button></div>`;
 }
-function liveCard() {
-  if (!isLive()) return "";
+/* your team in the week being run: every runner's races and points so far, and the total. null when none is on */
+function liveNow() {
+  if (!isLive()) return null;
   let r = -1;
   for (let q = LIVE; q < E.R; q++) if (hasStarted(q) && !isFinal(q) && !D.rounds[q].skip) r = q;
-  if (r < 0) return "";
+  if (r < 0) return null;
   const p = picks[r] || (lock && lock.round === r ? lock : null);
-  if (!p || !p.squad || !p.squad.length) return "";
+  if (!p || !p.squad || !p.squad.length) return null;
   const evs = new Set(D.rounds[r].ev),
     cap = E.starts[r][p.captain] > 0 ? p.captain : null;
   const rows = p.squad
@@ -49,7 +50,12 @@ function liveCard() {
       return { i, k, mu, runs, wait, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
     })
     .sort((a, b) => b.pts - a.pts || a.k - b.k);
-  const tot = rows.reduce((a, x) => a + x.pts, 0);
+  return { r, p, rows, tot: rows.reduce((a, x) => a + x.pts, 0) };
+}
+function liveCard() {
+  const l = liveNow();
+  if (!l) return "";
+  const { r, p, rows, tot } = l;
   const BOLT =
     '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show = liveAll ? rows : rows.slice(0, 5);

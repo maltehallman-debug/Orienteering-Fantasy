@@ -119,6 +119,28 @@
 .map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
 .map #gate .g-in{position:relative;z-index:1}
 
+/* ---------- the welcome on the start page ---------- */
+.map .gh-hi:not(#_){margin:18px 0 0;font:700 19px/1.3 var(--font);color:#fff}
+.map .gh-hi+h1:not(#_){margin-top:10px!important}
+.map .gh-lead:not(#_),.map .hm-lead:not(#_){margin:20px 0 0;max-width:34em;font:500 17px/1.5 var(--font);color:var(--map-ink-2);text-wrap:pretty}
+.map .hm-lead:not(#_){margin:12px 0 22px}.map .hm-lead b{color:var(--ds-yellow);font-weight:800}
+.map #hmT:not(#_){font-size:clamp(44px,6vw,68px)!important}
+.map .gh-lead+.gh-cta{margin-top:26px}
+.gh-how{padding:28px;border-radius:24px;background:#fff}
+.map .gh-how h2:not(#_){margin:0 0 22px!important;padding:0!important;font:800 24px/1.15 var(--font)!important;letter-spacing:-.02em;color:var(--ds-ink)!important}
+.gh-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
+.gh-how li{position:relative;display:grid;gap:14px;align-content:start}
+.gh-how svg{width:52px;height:52px;fill:none;stroke:var(--ds-navy);stroke-width:3;stroke-linejoin:round}
+.gh-how li:not(:last-child)::after{content:"";position:absolute;left:64px;right:-16px;top:26px;border-top:3px dotted rgba(0,60,104,.35)}
+.gh-how h3{margin:0;font:800 18px/1.25 var(--font);color:var(--ds-ink)}
+.gh-how p{margin:6px 0 0;font:500 15px/1.5 var(--font);color:#4a5a68;text-wrap:pretty}
+@media (max-width:760px){
+  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}.map .gh-lead:not(#_),.map .hm-lead:not(#_){font-size:16px}.map .gh-lead:not(#_){margin-top:16px}
+  .map .gh-lead+.gh-cta:not(#_){margin-top:20px}
+  .gh-how{padding:22px 20px}.gh-how ol{grid-template-columns:1fr;gap:24px}.gh-how li{grid-template-columns:44px 1fr;gap:16px}.gh-how svg{width:44px;height:44px}
+  .gh-how li:not(:last-child)::after{left:21px;right:auto;top:52px;bottom:-16px;border-top:0;border-left:3px dotted rgba(0,60,104,.35)}
+}
+
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* page titles rise out of the map */
@@ -131,10 +153,10 @@
   .map #hero.still .go-ar:not(#_){animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite!important}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
-    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
+    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
-    .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
     .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
