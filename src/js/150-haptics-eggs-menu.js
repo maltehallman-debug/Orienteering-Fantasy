@@ -85,15 +85,29 @@ const egg = (() => {
     true,
   );
   /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
-     own; iOS asks for permission, so a tap on the logo asks once and the answer is kept by the browser. Without a sensor the
-     needle keeps its idle spin. The needle is drawn at 35°, so it turns by -heading-35 to point north. */
+     own; iOS asks for permission on a tap on the logo; a page loaded later in the same visit gets the answer without a
+     tap, but only if it asks for it (ask()). Without a sensor the needle keeps its idle spin and rests pointing up. */
   (() => {
     const ocn = () => document.querySelector(".logo .ocn");
     let target = null,
       cur = null,
       raf = 0,
       live = false;
-    const scr = () => (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    const scr = () => (screen.orientation ? screen.orientation.angle : window.orientation) || 0;
+    /* where the top of the screen points, clockwise from the sensor's zero, however the phone is held: lying down it is the
+       screen's upper edge that points, held up it is the back of the phone, in between both agree */
+    const RAD = Math.PI / 180;
+    const heading = (e, turn) => {
+      const a = e.alpha * RAD,
+        b = (e.beta || 0) * RAD,
+        g = (e.gamma || 0) * RAD,
+        t = turn * RAD,
+        [sa, ca, sb, cb, sg, cg] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b), Math.sin(g), Math.cos(g)],
+        east = Math.sin(t) * (ca * cg - sa * sb * sg) - Math.cos(t) * cb * sa - (cg * sa * sb + ca * sg),
+        north = Math.sin(t) * (sa * cg + ca * sb * sg) + Math.cos(t) * ca * cb - (sa * sg - ca * cg * sb);
+      return Math.atan2(east, north) / RAD;
+    };
+    const turnTo = (from, to) => ((((to - from + 180) % 360) + 360) % 360) - 180;
     /* now and then the needle still spins a full turn and settles back on north, like the idle spin without a sensor */
     let spin0 = 0;
     const SPIN = 1500,
@@ -116,13 +130,16 @@ const egg = (() => {
       const g = ocn();
       if (!g || target === null) return;
       if (cur === null) cur = target;
-      const d = ((target - cur + 540) % 360) - 180;
+      const d = turnTo(cur, target);
       cur += Math.abs(d) < 0.3 ? d : d * 0.18;
-      g.style.transform = `rotate(${(-cur - 35 + spinOff()).toFixed(1)}deg)`;
+      g.style.transform = `rotate(${(-cur + spinOff()).toFixed(1)}deg)`;
       if (Math.abs(d) >= 0.3 || spin0) raf = requestAnimationFrame(step);
     };
-    const later = () =>
-      setTimeout(
+    let wait = 0;
+    const later = () => {
+      clearTimeout(wait);
+      if (!live) return;
+      wait = setTimeout(
         () => {
           if (live && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             spin0 = performance.now();
@@ -132,9 +149,12 @@ const egg = (() => {
         },
         8000 + Math.random() * 9000,
       );
+    };
+    let heard = 0;
     const set = (h) => {
       if (!isFinite(h)) return;
-      target = (h + scr() + 360) % 360;
+      heard = performance.now();
+      target = h;
       if (!live) {
         live = true;
         const lg = document.querySelector(".nav .logo");
@@ -146,25 +166,57 @@ const egg = (() => {
       }
       if (!raf) raf = requestAnimationFrame(step);
     };
+    /* iOS: the compass is only right when the phone does not stand up, and says -1 when it does not know. The gyro (alpha)
+       is right however it is held but starts anywhere, so the compass only sets how far off the gyro is */
+    let off = null,
+      sure = false;
     const onIos = (e) => {
-      if (typeof e.webkitCompassHeading === "number") set(e.webkitCompassHeading);
-      else if (e.absolute === true && typeof e.alpha === "number") set(360 - e.alpha);
+      const h = e.webkitCompassHeading;
+      if (typeof h !== "number") {
+        if (e.absolute === true) onAbs(e);
+        return;
+      }
+      const known = h >= 0 && !(e.webkitCompassAccuracy < 0);
+      if (typeof e.alpha !== "number") {
+        if (known) set(h + scr());
+        return;
+      }
+      const flat = Math.abs(e.beta) < 55 && Math.abs(e.gamma) < 45;
+      if (known && (flat || !sure)) {
+        const o = h - heading(e, 0);
+        off = off === null || (flat && !sure) ? o : off + turnTo(off, o) * 0.08;
+        sure = sure || flat;
+      }
+      if (off !== null) set(heading(e, scr()) + off);
     };
     const onAbs = (e) => {
-      if (e.absolute !== false && typeof e.alpha === "number") set(360 - e.alpha);
+      if (e.absolute !== false && typeof e.alpha === "number") set(heading(e, scr()));
     };
     if ("ondeviceorientationabsolute" in window) addEventListener("deviceorientationabsolute", onAbs);
     else addEventListener("deviceorientation", onIos);
-    document.addEventListener(
-      "click",
-      (e) => {
-        const o = e.target.closest && e.target.closest(".nav .logo");
-        if (!o || live) return;
-        const D = window.DeviceOrientationEvent;
-        if (D && typeof D.requestPermission === "function") D.requestPermission().catch(() => {});
-      },
-      true,
-    );
+    /* without a tap this never shows a question: it is a yes when the answer was yes before, otherwise an error */
+    const ask = () => {
+      const D = window.DeviceOrientationEvent;
+      if (D && typeof D.requestPermission === "function") D.requestPermission().catch(() => {});
+    };
+    ask();
+    document.addEventListener("click", (e) => !live && e.target.closest && e.target.closest(".nav .logo") && ask(), true);
+    /* back from another app: start over from the compass, and if it stays silent do not leave the needle on an old answer */
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      const t = performance.now();
+      sure = false;
+      ask();
+      setTimeout(() => {
+        if (!live || heard > t || document.hidden) return;
+        live = false;
+        cur = target = off = null;
+        const g = ocn(),
+          lg = document.querySelector(".nav .logo");
+        if (g) g.style.transform = "";
+        if (lg) lg.classList.remove("live");
+      }, 3000);
+    });
   })();
   /* 2: search for "pannlampa" or "natt" and it is a night race: the page goes dark, a head torch sweeps across, then the lights come back */
   let nightOn = false;
