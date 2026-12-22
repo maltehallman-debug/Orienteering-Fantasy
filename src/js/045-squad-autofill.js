@@ -40,14 +40,25 @@ function squadCard(i, k, show, locked, team) {
     other = swapSel !== null && swapSel !== i && plan.a.includes(swapSel) !== (team === "A");
   /* the same FIFA card as the week board: class and multiplier up top, price och poäng per week big at the bottom */
   return `<div class="sqc ${other ? "tgt" : ""} ${on ? "boosted" : ""} ${justAdded === i ? "pop" : ""} ${justBoosted === i ? "zap" : ""} ${swapSel === i ? "sel" : ""} ${hit && show.chip ? "chipped" : ""} ${hit && justChip ? "hit" : ""}" style="--i:${k}" data-card="${i}">
-   <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${TIERS[tierOf(i, r)][0]} ${on ? "cap" : ""}" style="--k:${k % 5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">
+   <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc ${MAP ? "pc " : ""}fifa-${TIERS[tierOf(i, r)][0]} ${on ? "cap" : ""}" style="--k:${k % 5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">${
+     MAP
+       ? mapCard(i, {
+           sub: [D.runners[i].k],
+           mult: "×" + mult,
+           hi: mult > (team === "A" ? 2 : 1),
+           boost: on,
+           r,
+           tags: idleTag(i) + entTag(i),
+         })
+       : `
     <span class="lc-rate"><b>${D.runners[i].k}</b><small class="${mult > (team === "A" ? 2 : 1) ? "hi" : ""}" title="Löparens poäng räknas ×${mult} den här omgången">×${mult}</small></span>
     <span class="lc-ph"><span class="avw">${avatar(i, "lg")}${idleTag(i)}${entTag(i)}</span></span>
     ${on ? `<span class="lc-cap"><i>Boost${DX ? "" : " ×" + m}</i></span>` : ""}
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${kSuf(fm(E.price(i, r)))}</b><i>Pris</i></span><span><b>${fp(s.perWeek)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>
-    <span class="lc-club">${esc(clubOf(i))}</span></button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>` : ""}</div>
+    <span class="lc-club">${esc(clubOf(i))}</span>`
+   }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>` : ""}</div>
    <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
 </div>`;
 }

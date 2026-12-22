@@ -63,12 +63,13 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
 | 055-races-launch | races of a week, countdown, launch and legal constants |
 | 060-home | start page (visitor and player), news |
+| 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |
 | 080-packs | challenges and card packs (demo only) |
 | 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
 | 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
-| 115-runner-sheet, 120-photos-avatar | runner profile, photo upload |
+| 115-runner-sheet, 118-photo-cutout, 120-photos-avatar | runner profile, removing a photo's background in the browser (`vendor/selfie-segmentation-*`; demo only: the `runner-photos` bucket takes JPEG, a cut-out is WebP or PNG), photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
 | 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |
 | 142-map-stage | the map behind the top of every page: contours, the course, the camera |

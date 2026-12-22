@@ -678,6 +678,10 @@ document.addEventListener("click", (ev) => {
     phForm = { i: +d.phopen, rel: "", consent: false, blob: null, url: "" };
     phMsg = "";
     profile(+d.phopen);
+    if (t.classList.contains("rp-addph")) {
+      const bx = document.querySelector(".modal .phbox");
+      if (bx) bx.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    }
     return;
   }
   if (t.id === "phCancel") {
@@ -891,13 +895,34 @@ document.addEventListener("change", (ev) => {
   if (phForm && t.id === "phFile") {
     const fl = t.files && t.files[0];
     phMsg = "";
-    cropPhoto(fl).then(
+    /* the plain crop checks the file first; then the background goes, or the plain one stays */
+    const fi = phForm.i,
+      cut = async () => {
+        const r = await cropPhoto(fl);
+        if (!MAP || !DX) return r;
+        phBusy = true;
+        phMsg = "Tar bort bakgrunden…";
+        profile(fi);
+        try {
+          const x = await cutPhoto(fl);
+          phMsg = "Bakgrunden är borttagen.";
+          return x;
+        } catch (e) {
+          phMsg = "Bakgrunden gick inte att ta bort på den här bilden, så den tonas ut i kortet.";
+          return r;
+        } finally {
+          phBusy = false;
+        }
+      };
+    cut().then(
       (r) => {
+        if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
         phForm.url = r.url;
         profile(phForm.i);
       },
       (e) => {
+        if (!phForm || phForm.i !== fi) return;
         phMsg = e.message;
         profile(phForm.i);
       },

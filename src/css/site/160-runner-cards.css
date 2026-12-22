@@ -1,0 +1,76 @@
+/* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
+   --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
+   A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
+.map{--pc-shape:polygon(50% 0%,54.9% 1.3%,59.9% 2.1%,65.1% 2.7%,70.5% 2.8%,76% 2.6%,80.8% 2.4%,85% 2.5%,88.8% 2.9%,92% 3.6%,94.9% 4.6%,97.2% 6%,98.9% 7.6%,100% 9.5%,100% 79%,99.7% 81.4%,98.7% 83.5%,97% 85.4%,94.7% 87%,91.7% 88.4%,88% 89.6%,80.8% 91.1%,74% 92.7%,67.5% 94.4%,61.3% 96.2%,55.5% 98%,50% 100%,44.5% 98%,38.7% 96.2%,32.5% 94.4%,26% 92.7%,19.2% 91.1%,12% 89.6%,8.3% 88.4%,5.3% 87%,3% 85.4%,1.3% 83.5%,0.3% 81.4%,0% 79%,0% 9.5%,1.1% 7.6%,2.8% 6%,5.1% 4.6%,8% 3.6%,11.2% 2.9%,15% 2.5%,19.2% 2.4%,24% 2.6%,29.5% 2.8%,34.9% 2.7%,40.1% 2.1%,45.1% 1.3%)}
+.map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff3bd 0%,#f4d26a 38%,#dba936 72%,#c8942a 100%);--pc-ink:#2a1c00;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
+.map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff 0%,#e2e8ef 38%,#bdc8d4 72%,#a5b2c0 100%);--pc-ink:#0c1826;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
+.map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#ffdcbf 0%,#eaaa7b 38%,#d08a59 72%,#c17c4c 100%);--pc-ink:#2a1002;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
+.map .lc.pc:not(#_){clip-path:var(--pc-shape);aspect-ratio:.7;border-radius:0;background:var(--pc-fr);color:var(--pc-ink);text-align:center;font-family:var(--display)}
+.map .lc.pc.cap:not(#_){--pc-bgc:radial-gradient(95% 62% at 62% 30%,#2f8ad0 0%,#0e5a97 36%,#003864 70%,#00274a 100%);--pc-ink:#ffeeb0;--pc-s1:#0b3f6b;--pc-s2:#062c4e;--pc-s3:#031c34;background:var(--pc-fr)}
+/* a dark seam inside the frame, then the stock with its facets */
+.map .lc.pc:not(#_)::before{content:"";position:absolute;inset:1.9%;z-index:0;clip-path:var(--pc-shape);background:var(--pc-s3);opacity:.75}
+.map .pc-bg{inset:2.5%;z-index:0!important;clip-path:var(--pc-shape);background:var(--pc-bgc)}
+.map .pc-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,10%),rgba(255,255,255,.75),rgba(255,255,255,0) 46%);opacity:var(--g,0)}
+.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff}.map .pc-art .k{fill:var(--pc-s3)}
+.map .cap .pc-art .w{opacity:.3}.map .cap .pc-art .k{opacity:1.5}
+/* the light that passes over the card now and then */
+.map .lc.pc:not(#_)::after{content:"";inset:0;clip-path:var(--pc-shape);z-index:3;mix-blend-mode:normal;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0}
+@media (prefers-reduced-motion:no-preference){.map .lc.pc:not(#_)::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(1.2s + var(--k,0)*.22s)}}
+@keyframes pcSheen{0%{background-position:130% 0}22%,100%{background-position:-60% 0}}
+/* the runner */
+.map .pc-face{left:32cqw;top:12cqw;width:61cqw;height:64cqw;z-index:1!important;display:grid;place-items:end center;-webkit-mask:linear-gradient(#000 76%,transparent 99%);mask:linear-gradient(#000 76%,transparent 99%)}
+.map .pc-bust{width:61cqw;height:61cqw;display:block}
+.map .pc-bust .a{fill:var(--pc-s1)}.map .pc-bust .b{fill:var(--pc-s2)}.map .pc-bust .c{fill:var(--pc-s3)}.map .pc-bust .l{fill:none;stroke:var(--pc-s3);stroke-width:2}
+/* a photo fills the card behind the rating and fades into the metal on the left and at the bottom */
+.map .pc-photo:not(#_){left:20cqw;top:2.6cqw;width:77.5cqw;height:77.5cqw;-webkit-mask:linear-gradient(#000 66%,transparent 97%);mask:linear-gradient(#000 66%,transparent 97%)}
+.map .pc-photo img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:linear-gradient(90deg,transparent 14%,#000 46%);mask:linear-gradient(90deg,transparent 14%,#000 46%)}
+/* the rating, the class and the multiplier */
+.map .pc-top{left:9cqw;top:15cqw;width:29cqw;display:grid;justify-items:center;line-height:1}
+.map .pc-top b{font:700 25cqw/.86 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.map .pc-top b.l{font-size:19cqw;line-height:1.13}
+.map .pc-top small{font:600 max(9px,10cqw)/1 var(--display);margin-top:1.8cqw}
+.map .pc-top small:not(:last-child):nth-child(2):nth-last-child(3){font-size:max(8px,7.4cqw);margin-top:.6cqw}
+.map .pc-top .pc-x{border-top:max(1px,.7cqw) solid;padding-top:1.8cqw;min-width:15cqw}
+.map .pc-top .pc-x.hi{border:0;background:var(--gul,#ffe74d);color:#002847;border-radius:1.6cqw;padding:1.2cqw 2.4cqw;min-width:0}
+.map .pc-tags{right:9cqw;top:13cqw;display:flex;gap:1cqw}
+.map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.map .pc-boost svg{width:7cqw;height:7cqw;fill:currentColor}
+/* the name, the numbers and the club */
+.map .pc-name{left:7cqw;right:7cqw;top:76cqw;font:700 calc(15cqw*var(--fit,1))/15cqw var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .pc-st{left:7cqw;right:7cqw;top:94cqw;display:grid;grid-template-columns:1.25fr 1fr 1fr;padding-top:2.6cqw}
+.map .pc-st:not(.pc-more)::before{content:"";position:absolute;top:0;left:6cqw;right:6cqw;height:max(1px,.6cqw);background:currentColor;opacity:.45}
+.map .pc-st>span{display:grid;justify-items:center;gap:.8cqw;min-width:0;line-height:1}
+.map .pc-st b{font:700 12cqw/.92 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
+.map .pc-st i{font:500 max(8px,6.8cqw)/1 var(--display);white-space:nowrap}
+.map .pc-st u{display:none}
+.map .pc-more:not(#_){display:none}
+.map .pc-club{left:15cqw;right:15cqw;top:119cqw;font:600 max(8px,7cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the shadow and the thickness follow the shape */
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00182c;opacity:.46;translate:0 9px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
+.map :is(.sqc-sh,.lc-w):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
+.map :is(.sqc-sh,.lc-w):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
+.map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
+.map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
+.map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
+/* a big card has room for the whole season */
+@container (min-width:210px){
+  .map .pc-more:not(#_){display:grid;top:106cqw;left:12cqw;right:12cqw;padding-top:0;grid-template-columns:repeat(3,1fr)}
+  .map .pc-face{top:9cqw}.map .pc-boost{top:60cqw}
+  .map .pc-name{top:71cqw}.map .pc-st{top:87cqw}
+  .map .pc-st b{font-size:10.5cqw}.map .pc-st i{font-size:5.4cqw}
+  .map .pc-st u{display:block;position:absolute;left:calc(100% + 1cqw);top:2.6cqw;font-size:4.4cqw;line-height:1;text-decoration:none}
+  .map .pc-club{top:123cqw;left:22cqw;right:22cqw;font-size:4.9cqw}
+  .map .pc-photo:not(#_){top:2.6cqw}
+}
+.map #cardZoom .cz-card{width:min(80vw,350px,calc((100dvh - 140px) * .7))}
+/* a photo without its background stands free, with a soft shadow on the metal behind it */
+.map .pc-cut:not(#_){left:26cqw;top:7cqw;width:70cqw;height:70cqw;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.map .pc-cut img{width:100%;height:100%;display:block;filter:drop-shadow(0 1cqw 2cqw rgba(0,0,0,.35))}
+.map .av.ph:has(.pic.ok) .silh{visibility:hidden}
+/* add a photo: beside the card in the profile */
+.map .rp-addph:not(#_){display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font:700 14px/1 var(--font);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.2),0 3px 0 rgba(0,20,40,.55)}
+.map .rp-addph:active:not(#_){transform:translateY(2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 1px 0 rgba(0,20,40,.55)}
+.map .rp-addph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}

@@ -3648,6 +3648,82 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .mk-bar:not(#_){padding:3px 2px 16px;margin:-2px -2px -4px}
 @media (max-width:1099px){.map #view :is(.rail,.hm-rail)>*:not(#_#_#_){box-shadow:inset 0 2px 0 var(--d-hi),inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--e),0 6px 0 rgba(0,40,71,.1),0 14px 20px -6px rgba(0,34,62,.26)!important}}
 .map #view .gh-end:not(#_#_#_){--e:var(--d-navy-edge);--d-hi:rgba(255,255,255,.3)}
+/* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
+   --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
+   A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
+.map{--pc-shape:polygon(50% 0%,54.9% 1.3%,59.9% 2.1%,65.1% 2.7%,70.5% 2.8%,76% 2.6%,80.8% 2.4%,85% 2.5%,88.8% 2.9%,92% 3.6%,94.9% 4.6%,97.2% 6%,98.9% 7.6%,100% 9.5%,100% 79%,99.7% 81.4%,98.7% 83.5%,97% 85.4%,94.7% 87%,91.7% 88.4%,88% 89.6%,80.8% 91.1%,74% 92.7%,67.5% 94.4%,61.3% 96.2%,55.5% 98%,50% 100%,44.5% 98%,38.7% 96.2%,32.5% 94.4%,26% 92.7%,19.2% 91.1%,12% 89.6%,8.3% 88.4%,5.3% 87%,3% 85.4%,1.3% 83.5%,0.3% 81.4%,0% 79%,0% 9.5%,1.1% 7.6%,2.8% 6%,5.1% 4.6%,8% 3.6%,11.2% 2.9%,15% 2.5%,19.2% 2.4%,24% 2.6%,29.5% 2.8%,34.9% 2.7%,40.1% 2.1%,45.1% 1.3%)}
+.map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff3bd 0%,#f4d26a 38%,#dba936 72%,#c8942a 100%);--pc-ink:#2a1c00;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
+.map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff 0%,#e2e8ef 38%,#bdc8d4 72%,#a5b2c0 100%);--pc-ink:#0c1826;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
+.map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#ffdcbf 0%,#eaaa7b 38%,#d08a59 72%,#c17c4c 100%);--pc-ink:#2a1002;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
+.map .lc.pc:not(#_){clip-path:var(--pc-shape);aspect-ratio:.7;border-radius:0;background:var(--pc-fr);color:var(--pc-ink);text-align:center;font-family:var(--display)}
+.map .lc.pc.cap:not(#_){--pc-bgc:radial-gradient(95% 62% at 62% 30%,#2f8ad0 0%,#0e5a97 36%,#003864 70%,#00274a 100%);--pc-ink:#ffeeb0;--pc-s1:#0b3f6b;--pc-s2:#062c4e;--pc-s3:#031c34;background:var(--pc-fr)}
+/* a dark seam inside the frame, then the stock with its facets */
+.map .lc.pc:not(#_)::before{content:"";position:absolute;inset:1.9%;z-index:0;clip-path:var(--pc-shape);background:var(--pc-s3);opacity:.75}
+.map .pc-bg{inset:2.5%;z-index:0!important;clip-path:var(--pc-shape);background:var(--pc-bgc)}
+.map .pc-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,10%),rgba(255,255,255,.75),rgba(255,255,255,0) 46%);opacity:var(--g,0)}
+.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff}.map .pc-art .k{fill:var(--pc-s3)}
+.map .cap .pc-art .w{opacity:.3}.map .cap .pc-art .k{opacity:1.5}
+/* the light that passes over the card now and then */
+.map .lc.pc:not(#_)::after{content:"";inset:0;clip-path:var(--pc-shape);z-index:3;mix-blend-mode:normal;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0}
+@media (prefers-reduced-motion:no-preference){.map .lc.pc:not(#_)::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(1.2s + var(--k,0)*.22s)}}
+@keyframes pcSheen{0%{background-position:130% 0}22%,100%{background-position:-60% 0}}
+/* the runner */
+.map .pc-face{left:32cqw;top:12cqw;width:61cqw;height:64cqw;z-index:1!important;display:grid;place-items:end center;-webkit-mask:linear-gradient(#000 76%,transparent 99%);mask:linear-gradient(#000 76%,transparent 99%)}
+.map .pc-bust{width:61cqw;height:61cqw;display:block}
+.map .pc-bust .a{fill:var(--pc-s1)}.map .pc-bust .b{fill:var(--pc-s2)}.map .pc-bust .c{fill:var(--pc-s3)}.map .pc-bust .l{fill:none;stroke:var(--pc-s3);stroke-width:2}
+/* a photo fills the card behind the rating and fades into the metal on the left and at the bottom */
+.map .pc-photo:not(#_){left:20cqw;top:2.6cqw;width:77.5cqw;height:77.5cqw;-webkit-mask:linear-gradient(#000 66%,transparent 97%);mask:linear-gradient(#000 66%,transparent 97%)}
+.map .pc-photo img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:linear-gradient(90deg,transparent 14%,#000 46%);mask:linear-gradient(90deg,transparent 14%,#000 46%)}
+/* the rating, the class and the multiplier */
+.map .pc-top{left:9cqw;top:15cqw;width:29cqw;display:grid;justify-items:center;line-height:1}
+.map .pc-top b{font:700 25cqw/.86 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.map .pc-top b.l{font-size:19cqw;line-height:1.13}
+.map .pc-top small{font:600 max(9px,10cqw)/1 var(--display);margin-top:1.8cqw}
+.map .pc-top small:not(:last-child):nth-child(2):nth-last-child(3){font-size:max(8px,7.4cqw);margin-top:.6cqw}
+.map .pc-top .pc-x{border-top:max(1px,.7cqw) solid;padding-top:1.8cqw;min-width:15cqw}
+.map .pc-top .pc-x.hi{border:0;background:var(--gul,#ffe74d);color:#002847;border-radius:1.6cqw;padding:1.2cqw 2.4cqw;min-width:0}
+.map .pc-tags{right:9cqw;top:13cqw;display:flex;gap:1cqw}
+.map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.map .pc-boost svg{width:7cqw;height:7cqw;fill:currentColor}
+/* the name, the numbers and the club */
+.map .pc-name{left:7cqw;right:7cqw;top:76cqw;font:700 calc(15cqw*var(--fit,1))/15cqw var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .pc-st{left:7cqw;right:7cqw;top:94cqw;display:grid;grid-template-columns:1.25fr 1fr 1fr;padding-top:2.6cqw}
+.map .pc-st:not(.pc-more)::before{content:"";position:absolute;top:0;left:6cqw;right:6cqw;height:max(1px,.6cqw);background:currentColor;opacity:.45}
+.map .pc-st>span{display:grid;justify-items:center;gap:.8cqw;min-width:0;line-height:1}
+.map .pc-st b{font:700 12cqw/.92 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
+.map .pc-st i{font:500 max(8px,6.8cqw)/1 var(--display);white-space:nowrap}
+.map .pc-st u{display:none}
+.map .pc-more:not(#_){display:none}
+.map .pc-club{left:15cqw;right:15cqw;top:119cqw;font:600 max(8px,7cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the shadow and the thickness follow the shape */
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00182c;opacity:.46;translate:0 9px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
+.map :is(.sqc-sh,.lc-w):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
+.map :is(.sqc-sh,.lc-w):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
+.map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
+.map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
+.map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
+/* a big card has room for the whole season */
+@container (min-width:210px){
+  .map .pc-more:not(#_){display:grid;top:106cqw;left:12cqw;right:12cqw;padding-top:0;grid-template-columns:repeat(3,1fr)}
+  .map .pc-face{top:9cqw}.map .pc-boost{top:60cqw}
+  .map .pc-name{top:71cqw}.map .pc-st{top:87cqw}
+  .map .pc-st b{font-size:10.5cqw}.map .pc-st i{font-size:5.4cqw}
+  .map .pc-st u{display:block;position:absolute;left:calc(100% + 1cqw);top:2.6cqw;font-size:4.4cqw;line-height:1;text-decoration:none}
+  .map .pc-club{top:123cqw;left:22cqw;right:22cqw;font-size:4.9cqw}
+  .map .pc-photo:not(#_){top:2.6cqw}
+}
+.map #cardZoom .cz-card{width:min(80vw,350px,calc((100dvh - 140px) * .7))}
+/* a photo without its background stands free, with a soft shadow on the metal behind it */
+.map .pc-cut:not(#_){left:26cqw;top:7cqw;width:70cqw;height:70cqw;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.map .pc-cut img{width:100%;height:100%;display:block;filter:drop-shadow(0 1cqw 2cqw rgba(0,0,0,.35))}
+.map .av.ph:has(.pic.ok) .silh{visibility:hidden}
+/* add a photo: beside the card in the profile */
+.map .rp-addph:not(#_){display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font:700 14px/1 var(--font);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.2),0 3px 0 rgba(0,20,40,.55)}
+.map .rp-addph:active:not(#_){transform:translateY(2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 1px 0 rgba(0,20,40,.55)}
+.map .rp-addph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -6427,14 +6503,25 @@ function squadCard(i, k, show, locked, team) {
     other = swapSel !== null && swapSel !== i && plan.a.includes(swapSel) !== (team === "A");
   /* the same FIFA card as the week board: class and multiplier up top, price och poäng per week big at the bottom */
   return `<div class="sqc ${other ? "tgt" : ""} ${on ? "boosted" : ""} ${justAdded === i ? "pop" : ""} ${justBoosted === i ? "zap" : ""} ${swapSel === i ? "sel" : ""} ${hit && show.chip ? "chipped" : ""} ${hit && justChip ? "hit" : ""}" style="--i:${k}" data-card="${i}">
-   <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${TIERS[tierOf(i, r)][0]} ${on ? "cap" : ""}" style="--k:${k % 5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">
+   <div class="sqc-sh"><span class="lc-shd" aria-hidden="true"></span><button class="lc ${MAP ? "pc " : ""}fifa-${TIERS[tierOf(i, r)][0]} ${on ? "cap" : ""}" style="--k:${k % 5}" data-prof="${i}" aria-label="${esc(nameOf(i))}">${
+     MAP
+       ? mapCard(i, {
+           sub: [D.runners[i].k],
+           mult: "×" + mult,
+           hi: mult > (team === "A" ? 2 : 1),
+           boost: on,
+           r,
+           tags: idleTag(i) + entTag(i),
+         })
+       : `
     <span class="lc-rate"><b>${D.runners[i].k}</b><small class="${mult > (team === "A" ? 2 : 1) ? "hi" : ""}" title="Löparens poäng räknas ×${mult} den här omgången">×${mult}</small></span>
     <span class="lc-ph"><span class="avw">${avatar(i, "lg")}${idleTag(i)}${entTag(i)}</span></span>
     ${on ? `<span class="lc-cap"><i>Boost${DX ? "" : " ×" + m}</i></span>` : ""}
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${kSuf(fm(E.price(i, r)))}</b><i>Pris</i></span><span><b>${fp(s.perWeek)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>
-    <span class="lc-club">${esc(clubOf(i))}</span></button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>` : ""}</div>
+    <span class="lc-club">${esc(clubOf(i))}</span>`
+   }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}Byt hit</span></button>` : ""}</div>
    <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
 </div>`;
 }
@@ -7252,6 +7339,7 @@ function guestHome() {
       boostX: 2,
       tier: TIERS[tierOf(i, r)][0],
       cls: D.runners[i].k,
+      r,
       club: clubOf(i),
       name: surname(nameOf(i)),
       full: nameOf(i),
@@ -7478,6 +7566,39 @@ function teamView() {
   })()}</div>
   ${locked ? "" : marketHtml()}`;
 }
+/* ---- the runner's card on the map theme (MAP): a player card with a metal frame, cut facets, the rating big up in the corner and the
+   runner large and free of any circle. One card everywhere: the team, the points page, the start page, the profile and the big card.
+   Sizes come from the card's own width (cqw), a wide card shows more numbers (160-runner-cards.css).
+   o: top (the big figure, else the class rating), sub (small lines under it), mult, hi (the multiplier is raised), boost,
+   r (the week the price is from), tags, pv (show the photo being chosen) ---- */
+const PC_KIND = ["", "DNF", "MP", "DSQ"];
+/* no photo yet: a plain bust in the card's own metal */
+const PC_BUST = `<svg class="pc-bust" viewBox="0 0 100 100" aria-hidden="true"><path class="a" d="M41 44v15c0 6-5 8-15 11C12 74 5 83 3 104h94C95 83 88 74 74 70 64 67 59 65 59 59V44z"/><path class="b" d="M41 51c5 7 13 7 18 0v8c0 3 1 5 4 6.500-7 8-19 8-26 0 3-1.500 4-3.500 4-6.500z"/><path class="a" d="M50 10c-11 0-17 7.500-17 18.500C33 42 40.500 53 50 53s17-11 17-24.500C67 17.500 61 10 50 10z"/><path class="b" d="M50 10c11 0 17 7.500 17 18.500C67 42 59.500 53 50 53c5-5 8-13 8-23 0-8-3-15-8-20z"/><path class="c" d="M32.500 31C30 14 38 6 51 6c12 0 19 8 16.500 25-1.500-7-4-10-7.500-12-7 3-15 3-21 .500-3.500 2.500-5.500 6-6.500 11.500z"/><path class="b" d="M74 70c14 4 21 13 23 34H79c1-13-1-24-5-34z"/><path class="l" d="M35 67.500c6 11 24 11 30 0"/></svg>`;
+/* the facets behind the runner: a few big cuts that catch the light differently */
+const PC_ART = `<svg class="pc-art" viewBox="0 0 100 143" preserveAspectRatio="none" aria-hidden="true"><g class="w"><path d="M62 48 40-2h20z" opacity=".5"/><path d="M62 48 78-2h26v14z" opacity=".34"/><path d="M62 48 104 40v26z" opacity=".42"/><path d="M62 48-4 22V2z" opacity=".3"/><path d="M62 48-4 92V58z" opacity=".36"/><path d="M62 48 20 146h24z" opacity=".22"/></g><g class="k"><path d="M62 48 60-2h18z" opacity=".12"/><path d="M62 48 104 66v34z" opacity=".16"/><path d="M62 48-4 58V22z" opacity=".1"/><path d="M62 48-4 92v40z" opacity=".12"/><path d="M62 48 72 146h32v-30z" opacity=".12"/></g></svg>`;
+function mapCard(i, o) {
+  const ru = D.runners[i],
+    r = o.r,
+    s = E.stats(i, pr(), LIVE),
+    price = E.price(i, r),
+    dp = r > LIVE ? price - E.price(i, r - 1) : 0,
+    lastRace = E.visible(i, pr(), LIVE).slice(-1)[0],
+    wk = E.weeks(i, pr(), LIVE).filter((x) => x.races),
+    last = surname(nameOf(i)),
+    fit = last.length > 11 ? Math.max(0.58, 11 / last.length) : 1;
+  /* the profile shows the photo that is being chosen on the card at once */
+  const ph = (o.pv && phForm && phForm.i === i && phForm.url) || runnerPhoto(i);
+  const top = String(o.top || ru.s);
+  const st = (l, v) => `<span><b>${v}</b><i>${l}</i></span>`;
+  return `<span class="pc-bg">${PC_ART}</span>
+    ${ph ? `<span class="pc-face ${/^data:image\/(webp|png)|\.(webp|png)$/.test(ph) ? "pc-cut" : "pc-photo"}"><img src="${esc(ph)}" alt=""></span>` : `<span class="pc-face">${PC_BUST}</span>`}
+    <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}${o.mult ? `<small class="pc-x${o.hi ? " hi" : ""}">${o.mult}</small>` : ""}</span>
+    ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
+    <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
+    <span class="pc-st">${st("Pris", (ru.p ? fm(price) : "–") + (dp ? `<u class="${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"}</u>` : ""))}${st("P / v", s.weeks ? fp(s.perWeek) : "–")}${st("Senast", lastRace ? (lastRace.kind ? PC_KIND[lastRace.kind] : "P" + lastRace.rank) : "–")}</span>
+    <span class="pc-st pc-more">${st("Starter", s.starts)}${st("Form", s.weeks ? fp(s.form) : "–")}${st("Bäst", wk.length ? fp(Math.max(...wk.map((x) => x.pts))) : "–")}</span>
+    <span class="pc-club">${esc(clubOf(i))}</span>`;
+}
 /* ---------- rounds ---------- */
 /* ---------- the week board: score, numbers and your five, made to screenshot ---------- */
 let lpTeam = "A";
@@ -7538,6 +7659,7 @@ function boardData(src) {
       boostX: chip === "tc" ? 3 : 2,
       tier: TIERS[tierOf(i, r)][0],
       cls: D.runners[i].k,
+      r: Math.min(r, E.R - 1),
       club: clubOf(i),
       name: surname(nameOf(i)),
       full: nameOf(i),
@@ -7597,6 +7719,10 @@ const kSuf = (v) => {
   return m ? `<x-eu><small>€</small>${m[1]}</x-eu>` : String(v);
 };
 function fifaCard(c, k) {
+  if (MAP) {
+    const x = c.pts[0] === "×";
+    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x || c.pts === "–" ? "" : c.pts, sub: x || c.pts === "–" ? [c.cls] : ["poäng", c.cls], mult: x ? c.pts : "×" + c.m, hi: c.boost, boost: c.boost, r: c.r })}</button></span>`;
+  }
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small>${DX && c.pts[0] === "×" ? "" : `<small>×${c.m}</small>`}</span>
     <span class="lc-ph">${avatar(c.i, "lg")}</span>
@@ -10204,14 +10330,18 @@ function profile(i) {
   const pill = `<span class="rp-pill"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}`;
   const v = PV;
   /* four ways to draw the top; everything below it is the same */
-  const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
+  const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
+    MAP
+      ? mapCard(i, { sub: [esc(ru.k)], r, pv: 1 })
+      : `
     <span class="lc-rate"><b>${esc(ru.k)}</b></span><span class="lc-ph"><span class="avw">${avatar(i, "lg")}</span></span>
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
-    <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
+    <span class="lc-club">${esc(clubOf(i))}</span>`
+  }</div></div><i class="rp-gl"></i></div>`;
   const top =
     v === 5
-      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${idleTxt}</div></header>`
+      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
       : v === 1
         ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
         : v === 2
@@ -10261,6 +10391,173 @@ if (document.fonts) {
   document.fonts.ready.then(() => fitName());
   document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => fitName());
 }
+/* ---- a runner photo without its background (MAP): a small model finds the person, here in the browser, so the photo is not sent
+   anywhere for it. It is fetched only when someone picks a photo. Whatever goes wrong, the plain photo is used and fades into the card ---- */
+const CUT_DIR = "vendor/selfie-segmentation-0.1.1675465747/";
+let cutModel = null;
+const cutWait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
+function cutLoad() {
+  if (!cutModel)
+    cutModel = new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = CUT_DIR + "selfie_segmentation.js";
+      s.onload = () => {
+        const m = new SelfieSegmentation({ locateFile: (f) => CUT_DIR + f });
+        m.setOptions({ modelSelection: 0 });
+        m.initialize().then(() => ok(m), no);
+      };
+      s.onerror = () => no(new Error("load"));
+      document.head.appendChild(s);
+    }).catch((e) => {
+      cutModel = null;
+      throw e;
+    });
+  return cutModel;
+}
+/* the mean of every (2r+1)² square, in two passes */
+function cutBox(a, w, h, r) {
+  const t = new Float32Array(a.length),
+    o = new Float32Array(a.length);
+  for (let y = 0; y < h; y++) {
+    let s = 0;
+    const L = y * w;
+    for (let x = -r; x < w; x++) {
+      if (x + r < w) s += a[L + x + r];
+      if (x - r - 1 >= 0) s -= a[L + x - r - 1];
+      if (x >= 0) t[L + x] = s / (Math.min(w - 1, x + r) - Math.max(0, x - r) + 1);
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let s = 0;
+    for (let y = -r; y < h; y++) {
+      if (y + r < h) s += t[(y + r) * w + x];
+      if (y - r - 1 >= 0) s -= t[(y - r - 1) * w + x];
+      if (y >= 0) o[y * w + x] = s / (Math.min(h - 1, y + r) - Math.max(0, y - r) + 1);
+    }
+  }
+  return o;
+}
+/* the model's mask is coarse: a guided filter pulls its edge to the edges in the photo */
+function cutRefine(px, m, w, h) {
+  const n = w * h,
+    g = new Float32Array(n),
+    gg = new Float32Array(n),
+    gm = new Float32Array(n),
+    r = Math.max(3, Math.round(w / 90));
+  for (let k = 0; k < n; k++) {
+    g[k] = (px[k * 4] * 0.3 + px[k * 4 + 1] * 0.59 + px[k * 4 + 2] * 0.11) / 255;
+    gg[k] = g[k] * g[k];
+    gm[k] = g[k] * m[k];
+  }
+  const mg = cutBox(g, w, h, r),
+    mm = cutBox(m, w, h, r),
+    vg = cutBox(gg, w, h, r),
+    cv = cutBox(gm, w, h, r),
+    a = new Float32Array(n),
+    b = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    a[k] = (cv[k] - mg[k] * mm[k]) / (vg[k] - mg[k] * mg[k] + 0.0008);
+    b[k] = mm[k] - a[k] * mg[k];
+  }
+  const ma = cutBox(a, w, h, r),
+    mb = cutBox(b, w, h, r),
+    o = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    const v = Math.max(0, Math.min(1, (ma[k] * g[k] + mb[k] - 0.4) / 0.45));
+    o[k] = v * v * (3 - 2 * v);
+  }
+  return o;
+}
+/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head near the top */
+async function cutPhoto(file) {
+  const m = await cutWait(cutLoad(), 25000);
+  const u = URL.createObjectURL(file),
+    img = new Image();
+  try {
+    img.src = u;
+    await img.decode();
+    const f = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)),
+      w = Math.round(img.naturalWidth * f),
+      h = Math.round(img.naturalHeight * f),
+      c = document.createElement("canvas"),
+      q = document.createElement("canvas");
+    c.width = q.width = w;
+    c.height = q.height = h;
+    const g = c.getContext("2d", { willReadFrequently: true }),
+      qg = q.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, 0, 0, w, h);
+    await cutWait(
+      new Promise((ok, no) => {
+        m.onResults((r) => {
+          qg.drawImage(r.segmentationMask, 0, 0, w, h);
+          ok();
+        });
+        m.send({ image: c }).catch(no);
+      }),
+      15000,
+    );
+    const D0 = g.getImageData(0, 0, w, h),
+      M = qg.getImageData(0, 0, w, h).data,
+      raw = new Float32Array(w * h);
+    for (let k = 0; k < raw.length; k++) raw[k] = M[k * 4 + 3] / 255;
+    const al = cutRefine(D0.data, raw, w, h);
+    /* where the person is: rows and columns with enough of them in */
+    let x0 = w,
+      x1 = 0,
+      y0 = h,
+      y1 = 0,
+      sum = 0;
+    const col = new Float32Array(w);
+    for (let y = 0; y < h; y++) {
+      let s = 0;
+      for (let x = 0; x < w; x++) {
+        const v = al[y * w + x];
+        s += v;
+        col[x] += v;
+        D0.data[(y * w + x) * 4 + 3] = v * 255;
+      }
+      sum += s;
+      if (s > w * 0.015) {
+        y0 = Math.min(y0, y);
+        y1 = y;
+      }
+    }
+    for (let x = 0; x < w; x++)
+      if (col[x] > h * 0.015) {
+        x0 = Math.min(x0, x);
+        x1 = x;
+      }
+    if (sum < w * h * 0.04 || y1 - y0 < 60) throw new Error("nobody");
+    g.putImageData(D0, 0, 0);
+    const pw = x1 - x0,
+      ph = y1 - y0,
+      /* a whole figure is cut at the waist, a portrait keeps all it has */
+      side = Math.min(ph, ph > pw * 1.8 ? ph * 0.42 : Math.max(pw * 0.92, ph * 0.7)) / 0.95,
+      /* centred on the head: the middle of the top part of the person */
+      hh = Math.max(8, Math.round(side * 0.3));
+    let hx = 0,
+      hs = 0;
+    for (let y = y0; y < Math.min(h, y0 + hh); y++)
+      for (let x = 0; x < w; x++) {
+        const v = al[y * w + x];
+        hx += v * x;
+        hs += v;
+      }
+    const cx = hs ? hx / hs : (x0 + x1) / 2,
+      o = document.createElement("canvas"),
+      Z = 512;
+    o.width = o.height = Z;
+    o.getContext("2d").drawImage(c, cx - side / 2, y0 - side * 0.05, side, side, 0, 0, Z, Z);
+    /* Safari cannot write WebP: it gives PNG instead, which is see-through too */
+    const blob = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
+    if (!blob) throw new Error("encode");
+    return { blob, url: o.toDataURL("image/webp", 0.88), cut: true };
+  } finally {
+    URL.revokeObjectURL(u);
+  }
+}
+const PH_CAM =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
 function photoSection(i) {
   if (PHOTOS_OFF) return "";
   const mine = myPhotos.filter((x) => RI.get(x.runner_id) === i);
@@ -10281,13 +10578,11 @@ function photoSection(i) {
   rel.push(["guardian", "Jag är förälder eller vårdnadshavare"]);
   if (adminOn()) rel.push(["admin", "Admin: jag har löparens tillstånd"]);
   if (rel.length === 1 && !f.rel) f.rel = rel[0][0]; /* only one way it can be: already chosen */
-  const CAM =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
   return `<div class="phbox"><h3>Lägg till foto</h3>
-   <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url ? `<img src="${f.url}" alt="Förhandsvisning">` : CAM}</span><span class="phl">${f.url ? "Byt foto" : "Välj foto"}</span></label>
+   <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url ? `<img src="${f.url}" alt="Förhandsvisning">` : PH_CAM}</span><span class="phl">${f.url ? "Byt foto" : "Välj foto"}</span></label>
    ${rel.length > 1 ? `<div style="display:grid;gap:8px">${rel.map(([k, l]) => `<label><input type="radio" name="phRel" value="${k}" ${f.rel === k ? "checked" : ""}> ${l}</label>`).join("")}</div>` : ""}
    <label><input type="checkbox" id="phConsent" ${f.consent ? "checked" : ""}> ${rel.length === 1 && f.rel === "guardian" ? "Jag är förälder eller vårdnadshavare och godkänner att fotot visas på sidan" : "Jag har rätt att dela fotot och godkänner att det visas på sidan"}</label>
-   <div class="row"><button class="btn on" id="phSend" ${phBusy || !f.blob || !f.rel || !f.consent ? "disabled" : ""}>${phBusy ? "Skickar…" : "Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
+   <div class="row"><button class="btn on" id="phSend" ${phBusy || !f.blob || !f.rel || !f.consent ? "disabled" : ""}>${phBusy ? (f.blob ? "Skickar…" : "Vänta…") : "Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
    ${phMsg ? `<p class="note" style="margin:0">${esc(phMsg)}</p>` : ""}${list}</div>`;
 }
 /* square crop and re-encode in the browser: small upload, no EXIF or GPS data */
@@ -10445,6 +10740,15 @@ async function loadPhotos1() {
 async function sendPhoto() {
   const f = phForm;
   if (!f || phBusy || !f.blob || !f.rel || !f.consent || !cloud.uid) return;
+  if (window.__DEMO) {
+    /* the demo saves nothing: the photo is on the runner's card until the page is reloaded */
+    photoUrl.set(D.runners[f.i].id, f.url);
+    phForm = null;
+    phMsg = "";
+    render();
+    profile(f.i);
+    return;
+  }
   phBusy = true;
   phMsg = "";
   profile(f.i);
@@ -14233,6 +14537,10 @@ document.addEventListener("click", (ev) => {
     phForm = { i: +d.phopen, rel: "", consent: false, blob: null, url: "" };
     phMsg = "";
     profile(+d.phopen);
+    if (t.classList.contains("rp-addph")) {
+      const bx = document.querySelector(".modal .phbox");
+      if (bx) bx.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    }
     return;
   }
   if (t.id === "phCancel") {
@@ -14446,13 +14754,34 @@ document.addEventListener("change", (ev) => {
   if (phForm && t.id === "phFile") {
     const fl = t.files && t.files[0];
     phMsg = "";
-    cropPhoto(fl).then(
+    /* the plain crop checks the file first; then the background goes, or the plain one stays */
+    const fi = phForm.i,
+      cut = async () => {
+        const r = await cropPhoto(fl);
+        if (!MAP || !DX) return r;
+        phBusy = true;
+        phMsg = "Tar bort bakgrunden…";
+        profile(fi);
+        try {
+          const x = await cutPhoto(fl);
+          phMsg = "Bakgrunden är borttagen.";
+          return x;
+        } catch (e) {
+          phMsg = "Bakgrunden gick inte att ta bort på den här bilden, så den tonas ut i kortet.";
+          return r;
+        } finally {
+          phBusy = false;
+        }
+      };
+    cut().then(
       (r) => {
+        if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
         phForm.url = r.url;
         profile(phForm.i);
       },
       (e) => {
+        if (!phForm || phForm.i !== fi) return;
         phMsg = e.message;
         profile(phForm.i);
       },

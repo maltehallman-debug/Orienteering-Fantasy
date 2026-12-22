@@ -1,3 +1,5 @@
+const PH_CAM =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
 function photoSection(i) {
   if (PHOTOS_OFF) return "";
   const mine = myPhotos.filter((x) => RI.get(x.runner_id) === i);
@@ -18,13 +20,11 @@ function photoSection(i) {
   rel.push(["guardian", "Jag är förälder eller vårdnadshavare"]);
   if (adminOn()) rel.push(["admin", "Admin: jag har löparens tillstånd"]);
   if (rel.length === 1 && !f.rel) f.rel = rel[0][0]; /* only one way it can be: already chosen */
-  const CAM =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
   return `<div class="phbox"><h3>Lägg till foto</h3>
-   <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url ? `<img src="${f.url}" alt="Förhandsvisning">` : CAM}</span><span class="phl">${f.url ? "Byt foto" : "Välj foto"}</span></label>
+   <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url ? `<img src="${f.url}" alt="Förhandsvisning">` : PH_CAM}</span><span class="phl">${f.url ? "Byt foto" : "Välj foto"}</span></label>
    ${rel.length > 1 ? `<div style="display:grid;gap:8px">${rel.map(([k, l]) => `<label><input type="radio" name="phRel" value="${k}" ${f.rel === k ? "checked" : ""}> ${l}</label>`).join("")}</div>` : ""}
    <label><input type="checkbox" id="phConsent" ${f.consent ? "checked" : ""}> ${rel.length === 1 && f.rel === "guardian" ? "Jag är förälder eller vårdnadshavare och godkänner att fotot visas på sidan" : "Jag har rätt att dela fotot och godkänner att det visas på sidan"}</label>
-   <div class="row"><button class="btn on" id="phSend" ${phBusy || !f.blob || !f.rel || !f.consent ? "disabled" : ""}>${phBusy ? "Skickar…" : "Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
+   <div class="row"><button class="btn on" id="phSend" ${phBusy || !f.blob || !f.rel || !f.consent ? "disabled" : ""}>${phBusy ? (f.blob ? "Skickar…" : "Vänta…") : "Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
    ${phMsg ? `<p class="note" style="margin:0">${esc(phMsg)}</p>` : ""}${list}</div>`;
 }
 /* square crop and re-encode in the browser: small upload, no EXIF or GPS data */
@@ -182,6 +182,15 @@ async function loadPhotos1() {
 async function sendPhoto() {
   const f = phForm;
   if (!f || phBusy || !f.blob || !f.rel || !f.consent || !cloud.uid) return;
+  if (window.__DEMO) {
+    /* the demo saves nothing: the photo is on the runner's card until the page is reloaded */
+    photoUrl.set(D.runners[f.i].id, f.url);
+    phForm = null;
+    phMsg = "";
+    render();
+    profile(f.i);
+    return;
+  }
   phBusy = true;
   phMsg = "";
   profile(f.i);

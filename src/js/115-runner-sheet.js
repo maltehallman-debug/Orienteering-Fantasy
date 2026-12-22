@@ -120,14 +120,18 @@ function profile(i) {
   const pill = `<span class="rp-pill"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}`;
   const v = PV;
   /* four ways to draw the top; everything below it is the same */
-  const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc fifa-${tier[0]}">
+  const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
+    MAP
+      ? mapCard(i, { sub: [esc(ru.k)], r, pv: 1 })
+      : `
     <span class="lc-rate"><b>${esc(ru.k)}</b></span><span class="lc-ph"><span class="avw">${avatar(i, "lg")}</span></span>
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
-    <span class="lc-club">${esc(clubOf(i))}</span></div></div><i class="rp-gl"></i></div>`;
+    <span class="lc-club">${esc(clubOf(i))}</span>`
+  }</div></div><i class="rp-gl"></i></div>`;
   const top =
     v === 5
-      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${idleTxt}</div></header>`
+      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
       : v === 1
         ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
         : v === 2

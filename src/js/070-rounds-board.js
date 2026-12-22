@@ -58,6 +58,7 @@ function boardData(src) {
       boostX: chip === "tc" ? 3 : 2,
       tier: TIERS[tierOf(i, r)][0],
       cls: D.runners[i].k,
+      r: Math.min(r, E.R - 1),
       club: clubOf(i),
       name: surname(nameOf(i)),
       full: nameOf(i),
@@ -117,6 +118,10 @@ const kSuf = (v) => {
   return m ? `<x-eu><small>€</small>${m[1]}</x-eu>` : String(v);
 };
 function fifaCard(c, k) {
+  if (MAP) {
+    const x = c.pts[0] === "×";
+    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x || c.pts === "–" ? "" : c.pts, sub: x || c.pts === "–" ? [c.cls] : ["poäng", c.cls], mult: x ? c.pts : "×" + c.m, hi: c.boost, boost: c.boost, r: c.r })}</button></span>`;
+  }
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small>${DX && c.pts[0] === "×" ? "" : `<small>×${c.m}</small>`}</span>
     <span class="lc-ph">${avatar(c.i, "lg")}</span>

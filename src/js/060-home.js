@@ -205,6 +205,7 @@ function guestHome() {
       boostX: 2,
       tier: TIERS[tierOf(i, r)][0],
       cls: D.runners[i].k,
+      r,
       club: clubOf(i),
       name: surname(nameOf(i)),
       full: nameOf(i),
