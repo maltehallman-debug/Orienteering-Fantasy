@@ -263,7 +263,7 @@ function resetLocal() {
   lock = null;
   picks = {};
   mySets = [];
-  setDraft = setMsg = setMode = "";
+  setDraft = setMode = "";
   setEdit = setUndo = null;
   syncMsg = "";
   mgrName = "";

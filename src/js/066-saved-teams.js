@@ -5,8 +5,7 @@
 let setDraft = "",
   setMode = "" /* "" a tap loads, "edit" a tap opens the team's form, "new" the form that saves the squad */,
   setEdit = null /* the one being changed */,
-  setMsg = "",
-  setSig = "" /* the plan the message is about: it goes when the team is changed */,
+  setSig = "" /* the plan right after a load: Ångra goes when the team is changed again */,
   setUndo = null; /* the plan before a team was loaded */
 /* the points a squad would cost in transfers this round */
 const transferCost = (sq) =>
@@ -47,7 +46,7 @@ function setInfo(s) {
 function setsCard(locked) {
   const full = plan.squad.length === D.squad;
   if (locked || (!mySets.length && !full && !inUI())) return "";
-  const said = setMsg && setSig === planSig(),
+  const undo = setUndo && setSig === planSig(),
     ed = setMode === "edit",
     cur = ed && mySets.find((s) => s.id === setEdit);
   const tile = (s) => {
@@ -58,7 +57,7 @@ function setsCard(locked) {
   const free = Array(Math.max(0, 4 - mySets.length))
     .fill(`<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu">+</button></li>`)
     .join("");
-  return `<section class="card sets" aria-labelledby="setsT"><div class="st-h"><h3 id="setsT">Sparade lag</h3>${mySets.length >= 4 && mySets.length < SETS_MAX && !ed ? `<button class="st-b" data-stmode="new">Spara laget</button>` : ""}${mySets.length ? `<button class="st-b" data-stmode="edit" aria-pressed="${ed}">${ed ? "Klar" : "Ändra"}</button>` : ""}</div>
+  return `<section class="card sets" aria-labelledby="setsT"><div class="st-h"><h3 id="setsT">Sparade lag</h3>${undo && !ed ? `<button class="st-b" data-stundo="1">Ångra</button>` : ""}${mySets.length >= 4 && mySets.length < SETS_MAX && !ed ? `<button class="st-b" data-stmode="new">Spara laget</button>` : ""}${mySets.length ? `<button class="st-b" data-stmode="edit" aria-pressed="${ed}">${ed ? "Klar" : "Ändra"}</button>` : ""}</div>
    <ul class="st-l">${mySets.map(tile).join("")}${ed ? "" : free}</ul>
    ${setMode === "new" ? `<form class="st-f" data-stnew="1"><input type="text" class="name" id="setNew" maxlength="24" placeholder="Namn, t.ex. Medeldistans" value="${esc(setDraft)}" aria-label="Namn på laget" autocomplete="off"><button class="btn on" type="submit">Spara</button></form>` : ""}
    ${
@@ -66,24 +65,34 @@ function setsCard(locked) {
        ? `<form class="st-f" data-stform="${esc(cur.id)}"><input type="text" class="name" name="n" maxlength="24" value="${esc(cur.name)}" aria-label="Lagets namn" autocomplete="off"><button class="btn on" type="submit">Döp om</button></form>
       <div class="st-ed">${full && !setInUse(cur) ? `<button class="st-b" data-stover="${esc(cur.id)}">Byt till laget du har nu</button>` : ""}<button class="st-b" data-stdel="${esc(cur.id)}">Ta bort</button></div>`
        : ""
-   }
-   ${said ? `<p class="st-m" role="status">${esc(setMsg)}${setUndo ? ` <button class="st-undo" data-stundo="1">Ångra</button>` : ""}</p>` : ed && !cur ? `<p class="st-m">Välj laget du vill ändra.</p>` : !mySets.length && setMode !== "new" ? `<p class="st-m">Spara laget du har nu och ta tillbaka det en vecka då det passar.</p>` : ""}</section>`;
+   }</section>`;
 }
 const planSig = () => ordered(plan).join() + "|" + plan.captain;
+/* nothing is written in the box: what went wrong shows in words at the bottom for a moment */
+let setSayT = 0;
 function setSay(msg) {
-  setMsg = msg;
+  let el = document.getElementById("setSay");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "setSay";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(setSayT);
+  setSayT = setTimeout(() => el.classList.remove("on"), 3500);
+}
+function setsDone() {
+  save();
   setSig = planSig();
   render();
-}
-function setsDone(msg) {
-  save();
-  setSay(msg);
 }
 function setStore(name) {
   name = setName(name);
   if (plan.squad.length !== D.squad) return;
   if (!name) {
-    setSay("Ge laget ett namn.");
+    setSay("Ge laget ett namn");
     const f = document.getElementById("setNew");
     if (f) f.focus();
     return;
@@ -95,7 +104,7 @@ function setStore(name) {
   setDraft = setMode = "";
   setUndo = null;
   buzz("ok");
-  setsDone(""); /* the new tile says it */
+  setsDone();
 }
 function setLoad(id) {
   const s = mySets.find((x) => x.id === id);
@@ -112,18 +121,14 @@ function setLoad(id) {
   plan.captain = ri(s.captain);
   fixLeaders();
   setUndo = from;
-  const c = transferCost(plan.squad),
-    e = E.planErrors(
-      state,
-      { squad: ordered(plan), captain: plan.captain, chip: plan.chip },
-      sameAsSaved(ordered(plan)) ? { budget: false } : undefined,
-    );
-  buzz(e.length ? "warn" : "ok");
-  setsDone(
-    e.length
-      ? `${s.name} är laddat men kan inte spela än: ${errTxt(e[0])}.${picks[R()] || state.squad.length ? " Ditt förra lag gäller tills det är löst." : ""}`
-      : `${s.name} är laddat.${c ? ` Bytena kostar ${fp(c)} poäng.` : ""}`,
+  const e = E.planErrors(
+    state,
+    { squad: ordered(plan), captain: plan.captain, chip: plan.chip },
+    sameAsSaved(ordered(plan)) ? { budget: false } : undefined,
   );
+  buzz(e.length ? "warn" : "ok");
+  setsDone();
+  if (e.length) setSay(`${s.name} kan inte spela än: ${errTxt(e[0])}`);
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest && ev.target.closest("[data-stload],[data-stmode],[data-stedit],[data-stdel],[data-stover],[data-stundo]");
@@ -131,11 +136,10 @@ document.addEventListener("click", (ev) => {
   const d = b.dataset,
     s = mySets.find((x) => x.id === (d.stdel || d.stover));
   if (d.stload) return setLoad(d.stload);
-  if (d.stmode === "new" && plan.squad.length !== D.squad) return setSay(`Välj ${D.squad} löpare först, sedan kan du spara laget.`);
+  if (d.stmode === "new" && plan.squad.length !== D.squad) return setSay(`Välj ${D.squad} löpare först`);
   if (d.stmode || d.stedit) {
     if (d.stmode) setMode = setMode === d.stmode ? "" : d.stmode;
     setEdit = d.stedit && setEdit !== d.stedit ? d.stedit : null;
-    setMsg = "";
     render();
     const f = document.getElementById("setNew");
     if (f) f.focus();
@@ -146,18 +150,18 @@ document.addEventListener("click", (ev) => {
     Object.assign(plan, setUndo);
     setUndo = null;
     fixLeaders();
-    return setsDone("Du har tillbaka laget du hade.");
+    return setsDone();
   }
   if (!s) return;
   if (d.stdel && confirm(`Ta bort ${s.name}? Laget du spelar med ändras inte.`)) {
     mySets = mySets.filter((x) => x !== s);
     if (!mySets.length) setMode = "";
     setEdit = setUndo = null;
-    setsDone(`${s.name} är borttaget.`);
+    setsDone();
   } else if (d.stover && plan.squad.length === D.squad && confirm(`Byt ut löparna i ${s.name} mot laget du har nu?`)) {
     Object.assign(s, setNow());
     setEdit = setUndo = null;
-    setsDone(`${s.name} är uppdaterat.`);
+    setsDone();
   }
 });
 document.addEventListener("input", (ev) => {
@@ -173,10 +177,10 @@ document.addEventListener("submit", (ev) => {
     n = setName(f.elements.n.value);
   if (!s || !n) return;
   if (mySets.some((x) => x !== s && x.name.toLowerCase() === n.toLowerCase())) {
-    return setSay(`Du har redan ett lag som heter ${n}.`);
+    return setSay(`Du har redan ett lag som heter ${n}`);
   }
   s.name = n;
   setUndo = null;
   setEdit = null;
-  setsDone(`Laget heter nu ${n}.`);
+  setsDone();
 });
