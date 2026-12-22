@@ -3502,6 +3502,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
   .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
   .map .gh-intro .gh-cta .btn.go::after,.map .go-ar{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  /* also after a page change, when the rest of the top of the page stands still (#hero.still) */
+  .map #hero.still .go-ar:not(#_){animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite!important}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}
@@ -5729,7 +5731,6 @@ function dxTypo(h) {
     .join("");
 }
 /* the round in full: what every runner scored, times what, and what it became */
-const dxOrd = (n) => n + ((n % 10 === 1 || n % 10 === 2) && n % 100 !== 11 && n % 100 !== 12 ? ":a" : ":e");
 function dxSum(L) {
   const r = L.round,
     evs = new Set(D.rounds[r].ev);
@@ -5739,7 +5740,7 @@ function dxSum(L) {
     return { i, k, m, b: i === L.capLive, runs, p: E.pts[r][i] };
   });
   const li = (x) =>
-    `<button type="button" class="dxr" data-prof="${x.i}">${avatar(x.i, "sm")}<span class="w"><b>${esc(nameOf(x.i))}${x.b ? `<i class="h2h-b" aria-label="boostad">${BOLT}</i>` : ""}</b><small>${x.runs.length ? x.runs.map((h) => (h.rank ? dxOrd(h.rank) : "ej godkänd")).join(" · ") : "Inget lopp"}</small></span><span class="q">${x.runs.length ? `${fp(x.p).replace("-", "−")} × ${x.m}` : ""}</span><em class="${x.p < 0 ? "neg" : ""}">${x.runs.length ? fp(x.p * x.m).replace("-", "−") : "–"}</em></button>`;
+    `<button type="button" class="dxr" data-prof="${x.i}">${avatar(x.i, "sm")}<span class="w"><b>${esc(nameOf(x.i))}${x.b ? `<i class="h2h-b" aria-label="boostad">${BOLT}</i>` : ""}</b><small>${x.runs.length ? x.runs.map((h) => (h.rank ? "P" + h.rank : "ej godkänd")).join(" · ") : "Inget lopp"}</small></span><span class="q">${x.runs.length ? `${fp(x.p).replace("-", "−")} × ${x.m}` : ""}</span><em class="${x.p < 0 ? "neg" : ""}">${x.runs.length ? fp(x.p * x.m).replace("-", "−") : "–"}</em></button>`;
   const sum = (l) => l.reduce((a, x) => a + x.p * x.m, 0),
     A = rows.slice(0, AS),
     B = rows.slice(AS),
@@ -11350,11 +11351,13 @@ function countUp() {
    Plain animations on the content (not the View Transitions API, which hides the new page until it is complete). */
 let leaving = false,
   navNext = false;
-/* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end */
+/* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end.
+   Those that follow the scroll are left alone: finish() would move their start and freeze them for good */
 const PAGE_SEL = "#view,#hero,#facts,#course,.bigpills,.fanline";
 function settlePage() {
   try {
     document.getAnimations().forEach((a) => {
+      if (a.timeline !== document.timeline) return;
       const t = a.effect && a.effect.target;
       if (!t || !t.closest || !t.closest(PAGE_SEL) || a.animationName === "ghLine" || (DX && /^dxM/.test(a.animationName || a.id || "")))
         return;

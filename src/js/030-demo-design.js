@@ -488,7 +488,6 @@ function dxTypo(h) {
     .join("");
 }
 /* the round in full: what every runner scored, times what, and what it became */
-const dxOrd = (n) => n + ((n % 10 === 1 || n % 10 === 2) && n % 100 !== 11 && n % 100 !== 12 ? ":a" : ":e");
 function dxSum(L) {
   const r = L.round,
     evs = new Set(D.rounds[r].ev);
@@ -498,7 +497,7 @@ function dxSum(L) {
     return { i, k, m, b: i === L.capLive, runs, p: E.pts[r][i] };
   });
   const li = (x) =>
-    `<button type="button" class="dxr" data-prof="${x.i}">${avatar(x.i, "sm")}<span class="w"><b>${esc(nameOf(x.i))}${x.b ? `<i class="h2h-b" aria-label="boostad">${BOLT}</i>` : ""}</b><small>${x.runs.length ? x.runs.map((h) => (h.rank ? dxOrd(h.rank) : "ej godkänd")).join(" · ") : "Inget lopp"}</small></span><span class="q">${x.runs.length ? `${fp(x.p).replace("-", "−")} × ${x.m}` : ""}</span><em class="${x.p < 0 ? "neg" : ""}">${x.runs.length ? fp(x.p * x.m).replace("-", "−") : "–"}</em></button>`;
+    `<button type="button" class="dxr" data-prof="${x.i}">${avatar(x.i, "sm")}<span class="w"><b>${esc(nameOf(x.i))}${x.b ? `<i class="h2h-b" aria-label="boostad">${BOLT}</i>` : ""}</b><small>${x.runs.length ? x.runs.map((h) => (h.rank ? "P" + h.rank : "ej godkänd")).join(" · ") : "Inget lopp"}</small></span><span class="q">${x.runs.length ? `${fp(x.p).replace("-", "−")} × ${x.m}` : ""}</span><em class="${x.p < 0 ? "neg" : ""}">${x.runs.length ? fp(x.p * x.m).replace("-", "−") : "–"}</em></button>`;
   const sum = (l) => l.reduce((a, x) => a + x.p * x.m, 0),
     A = rows.slice(0, AS),
     B = rows.slice(AS),

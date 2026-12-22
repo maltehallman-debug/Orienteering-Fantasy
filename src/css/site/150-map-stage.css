@@ -127,6 +127,8 @@
   .map .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
   .map .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.map .gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
   .map .gh-intro .gh-cta .btn.go::after,.map .go-ar{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  /* also after a page change, when the rest of the top of the page stands still (#hero.still) */
+  .map #hero.still .go-ar:not(#_){animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite!important}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-f,.map #view .board{overflow:clip!important}

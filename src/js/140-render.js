@@ -33,11 +33,13 @@ function countUp() {
    Plain animations on the content (not the View Transitions API, which hides the new page until it is complete). */
 let leaving = false,
   navNext = false;
-/* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end */
+/* after a page change the new page is shown as it is: every entrance animation and transition on it jumps to its end.
+   Those that follow the scroll are left alone: finish() would move their start and freeze them for good */
 const PAGE_SEL = "#view,#hero,#facts,#course,.bigpills,.fanline";
 function settlePage() {
   try {
     document.getAnimations().forEach((a) => {
+      if (a.timeline !== document.timeline) return;
       const t = a.effect && a.effect.target;
       if (!t || !t.closest || !t.closest(PAGE_SEL) || a.animationName === "ghLine" || (DX && /^dxM/.test(a.animationName || a.id || "")))
         return;
