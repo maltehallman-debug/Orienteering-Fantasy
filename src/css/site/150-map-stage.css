@@ -139,6 +139,12 @@
 @keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
 @keyframes mapGrow{from{scale:.2 1;opacity:.3}}
 @keyframes mapPop{from{opacity:0;scale:.5}}
+/* glass shows nothing while a box around it fades or blurs in, so what holds glass only slides, and the glass is there at once */
+@media (prefers-reduced-motion:no-preference){
+  .map .enter #view>:is(.hm-hero,.pf-hero~.kv):not(#_),.map.enter #view>:is(.hm-hero,.pf-hero~.kv):not(#_),.map .intro .row:not(#_){animation:mapRise .5s cubic-bezier(.23,1,.32,1) both}
+  .map .pf-hero~.kv>div:not(#_),.map .gh-stats>div:not(#_),.map .gh-intro .gh-cta:not(#_){animation:none}
+}
+@keyframes mapRise{from{translate:0 12px}}
 /* clearer surfaces for those who ask for them */
 @media (prefers-reduced-transparency:reduce){
   :root.map{--map-glass:#0b4a7c;--map-lens:none}

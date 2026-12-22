@@ -58,41 +58,16 @@ function dxMap(cls) {
     cy = xy.reduce((a, q) => a + q[1], 0) / xy.length,
     x0 = cx - W / 2 + 10,
     y0 = Math.max(-4, Math.min(448 - H, cy - H * 0.5));
-  /* the course: in from the start, control to control, and on towards the next page */
-  const RAD = 9.5,
-    f = (n) => n.toFixed(1),
-    pts = [[xy[0][0] - 150, xy[0][1] - 62], ...xy, [xy[xy.length - 1][0] + 190, xy[xy.length - 1][1] + 26]],
-    ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]),
-    legs = pts
-      .slice(1)
-      .map((b, k) => {
-        const a = pts[k],
-          t = ang(a, b),
-          on = k === xy.length,
-          g0 = k ? RAD + 3 : 0,
-          g1 = on ? 0 : RAD + 3;
-        if (Math.hypot(b[0] - a[0], b[1] - a[1]) < g0 + g1) return "";
-        return `<path class="dxm-leg${on ? " on" : ""}" style="--k:${k}"${on ? "" : ' pathLength="1"'} d="M${f(a[0] + Math.cos(t) * g0)},${f(a[1] + Math.sin(t) * g0)}L${f(b[0] - Math.cos(t) * g1)},${f(b[1] - Math.sin(t) * g1)}"/>`;
-      })
-      .join("");
-  const word = (c, px, py, s) =>
-    `<g transform="translate(${f(px)} ${f(py)}) scale(.25)" text-anchor="middle"><text class="${c} h" aria-hidden="true">${s}</text><text class="${c}">${s}</text></g>`;
+  /* only the land and the places to press: the course itself is drawn by the map stage (142-map-stage.js), as on every page */
   const pins = ps
-    .map((p, k) => {
-      const [px, py] = xy[k],
-        X = f(px),
-        Y = f(py),
-        /* the number stands where no leg runs, the name under the ring (over it when a leg goes straight down) */
-        out = [ang(xy[k], pts[k]), ang(xy[k], pts[k + 2])],
-        free = (t) => Math.min(...out.map((o) => Math.abs(Math.atan2(Math.sin(t - o), Math.cos(t - o))))),
-        up = free(Math.PI / 2) < 0.7,
-        t = [-45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).reduce((a, b) => (free(b) > free(a) + 0.01 ? b : a));
-      return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="Kontroll ${k + 1}, ${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="18"/><circle class="r" cx="${X}" cy="${Y}" r="${RAD}"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="${RAD}"/>${word("n", px + Math.cos(t) * (RAD + 7), py + Math.sin(t) * (RAD + 7) + 4, k + 1)}${word("p", px, up ? py - RAD - 5 : py + RAD + 11, esc(p[1]))}</g></g>`;
-    })
+    .map(
+      (p, k) =>
+        `<circle class="dxm-pin" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="Kontroll ${k + 1}, ${esc(p[1])}: visa tävlingen" cx="${xy[k][0].toFixed(1)}" cy="${xy[k][1].toFixed(1)}" r="17"/>`,
+    )
     .join("");
   const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x) ? "Helgens lopp" : "Veckans lopp"}</span>
-   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${legs}${pins}</svg></div>`;
+   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg>${cls === "dxm-card" ? `<canvas class="dxm-c" aria-hidden="true"></canvas>` : ""}</div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name) {

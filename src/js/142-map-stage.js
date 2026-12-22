@@ -49,9 +49,15 @@ const stage =
       last = 0,
       t = 0,
       seen = true,
-      sweden = false /* the phone's team page: the course runs on its map of Sweden instead (dxMap) */,
+      pins = null /* the team page: where on the stage the week's races are */,
+      route = [] /* the controls still to run to */,
+      sent = "",
+      hit = false /* the control we stand at is punched */,
+      wait = 0,
+      names = [],
       gate = false;
-    const lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
+    const punched = {} /* control: when it was punched */,
+      lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
       waves = [];
 
     const at = (q) => {
@@ -62,9 +68,27 @@ const stage =
         b = STAGE_CTRL[k + 1];
       return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
     };
+    /* on the team page the camera stands still between the first and the last race, and only the runner moves */
+    const races = () => STAGE_CTRL.length - 5,
+      stay = () => Math.max(1, Math.min(races(), p));
+    const along = (L, q) => {
+      const k = Math.max(0, Math.min(L.length - 1, Math.floor(q))),
+        a = L[k],
+        b = L[Math.min(k + 1, L.length - 1)];
+      return [a[0] + (b[0] - a[0]) * (q - k), a[1] + (b[1] - a[1]) * (q - k)];
+    };
+    /* every control's place where the races have places of their own: they stand still, the runner comes to them */
+    const layout = (P) =>
+      STAGE_CTRL.map(([x, y], k) => {
+        const e = Math.max(1, Math.min(races(), k)),
+          o = STAGE_CTRL[e],
+          q = P[e - 1];
+        return [q[0] + x - o[0], q[1] + y - o[1]];
+      });
     /* where on the stage the current control stands: beside the text, never under it */
     const spot = () => {
       if (gate) return [W * 0.8, Math.min(H * 0.16, 130)];
+      if (pins) return along(pins, stay() - 1);
       if (W < 700)
         return [
           W * 0.83,
@@ -82,13 +106,14 @@ const stage =
 
     /* a stone in water: rings follow each other out from where it fell, further and further apart, and die away.
        `s` counts rings back from the front (0 is the first crest, -1 the next) */
-    const crest = (w, s, d) => (w.a * Math.exp(-1.15 * w.t) * Math.exp(-((s + 1.3) ** 2) / 3)) / Math.sqrt(1 + d / 170);
+    const crest = (w, s, d) => (w.a * Math.exp(-1.7 * w.t) * Math.exp(-((s + 1.3) ** 2) / 3)) / Math.sqrt(1 + d / 170);
     const swell = (w, d) => {
       const s = (d - w.r) / w.gap;
       return s > 0.6 || s < -5 ? 0 : crest(w, s, d) * Math.cos(s * 2 * Math.PI);
     };
     function rings() {
       for (const w of waves) {
+        if (w.quiet) continue;
         for (let s = 0; s > -5; s--) {
           const R = w.r + s * w.gap;
           if (R < 2) break;
@@ -115,11 +140,11 @@ const stage =
         /* the splash itself */
         const f = 1 - w.t / 0.32;
         if (f > 0) {
-          const l = g.createRadialGradient(w.x, w.y, 0, w.x, w.y, 26);
+          const l = g.createRadialGradient(w.x, w.y, 0, w.x, w.y, 16);
           l.addColorStop(0, `rgba(255,255,255,${0.6 * f * w.a})`);
           l.addColorStop(1, "rgba(255,255,255,0)");
           g.fillStyle = l;
-          g.fillRect(w.x - 26, w.y - 26, 52, 52);
+          g.fillRect(w.x - 16, w.y - 16, 32, 32);
         }
       }
     }
@@ -196,24 +221,57 @@ const stage =
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
       rings();
-      if (!sweden) course(ox, oy);
+      const own = pins && pins.length === races();
+      course(g, W, H, own ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - ox, y - oy]), "255,231,77", "255,255,255", "0,51,88");
+      card();
     }
+    /* from 1280px the map of Sweden is a white card beside the squad: the same course, in navy */
+    function card() {
+      const el = document.querySelector(".side .dxm-c");
+      if (!el || !el.offsetWidth) return;
+      const w = el.offsetWidth,
+        h = el.offsetHeight,
+        dpr = Math.min(devicePixelRatio || 1, 2),
+        P = pinsOf(el.parentElement, el.parentElement);
+      if (P.length !== races()) return;
+      if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) {
+        el.width = Math.round(w * dpr);
+        el.height = Math.round(h * dpr);
+      }
+      const c = el.getContext("2d"),
+        dark = root.dataset.theme === "dark";
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      dark
+        ? course(c, w, h, layout(P), "255,231,77", "255,255,255", "11,18,32")
+        : course(c, w, h, layout(P), "0,60,104", "0,60,104", "255,255,255");
+    }
+    /* the middle of every place on a map of Sweden, measured from `from` */
+    const pinsOf = (m, from) => {
+      const b = m.getBoundingClientRect(),
+        k = b.width ? m.offsetWidth / b.width : 1,
+        x = m === from ? 0 : docLeft(m) - docLeft(from),
+        y = m === from ? 0 : docTop(m) - docTop(from);
+      return [...m.querySelectorAll(".dxm-pin")].map((e) => {
+        const q = e.getBoundingClientRect();
+        return [x + (q.left + q.width / 2 - b.left) * k, y + (q.top + q.height / 2 - b.top) * k];
+      });
+    };
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
-    function course(ox, oy) {
+    function course(g, W, H, pts, Y, word, halo) {
       const R = W < 700 ? 17 : 22,
-        n = STAGE_CTRL.length,
-        Y = "255,231,77",
-        here = at(p),
+        n = pts.length,
+        here = along(pts, p),
+        own = names.length ? races() : 0,
         /* the legs are clear near the runner and fade away from there, so they never compete with the text */
-        leg = g.createRadialGradient(here[0] - ox, here[1] - oy, R, here[0] - ox, here[1] - oy, W < 700 ? 190 : 420);
+        leg = g.createRadialGradient(here[0], here[1], R, here[0], here[1], W < 700 ? 190 : 420);
       leg.addColorStop(0, `rgba(${Y},.8)`);
       leg.addColorStop(1, `rgba(${Y},.07)`);
       g.lineCap = "round";
-      g.lineWidth = 2;
       for (let k = 0; k < n - 1; k++) {
-        const a = STAGE_CTRL[k],
-          b = STAGE_CTRL[k + 1],
-          len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+        const a = pts[k],
+          b = pts[k + 1],
+          len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
           ux = (b[0] - a[0]) / len,
           uy = (b[1] - a[1]) / len,
           gap = R + 7,
@@ -221,10 +279,11 @@ const stage =
             if (to <= from) return;
             g.setLineDash(run ? [] : [2, 9]);
             g.strokeStyle = leg;
+            g.lineWidth = 2;
             g.globalAlpha = run ? 1 : 0.7;
             g.beginPath();
-            g.moveTo(a[0] - ox + ux * from, a[1] - oy + uy * from);
-            g.lineTo(a[0] - ox + ux * to, a[1] - oy + uy * to);
+            g.moveTo(a[0] + ux * from, a[1] + uy * from);
+            g.lineTo(a[0] + ux * to, a[1] + uy * to);
             g.stroke();
           },
           done = Math.max(0, Math.min(1, p - k)) * len;
@@ -234,12 +293,12 @@ const stage =
       g.setLineDash([]);
       g.globalAlpha = 1;
       for (let k = 0; k < n; k++) {
-        const x = STAGE_CTRL[k][0] - ox,
-          y = STAGE_CTRL[k][1] - oy,
-          near = Math.max(0, 1 - Math.abs(p - k) * 2.2);
-        if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
-        g.strokeStyle = `rgba(${Y},${0.45 + 0.55 * near})`;
-        g.lineWidth = 2 + near;
+        const [x, y] = pts[k],
+          near = Math.max(0, 1 - Math.abs(p - k) * 2.2),
+          race = k > 0 && k <= own,
+          lit = race && punched[k] ? 1 : near,
+          age = punched[k] ? t - punched[k] : 9;
+        if (x < -90 || x > W + 90 || y < -90 || y > H + 90) continue;
         if (near > 0.01) {
           const l = g.createRadialGradient(x, y, 0, x, y, R * 3.4);
           l.addColorStop(0, `rgba(${Y},${0.3 * near})`);
@@ -247,39 +306,71 @@ const stage =
           g.fillStyle = l;
           g.fillRect(x - R * 4, y - R * 4, R * 8, R * 8);
         }
+        /* the punch: the control gives a little, and small rings run out from it */
+        for (let q = 0; q < 3; q++) {
+          const u = (age - q * 0.13) / 0.85;
+          if (u <= 0 || u >= 1) continue;
+          g.strokeStyle = `rgba(${Y},${0.75 * (1 - u) ** 1.6 * (1 - q * 0.22)})`;
+          g.lineWidth = 0.6 + 2 * (1 - u);
+          g.beginPath();
+          g.arc(x, y, R + (1 - (1 - u) ** 2.4) * R * 2.1, 0, 7);
+          g.stroke();
+        }
+        const r = R * (age < 0.34 ? 1 - 0.2 * Math.sin((age / 0.34) * Math.PI) : 1);
+        g.strokeStyle = `rgba(${Y},${0.45 + 0.55 * lit})`;
+        g.lineWidth = 2 + lit;
         g.beginPath();
         if (k === 0) {
-          const r = R * 1.2,
-            to = Math.atan2(STAGE_CTRL[1][1], STAGE_CTRL[1][0]);
+          const to = Math.atan2(pts[1][1] - y, pts[1][0] - x);
           for (let q = 0; q < 3; q++) {
             const f = to + (q * Math.PI * 2) / 3;
-            g[q ? "lineTo" : "moveTo"](x + Math.cos(f) * r, y + Math.sin(f) * r);
+            g[q ? "lineTo" : "moveTo"](x + Math.cos(f) * r * 1.2, y + Math.sin(f) * r * 1.2);
           }
           g.closePath();
         } else {
-          g.arc(x, y, R, 0, 7);
+          g.arc(x, y, r, 0, 7);
           if (k === n - 1) {
-            g.moveTo(x + R * 0.62, y);
-            g.arc(x, y, R * 0.62, 0, 7);
+            g.moveTo(x + r * 0.62, y);
+            g.arc(x, y, r * 0.62, 0, 7);
           }
         }
         g.stroke();
         if (k && k < n - 1) {
-          g.fillStyle = `rgba(${Y},${0.5 + 0.5 * near})`;
+          /* up to the right of the ring; steeper when the next leg leaves that way */
+          const out = Math.atan2(pts[k + 1][1] - y, pts[k + 1][0] - x),
+            steep = out < -0.4 && out > -1.05;
+          g.fillStyle = `rgba(${Y},${0.5 + 0.5 * lit})`;
           g.font = `800 ${W < 700 ? 17 : 21}px "Barlow Condensed",sans-serif`;
-          g.fillText(k, x + R + 7, y - R + 4);
+          g.fillText(k, x + (steep ? R * 0.45 : R + 7), y - R + (steep ? -7 : 4));
+        }
+        if (race) {
+          g.font = `800 13px Montserrat,sans-serif`;
+          g.textAlign = "center";
+          g.lineJoin = "round";
+          g.lineWidth = 4;
+          g.strokeStyle = `rgba(${halo},.85)`;
+          g.strokeText(names[k - 1], x, y + R + 18);
+          g.fillStyle = `rgb(${word})`;
+          g.fillText(names[k - 1], x, y + R + 18);
+          g.textAlign = "start";
         }
       }
-      if (Math.abs(p - goal) > 0.004) {
-        g.fillStyle = "#fff";
+      if (Math.abs(p - goal) > 0.004 || route.length) {
+        g.fillStyle = Y === "0,60,104" ? `rgb(${Y})` : "#fff";
         g.beginPath();
-        g.arc(here[0] - ox, here[1] - oy, 5, 0, 7);
+        g.arc(here[0], here[1], 5, 0, 7);
         g.fill();
       }
     }
 
     const busy = () =>
-      Math.abs(p - goal) > 0.0005 || Math.abs(v) > 0.001 || Math.abs(lamp.a - lamp.ta) > 0.01 || lamp.ta > 0 || waves.length;
+      Math.abs(p - goal) > 0.0005 ||
+      Math.abs(v) > 0.001 ||
+      Math.abs(lamp.a - lamp.ta) > 0.01 ||
+      lamp.ta > 0 ||
+      waves.length ||
+      route.length ||
+      t - (punched[goal] || -9) < 1.3;
     function frame(now) {
       raf = 0;
       if (!seen || document.hidden) return;
@@ -289,9 +380,20 @@ const stage =
       last = now;
       t += dt;
       /* a critically damped spring: it can be sent somewhere else at any time and carries its speed with it */
-      const w = 6.4;
+      const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
+      /* there: punch, a short stop, and on to the next one */
+      if (!hit && Math.abs(goal - p) < 0.02) {
+        hit = true;
+        punched[goal] = t;
+        wait = t + 0.32;
+        const q = pins && goal && goal <= races() ? pins[goal - 1] : spot();
+        waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
+      } else if (hit && route.length && t > wait) {
+        goal = route.shift();
+        hit = false;
+      }
       const k = 1 - Math.exp(-dt * 11);
       lamp.x += (lamp.tx - lamp.x) * k;
       lamp.y += (lamp.ty - lamp.y) * k;
@@ -299,9 +401,9 @@ const stage =
       for (let q = waves.length; q--; ) {
         const wv = waves[q];
         wv.t += dt;
-        wv.r += (150 + 130 * Math.exp(-wv.t * 1.6)) * dt;
-        wv.gap = 21 + 11 * wv.t;
-        if (wv.t > 3.2) waves.splice(q, 1);
+        wv.r += (52 + 80 * Math.exp(-wv.t * 2)) * dt;
+        wv.gap = 14 + 8 * wv.t;
+        if (wv.t > 1.7) waves.splice(q, 1);
       }
       draw();
       wake();
@@ -312,10 +414,15 @@ const stage =
     const wave = (x, y, a) => {
       if (RM) return;
       if (waves.length > 5) waves.shift();
-      waves.push({ x, y, a, t: 0, r: 0, gap: 21 });
+      waves.push({ x, y, a, t: 0, r: 0, gap: 14 });
       wake();
     };
     /* from the layout, not from the screen: a page that is still sliding in must not move the edge */
+    const docLeft = (el) => {
+      let x = 0;
+      for (; el; el = el.offsetParent) x += el.offsetLeft;
+      return x;
+    };
     const docTop = (el) => {
       let y = 0;
       for (; el; el = el.offsetParent) y += el.offsetTop;
@@ -323,24 +430,38 @@ const stage =
     };
     /* what stands on the map is the same liquid glass as the tab bar: the lens (040-chrome.js) for every element the
        stylesheet marks with --lens; where the browser has no lens it keeps the stylesheet's clear glass */
+    const ready = {};
+    /* a new lens takes a moment to load, and shows nothing until then: the clear glass stays on that long */
+    const lens = (w, h, rad) => {
+      const id = lgMap(w, h, rad);
+      if (ready[id] === undefined) {
+        ready[id] = false;
+        const im = new Image(),
+          done = () => requestAnimationFrame(() => requestAnimationFrame(() => ((ready[id] = true), glass())));
+        im.src = document.querySelector(`#${id} feImage`).getAttribute("href");
+        im.decode().then(done, done);
+      }
+      return ready[id] && id;
+    };
     function glass() {
       if (!lgOk) return;
       document.querySelectorAll(STAGE_GLASS).forEach((e) => {
         const c = getComputedStyle(e),
           w = Math.round(e.offsetWidth),
           h = Math.round(e.offsetHeight),
-          on = w && h && c.getPropertyValue("--lens").trim() === "1",
-          f = on ? `url("#${lgMap(w, h, Math.min(parseFloat(c.borderTopLeftRadius) || 1, h / 2))}")` : "";
+          id = w && h && c.getPropertyValue("--lens").trim() === "1" && lens(w, h, Math.min(parseFloat(c.borderTopLeftRadius) || 1, h / 2)),
+          f = id ? `url("#${id}")` : "";
         if (e.style.backdropFilter !== f) e.style.backdropFilter = f;
       });
+      /* the tab bar too, from the start and not from the first scroll */
+      const bar = document.getElementById("tabbar");
+      if (bar && bar.offsetWidth && lens(bar.offsetWidth, bar.offsetHeight)) lgBar();
     }
     function fit() {
       const on = root.classList.contains("gated"),
         host = on ? document.getElementById("gate") : document.body;
       if (host && box.parentElement !== host) on ? host.prepend(box) : document.querySelector(".terrain").after(box);
       gate = on;
-      const m = document.querySelector("#hero .dx-lmap");
-      sweden = !!m && m.offsetWidth > 0;
       if (!on) {
         const b = document.querySelector(STAGE_BOX);
         top = Math.max(134, Math.min(b ? docTop(b) : 200, 1040));
@@ -349,6 +470,16 @@ const stage =
       const w = box.clientWidth,
         h = on ? box.clientHeight : parseInt(box.style.height, 10),
         dpr = Math.min(devicePixelRatio || 1, 2);
+      /* on phones they are where the map of Sweden has them, on wide screens in a row beside the title */
+      const m = document.querySelector("#hero .dx-lmap"),
+        n = races();
+      pins = null;
+      if (!on && m && m.offsetWidth) pins = pinsOf(m, box);
+      else if (!on && w >= 700 && tab === "team" && !document.querySelector(".intro") && dxStops().length)
+        pins = STAGE_CTRL.slice(1, n + 1).map((_, k) => [
+          w * 0.74 + k * Math.min(170, (w * 0.2) / Math.max(1, n - 1)),
+          Math.min(top * 0.46 + 33, 190) - (k % 2) * 46,
+        ]);
       if (w && (w !== W || h !== H || !cv.width)) {
         W = w;
         H = h;
@@ -360,6 +491,7 @@ const stage =
         draw();
       }
       glass();
+      card();
       box.classList.add("on");
       edge();
       wake();
@@ -372,12 +504,24 @@ const stage =
         band = document.querySelector(".bigpills");
       root.classList.toggle("tb-dark", !gate && (y < top - 10 || (!!band && y > docTop(band) + 78)));
     }
-    function go(k) {
-      if (k === undefined || (k === goal && !first)) return;
-      goal = k;
-      if (first || RM) {
-        p = RM ? k : Math.max(0, k - 0.6);
+    /* run to a control, or to several in turn: each is punched on the way. `on` are the names of the week's races, on their page */
+    function go(to, on = []) {
+      const key = to.join() + on.join();
+      if (to[0] === undefined || (key === sent && !first)) return;
+      sent = key;
+      names = on;
+      route = to.slice(1);
+      goal = to[0];
+      hit = false;
+      if (on.length) to.forEach((k) => delete punched[k]);
+      if (first) {
+        p = Math.max(0, goal - 0.6);
         v = 0;
+      }
+      if (RM) {
+        p = goal = to[to.length - 1];
+        route = [];
+        to.forEach((k) => (punched[k] = -9));
       }
       first = false;
       draw();
@@ -396,15 +540,38 @@ const stage =
       attributes: true,
       attributeFilter: ["class"],
     });
-    /* the mouse carries a lamp over the ground; a press drops a stone, and a finger drawn over the map leaves small ones */
-    let from = null;
-    const point = (e, press) => {
+    /* a press makes rings only when it is meant for the map: nothing is open that it would close, and there is no button,
+       link, race or box under it. A finger may be about to scroll, so its stone falls when it lifts */
+    const forMap = (e) => {
+      const el = e.target;
+      if (!el.closest || document.querySelector("#modal .modal,#hmenu[aria-expanded=true]")) return false;
+      if (el !== document.body && el !== root && !el.closest(scrollY < 8 ? "body>.container,header.nav,#gate" : "body>.container,#gate"))
+        return false;
+      return !el.closest("a,button,input,select,textarea,label,form,[role=button],[tabindex]," + STAGE_GLASS + "," + STAGE_BOX);
+    };
+    /* the mouse also carries a lamp over the ground; drawn over the map, a finger or a pressed mouse leaves smaller rings */
+    let from = null,
+      tap = false;
+    const point = (e) => {
       const b = box.getBoundingClientRect(),
         x = e.clientX - b.left,
         y = e.clientY - b.top,
         inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height,
         mouse = e.pointerType === "mouse";
       if (mouse) lamp.ta = inside ? 1 : 0;
+      if (e.type === "pointerdown") {
+        from = inside && forMap(e) ? [x, y] : null;
+        tap = !!from && !mouse;
+        if (from && mouse) wave(x, y, 0.8);
+      } else if (e.type === "pointerup") {
+        if (tap) wave(from[0], from[1], 0.8);
+        from = null;
+        tap = false;
+      } else if (from && Math.hypot(x - from[0], y - from[1]) > 48) {
+        if (inside) wave(x, y, 0.4);
+        from = [x, y];
+        tap = false;
+      }
       if (!inside) return;
       if (mouse) {
         if (lamp.a < 0.03) {
@@ -414,29 +581,29 @@ const stage =
         lamp.tx = x;
         lamp.ty = y;
       }
-      if (press || (from && Math.hypot(x - from[0], y - from[1]) > 64)) {
-        wave(x, y, press ? 1 : 0.4);
-        from = [x, y];
-      }
       wake();
     };
     if (!RM) {
-      addEventListener("pointermove", (e) => point(e, false), { passive: true });
-      addEventListener("pointerdown", (e) => point(e, true), { passive: true });
-      ["pointerup", "pointercancel"].forEach((n) => addEventListener(n, () => (from = null), { passive: true }));
+      /* before the page's own handlers, which may close what is open */
+      ["pointermove", "pointerdown", "pointerup"].forEach((n) => addEventListener(n, point, { passive: true, capture: true }));
+      addEventListener("pointercancel", () => ((from = null), (tap = false)), { passive: true });
       root.addEventListener("pointerleave", () => (lamp.ta = 0));
     }
     /* the gate: name, e-mail and password are controls, the button is the last one */
     document.addEventListener("focusin", (e) => {
       if (!gate) return;
       const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
-      if (k) go(k);
+      if (k) go([k]);
     });
-    return { fit, go };
+    return { fit, go, waves };
   })();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
   stageCourse();
   stage.fit();
-  if (!document.documentElement.classList.contains("gated")) stage.go(STAGE_TAB[tab]);
+  if (!document.documentElement.classList.contains("gated")) {
+    /* the team page runs through all the week's races, one by one (a visitor sees it as one control) */
+    const on = tab === "team" && !document.querySelector(".intro") ? dxStops().map((q) => q[1]) : [];
+    stage.go(on.length ? on.map((_, k) => k + 1) : [STAGE_TAB[tab]], on);
+  }
 }
