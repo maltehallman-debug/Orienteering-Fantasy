@@ -58,9 +58,9 @@
 .map .sqc-slot>div:not(#_){position:absolute;inset:0;text-align:center}
 .map .sqc-slot b:not(#_){position:absolute;left:13%;top:12%;width:auto;height:auto;margin:0;border:0;opacity:1;font:700 22px/1 var(--display);color:#6b7f92}
 .map .sqc-slot span:not(#_){position:absolute;inset:auto 4% 21%;font:700 12px/1.15 var(--font);letter-spacing:-.01em;color:#465a6d}
-.map .sqc-slot .slot-add:not(#_){position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;opacity:1;background:none;color:#002847;clip-path:var(--pc-shape)}
-.map .sqc-slot .slot-add svg:not(#_){position:absolute;left:50%;top:48%;translate:-50% -50%;box-sizing:border-box;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 7px 10px -4px rgba(0,34,62,.45);transition:translate .12s,box-shadow .12s}
-.map .sqc-slot .slot-add:active svg:not(#_){translate:-50% calc(-50% + 3px);box-shadow:inset 0 1px 0 #fff,0 0 0 var(--d-gold-edge)}
+.map .sqc-slot .slot-add:not(#_){position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;opacity:1;background:none;color:#506274;clip-path:var(--pc-shape)}
+.map .sqc-slot .slot-add svg:not(#_){position:absolute;left:50%;top:48%;translate:-50% -50%;box-sizing:border-box;width:38px;height:38px;padding:9px;border-radius:50%;background:linear-gradient(180deg,#f6f9fb,#d9e2ea);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b3c1ce,0 5px 8px -4px rgba(0,34,62,.35);transition:translate .12s,box-shadow .12s}
+.map .sqc-slot .slot-add:active svg:not(#_){translate:-50% calc(-50% + 2px);box-shadow:inset 0 1px 0 #fff,0 0 0 #b3c1ce}
 .map .sqc-slot .slot-add:focus-visible{outline:0}.map .sqc-slot .slot-add:focus-visible svg:not(#_){outline:3px solid #003c68;outline-offset:2px}
 .map .sqc-slot .swapto:not(#_){position:absolute;left:50%;top:48%;bottom:auto;height:36px;min-height:0;padding:0 13px!important;line-height:1.1;translate:-50% -50%;width:max-content;max-width:88%;margin:0;box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 7px 10px -4px rgba(0,34,62,.45)!important}
 /* phones: a card fills its column, or its text gets too small; wider screens have room for air round it */
