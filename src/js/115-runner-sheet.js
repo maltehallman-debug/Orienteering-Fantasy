@@ -131,7 +131,7 @@ function profile(i) {
   }</div></div><i class="rp-gl"></i></div>`;
   const top =
     v === 5
-      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
+      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
       : v === 1
         ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
         : v === 2

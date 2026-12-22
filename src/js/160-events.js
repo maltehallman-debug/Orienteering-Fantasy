@@ -663,6 +663,7 @@ document.addEventListener("click", (ev) => {
   if (d.adfind) return adFind();
   if (d.adtell) return void adTell();
   if (d.phopen !== undefined) {
+    adAt = 0;
     phForm = { i: +d.phopen, rel: "", consent: false, blob: null, url: "" };
     phMsg = "";
     profile(+d.phopen);

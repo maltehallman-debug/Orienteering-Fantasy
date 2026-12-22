@@ -13,8 +13,12 @@ const adUs = () =>
 /* two photo prints, a friend and you, and an arrow that moves like the other ones */
 const adUsLine = () =>
   `<button type="button" class="ad-line ad-usl" data-adfind="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>Din bild på kortet ${goAr()}</b><span>Sök upp dig och lägg till</span></span></button>`;
+/* who came from the ad sees "Lägg till foto" pulse on the runner's profile, until it is pressed or five minutes have gone */
+let adAt = 0;
+const adSeek = () => Date.now() - adAt < 3e5;
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
+  adAt = Date.now();
   if (tab !== "team")
     nav(() => {
       tab = "team";
