@@ -166,8 +166,22 @@ function clearPending() {
 }
 /* uid records which account a saved game belongs to, so a shared device never mixes two accounts */
 let localUid = null;
+/* saved teams (066-saved-teams.js), checked when a saved game is read. Here, because the save is read further down */
+const SETS_MAX = 12;
+const setName = (x) =>
+  String(x || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 24);
+function cleanSets(a) {
+  return (Array.isArray(a) ? a : [])
+    .filter((s) => s && typeof s.id === "string" && Array.isArray(s.squad) && s.squad.length === D.squad)
+    .slice(0, SETS_MAX)
+    .map((s) => ({ id: s.id, name: setName(s.name) || "Mitt lag", squad: s.squad.map(String), captain: s.captain || null }));
+}
 /* live season: picks holds the squad locked for each round (runner indices); rounds without one carry the last squad over */
 let picks = {},
+  mySets = [] /* saved teams, see 066-saved-teams.js */,
   syncMsg = "";
 const packPicks = () => {
   const o = {};
@@ -212,6 +226,7 @@ try {
   } else if (s && s.state && s.state.round <= E.R) {
     localUid = s.uid || null;
     picks = unpackPicks(s.picks);
+    mySets = cleanSets(s.sets);
     state = unpackSt(s.state);
     plan = unpackPl(s.plan);
     lock = unpackPl(s.lock || null);
@@ -240,12 +255,16 @@ const blob = () => ({
   ts: localTs,
   leagues: myLeagues,
   lgn: myLgn,
+  sets: mySets,
 });
 function resetLocal() {
   state = E.newState(LIVE);
   plan = { squad: [], a: [], captain: null, vice: null, chip: null };
   lock = null;
   picks = {};
+  mySets = [];
+  setDraft = setMsg = setMode = "";
+  setEdit = setUndo = null;
   syncMsg = "";
   mgrName = "";
   myTeam = "";

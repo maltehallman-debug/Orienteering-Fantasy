@@ -84,7 +84,8 @@
   body>.container:has(#hero .lag-hero){display:grid!important;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start;padding-top:28px}
   body>.container:has(#hero .lag-hero)>*{grid-column:1/-1}
   body>.container:has(#hero .lag-hero) #view,body>.container:has(#hero .lag-hero) #view>.two{display:contents!important}
-  body>.container:has(#hero .lag-hero) .squad-panel{grid-column:1;grid-row:2/span 4;margin:0!important}
+  body>.container:has(#hero .lag-hero) .sq-col{grid-column:1;grid-row:2/span 4}
+  body>.container:has(#hero .lag-hero) .squad-panel{margin:0!important}
   body>.container:has(#hero .lag-hero)>#facts{grid-column:2;grid-row:2;margin:0 0 12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   body>.container:has(#hero .lag-hero) .two>aside.side{grid-column:2!important;grid-row:3;width:auto!important;margin:0 0 12px!important}
   body>.container:has(#hero .lag-hero) .two>.side2{grid-column:2!important;grid-row:4;display:block!important;margin:0!important}

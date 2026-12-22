@@ -375,6 +375,7 @@ async function onSession(session) {
       lock = unpackPl(v.lock || null);
       mgrName = v.name || mgrName;
       picks = unpackPicks(v.picks || {});
+      if (v.sets) mySets = cleanSets(v.sets); /* a save from an older page has none: keep the ones here */
       myLeagues = v.leagues || [];
       myLgn = v.lgn || {};
       localTs = v.ts;

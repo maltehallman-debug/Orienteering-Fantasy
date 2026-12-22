@@ -28,7 +28,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .two>aside.side{position:static!important}
   /* below the squad: the panel phone-sized on the left, the top lists beside it */
   .two{grid-template-columns:minmax(360px,420px) minmax(0,1fr)!important}
-  .two>.squad-panel{grid-column:1/-1}
+  .two>.sq-col{grid-column:1/-1}
   .two>aside.side{grid-column:1}
   .two>.side2{grid-column:2;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   /* tablets and narrower desktops: only the week's top scorers, so the list keeps its room */

@@ -13,7 +13,7 @@ function teamView() {
       )
     : ["Välj " + D.squad + " löpare för att börja"];
   const t = E.transfersFor(state, plan.squad),
-    pen = plan.chip === "wc" || rd.skip ? 0 : !state.squad.length ? 0 : Math.max(0, t.n - D.freeTransfers) * D.penalty;
+    pen = transferCost(plan.squad);
   const A = (show.a || []).filter((i) => show.squad.includes(i)),
     B = show.squad.filter((i) => !A.includes(i));
   /* an empty place is as tall as a card with its buttons (an invisible copy of the buttons), so taking a runner out or
@@ -33,7 +33,7 @@ function teamView() {
   };
   const fin = isFinal(r);
 
-  return `<div class="two"><div class="panel squad-panel">
+  return `<div class="two"><div class="sq-col"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
    <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
@@ -42,7 +42,7 @@ function teamView() {
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
    ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
-  </div>
+  </div>${setsCard(locked)}</div>
   <aside class="side">${DX ? dxMap("dxm-card") : ""}
    ${(() => {
      const c = comps(r);
