@@ -63,7 +63,7 @@ nav.tabs .ind.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.btn.quiet{transition:color .2s,text-decoration-color .2s}.btn.quiet:hover{color:var(--text);text-decoration-color:var(--accent)}}
 @media (prefers-reduced-motion:no-preference){
   /* the page arrives from the side you moved towards (--dx/--dy are set on each page change) */
-  @keyframes viewIn{from{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,26px),0);filter:blur(6px)}}
+  @keyframes viewIn{from{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,26px),0)}}
   /* squad cards are dealt onto the table, one after another */
   .enter #view .sqc{animation:dealIn .9s var(--ease-cine) both;animation-delay:calc(.18s + var(--i,0) * 55ms)}
   @keyframes dealIn{from{opacity:0;transform:translate3d(0,46px,0) rotate(-7deg) scale(.94)}}

@@ -17,8 +17,8 @@
 .rp-bars span{display:grid;justify-items:center;gap:4px;min-width:26px;flex:1 1 26px}
 .rp-bars i{display:block;width:72%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--ds-navy,#003c68)}
 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
-.rp-bars b{font:700 10.5px/1 var(--font);color:var(--ds-ink,#0b0f14);min-height:11px;font-variant-numeric:tabular-nums}
-.rp-bars small{font:600 10px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
+.rp-bars b{font:700 11px/1 var(--font);color:var(--ds-ink,#0b0f14);min-height:11px;font-variant-numeric:tabular-nums}
+.rp-bars small{font:600 11px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
 .rp .phbox{margin-top:2px;background:var(--ds-tint,rgba(0,60,104,.06))!important;border-radius:var(--ds-r-box,20px)!important}.rp .rmline{margin:2px 0 0}
 @media (max-width:640px){.rp-id h2{font-size:22px!important}}
 @media (max-width:640px){.sheet[data-key^="prof|"]{padding-top:0!important}}
@@ -26,8 +26,6 @@
 .rp-buy{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
   background:none;pointer-events:none}
 .rp-buy>*{pointer-events:auto}
-/* no band behind the button: the reason it can't be bought sits in a small frosted pill so it reads over the page */
-.rp-buy p{justify-self:center;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--surface,#fff) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:0;text-align:center;font:600 12px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
 .rp-act span{font:800 13px/1 var(--font);padding:6px 10px 5px;border-radius:999px;background:var(--ds-yellow,#ffe74d);color:#002847;font-variant-numeric:tabular-nums}

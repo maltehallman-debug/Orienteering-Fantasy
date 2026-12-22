@@ -325,6 +325,7 @@ function dxReplay() {
 }
 /* drawings that explain the rules, in the site's navy and yellow */
 const DX_ILL = {
+  form: `<svg class="dx-ill i-form" viewBox="0 0 160 84" aria-hidden="true"><path d="M14 66 46 50 72 57 104 30 138 16V72a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6Z" fill="#e6eef5"/><path d="M14 66 46 50 72 57 104 30 138 16" fill="none" stroke="#003c68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="16" r="8.5" fill="#ffe74d" stroke="#003c68" stroke-width="3"/></svg>`,
   bank: `<svg class="dx-ill i-bank" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="58" width="92" height="40" rx="9" fill="#003c68"/><rect x="34" y="50" width="92" height="16" rx="7" fill="#0b4f86"/><text x="80" y="86" text-anchor="middle" fill="#ffe74d" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21">€10 000</text>${[
     [60, 32],
     [80, 24],
@@ -343,7 +344,7 @@ const DX_ILL = {
       [0, 1, 2, 3, 4]
         .map((k) => {
           const x = 17 + k * 27;
-          return `<path class="st" style="--k:${k + o}" d="M${x} ${y + 4}l9-4 9 4v15l-9 6-9-6z" fill="${c}"/>`;
+          return `<path class="st" style="--k:${k + o}" d="M${x + 9.5} ${y - 4}l2.7 1.0l5.1 -0.6l2.7 2.1l0.0 21.8l-2.3 1.9l-8.2 3.8l-8.2 -3.8l-2.3 -1.9l0.0 -21.8l2.7 -2.1l5.1 0.6z" fill="${c}"/>`;
         })
         .join(""),
     )
@@ -422,7 +423,7 @@ function dxPrice(i) {
   const d = pts.map(([q, v], k) => (k ? "L" : "M") + X(k) + "," + Y(v)).join(""),
     top = Math.max(t[0] * 1.45, p * 1.08),
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
-  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg>
+  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><div class="dxp-g"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".34"/><stop offset="1" stop-color="#1a6aa8" stop-opacity=".02"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i style="top:${((Y(p) / H) * 100).toFixed(1)}%"></i></div>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div></div>`;

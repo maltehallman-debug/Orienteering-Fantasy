@@ -72,7 +72,7 @@
 @media (min-width:700px){
   .hm-img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}}
-.th-short{display:none}@media (max-width:899px){.th-long{display:none}.th-short{display:inline}}
+.th-short{display:none}@media (max-width:1499px){.th-long{display:none}.th-short{display:inline}}
 @media (max-width:899px){
   /* the whole name, over two lines if it must; the level as just its gem, the row's edge already has the colour */
   .mkt .nm .who{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;display:inline!important}
@@ -86,13 +86,17 @@
   /* the name column and the button stay put while the stats scroll */
   .mkt td:first-child,.mkt th:first-child{position:sticky!important;left:0!important}
   .mkt td:last-child,.mkt th:last-child{position:sticky!important;right:0!important}
-  .mkt td:first-child,.mkt th:first-child{width:min(38vw,170px)!important;min-width:min(38vw,170px)!important;padding-left:max(12px,env(safe-area-inset-left))!important}
-  .mkt .who-wrap>div{max-width:calc(min(38vw,170px) - 30px)!important}
-  .mkt .who{font-size:12.5px!important}
-  .mkt td .sub{font-size:10.5px!important;line-height:1.3}
+  .mkt td:first-child,.mkt th:first-child{width:min(49vw,270px)!important;min-width:min(49vw,270px)!important;padding-left:max(14px,env(safe-area-inset-left))!important}
+  .mkt .who-wrap{gap:9px!important}.mkt .who-wrap .av{width:32px!important;height:32px!important}
+  .mkt .who-wrap>div{max-width:calc(min(49vw,270px) - 55px)!important}
+  .mkt .who{font-size:13.5px!important;letter-spacing:-.015em;padding:6px 0;margin:-6px 0}
+  .mkt td .sub{font-size:12px!important;line-height:1.35}
+  .mkt :is(th,td):nth-child(2):not(:last-child){display:none!important}
   .mkt td .sub.mk-club{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)}
   .mkt td:last-child,.mkt th:last-child{padding-right:max(12px,env(safe-area-inset-right))!important}
 }
+
+@media (max-width:374px){.mkt .who-wrap{gap:6px!important}.mkt .who-wrap .av{width:24px!important;height:24px!important}.mkt .who-wrap>div{max-width:calc(50vw - 44px)!important}}
 
 /* ===== Runner list: one-line names, tight stat columns, the sorted column in its own colour ===== */
 .mkt .nm{display:flex!important;align-items:center;gap:3px;min-width:0;flex-wrap:nowrap}
@@ -103,8 +107,8 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-s-total th.c-total,.mk-s-form th.c-form,.mk-s-avg th.c-avg,.mk-s-starts th.c-starts{background:var(--navy,#003c68)!important}
 .mk-s-total th.c-total button,.mk-s-form th.c-form button,.mk-s-avg th.c-avg button,.mk-s-starts th.c-starts button{color:#fff!important}
 @media (max-width:899px){
-  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:5px!important;padding-right:5px!important;min-width:0}
-  .mkt th{font-size:9.5px!important;letter-spacing:.03em!important}
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:3px!important;padding-right:3px!important;min-width:0}
+  .mkt th{font-size:11px!important;letter-spacing:.02em!important}.mkt th button{padding:9px 0;margin:-9px 0}
 }
 .mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
 .mk-l{display:inline-grid;justify-items:center}.mk-l>span{grid-area:1/1}.mk-l>span+span{visibility:hidden}
@@ -126,7 +130,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 @media (max-width:699px){
   h2{font-size:24px!important;margin:20px 0 10px!important}
   .hm-txt h2{font-size:36px!important}
-  .eyebrow{font-size:10px!important}
+  .eyebrow{font-size:11px!important}
   .card{padding:14px 14px!important;margin-bottom:10px}
   .card h3,.hm-card h3,.side .eyebrow:first-child{font-size:16px!important;margin-bottom:8px}
   .btn{font-size:12px;padding:9px 14px}

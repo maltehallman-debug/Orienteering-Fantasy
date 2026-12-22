@@ -52,7 +52,17 @@
 .map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
-.map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
+/* an empty place is a card lying face down: the same outline and thickness, navy with the map's contours, and the yellow button in its middle. The whole card is the button */
+.map .squad.ab .rc.sqc-slot:not(#_){position:relative;isolation:isolate;display:block;aspect-ratio:.7;padding:0;overflow:visible;border:0;background:none;box-shadow:none!important;filter:drop-shadow(0 3px 0 #00213c) drop-shadow(0 7px 7px rgba(0,34,62,.28));--sl-e:linear-gradient(150deg,#9cc4e4,#2f77ae 22%,#0b4877 48%,#7fb2da 66%,#1a5d92);--sl-f:radial-gradient(80% 55% at 50% 40%,#1b6ca9,transparent),var(--map-lines) 40% 30%/420px,linear-gradient(180deg,#0a4f82,#003358)}
+.map .rc.sqc-slot:not(#_)::before,.map .rc.sqc-slot:not(#_)::after{content:"";position:absolute;inset:0;z-index:-1;border:0;border-radius:0;opacity:1;clip-path:var(--pc-shape);background:var(--sl-e)}.map .rc.sqc-slot:not(#_)::after{inset:2.7%;background:var(--sl-f)}
+.map .sqc-slot>div:not(#_){position:absolute;inset:0;text-align:center}
+.map .sqc-slot b:not(#_){position:absolute;left:13%;top:12%;width:auto;height:auto;margin:0;border:0;opacity:1;font:700 22px/1 var(--display);color:#cfe3f3}
+.map .sqc-slot span:not(#_){position:absolute;inset:auto 4% 21%;font:700 12px/1.15 var(--font);letter-spacing:-.01em;color:#fff}
+.map .sqc-slot .slot-add:not(#_){position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;opacity:1;background:none;color:#002847;clip-path:var(--pc-shape)}
+.map .sqc-slot .slot-add svg:not(#_){position:absolute;left:50%;top:48%;translate:-50% -50%;box-sizing:border-box;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 8px 12px -4px rgba(0,12,26,.7);transition:translate .12s,box-shadow .12s}
+.map .sqc-slot .slot-add:active svg:not(#_){translate:-50% calc(-50% + 3px);box-shadow:inset 0 1px 0 #fff,0 0 0 var(--d-gold-edge)}
+.map .sqc-slot .slot-add:focus-visible{outline:0}.map .sqc-slot .slot-add:focus-visible svg:not(#_){outline:3px solid #fff;outline-offset:2px}
+.map .sqc-slot .swapto:not(#_){position:absolute;left:50%;top:48%;bottom:auto;height:36px;min-height:0;padding:0 13px!important;line-height:1.1;translate:-50% -50%;width:max-content;max-width:88%;margin:0;box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 8px 12px -4px rgba(0,12,26,.7)!important}
 /* phones: a card fills its column, or its text gets too small; wider screens have room for air round it */
 @media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
@@ -74,6 +84,10 @@
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+/* the first three in a top list: the cards' gold, silver and bronze */
+.map .hm-n:not(#_){width:24px;font-variant-numeric:tabular-nums}
+.map .hm-top li:nth-child(-n+3) .hm-n:not(#_){display:grid;place-items:center;height:30px;clip-path:var(--pc-shape);font:800 16px/1 var(--display);color:#002847;background:linear-gradient(150deg,#fff3b8,#e9c04c 45%,#c9962b)}
+.map .hm-top li:nth-child(2) .hm-n:not(#_){background:linear-gradient(150deg,#fff,#c9d2dc 45%,#9aa8b7)}.map .hm-top li:nth-child(3) .hm-n:not(#_){background:linear-gradient(150deg,#ffe6d0,#dc9a69 45%,#b97043)}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
@@ -92,7 +106,7 @@
 .map .dg-ok:not(#_){position:relative}
 .map :is(.dg-ok .lc-shd,.sqc.tgt .lc-shd):not(#_)::after{background:var(--gul,#ffe74d);scale:1.06;translate:none}
 .map .dg-over:not(#_){z-index:4}
-.map .dg-ok .sqc-slot:not(#_){box-shadow:0 0 0 2.5px var(--gul,#ffe74d);transition:scale .25s}.map .dg-over .sqc-slot:not(#_){scale:1.06;background:#fffbe0}
+.map .dg-ok .rc.sqc-slot:not(#_#_){--sl-e:#ffe74d;transition:scale .25s}.map .dg-over .rc.sqc-slot:not(#_#_){scale:1.06;--sl-f:linear-gradient(180deg,#2a7ab8,#0a4f82)}
 /* the same with the button: the picked card is lifted, the others take it with a tap anywhere on them */
 .map .sqc.sel:not(#_){transform:none}.map .sqc.sel .sqc-sh:not(#_){filter:none;scale:1.08;translate:0 -6px}
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}

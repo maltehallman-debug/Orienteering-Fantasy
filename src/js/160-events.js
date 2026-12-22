@@ -811,8 +811,8 @@ document.addEventListener("click", (ev) => {
     showSheet(
       "leave|" + c,
       "Lämna " + lgName(c),
-      `<div class="hd"><div><span class="eyebrow">Lämna ligan</span><h2 style="margin:2px 0 0">Lämna ${esc(lgName(c))}?</h2></div></div>
-      <p class="note" style="margin:10px 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
+      `<header class="ih"><div class="hd"><span class="wkc-k">Lämna ligan</span><button class="btn" data-close="1">Stäng</button></div><h2>Lämna ${esc(lgName(c))}?</h2></header>
+      <p class="note" style="margin:0 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
       <div class="lg-actions"><button class="btn danger" data-leaveok="${esc(c)}">Ja, lämna ligan</button><button class="btn" data-close="1">Avbryt</button></div>`,
     );
     return;

@@ -118,7 +118,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .bigpills:not(#_){background:none!important;overflow:visible!important}
 .map .bigpills:not(#_)::before,.map .bigpills:not(#_)::after{background:none!important;box-shadow:none!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
+@media (hover:hover) and (pointer:fine){.map .bigpills>*:hover i{transform:translate(4px)}}
 
 /* ---------- the gate stands on the map too ---------- */
 .map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}

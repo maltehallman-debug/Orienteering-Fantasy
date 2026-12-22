@@ -17,7 +17,7 @@
   --ds-r-box:20px;--ds-r-ctl:14px;--ds-r-pill:999px;
   --ds-s1:4px;--ds-s2:8px;--ds-s3:12px;--ds-s4:16px;--ds-s5:24px;--ds-s6:32px;
   --ds-h-sm:30px;--ds-h-md:40px;--ds-h-lg:48px;--ds-h-field:44px;
-  --ds-fs-label:10px;--ds-fs-small:12px;--ds-fs-body:14px;--ds-fs-h3:17px;--ds-fs-h2:28px;
+  --ds-fs-label:11px;--ds-fs-small:12px;--ds-fs-body:14px;--ds-fs-h3:17px;--ds-fs-h2:28px;
   --ds-pad:20px;
   /* the older variables point at the tokens, so everything built on them follows */
   --r:var(--ds-r-box);--r-sm:var(--ds-r-pill);--line:var(--ds-line);--line-2:var(--ds-line-2);
@@ -58,7 +58,7 @@
 /* the text link */
 .btn.more{min-height:0!important;padding:6px 0!important;box-shadow:none!important;background:none!important;color:var(--ds-navy)!important;font:700 13px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:0!important}
 /* the bottom band's buttons: large pills */
-.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 var(--ds-fs-small)/1 var(--font)!important;letter-spacing:.06em!important;border-radius:var(--ds-r-pill)!important}
+.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 14px/1 var(--font)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;border-radius:var(--ds-r-pill)!important}
 /* round icon buttons */
 .bd-arr{border-radius:50%!important}
 /* the filter button sits beside the search field: same height and corners as the field */
@@ -111,11 +111,11 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 
 /* league table: the sort button (total or week) at the top right */
 .lgt-sort{display:flex;gap:2px;width:max-content;margin:0 0 8px auto;padding:3px;border-radius:999px;background:var(--ds-line,#e9edf1)}
-.lgt-sort button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lgt-sort button{border:0;background:none;min-height:32px;padding:6px 14px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lgt-sort button.on{background:#fff;color:#003c68;box-shadow:0 1px 3px rgba(0,30,60,.15)}
 .lgt-sort button:active{transform:scale(.96)}
 /* head to head: one line per runner name, so both teams' rows stay level */
-.h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}.h2h-nm>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.h2h-nm .h2h-b{flex:none}
+.h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;text-wrap:balance}.h2h-nm>span{overflow-wrap:break-word;min-width:0}.h2h-nm .h2h-b{flex:none}
 .h2h-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* invite sheet: the code and the link, each with a small copy button; the share button by the link */

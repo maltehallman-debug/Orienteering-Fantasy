@@ -51,9 +51,8 @@ const FBK = {
 };
 function fbSheet() {
   const t = ($("#fbText") || {}).value;
-  $("#modal").innerHTML =
-    `<div class="modal" data-close="1"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Tipsa oss">
-    <h2>Tipsa oss</h2><p>Det du skickar går direkt till oss som gör spelet.</p>
+  $("#modal").innerHTML = `<div class="modal" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="Tipsa oss">
+    <header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b"><p>Det du skickar går direkt till oss som gör spelet.</p>
     <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK)
       .map(
         ([k, [ic, l]]) =>
@@ -62,7 +61,7 @@ function fbSheet() {
       .join("")}</div>
     <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t || "")}</textarea></div>
     <p class="note" id="fbMsg" style="margin:8px 0 0;color:var(--warn)">${esc(fbMsg)}</p>
-    <div class="row"><button class="btn on" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button><button class="btn" data-close="1">Avbryt</button></div></div></div>`;
+    <div class="row"><button class="btn go" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button></div></div></div></div>`;
   setTimeout(() => {
     const x = $("#fbText");
     x && x.focus();
@@ -101,13 +100,12 @@ async function fbDone(id) {
 }
 function pwSheet() {
   pwOpen = true;
-  $("#modal").innerHTML =
-    `<div class="modal"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
-    <h2>Välj ett nytt lösenord</h2><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
+  $("#modal").innerHTML = `<div class="modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
+    <header class="ih"><div class="hd"><span class="wkc-k">Ditt konto</span></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
     <div class="field"><label for="pwNew">Nytt lösenord</label><input class="name" id="pwNew" type="password" autocomplete="new-password" minlength="8"></div>
     <div class="field"><label for="pwNew2">Samma lösenord igen</label><input class="name" id="pwNew2" type="password" autocomplete="new-password" enterkeyhint="done"></div>
     <p class="note" id="pwMsg" style="margin:8px 0 0;color:var(--warn)">${esc(pwMsg)}</p>
-    <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div>`;
+    <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div></div>`;
   setTimeout(() => {
     const x = $("#pwNew");
     x && x.focus();

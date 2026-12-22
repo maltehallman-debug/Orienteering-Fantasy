@@ -10,7 +10,7 @@
 .mdot.big{width:56px;height:56px;font-size:24px}
 .mdot.ph{background:var(--surface-3);overflow:hidden}.mdot.ph img{width:100%;height:100%;object-fit:cover;display:block}
 #mgr .dot.ph{overflow:hidden;padding:0}#mgr .dot.ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.livedot{font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bad);display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.livedot{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bad);display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .livedot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
 @media (prefers-reduced-motion:no-preference){.livedot::before{animation:blink 1.3s ease-in-out infinite}@keyframes blink{50%{opacity:.2;transform:scale(.7)}}}
 .lgt tbody tr{cursor:pointer}
@@ -148,7 +148,7 @@ h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 @media (max-width:640px){h2{font-size:26px;margin:28px 0 12px}.modal h2{font-size:24px}.intro h1{font-size:40px}}
 .lgt tr.gap td{text-align:center;color:var(--text-3);padding:4px}
 .lgmembers{display:flex;flex-wrap:wrap;gap:6px}.lgmembers .tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px}.lgmembers .mdot{width:26px;height:26px;font-size:12px}
-.lghead{display:grid;gap:8px;margin-bottom:14px}.lgtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lgtitle h2{margin:0}
+.lghead{display:grid;gap:8px;margin-bottom:14px}.lgtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lgtitle h2{margin:0!important}
 .lghead>.btn.quiet{justify-self:start;text-decoration:none;padding-left:0}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
 .hl{background:var(--surface);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;min-width:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);position:relative;overflow:hidden}

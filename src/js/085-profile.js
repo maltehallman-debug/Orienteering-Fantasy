@@ -2,13 +2,13 @@
 function authCard() {
   /* forgotten password: Supabase mails a link back here, where a new password is set */
   if (authMode === "forgot")
-    return `<div class="card"><h3>Glömt lösenordet</h3>
+    return `<div class="card authcard"><h3>Glömt lösenordet</h3>
    <p class="note" style="margin:0 0 14px">Skriv e-postadressen du loggar in med, så skickar vi en länk där du väljer ett nytt lösenord.</p>
    <div class="field"><label for="authEmail">E-post</label><input class="name" id="authEmail" type="email" value="${esc(authEmail)}" autocomplete="email" autocapitalize="none" autocorrect="off" inputmode="email" enterkeyhint="send"></div>
    <div class="row" style="margin-top:6px"><button class="btn light" id="authReset" ${authBusy ? "disabled" : ""}>${authBusy ? "Ett ögonblick…" : "Skicka länken"}</button><button class="btn quiet" id="authBack">Tillbaka till inloggningen</button></div>
    ${authMsg ? `<p class="note" style="margin:12px 0 0;color:${authOk ? "var(--good)" : "var(--warn)"}">${esc(authMsg)}</p>` : ""}</div>`;
-  return `<div class="card"><h3>${authMode === "up" ? "Skapa ditt konto" : "Logga in"}</h3>
-   <p class="note" style="margin:0 0 14px">${authMode === "up" ? "Med Google eller med e-post och lösenord." : ""}</p>
+  return `<div class="card authcard"><h3>${authMode === "up" ? "Skapa ditt konto" : "Logga in"}</h3>
+   ${authMode === "up" ? `<p class="note" style="margin:0 0 14px">Med Google eller med e-post och lösenord.</p>` : ""}
    <button class="g-goog" type="button" data-google="1" ${authBusy ? "disabled" : ""}><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Fortsätt med Google</button><div class="g-or" style="margin:14px 0">eller</div>
    ${authMode === "up" ? `<label class="agree"><input type="checkbox" id="authAgree" ${authAgree ? "checked" : ""}> <span>Jag är minst 13 år och godkänner <button type="button" class="linkish" data-info="terms">villkoren</button> och <button type="button" class="linkish" data-info="privacy">integritetspolicyn</button>.</span></label>` : ""}
    ${authMode === "up" ? `<div class="field"><label for="authName">Managernamn</label><input class="name" id="authName" maxlength="24" value="${esc(authName)}" autocomplete="nickname" autocapitalize="words"></div><div class="field"><label for="authTeam">Lagnamn</label><input class="name" id="authTeam" maxlength="30" value="${esc(authTeam)}" placeholder="Syns i ligorna" autocomplete="off" autocapitalize="words"></div>` : ""}
@@ -31,11 +31,11 @@ function profileView() {
 
   return `<section class="pf-hero" aria-labelledby="pfT">
    <div class="pf-txt"><div class="pf-id">${mgrDot(me, 1)}<div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${myBadges.length ? `<div class="bdg-head"><button class="btn" id="medalsOpen">${medal(myBadges.find((b) => b.featured) || myBadges[0]).replace('class="md', 'class="md btn-md')}Medaljer</button></div>` : ""}
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin ? `<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin ? "checked" : ""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin ? "Visas" : "Dolda"}</span></span></label>` : ""}
   ${inviteCard()}${adminGameCard()}${igCard()}${reviewCard()}
-  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${L.length ? seasonBars() : ""}
   <div class="grid2" style="margin-top:12px">
    <div class="card"><h3>Ditt lag</h3>

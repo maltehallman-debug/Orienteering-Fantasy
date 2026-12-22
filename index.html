@@ -232,30 +232,30 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 .g-goog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:700 15px Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.g-goog:active{transform:scale(.98)}.g-goog:disabled{opacity:.6}.g-goog .g-ico{flex:none}
 .g-link-row{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ds-line,#e3e7ec)}.g-link-row .g-goog{border-color:var(--ds-line,#dadce0)}.g-linked{display:flex;align-items:center;gap:10px}.g-linked b{display:block;font-size:14px}.g-linked small{display:block;font-size:12px;opacity:.7}
 .g-or{display:flex;align-items:center;gap:12px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
-#gate .g-link{background:none;border:0;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
+#gate .g-link{background:none;border:0;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:10px 0;margin:-6px 0}
 #gate .g-msg{min-height:20px;font:600 14px/1.4 Montserrat,sans-serif;color:#ffe74d}
 #gate .g-agree{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 Montserrat,sans-serif;color:#cfe0ee;text-transform:none;letter-spacing:0}#gate .g-agree input{width:20px;height:20px;flex:none;margin-top:1px;padding:0}#gate .g-agree button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
 #gate.up{color:#fff!important}#gate .g-up{display:none}#gate.up .g-up{display:grid;gap:16px}#gate.up .g-in-only{display:none}
 /* the form sits on a white card: the Google button, a line with "eller", labelled fields, the agreement and one dark button */
-#gate .g-card{background:#fff;color:#0b1b3b;border-radius:18px;padding:22px 20px;display:grid;gap:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+#gate .g-card{background:#fff;color:#002847;border-radius:18px;padding:22px 20px;display:grid;gap:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
 #gate .g-card form{gap:16px;margin:0}
-#gate .g-card .g-goog{border-radius:10px;border-color:#d5dbe3;font-weight:600;padding:14px 16px}
+#gate .g-card .g-goog{border-radius:999px;border-color:#d5dbe3;font-weight:600;padding:14px 16px}
 #gate .g-card .g-or{color:#6b7686;text-transform:none;letter-spacing:0;font:500 14px/1 Montserrat,sans-serif;opacity:1}.g-card .g-or::before,.g-card .g-or::after{opacity:1;background:#d5dbe3}
 #gate .g-f{display:grid;gap:8px}
-#gate .g-card label{font:700 15px/1.2 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#0b1b3b}#gate .g-card label i{font-style:normal}
-#gate .g-card input:not([type=checkbox]){font:500 16px Montserrat,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid #d5dbe3;background:#fff;color:#0b1b3b;transition:border-color .15s,box-shadow .15s}
+#gate .g-card label{font:700 15px/1.2 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#002847}#gate .g-card label i{font-style:normal}
+#gate .g-card input:not([type=checkbox]){font:500 16px Montserrat,sans-serif;padding:13px 14px;border-radius:14px;border:1px solid #c3cdd8;background:#fff;color:#002847;transition:border-color .15s,box-shadow .15s}
 #gate .g-card input::placeholder{color:#8a94a3;opacity:1}
 #gate .g-card input:focus{outline:0;border-color:#003c68;box-shadow:0 0 0 3px rgba(0,60,104,.15)}
 #gate .g-pw{position:relative}#gate .g-pw input{padding-right:50px!important}
 #gate .g-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#5b6675;cursor:pointer;touch-action:manipulation}
 #gate .g-eye .g-slash{display:none}#gate .g-eye:not(.on) .g-slash{display:inline}
-#gate:not(.up) .g-card .g-agree{display:none}#gate .g-card .g-agree{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Montserrat,sans-serif;color:#0b1b3b}
-#gate .g-card .g-agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0b1b3b}
+#gate:not(.up) .g-card .g-agree{display:none}#gate .g-card .g-agree{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Montserrat,sans-serif;color:#002847}
+#gate .g-card .g-agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#002847}
 #gate .g-card .g-agree button{color:#1f6fd6;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
-#gate .g-card button.g-go{background:#0b1b3b;color:#fff;border-radius:10px;text-transform:none;letter-spacing:0;font:700 16px Montserrat,sans-serif;padding:16px;margin-top:2px;transition:transform .12s}#gate .g-card button.g-go:active{transform:scale(.98)}
-#gate .g-card .g-link{color:#0b1b3b;justify-self:center}
+#gate .g-card button.g-go{background:linear-gradient(180deg,#fff4a6,#ffe74d 46%,#ffd81c);color:#0b0f14;border-radius:999px;text-transform:none;letter-spacing:0;font:800 16px Montserrat,sans-serif;padding:16px;margin-top:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(150,115,0,.16),0 3px 0 #c79f00,0 8px 13px -4px rgba(70,52,0,.5);transition:translate .12s,box-shadow .12s}#gate .g-card button.g-go:active{translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 #c79f00}
+#gate .g-card .g-link{color:#002847;justify-self:center}
 #gate .g-card .g-msg{color:#b42318;min-height:0}#gate .g-card .g-msg:empty{display:none}#gate .g-card .g-msg.ok{color:#067647}
-#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}
+#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{display:inline-block;padding:8px 0;color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}
 </style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
@@ -650,7 +650,7 @@ input.name{width:100%;max-width:380px}
 .mdot.big{width:56px;height:56px;font-size:24px}
 .mdot.ph{background:var(--surface-3);overflow:hidden}.mdot.ph img{width:100%;height:100%;object-fit:cover;display:block}
 #mgr .dot.ph{overflow:hidden;padding:0}#mgr .dot.ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.livedot{font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bad);display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.livedot{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bad);display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .livedot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
 @media (prefers-reduced-motion:no-preference){.livedot::before{animation:blink 1.3s ease-in-out infinite}@keyframes blink{50%{opacity:.2;transform:scale(.7)}}}
 .lgt tbody tr{cursor:pointer}
@@ -788,7 +788,7 @@ h2 .idle{width:22px;height:22px;font-size:14px;vertical-align:5px}
 @media (max-width:640px){h2{font-size:26px;margin:28px 0 12px}.modal h2{font-size:24px}.intro h1{font-size:40px}}
 .lgt tr.gap td{text-align:center;color:var(--text-3);padding:4px}
 .lgmembers{display:flex;flex-wrap:wrap;gap:6px}.lgmembers .tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px}.lgmembers .mdot{width:26px;height:26px;font-size:12px}
-.lghead{display:grid;gap:8px;margin-bottom:14px}.lgtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lgtitle h2{margin:0}
+.lghead{display:grid;gap:8px;margin-bottom:14px}.lgtitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lgtitle h2{margin:0!important}
 .lghead>.btn.quiet{justify-self:start;text-decoration:none;padding-left:0}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
 .hl{background:var(--surface);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;min-width:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
@@ -884,8 +884,8 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   .enter #view>*:nth-child(2){animation-delay:.12s}.enter #view>*:nth-child(3){animation-delay:.24s}.enter #view>*:nth-child(n+4){animation-delay:.36s}
   .enter #view .rc,.enter #view .grid2>.card,.enter .facts>div,.enter #view .hl,.enter #view .kv>div{animation:cardIn 1.1s var(--ease-cine) both;animation-delay:calc(.12s + var(--i,0) * 90ms)}
   .enter #view .kv>div:nth-child(2){--i:1}.enter #view .kv>div:nth-child(3){--i:2}.enter #view .kv>div:nth-child(4){--i:3}
-  @keyframes viewIn{from{opacity:0;transform:translateY(26px);filter:blur(6px)}}
-  @keyframes cardIn{from{opacity:0;transform:perspective(900px) translateY(36px) rotateX(14deg) scale(.96);filter:blur(4px)}}
+  @keyframes viewIn{from{opacity:0;transform:translateY(26px)}}
+  @keyframes cardIn{from{opacity:0;transform:perspective(900px) translateY(36px) rotateX(14deg) scale(.96)}}
   .intro h1 .w{animation:wordUp 1.15s var(--ease-cine) both;animation-delay:calc(.2s + var(--i) * 120ms)}
   @keyframes wordUp{from{opacity:0;transform:translateY(.6em) rotate(5deg);filter:blur(10px)}}
   .intro h1 em::after{animation:mark 1.1s var(--ease-cine) 1.15s both}
@@ -893,7 +893,7 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   .enter .sbars i{animation:grow 1.2s var(--spring) both;animation-delay:calc(.4s + var(--k) * 80ms)}
   .modal{animation:fade .45s ease-out}
   .modal .sheet{animation:sheetZoom .42s var(--ease-out)}
-  @keyframes sheetZoom{from{opacity:0;transform:scale(.9);filter:blur(4px)}}
+  @keyframes sheetZoom{from{opacity:0;transform:scale(.9)}}
   .modal.closing{animation:fade .22s ease-out reverse forwards}
   .modal.closing .sheet{animation:sheetZoom .22s var(--ease-out) reverse forwards}
   @media (max-width:640px){
@@ -932,11 +932,11 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   #mrows tr:hover .spark rect{transform-box:fill-box;transform-origin:50% 100%;animation:barUp .55s var(--spring) both;animation-delay:calc(var(--k,0) * 45ms)}
   @keyframes barUp{from{transform:scaleY(.15)}to{transform:none}}
   #mrows tr td{transition:background-color .3s}
-  #mrows tr.tr-gold:hover td{background:color-mix(in srgb,#f59e0b 11%,var(--surface))}
+  #mrows tr.tr-gold:hover td{background:color-mix(in srgb,#e2b93b 14%,var(--surface))}
   #mrows tr.tr-silver:hover td{background:color-mix(in srgb,#94a3b8 14%,var(--surface))}
   #mrows tr.tr-bronze:hover td{background:color-mix(in srgb,#ea580c 9%,var(--surface))}
   #mrows tr:hover td:first-child{box-shadow:inset 7px 0 0 var(--tedge,var(--accent))}
-  #mrows tr.tr-gold{--tedge:#f59e0b}#mrows tr.tr-silver{--tedge:#94a3b8}#mrows tr.tr-bronze{--tedge:#ea580c}
+  #mrows tr.tr-gold{--tedge:#e2b93b}#mrows tr.tr-silver{--tedge:#a9b6c3}#mrows tr.tr-bronze{--tedge:#c27a45}
   #mrows tr:hover .tier{animation-duration:1.1s}
   .rc:not(.slot):hover .av,#view .grid2>.card:hover .av{transform:translateY(-5px) scale(1.14);animation:avRing 1.1s var(--ease-out)}
   @keyframes avRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--t2,var(--accent)) 70%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
@@ -991,19 +991,19 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
 /* tiers by price */
 .tier{display:inline-flex;align-items:center;gap:4px;font:700 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px 4px 5px;border-radius:999px;white-space:nowrap}
 .tier svg{width:11px;height:11px}
-.t-gold{color:#78350f;background:linear-gradient(110deg,#fbbf24 0%,#fef3c7 12.5%,#fbbf24 25%,#f59e0b 37.5%,#fbbf24 50%,#fef3c7 62.5%,#fbbf24 75%,#f59e0b 87.5%,#fbbf24 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(180,83,9,.35),0 2px 8px -2px rgba(245,158,11,.55)}
+.t-gold{color:#78350f;background:linear-gradient(110deg,#f0cf62 0%,#fdf2c4 12.5%,#f0cf62 25%,#d6a92f 37.5%,#f0cf62 50%,#fdf2c4 62.5%,#f0cf62 75%,#d6a92f 87.5%,#f0cf62 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(180,83,9,.35),0 2px 8px -2px rgba(245,158,11,.55)}
 .t-silver{color:#1e293b;background:linear-gradient(110deg,#cbd5e1 0%,#ffffff 12.5%,#cbd5e1 25%,#94a3b8 37.5%,#cbd5e1 50%,#ffffff 62.5%,#cbd5e1 75%,#94a3b8 87.5%,#cbd5e1 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(71,85,105,.3),0 2px 8px -2px rgba(100,116,139,.45)}
-.t-bronze{color:#7c2d12;background:linear-gradient(110deg,#fb923c 0%,#ffedd5 12.5%,#fb923c 25%,#ea580c 37.5%,#fb923c 50%,#ffedd5 62.5%,#fb923c 75%,#ea580c 87.5%,#fb923c 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(154,52,18,.3),0 2px 8px -2px rgba(234,88,12,.45)}
+.t-bronze{color:#7c2d12;background:linear-gradient(110deg,#dfa275 0%,#f9e0cc 12.5%,#dfa275 25%,#bd7440 37.5%,#dfa275 50%,#f9e0cc 62.5%,#dfa275 75%,#bd7440 87.5%,#dfa275 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(154,52,18,.3),0 2px 8px -2px rgba(234,88,12,.45)}
 [data-theme="dark"] .t-gold{color:#422006;background:linear-gradient(110deg,#f59e0b 0%,#fde68a 12.5%,#f59e0b 25%,#b45309 37.5%,#f59e0b 50%,#fde68a 62.5%,#f59e0b 75%,#b45309 87.5%,#f59e0b 100%);background-size:200% 100%;}
 [data-theme="dark"] .t-silver{color:#0f172a;background:linear-gradient(110deg,#cbd5e1 0%,#f1f5f9 12.5%,#cbd5e1 25%,#64748b 37.5%,#cbd5e1 50%,#f1f5f9 62.5%,#cbd5e1 75%,#64748b 87.5%,#cbd5e1 100%);background-size:200% 100%;}
 [data-theme="dark"] .t-bronze{color:#431407;background:linear-gradient(110deg,#fb923c 0%,#fed7aa 12.5%,#fb923c 25%,#9a3412 37.5%,#fb923c 50%,#fed7aa 62.5%,#fb923c 75%,#9a3412 87.5%,#fb923c 100%);background-size:200% 100%;}
-tbody tr.tr-gold td:first-child{box-shadow:inset 4px 0 0 #f59e0b,inset 14px 0 14px -10px rgba(245,158,11,.5)}
-tbody tr.tr-silver td:first-child{box-shadow:inset 4px 0 0 #94a3b8,inset 14px 0 14px -10px rgba(148,163,184,.55)}
-tbody tr.tr-bronze td:first-child{box-shadow:inset 4px 0 0 #ea580c,inset 14px 0 14px -10px rgba(234,88,12,.4)}
+tbody tr.tr-gold td:first-child{box-shadow:inset 4px 0 0 #e2b93b,inset 14px 0 14px -10px rgba(214,170,40,.45)}
+tbody tr.tr-silver td:first-child{box-shadow:inset 4px 0 0 #a9b6c3,inset 14px 0 14px -10px rgba(148,163,184,.55)}
+tbody tr.tr-bronze td:first-child{box-shadow:inset 4px 0 0 #c27a45,inset 14px 0 14px -10px rgba(176,104,56,.4)}
 /* a little glimmer on the level's edge: a soft glow, and a spark that twinkles on it now and then, at a different
    height and time on each row */
 tbody tr[class*="tr-"] td:first-child{position:relative}
-tbody tr.tr-gold{--glim:#f59e0b}tbody tr.tr-silver{--glim:#64748b}tbody tr.tr-bronze{--glim:#ea580c}
+tbody tr.tr-gold{--glim:#d8a920}tbody tr.tr-silver{--glim:#64748b}tbody tr.tr-bronze{--glim:#b56a37}
 tbody tr[class*="tr-"] td:first-child .glm{position:absolute;left:-4px;top:28%;width:14px;height:14px;pointer-events:none;opacity:0;will-change:transform,opacity;
   background:radial-gradient(circle,#fff 0 22%,var(--glim) 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 tbody tr:nth-child(3n+1) td:first-child .glm{top:62%;animation-delay:-1.4s!important}
@@ -1160,7 +1160,7 @@ nav.tabs .ind.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.btn.quiet{transition:color .2s,text-decoration-color .2s}.btn.quiet:hover{color:var(--text);text-decoration-color:var(--accent)}}
 @media (prefers-reduced-motion:no-preference){
   /* the page arrives from the side you moved towards (--dx/--dy are set on each page change) */
-  @keyframes viewIn{from{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,26px),0);filter:blur(6px)}}
+  @keyframes viewIn{from{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,26px),0)}}
   /* squad cards are dealt onto the table, one after another */
   .enter #view .sqc{animation:dealIn .9s var(--ease-cine) both;animation-delay:calc(.18s + var(--i,0) * 55ms)}
   @keyframes dealIn{from{opacity:0;transform:translate3d(0,46px,0) rotate(-7deg) scale(.94)}}
@@ -1791,7 +1791,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 @media (max-width:420px){.logo{gap:7px}.logo b{font-size:15px!important}.logo .mark{width:28px;height:28px}.logo .beta{font-size:11px;padding:5px 7px 4px}}
 /* the narrowest phones: the beta tag goes so the log-in button fits */
 @media (max-width:400px){.logo .beta{display:none}#mgr.out{padding:9px 13px}}
-.linkish{background:none;border:0;padding:2px 0 10px;color:var(--accent);font:600 14px/1.2 var(--font);text-decoration:none;cursor:pointer}.linkish::after{content:"\00a0→"}
+.linkish{background:none;border:0;padding:9px 0;margin:-7px 0 1px;color:var(--accent);font:600 14px/1.2 var(--font);text-decoration:none;cursor:pointer}.linkish::after{content:"\00a0→"}
 
 /* Lag top section (variant I): four separate yellow tiles, a slim navy week card, the season as dashes */
 .facts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:4px 0 8px!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1869,7 +1869,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .hm-top{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .hm-top li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.hm-top li:last-child{border:0}
 .hm-n{width:18px;font:800 15px var(--font);color:var(--text-3);text-align:center;flex:none}
-.hm-who{flex:1;min-width:0;display:grid}.hm-who .who{text-align:left;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-who .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-who{flex:1;min-width:0;display:grid}.hm-who .who{padding:9px 0;margin:-9px 0;text-align:left;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-who .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-p{font:800 22px/1 "Barlow Condensed",var(--font);white-space:nowrap}.hm-p small{font-size:13px;margin-left:1px;opacity:.6}
 .hm-lg,.hm-news{margin-top:16px}
 .hm-lg .lgl-r{grid-template-columns:18px minmax(0,1fr) auto!important;column-gap:12px!important}.hm-lg .lgl-r .pl{text-align:center;padding:0!important}
@@ -1971,7 +1971,7 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 @media (min-width:700px){
   .hm-img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}}
-.th-short{display:none}@media (max-width:899px){.th-long{display:none}.th-short{display:inline}}
+.th-short{display:none}@media (max-width:1499px){.th-long{display:none}.th-short{display:inline}}
 @media (max-width:899px){
   /* the whole name, over two lines if it must; the level as just its gem, the row's edge already has the colour */
   .mkt .nm .who{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;display:inline!important}
@@ -1985,13 +1985,17 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   /* the name column and the button stay put while the stats scroll */
   .mkt td:first-child,.mkt th:first-child{position:sticky!important;left:0!important}
   .mkt td:last-child,.mkt th:last-child{position:sticky!important;right:0!important}
-  .mkt td:first-child,.mkt th:first-child{width:min(38vw,170px)!important;min-width:min(38vw,170px)!important;padding-left:max(12px,env(safe-area-inset-left))!important}
-  .mkt .who-wrap>div{max-width:calc(min(38vw,170px) - 30px)!important}
-  .mkt .who{font-size:12.5px!important}
-  .mkt td .sub{font-size:10.5px!important;line-height:1.3}
+  .mkt td:first-child,.mkt th:first-child{width:min(49vw,270px)!important;min-width:min(49vw,270px)!important;padding-left:max(14px,env(safe-area-inset-left))!important}
+  .mkt .who-wrap{gap:9px!important}.mkt .who-wrap .av{width:32px!important;height:32px!important}
+  .mkt .who-wrap>div{max-width:calc(min(49vw,270px) - 55px)!important}
+  .mkt .who{font-size:13.5px!important;letter-spacing:-.015em;padding:6px 0;margin:-6px 0}
+  .mkt td .sub{font-size:12px!important;line-height:1.35}
+  .mkt :is(th,td):nth-child(2):not(:last-child){display:none!important}
   .mkt td .sub.mk-club{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)}
   .mkt td:last-child,.mkt th:last-child{padding-right:max(12px,env(safe-area-inset-right))!important}
 }
+
+@media (max-width:374px){.mkt .who-wrap{gap:6px!important}.mkt .who-wrap .av{width:24px!important;height:24px!important}.mkt .who-wrap>div{max-width:calc(50vw - 44px)!important}}
 
 /* ===== Runner list: one-line names, tight stat columns, the sorted column in its own colour ===== */
 .mkt .nm{display:flex!important;align-items:center;gap:3px;min-width:0;flex-wrap:nowrap}
@@ -2002,8 +2006,8 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-s-total th.c-total,.mk-s-form th.c-form,.mk-s-avg th.c-avg,.mk-s-starts th.c-starts{background:var(--navy,#003c68)!important}
 .mk-s-total th.c-total button,.mk-s-form th.c-form button,.mk-s-avg th.c-avg button,.mk-s-starts th.c-starts button{color:#fff!important}
 @media (max-width:899px){
-  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:5px!important;padding-right:5px!important;min-width:0}
-  .mkt th{font-size:9.5px!important;letter-spacing:.03em!important}
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:3px!important;padding-right:3px!important;min-width:0}
+  .mkt th{font-size:11px!important;letter-spacing:.02em!important}.mkt th button{padding:9px 0;margin:-9px 0}
 }
 .mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
 .mk-l{display:inline-grid;justify-items:center}.mk-l>span{grid-area:1/1}.mk-l>span+span{visibility:hidden}
@@ -2025,7 +2029,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 @media (max-width:699px){
   h2{font-size:24px!important;margin:20px 0 10px!important}
   .hm-txt h2{font-size:36px!important}
-  .eyebrow{font-size:10px!important}
+  .eyebrow{font-size:11px!important}
   .card{padding:14px 14px!important;margin-bottom:10px}
   .card h3,.hm-card h3,.side .eyebrow:first-child{font-size:16px!important;margin-bottom:8px}
   .btn{font-size:12px;padding:9px 14px}
@@ -2071,14 +2075,14 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-fbtn b{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--gul,#ffe74d);color:#003c68;font:800 11px/18px var(--font);text-align:center;padding:0 4px}
 .mk-panel{display:grid;gap:12px;background:var(--surface,#fff);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee);padding:14px;margin:0 0 12px}
 .mk-panel[hidden]{display:none}
-.mk-l{font:800 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
+.mk-l{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 @media (hover:hover) and (pointer:fine){.mk-fbtn:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}}.mk-panel{min-width:0;overflow:hidden}
 /* the runner filters: a filter button beside the search opens a panel of labelled menus (native selects, so the
    phone opens its own picker); with the panel closed, small pills under the search show the sort and each filter */
 .mk-search{margin-bottom:8px!important}
 .mk-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0}
 .mk-bar::-webkit-scrollbar{display:none}
-.mk-pill{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;cursor:pointer;height:20px;padding:0 7px;border-radius:999px;font:700 10px/1 var(--font);white-space:nowrap;
+.mk-pill{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;cursor:pointer;height:28px;padding:0 11px;border-radius:999px;font:700 12px/1 var(--font);white-space:nowrap;
   background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
 .mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:5px}
 .mk-pill i{font-style:normal;font-size:11px;line-height:1;opacity:.75}
@@ -2092,7 +2096,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .mk-grid .mk-f:first-child{grid-column:1/-1}
 @media (min-width:760px){.mk-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.mk-grid .mk-f:first-child{grid-column:auto}}
 .mk-f{display:grid;gap:6px;min-width:0;cursor:pointer}
-.mk-l{font:800 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
+.mk-l{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 .mk-fs{position:relative;display:flex;align-items:center;min-width:0}
 .mk-fs::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--navy,#003c68);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .mk-fs .mk-dot{position:absolute;left:12px;top:50%;margin-top:-5px;pointer-events:none}
@@ -2123,17 +2127,17 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 /* ===== The box under the team, in the style of the runner list ===== */
 #view .side{background:var(--surface,#fff)!important;background-image:none!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px var(--line,#e5e9ee)!important;padding:14px!important;display:grid;gap:14px}
 #view .side::before{display:none!important}
-.sd-l{display:block;font:800 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773);margin-bottom:8px}
+.sd-l{display:block;font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773);margin-bottom:8px}
 .sd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sd-tiles>div{border-radius:14px;background:color-mix(in srgb,var(--navy,#003c68) 6%,transparent);padding:10px 12px;display:grid;gap:4px}
-.sd-tiles span{font:800 10px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
+.sd-tiles span{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 .sd-tiles b{font:800 20px/1 var(--font);color:var(--navy,#003c68);font-variant-numeric:tabular-nums}
 .sd-tiles .dn b{color:#d23b3b}
 .side .fixtures{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ===== Bottom menu: rules and terms in one list ===== */
 /* the third bottom button (Ligor) only where three fit in a row */
-@media (max-width:640px){.bigpills .bp-wide{display:none!important}}
+@media (max-width:640px){.bigpills .bp-wide{display:none!important}.bigpills:not(#_){grid-template-columns:1.25fr 1fr}.bigpills>*{padding:0 10px}}
 
 /* =====================================================================================================================
    DESIGN SYSTEM. One set of tokens and one look per kind of element, applied last so it wins over the older layers.
@@ -2154,7 +2158,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
   --ds-r-box:20px;--ds-r-ctl:14px;--ds-r-pill:999px;
   --ds-s1:4px;--ds-s2:8px;--ds-s3:12px;--ds-s4:16px;--ds-s5:24px;--ds-s6:32px;
   --ds-h-sm:30px;--ds-h-md:40px;--ds-h-lg:48px;--ds-h-field:44px;
-  --ds-fs-label:10px;--ds-fs-small:12px;--ds-fs-body:14px;--ds-fs-h3:17px;--ds-fs-h2:28px;
+  --ds-fs-label:11px;--ds-fs-small:12px;--ds-fs-body:14px;--ds-fs-h3:17px;--ds-fs-h2:28px;
   --ds-pad:20px;
   /* the older variables point at the tokens, so everything built on them follows */
   --r:var(--ds-r-box);--r-sm:var(--ds-r-pill);--line:var(--ds-line);--line-2:var(--ds-line-2);
@@ -2195,7 +2199,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 /* the text link */
 .btn.more{min-height:0!important;padding:6px 0!important;box-shadow:none!important;background:none!important;color:var(--ds-navy)!important;font:700 13px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:0!important}
 /* the bottom band's buttons: large pills */
-.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 var(--ds-fs-small)/1 var(--font)!important;letter-spacing:.06em!important;border-radius:var(--ds-r-pill)!important}
+.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 14px/1 var(--font)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;border-radius:var(--ds-r-pill)!important}
 /* round icon buttons */
 .bd-arr{border-radius:50%!important}
 /* the filter button sits beside the search field: same height and corners as the field */
@@ -2248,11 +2252,11 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 
 /* league table: the sort button (total or week) at the top right */
 .lgt-sort{display:flex;gap:2px;width:max-content;margin:0 0 8px auto;padding:3px;border-radius:999px;background:var(--ds-line,#e9edf1)}
-.lgt-sort button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lgt-sort button{border:0;background:none;min-height:32px;padding:6px 14px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lgt-sort button.on{background:#fff;color:#003c68;box-shadow:0 1px 3px rgba(0,30,60,.15)}
 .lgt-sort button:active{transform:scale(.96)}
 /* head to head: one line per runner name, so both teams' rows stay level */
-.h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}.h2h-nm>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.h2h-nm .h2h-b{flex:none}
+.h2h-nm{display:flex;align-items:center;gap:4px;min-width:0;text-wrap:balance}.h2h-nm>span{overflow-wrap:break-word;min-width:0}.h2h-nm .h2h-b{flex:none}
 .h2h-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* invite sheet: the code and the link, each with a small copy button; the share button by the link */
@@ -2313,7 +2317,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .fixtures .tag::before,#view .side .fixtures .tag::after{display:none!important}
 #view .side .fixtures .tag:first-child{padding-top:2px!important}
 #view .side .fixtures .fx-n{font:700 14px/1.3 var(--font);color:var(--ds-ink,#0b0f14);min-width:0;overflow-wrap:anywhere}
-#view .side .fixtures .fx-x{display:inline-block;margin-left:8px;padding:2px 6px;border-radius:6px;background:#ffe74d;color:#003c68;font:800 10.5px/1.2 var(--font);font-style:normal;vertical-align:1px}
+#view .side .fixtures .fx-x{display:inline-block;margin-left:8px;padding:2px 6px;border-radius:6px;background:#ffe74d;color:#003c68;font:800 11px/1.2 var(--font);font-style:normal;vertical-align:1px}
 #view .side .fixtures .fx-d{font:600 12.5px/1 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap;font-variant-numeric:tabular-nums}
 #view .side .fixtures .wkbtn{grid-column:1/-1;justify-self:stretch!important;display:flex!important;align-items:center;justify-content:center;gap:6px;
   margin:12px 0 0!important;min-height:42px!important;height:auto!important;padding:0 14px!important;border:0!important;border-radius:12px!important;
@@ -2331,7 +2335,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .sd-tiles.sd2{gap:10px}
 #view .side .sd2>div{position:relative;display:grid!important;align-content:start;gap:6px!important;padding:13px 14px 12px!important;
   border-radius:16px!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec)!important}
-#view .side .sd2>div>span:first-child{font:800 10.5px/1 var(--font)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)!important}
+#view .side .sd2>div>span:first-child{font:800 11px/1 var(--font)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)!important}
 #view .side .sd2 b{display:flex;align-items:baseline;gap:2px;font:800 26px/1 var(--font)!important;color:#003c68!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #view .side .sd2 b small{font:700 14px/1 var(--font);color:var(--ds-ink-3,#8a96a3);letter-spacing:0}
 #view .side .sd2>div.free{background:color-mix(in srgb,#ffe74d 35%,#fff)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#ffe74d 80%,#e3c400)!important}
@@ -2346,7 +2350,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view .side .sd3 b{font-size:20px!important}
 #view .side .sd-chip{position:relative;display:grid;align-content:start;text-align:left;border:0;cursor:pointer;font:inherit;background:#fff;
   box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec);color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#view .side .sd-chip>span{font:800 10.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)}
+#view .side .sd-chip>span{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)}
 #view .side .sd-chip b{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
 #view .side .sd-chip .cdot{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#ffe74d;color:#003c68}
 #view .side .sd-chip .cdot svg{width:13px;height:13px}
@@ -2391,6 +2395,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .lg-lock-ic svg{width:24px;height:24px;fill:none;stroke:#ffe74d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lg-lock-ic svg rect{fill:#ffe74d}
 /* sign in: creating an account as its own clear choice */
+#view .grid2:has(>.authcard){grid-template-columns:minmax(0,1fr)!important}.authcard{max-width:520px}.authcard~*,.grid2:has(>.authcard)~.card{max-width:520px}.authcard input.name,.grid2 .field input.name{max-width:none}
 .auth-new{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,#e3e7ec)}
 .auth-new span{font:600 14px/1.3 var(--font);color:var(--ds-ink,#0b0f14)}
 
@@ -2484,8 +2489,8 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-bars span{display:grid;justify-items:center;gap:4px;min-width:26px;flex:1 1 26px}
 .rp-bars i{display:block;width:72%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--ds-navy,#003c68)}
 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
-.rp-bars b{font:700 10.5px/1 var(--font);color:var(--ds-ink,#0b0f14);min-height:11px;font-variant-numeric:tabular-nums}
-.rp-bars small{font:600 10px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
+.rp-bars b{font:700 11px/1 var(--font);color:var(--ds-ink,#0b0f14);min-height:11px;font-variant-numeric:tabular-nums}
+.rp-bars small{font:600 11px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
 .rp .phbox{margin-top:2px;background:var(--ds-tint,rgba(0,60,104,.06))!important;border-radius:var(--ds-r-box,20px)!important}.rp .rmline{margin:2px 0 0}
 @media (max-width:640px){.rp-id h2{font-size:22px!important}}
 @media (max-width:640px){.sheet[data-key^="prof|"]{padding-top:0!important}}
@@ -2493,8 +2498,6 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-buy{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
   background:none;pointer-events:none}
 .rp-buy>*{pointer-events:auto}
-/* no band behind the button: the reason it can't be bought sits in a small frosted pill so it reads over the page */
-.rp-buy p{justify-self:center;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--surface,#fff) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:0;text-align:center;font:600 12px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
 .rp-act span{font:800 13px/1 var(--font);padding:6px 10px 5px;border-radius:999px;background:var(--ds-yellow,#ffe74d);color:#002847;font-variant-numeric:tabular-nums}
@@ -2683,7 +2686,7 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .gh-end .hm-cta{margin-top:14px;justify-content:center}
 .gh-end .btn:not(.on){color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gh-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gh-stats>div{padding:12px 6px 11px;border-radius:16px;gap:5px;justify-items:center;text-align:center}.gh-stats>div::after{display:none}.gh-stats span{font-size:9px;letter-spacing:.06em;justify-content:center}.gh-stats span::before{display:none}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:clamp(22px,7vw,30px);white-space:nowrap}.gh-end{padding:26px 18px}}
+@media (max-width:640px){.gh-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gh-stats>div{padding:12px 6px 11px;border-radius:16px;gap:5px;justify-items:center;text-align:center}.gh-stats>div::after{display:none}.gh-stats span{font-size:10.5px;letter-spacing:.01em;white-space:nowrap;justify-content:center}.gh-stats span::before{display:none}.gh-grid{grid-template-columns:1fr}.gh-stats b{font-size:clamp(22px,7vw,30px);white-space:nowrap}.gh-end{padding:26px 18px}}
 /* the guest start page, second pass: headline and the three cards side by side, examples that fill every card */
 .intro.gh-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 18px}
 .gh-intro h1{word-spacing:0!important;margin:12px 0 0!important}
@@ -2702,13 +2705,14 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 .gh-ck{width:22px;height:22px;font-size:13px;margin:0;vertical-align:0}
 .gh-ent{min-height:44px}
 .gh-pf{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:#f4f6f8;color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:transform .12s cubic-bezier(.23,1,.32,1)}
-.gh-pf span{display:grid;gap:3px;min-width:0;flex:1}.gh-pf b{font:700 15px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gh-pf i{font:500 13px/1.2 var(--font);font-style:normal;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh-pf span{display:grid;gap:3px;min-width:0;flex:1}.gh-pf b{font:700 15px/1.2 var(--font);overflow-wrap:anywhere}.gh-pf i{font:500 13px/1.2 var(--font);font-style:normal;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gh-pf em{font:800 20px/1 "Barlow Condensed",var(--font);font-style:normal;color:#003c68;white-space:nowrap}
 .gh-pf::after{content:"→";font-weight:800;color:#003c68}
+@media (min-width:641px) and (max-width:1499px){.gh-pf{gap:9px;padding:12px}.gh-pf::after{display:none}.gh-pf i{white-space:normal}}
 .gh-pf:active{transform:scale(.98)}
 .gh-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
 .gh-wk span{display:grid;justify-items:center;gap:4px;padding:8px 0 7px;border-radius:12px;background:#f4f6f8;color:#003c68;position:relative}
-.gh-wk i{font:700 10.5px/1 var(--font);font-style:normal;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.gh-wk i{font:700 11px/1 var(--font);font-style:normal;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
 .gh-wk b{font:800 18px/1 "Barlow Condensed",var(--font)}
 .gh-wk .race{background:#ffe74d;color:#002847}
 .gh-wk .lock{background:#003c68;color:#fff}.gh-wk .lock i{opacity:.85}
@@ -2799,6 +2803,8 @@ header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;heigh
 @media (prefers-reduced-motion:reduce){.sqc-sh .sw-tgt{animation:none}}
 /* the empty-slot version matches */
 .rc.slot .swapto{background:#ffe74d!important;color:#002847!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)!important;border-radius:999px!important;font-weight:800!important}
+/* four numbers in a row on the narrowest phones */
+@media (max-width:374px){.gh-stats>div:not(#_){padding-inline:2px}.gh-stats>div :is(span,small,dt):not(#_){font-size:9.5px!important;letter-spacing:-.02em!important}.gh-stats>div :is(b,strong,dd):not(#_){font-size:20px!important}}
 /* ---------- backgrounds: the map stays quiet behind the content; behind each team a small hill of contour lines, mirrored around the middle ---------- */
 .terrain svg{-webkit-mask:radial-gradient(ellipse 50% 60% at 50% 45%,rgba(0,0,0,.4),#000 100%);mask:radial-gradient(ellipse 50% 60% at 50% 45%,rgba(0,0,0,.4),#000 100%)}
 .squadwrap .squad.ab::before{inset:-10px -16px -6px!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 600%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cg fill=%22none%22 stroke=%22rgba%280,60,104,.11%29%22%3E%3Cpath d=%22M549.4 330.0 549.3 332.2 548.9 334.4 548.2 336.6 547.2 338.7 546.0 340.8 544.5 342.8 542.7 344.7 540.8 346.4 538.6 348.1 536.3 349.6 533.8 351.1 531.2 352.4 528.5 353.6 525.7 354.6 522.9 355.5 519.9 356.4 516.9 357.0 513.9 357.6 510.9 358.1 507.8 358.4 504.7 358.6 501.6 358.8 498.4 358.8 495.3 358.6 492.2 358.4 489.1 358.1 486.1 357.6 483.1 357.0 480.1 356.4 477.1 355.5 474.3 354.6 471.5 353.6 468.8 352.4 466.2 351.1 463.7 349.6 461.4 348.1 459.2 346.4 457.3 344.7 455.5 342.8 454.0 340.8 452.8 338.7 451.8 336.6 451.1 334.4 450.7 332.2 450.6 330.0 450.8 327.8 451.3 325.6 452.1 323.4 453.2 321.3 454.5 319.3 456.1 317.4 457.9 315.6 459.9 313.8 462.1 312.2 464.5 310.8 467.0 309.4 469.5 308.2 472.2 307.1 475.0 306.1 477.8 305.2 480.7 304.5 483.6 303.8 486.5 303.3 489.5 302.9 492.5 302.5 495.5 302.3 498.5 302.2 501.5 302.2 504.5 302.3 507.5 302.5 510.5 302.9 513.5 303.3 516.4 303.8 519.3 304.5 522.2 305.2 525.0 306.1 527.8 307.1 530.5 308.2 533.0 309.4 535.5 310.8 537.9 312.2 540.1 313.8 542.1 315.6 543.9 317.4 545.5 319.3 546.8 321.3 547.9 323.4 548.7 325.6 549.2 327.8 549.4 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M599.0 330.0 598.9 334.5 598.2 338.9 596.9 343.3 595.0 347.6 592.5 351.7 589.5 355.7 586.0 359.5 582.1 363.1 577.8 366.5 573.2 369.6 568.3 372.5 563.1 375.2 557.7 377.6 552.1 379.8 546.3 381.8 540.4 383.5 534.4 385.0 528.3 386.2 522.1 387.2 515.8 387.9 509.5 388.4 503.2 388.7 496.8 388.7 490.5 388.4 484.2 387.9 477.9 387.2 471.7 386.2 465.6 385.0 459.6 383.5 453.7 381.8 447.9 379.8 442.3 377.6 436.9 375.2 431.7 372.5 426.8 369.6 422.2 366.5 417.9 363.1 414.0 359.5 410.5 355.7 407.5 351.7 405.0 347.6 403.1 343.3 401.8 338.9 401.1 334.5 401.0 330.0 401.5 325.6 402.6 321.2 404.4 316.9 406.7 312.7 409.5 308.8 412.8 305.0 416.6 301.4 420.7 298.0 425.1 294.9 429.9 292.0 434.8 289.4 440.0 287.0 445.3 284.9 450.8 282.9 456.4 281.2 462.0 279.7 467.7 278.5 473.5 277.4 479.4 276.6 485.2 276.0 491.1 275.5 497.0 275.3 503.0 275.3 508.9 275.5 514.8 276.0 520.6 276.6 526.5 277.4 532.3 278.5 538.0 279.7 543.6 281.2 549.2 282.9 554.7 284.9 560.0 287.0 565.2 289.4 570.1 292.0 574.9 294.9 579.3 298.0 583.4 301.4 587.2 305.0 590.5 308.8 593.3 312.7 595.6 316.9 597.4 321.2 598.5 325.6 599.0 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M648.9 330.0 648.9 336.7 647.9 343.4 646.0 350.0 643.2 356.5 639.5 362.8 635.0 368.8 629.8 374.5 624.0 380.0 617.6 385.1 610.7 389.9 603.3 394.4 595.5 398.5 587.5 402.2 579.1 405.6 570.4 408.7 561.5 411.4 552.4 413.7 543.2 415.7 533.7 417.3 524.2 418.5 514.6 419.3 504.9 419.7 495.1 419.7 485.4 419.3 475.8 418.5 466.3 417.3 456.8 415.7 447.6 413.7 438.5 411.4 429.6 408.7 420.9 405.6 412.5 402.2 404.5 398.5 396.7 394.4 389.3 389.9 382.4 385.1 376.0 380.0 370.2 374.5 365.0 368.8 360.5 362.8 356.8 356.5 354.0 350.0 352.1 343.4 351.1 336.7 351.1 330.0 352.1 323.3 354.0 316.8 356.8 310.4 360.5 304.2 365.0 298.3 370.1 292.7 375.9 287.4 382.3 282.5 389.1 278.0 396.2 273.8 403.7 270.0 411.4 266.5 419.3 263.4 427.4 260.6 435.6 258.1 444.0 255.9 452.4 254.0 460.9 252.4 469.5 251.2 478.2 250.2 486.9 249.6 495.6 249.3 504.4 249.3 513.1 249.6 521.8 250.2 530.5 251.2 539.1 252.4 547.6 254.0 556.0 255.9 564.4 258.1 572.6 260.6 580.7 263.4 588.6 266.5 596.3 270.0 603.8 273.8 610.9 278.0 617.7 282.5 624.1 287.4 629.9 292.7 635.0 298.3 639.5 304.2 643.2 310.4 646.0 316.8 647.9 323.3 648.9 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M699.0 330.0 699.2 339.0 698.1 348.0 695.6 356.8 692.0 365.5 687.1 373.9 681.2 382.0 674.3 389.8 666.5 397.1 657.9 404.0 648.7 410.5 638.9 416.6 628.6 422.2 617.9 427.3 606.7 432.0 595.1 436.3 583.2 440.1 571.0 443.4 558.5 446.2 545.8 448.4 532.8 450.2 519.8 451.3 506.6 451.9 493.4 451.9 480.2 451.3 467.2 450.2 454.2 448.4 441.5 446.2 429.0 443.4 416.8 440.1 404.9 436.3 393.3 432.0 382.1 427.3 371.4 422.2 361.1 416.6 351.3 410.5 342.1 404.0 333.5 397.1 325.7 389.8 318.8 382.0 312.9 373.9 308.0 365.5 304.4 356.8 301.9 348.0 300.8 339.0 301.0 330.0 302.5 321.1 305.3 312.3 309.4 303.9 314.6 295.7 320.9 287.9 328.0 280.6 336.0 273.7 344.7 267.4 353.8 261.5 363.5 256.1 373.5 251.2 383.7 246.7 394.2 242.6 404.8 239.0 415.6 235.7 426.6 232.9 437.6 230.4 448.8 228.3 460.0 226.6 471.4 225.3 482.8 224.5 494.3 224.1 505.7 224.1 517.2 224.5 528.6 225.3 540.0 226.6 551.2 228.3 562.4 230.4 573.4 232.9 584.4 235.7 595.2 239.0 605.8 242.6 616.3 246.7 626.5 251.2 636.5 256.1 646.2 261.5 655.3 267.4 664.0 273.7 672.0 280.6 679.1 287.9 685.4 295.7 690.6 303.9 694.7 312.3 697.5 321.1 699.0 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M749.4 330.0 749.8 341.3 748.6 352.5 745.7 363.7 741.2 374.6 735.2 385.2 727.8 395.4 719.2 405.2 709.5 414.5 698.9 423.2 687.4 431.5 675.2 439.1 662.3 446.3 648.9 452.9 634.9 459.0 620.4 464.6 605.5 469.5 590.1 473.9 574.3 477.6 558.2 480.6 541.8 482.9 525.2 484.5 508.4 485.3 491.6 485.3 474.8 484.5 458.2 482.9 441.8 480.6 425.7 477.6 409.9 473.9 394.5 469.5 379.6 464.6 365.1 459.0 351.1 452.9 337.7 446.3 324.8 439.1 312.6 431.5 301.1 423.2 290.5 414.5 280.8 405.2 272.2 395.4 264.8 385.2 258.8 374.6 254.3 363.7 251.4 352.5 250.2 341.3 250.6 330.0 252.8 318.8 256.7 307.9 262.2 297.4 269.0 287.3 277.2 277.7 286.6 268.7 296.8 260.3 307.9 252.5 319.5 245.4 331.7 238.9 344.2 232.9 356.9 227.5 369.9 222.6 383.1 218.1 396.4 214.2 409.8 210.7 423.4 207.6 437.1 205.0 450.9 202.9 464.8 201.3 478.9 200.2 492.9 199.7 507.1 199.7 521.1 200.2 535.2 201.3 549.1 202.9 562.9 205.0 576.6 207.6 590.2 210.7 603.6 214.2 616.9 218.1 630.1 222.6 643.1 227.5 655.8 232.9 668.3 238.9 680.5 245.4 692.1 252.5 703.2 260.3 713.4 268.7 722.8 277.7 731.0 287.3 737.8 297.4 743.3 307.9 747.2 318.8 749.4 330.0Z%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M799.9 330.0 800.8 343.6 799.6 357.2 796.3 370.6 791.0 383.8 783.9 396.7 775.1 409.0 764.8 420.8 753.2 432.1 740.4 442.7 726.7 452.7 712.1 462.1 696.7 470.9 680.5 479.1 663.8 486.6 646.3 493.5 628.3 499.8 609.7 505.3 590.6 510.0 571.0 513.8 551.0 516.8 530.8 518.8 510.3 519.8 489.7 519.8 469.2 518.8 449.0 516.8 429.0 513.8 409.4 510.0 390.3 505.3 371.7 499.8 353.7 493.5 336.2 486.6 319.5 479.1 303.3 470.9 287.9 462.1 273.3 452.7 259.6 442.7 246.8 432.1 235.2 420.8 224.9 409.0 216.1 396.7 209.0 383.8 203.7 370.6 200.4 357.2 199.2 343.6 200.1 330.0 203.1 316.6 208.1 303.5 215.1 290.9 223.8 278.9 234.1 267.6 245.7 256.9 258.3 247.1 271.9 238.0 286.1 229.7 300.8 222.2 315.8 215.3 331.1 209.0 346.5 203.3 362.1 198.1 377.8 193.5 393.6 189.3 409.6 185.7 425.8 182.6 442.1 180.1 458.5 178.1 475.0 176.8 491.7 176.2 508.3 176.2 525.0 176.8 541.5 178.1 557.9 180.1 574.2 182.6 590.4 185.7 606.4 189.3 622.2 193.5 637.9 198.1 653.5 203.3 668.9 209.0 684.2 215.3 699.2 222.2 713.9 229.7 728.1 238.0 741.7 247.1 754.3 256.9 765.9 267.6 776.2 278.9 784.9 290.9 791.9 303.5 796.9 316.6 799.9 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M850.7 330.0 851.7 345.9 850.2 361.8 846.2 377.5 839.8 392.9 831.3 407.8 820.8 422.2 808.7 435.9 795.0 448.9 780.0 461.2 763.9 472.8 746.8 483.8 728.9 494.0 710.2 503.6 690.7 512.4 670.5 520.6 649.6 527.9 628.1 534.5 605.8 540.1 583.0 544.7 559.7 548.3 536.0 550.7 512.0 551.9 488.0 551.9 464.0 550.7 440.3 548.3 417.0 544.7 394.2 540.1 371.9 534.5 350.4 527.9 329.5 520.6 309.3 512.4 289.8 503.6 271.1 494.0 253.2 483.8 236.1 472.8 220.0 461.2 205.0 448.9 191.3 435.9 179.2 422.2 168.7 407.8 160.2 392.9 153.8 377.5 149.8 361.8 148.3 345.9 149.3 330.0 152.8 314.3 158.8 299.1 167.1 284.3 177.4 270.3 189.6 257.1 203.3 244.8 218.3 233.4 234.3 222.9 251.0 213.3 268.2 204.5 285.7 196.5 303.5 189.2 321.4 182.5 339.5 176.4 357.7 170.9 376.0 166.0 394.6 161.6 413.3 157.9 432.3 154.8 451.5 152.4 470.8 150.8 490.3 150.0 509.7 150.0 529.2 150.8 548.5 152.4 567.7 154.8 586.7 157.9 605.4 161.6 624.0 166.0 642.3 170.9 660.5 176.4 678.6 182.5 696.5 189.2 714.3 196.5 731.8 204.5 749.0 213.3 765.7 222.9 781.7 233.4 796.7 244.8 810.4 257.1 822.6 270.3 832.9 284.3 841.2 299.1 847.2 314.3 850.7 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M901.8 330.0 902.9 348.2 901.0 366.4 896.3 384.3 888.8 401.9 878.8 419.0 866.6 435.3 852.4 450.9 836.6 465.7 819.4 479.7 800.9 492.9 781.4 505.3 761.0 517.0 739.7 527.9 717.6 538.1 694.7 547.5 670.9 556.1 646.4 563.7 621.0 570.3 595.0 575.7 568.3 579.9 541.2 582.8 513.8 584.2 486.2 584.2 458.8 582.8 431.7 579.9 405.0 575.7 379.0 570.3 353.6 563.7 329.1 556.1 305.3 547.5 282.4 538.1 260.3 527.9 239.0 517.0 218.6 505.3 199.1 492.9 180.6 479.7 163.4 465.7 147.6 450.9 133.4 435.3 121.2 419.0 111.2 401.9 103.7 384.3 99.0 366.4 97.1 348.2 98.2 330.0 102.3 312.1 109.3 294.6 118.9 277.7 130.9 261.7 145.1 246.7 161.1 232.6 178.4 219.7 196.8 207.8 216.0 196.9 235.7 186.9 255.8 177.8 276.0 169.5 296.4 161.9 316.9 154.9 337.5 148.5 358.4 142.7 379.5 137.6 400.8 133.1 422.5 129.5 444.4 126.6 466.6 124.7 488.8 123.7 511.2 123.7 533.4 124.7 555.6 126.6 577.5 129.5 599.2 133.1 620.5 137.6 641.6 142.7 662.5 148.5 683.1 154.9 703.6 161.9 724.0 169.5 744.2 177.8 764.3 186.9 784.0 196.9 803.2 207.8 821.6 219.7 838.9 232.6 854.9 246.7 869.1 261.7 881.1 277.7 890.7 294.6 897.7 312.1 901.8 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M953.0 330.0 954.2 350.5 952.0 371.0 946.5 391.2 937.8 411.0 926.3 430.1 912.3 448.4 896.1 465.9 878.1 482.4 858.6 498.1 837.8 512.8 815.8 526.8 792.9 539.9 769.1 552.2 744.4 563.7 718.7 574.4 692.2 584.2 664.7 592.9 636.2 600.5 607.0 606.8 577.0 611.7 546.4 615.0 515.5 616.7 484.5 616.7 453.6 615.0 423.0 611.7 393.0 606.8 363.8 600.5 335.3 592.9 307.8 584.2 281.3 574.4 255.6 563.7 230.9 552.2 207.1 539.9 184.2 526.8 162.2 512.8 141.4 498.1 121.9 482.4 103.9 465.9 87.7 448.4 73.7 430.1 62.2 411.0 53.5 391.2 48.0 371.0 45.8 350.5 47.0 330.0 51.6 309.8 59.5 290.1 70.6 271.1 84.4 253.1 100.6 236.2 118.8 220.5 138.6 206.0 159.5 192.7 181.2 180.6 203.5 169.5 226.0 159.3 248.7 149.9 271.5 141.3 294.4 133.4 317.5 126.1 340.8 119.4 364.4 113.5 388.4 108.3 412.7 104.0 437.3 100.7 462.3 98.4 487.4 97.3 512.6 97.3 537.7 98.4 562.7 100.7 587.3 104.0 611.6 108.3 635.6 113.5 659.2 119.4 682.5 126.1 705.6 133.4 728.5 141.3 751.3 149.9 774.0 159.3 796.5 169.5 818.8 180.6 840.5 192.7 861.4 206.0 881.2 220.5 899.4 236.2 915.6 253.1 929.4 271.1 940.5 290.1 948.4 309.8 953.0 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M1004.5 330.0 1005.8 352.8 1003.2 375.6 996.8 398.1 986.9 420.1 973.9 441.3 958.0 461.6 939.8 480.9 919.5 499.1 897.7 516.4 874.5 532.7 850.1 548.1 824.7 562.7 798.4 576.4 771.1 589.3 742.8 601.3 713.4 612.3 683.0 622.2 651.5 630.8 619.0 638.0 585.7 643.5 551.7 647.3 517.3 649.3 482.7 649.3 448.3 647.3 414.3 643.5 381.0 638.0 348.5 630.8 317.0 622.2 286.6 612.3 257.2 601.3 228.9 589.3 201.6 576.4 175.3 562.7 149.9 548.1 125.5 532.7 102.3 516.4 80.5 499.1 60.2 480.9 42.0 461.6 26.1 441.3 13.1 420.1 3.2 398.1 -3.2 375.6 -5.8 352.8 -4.5 330.0 0.7 307.5 9.6 285.5 22.1 264.5 37.7 244.5 56.0 225.7 76.5 208.4 98.8 192.4 122.3 177.7 146.6 164.3 171.3 152.1 196.4 140.8 221.5 130.5 246.8 120.9 272.1 112.0 297.5 103.7 323.2 96.2 349.3 89.4 375.8 83.5 402.8 78.5 430.2 74.7 458.0 72.0 486.0 70.7 514.0 70.7 542.0 72.0 569.8 74.7 597.2 78.5 624.2 83.5 650.7 89.4 676.8 96.2 702.5 103.7 727.9 112.0 753.2 120.9 778.5 130.5 803.6 140.8 828.7 152.1 853.4 164.3 877.7 177.7 901.2 192.4 923.5 208.4 944.0 225.7 962.3 244.5 977.9 264.5 990.4 285.5 999.3 307.5 1004.5 330.0Z%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M1056.3 330.0 1057.6 355.2 1054.6 380.3 1047.4 405.1 1036.2 429.2 1021.5 452.5 1003.7 474.7 983.3 495.8 960.8 515.8 936.6 534.7 911.0 552.5 884.2 569.4 856.3 585.3 827.5 600.4 797.7 614.7 766.7 628.0 734.6 640.3 701.3 651.4 666.8 661.1 631.1 669.2 594.4 675.5 557.0 679.8 519.1 682.0 480.9 682.0 443.0 679.8 405.6 675.5 368.9 669.2 333.2 661.1 298.7 651.4 265.4 640.3 233.3 628.0 202.3 614.7 172.5 600.4 143.7 585.3 115.8 569.4 89.0 552.5 63.4 534.7 39.2 515.8 16.7 495.8 -3.7 474.7 -21.5 452.5 -36.2 429.2 -47.4 405.1 -54.6 380.3 -57.6 355.2 -56.3 330.0 -50.5 305.2 -40.5 281.0 -26.6 257.8 -9.1 235.8 11.4 215.3 34.3 196.2 59.1 178.7 85.1 162.8 112.0 148.2 139.4 134.8 166.9 122.5 194.5 111.1 222.1 100.5 249.8 90.7 277.6 81.5 305.7 73.0 334.2 65.3 363.3 58.6 392.9 52.9 423.1 48.5 453.6 45.5 484.5 43.9 515.5 43.9 546.4 45.5 576.9 48.5 607.1 52.9 636.7 58.6 665.8 65.3 694.3 73.0 722.4 81.5 750.2 90.7 777.9 100.5 805.5 111.1 833.1 122.5 860.6 134.8 888.0 148.2 914.9 162.8 940.9 178.7 965.7 196.2 988.6 215.3 1009.1 235.8 1026.6 257.8 1040.5 281.0 1050.5 305.2 1056.3 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M1108.2 330.0 1109.6 357.5 1106.2 385.0 1098.0 412.0 1085.5 438.3 1069.1 463.6 1049.4 487.8 1026.8 510.7 1002.0 532.4 975.4 552.8 947.3 572.2 918.1 590.5 887.8 607.9 856.5 624.4 824.2 640.0 790.6 654.7 755.8 668.3 719.6 680.7 682.1 691.5 643.2 700.6 603.2 707.6 562.3 712.4 520.8 714.9 479.2 714.9 437.7 712.4 396.8 707.6 356.8 700.6 317.9 691.5 280.4 680.7 244.2 668.3 209.4 654.7 175.8 640.0 143.5 624.4 112.2 607.9 81.9 590.5 52.7 572.2 24.6 552.8 -2.0 532.4 -26.8 510.7 -49.4 487.8 -69.1 463.6 -85.5 438.3 -98.0 412.0 -106.2 385.0 -109.6 357.5 -108.2 330.0 -101.9 302.8 -90.8 276.4 -75.3 251.1 -55.9 227.2 -33.2 204.8 -7.9 184.1 19.5 165.2 48.2 147.8 77.7 132.0 107.6 117.6 137.7 104.3 167.7 91.9 197.6 80.3 227.6 69.4 257.7 59.3 288.2 49.8 319.2 41.2 350.7 33.6 383.0 27.2 415.9 22.2 449.3 18.8 483.1 17.0 516.9 17.0 550.7 18.8 584.1 22.2 617.0 27.2 649.3 33.6 680.8 41.2 711.8 49.8 742.3 59.3 772.4 69.4 802.4 80.3 832.3 91.9 862.3 104.3 892.4 117.6 922.3 132.0 951.8 147.8 980.5 165.2 1007.9 184.1 1033.2 204.8 1055.9 227.2 1075.3 251.1 1090.8 276.4 1101.9 302.8 1108.2 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M1160.4 330.0 1161.9 359.9 1158.0 389.7 1148.9 419.0 1134.9 447.5 1116.8 474.8 1095.0 500.9 1070.2 525.6 1043.0 548.9 1014.0 570.9 983.5 591.8 951.9 611.5 919.2 630.3 885.4 648.3 850.6 665.3 814.4 681.4 776.9 696.3 737.9 709.9 697.4 721.9 655.3 732.0 612.0 739.8 567.6 745.2 522.6 747.9 477.4 747.9 432.4 745.2 388.0 739.8 344.7 732.0 302.6 721.9 262.1 709.9 223.1 696.3 185.6 681.4 149.4 665.3 114.6 648.3 80.8 630.3 48.1 611.5 16.5 591.8 -14.0 570.9 -43.0 548.9 -70.2 525.6 -95.0 500.9 -116.8 474.8 -134.9 447.5 -148.9 419.0 -158.0 389.7 -161.9 359.9 -160.4 330.0 -153.5 300.5 -141.3 271.9 -124.3 244.4 -102.9 218.5 -77.9 194.3 -50.1 172.0 -20.1 151.6 11.3 133.0 43.5 116.0 76.0 100.5 108.6 86.1 141.0 72.7 173.2 60.2 205.5 48.3 237.9 37.1 270.7 26.7 304.1 17.1 338.2 8.6 373.0 1.5 408.7 -4.2 444.9 -8.0 481.6 -10.0 518.4 -10.0 555.1 -8.0 591.3 -4.2 627.0 1.5 661.8 8.6 695.9 17.1 729.3 26.7 762.1 37.1 794.5 48.3 826.8 60.2 859.0 72.7 891.4 86.1 924.0 100.5 956.5 116.0 988.7 133.0 1020.1 151.6 1050.1 172.0 1077.9 194.3 1102.9 218.5 1124.3 244.4 1141.3 271.9 1153.5 300.5 1160.4 330.0Z%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M1212.8 330.0 1214.4 362.2 1210.0 394.4 1199.8 426.0 1184.5 456.6 1164.5 486.0 1140.6 514.0 1113.5 540.5 1084.0 565.4 1052.5 589.0 1019.5 611.3 985.5 632.4 950.3 652.7 914.2 672.0 876.9 690.5 838.2 708.0 798.1 724.3 756.3 739.2 712.7 752.4 667.5 763.5 620.8 772.1 573.0 778.1 524.4 781.1 475.6 781.1 427.0 778.1 379.2 772.1 332.5 763.5 287.3 752.4 243.7 739.2 201.9 724.3 161.8 708.0 123.1 690.5 85.8 672.0 49.7 652.7 14.5 632.4 -19.5 611.3 -52.5 589.0 -84.0 565.4 -113.5 540.5 -140.6 514.0 -164.5 486.0 -184.5 456.6 -199.8 426.0 -210.0 394.4 -214.4 362.2 -212.8 330.0 -205.3 298.2 -192.0 267.3 -173.4 237.7 -150.0 209.8 -122.7 183.8 -92.2 159.9 -59.6 138.0 -25.4 118.2 9.4 100.1 44.6 83.4 79.6 68.1 114.4 53.7 149.0 40.1 183.5 27.3 218.2 15.0 253.2 3.6 289.0 -7.0 325.6 -16.4 363.1 -24.4 401.4 -30.7 440.5 -35.0 480.1 -37.2 519.9 -37.2 559.5 -35.0 598.6 -30.7 636.9 -24.4 674.4 -16.4 711.0 -7.0 746.8 3.6 781.8 15.0 816.5 27.3 851.0 40.1 885.6 53.7 920.4 68.1 955.4 83.4 990.6 100.1 1025.4 118.2 1059.6 138.0 1092.2 159.9 1122.7 183.8 1150.0 209.8 1173.4 237.7 1192.0 267.3 1205.3 298.2 1212.8 330.0Z%22 stroke-width=%221.3%22/%3E%3C/g%3E%3C/svg%3E") 50% 50%/cover no-repeat!important;
@@ -3038,7 +3044,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .two>aside.side{grid-column:1}
   .two>.side2{grid-column:2;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   /* tablets and narrower desktops: only the week's top scorers, so the list keeps its room */
-  @media (max-width:1499px){.two>.side2{grid-template-columns:minmax(0,1fr)}.two>.side2>.hm-card:nth-child(2){display:none}}
+  @media (max-width:1499px){.two>.side2{grid-template-columns:minmax(0,1fr)}}
   body{padding-bottom:0!important}
   /* the footer band runs the full width beside the sidebar; its buttons stay in line with the page */
   body>.container>.bigpills{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important;border-radius:0!important;
@@ -3079,7 +3085,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .lv2 .lc-tot{font:900 30px/1 var(--font)!important;letter-spacing:-.03em}.lv2 .lc-tot small{font-size:13px;font-weight:800;margin-left:2px;color:var(--ds-ink-3,#8a96a3)}
 .lv2 .lv-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
 .lv2 .lv-m{display:grid;gap:2px;min-width:0;flex:1}
-.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
+.lv2 .lv-n{display:flex;align-items:center;gap:2px;min-width:0}.lv2 .lv-n .who{padding:9px 0;margin:-9px 0;font:700 14.5px/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .lv2 .lv-d{font:500 12px/1.3 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
 .lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
@@ -3116,7 +3122,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .pf-hero .sub{font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 .pf-hero~.kv{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:4px 0 14px!important}
 #view .pf-hero~.kv>div:not(#_){background:#fff!important;box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec)!important;border-radius:var(--ds-r-ctl,14px)!important;text-align:center;padding:10px 6px!important}
-#view .pf-hero~.kv span{font:800 10px/1 var(--font)!important;letter-spacing:.1em!important;color:var(--ds-ink-2,#5b6773)!important}
+#view .pf-hero~.kv span{font:800 11px/1 var(--font)!important;letter-spacing:.06em!important;color:var(--ds-ink-2,#5b6773)!important}
 #view .pf-hero~.kv b{font:800 20px/1.1 var(--font)!important;color:var(--ds-navy,#003c68)!important;margin-top:4px!important}
 @media (min-width:1100px){.pf-hero~.kv{grid-template-columns:repeat(4,minmax(150px,190px))!important;justify-content:start}}
 @media (max-width:699px){.pf-hero h2{font-size:30px!important}}
@@ -3218,7 +3224,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
  .px-leg::before{animation:pxSpin 4s linear infinite}@keyframes pxSpin{to{--pxa:360deg}}}
 .px-tb{position:relative}.px-bd{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f26a21;color:#fff;font:800 11px/18px var(--font);text-align:center}
 #mgr .px-pf{font-size:11px;font-weight:700;opacity:.7}
-#mgr .px-pl{font:700 13px/1 var(--font);padding:0 4px 0 2px}
+#mgr .px-pl{font:700 13px/1 var(--font);padding:0 4px 0 7px}
 @media (min-width:1100px){#mgr .px-pl{display:none}#tabs .px-bd{position:static;margin-left:auto}}
 /* ===== the opening, fullscreen: dark with a slow glow, a holographic foil pack ===== */
 .px-ov{position:fixed;inset:0;z-index:2000;background:#07070f;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -3333,6 +3339,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   .mkt .who-wrap .sub.mk-club{white-space:nowrap}
   .mkt td:first-child,.mkt th:first-child{width:310px!important;min-width:310px!important}
   .mkt td,.mkt th{padding-top:6px!important;padding-bottom:6px!important}
+  .mkt :is(th,td):not(:first-child):not(:last-child){padding-left:5px!important;padding-right:5px!important}
 }
 
 /* ---------- desktop, second pass: an app layout. A slimmer sidebar, the home photo as a card with the greeting on
@@ -3378,12 +3385,11 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   body>.container:has(#hero .lag-hero){display:grid!important;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:start;padding-top:28px}
   body>.container:has(#hero .lag-hero)>*{grid-column:1/-1}
   body>.container:has(#hero .lag-hero) #view,body>.container:has(#hero .lag-hero) #view>.two{display:contents!important}
-  body>.container:has(#hero .lag-hero) .sq-col{grid-column:1;grid-row:2/span 4}
+  body>.container:has(#hero .lag-hero) .sq-col{grid-column:1;grid-row:2/span 2}
   body>.container:has(#hero .lag-hero) .squad-panel{margin:0!important}
   body>.container:has(#hero .lag-hero)>#facts{grid-column:2;grid-row:2;margin:0 0 12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   body>.container:has(#hero .lag-hero) .two>aside.side{grid-column:2!important;grid-row:3;width:auto!important;margin:0 0 12px!important}
-  body>.container:has(#hero .lag-hero) .two>.side2{grid-column:2!important;grid-row:4;display:block!important;margin:0!important}
-  body>.container:has(#hero .lag-hero) .two>.side2>.hm-card+.hm-card{display:none}
+  body>.container:has(#hero .lag-hero) .two>.side2{grid-column:1/-1!important;grid-row:4;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 0!important}
   body>.container:has(#hero .lag-hero) .mkt-panel{grid-column:1/-1;grid-row:6;margin-top:24px!important}
   body>.container:has(#hero .lag-hero)>.bigpills{grid-row:7}
   /* the squad in its column: the A team above the B team, five across */
@@ -3513,7 +3519,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .bigpills:not(#_){background:none!important;overflow:visible!important}
 .map .bigpills:not(#_)::before,.map .bigpills:not(#_)::after{background:none!important;box-shadow:none!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
+@media (hover:hover) and (pointer:fine){.map .bigpills>*:hover i{transform:translate(4px)}}
 
 /* ---------- the gate stands on the map too ---------- */
 .map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
@@ -3619,6 +3625,8 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.chm-r:not(.on),.wkbtn,.px-card):not(#_#_),.map #modal :is(.chm-r:not(.on),.card,.kv>div,.dxp-st li):not(#_#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 5px) 12px -5px var(--d-ground)!important}
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
+
+.map #modal .rp-c:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 #cbd6e0,0 12px 18px -12px var(--d-ground)!important}
 
 /* the site's hover turns white buttons black with white text: here the face stays, so the text stays dark */
 @media (hover:hover) and (pointer:fine){.map .btn:not(.on):not(.go):not(.light):not(.more):not(.danger):not(#_):hover{color:var(--ds-ink)!important;filter:brightness(.97)}
@@ -3746,7 +3754,17 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map :is(.sqc-sh,.lc-w,.rp-fl):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
-.map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
+/* an empty place is a card lying face down: the same outline and thickness, navy with the map's contours, and the yellow button in its middle. The whole card is the button */
+.map .squad.ab .rc.sqc-slot:not(#_){position:relative;isolation:isolate;display:block;aspect-ratio:.7;padding:0;overflow:visible;border:0;background:none;box-shadow:none!important;filter:drop-shadow(0 3px 0 #00213c) drop-shadow(0 7px 7px rgba(0,34,62,.28));--sl-e:linear-gradient(150deg,#9cc4e4,#2f77ae 22%,#0b4877 48%,#7fb2da 66%,#1a5d92);--sl-f:radial-gradient(80% 55% at 50% 40%,#1b6ca9,transparent),var(--map-lines) 40% 30%/420px,linear-gradient(180deg,#0a4f82,#003358)}
+.map .rc.sqc-slot:not(#_)::before,.map .rc.sqc-slot:not(#_)::after{content:"";position:absolute;inset:0;z-index:-1;border:0;border-radius:0;opacity:1;clip-path:var(--pc-shape);background:var(--sl-e)}.map .rc.sqc-slot:not(#_)::after{inset:2.7%;background:var(--sl-f)}
+.map .sqc-slot>div:not(#_){position:absolute;inset:0;text-align:center}
+.map .sqc-slot b:not(#_){position:absolute;left:13%;top:12%;width:auto;height:auto;margin:0;border:0;opacity:1;font:700 22px/1 var(--display);color:#cfe3f3}
+.map .sqc-slot span:not(#_){position:absolute;inset:auto 4% 21%;font:700 12px/1.15 var(--font);letter-spacing:-.01em;color:#fff}
+.map .sqc-slot .slot-add:not(#_){position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;opacity:1;background:none;color:#002847;clip-path:var(--pc-shape)}
+.map .sqc-slot .slot-add svg:not(#_){position:absolute;left:50%;top:48%;translate:-50% -50%;box-sizing:border-box;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 8px 12px -4px rgba(0,12,26,.7);transition:translate .12s,box-shadow .12s}
+.map .sqc-slot .slot-add:active svg:not(#_){translate:-50% calc(-50% + 3px);box-shadow:inset 0 1px 0 #fff,0 0 0 var(--d-gold-edge)}
+.map .sqc-slot .slot-add:focus-visible{outline:0}.map .sqc-slot .slot-add:focus-visible svg:not(#_){outline:3px solid #fff;outline-offset:2px}
+.map .sqc-slot .swapto:not(#_){position:absolute;left:50%;top:48%;bottom:auto;height:36px;min-height:0;padding:0 13px!important;line-height:1.1;translate:-50% -50%;width:max-content;max-width:88%;margin:0;box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 8px 12px -4px rgba(0,12,26,.7)!important}
 /* phones: a card fills its column, or its text gets too small; wider screens have room for air round it */
 @media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
@@ -3768,6 +3786,10 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+/* the first three in a top list: the cards' gold, silver and bronze */
+.map .hm-n:not(#_){width:24px;font-variant-numeric:tabular-nums}
+.map .hm-top li:nth-child(-n+3) .hm-n:not(#_){display:grid;place-items:center;height:30px;clip-path:var(--pc-shape);font:800 16px/1 var(--display);color:#002847;background:linear-gradient(150deg,#fff3b8,#e9c04c 45%,#c9962b)}
+.map .hm-top li:nth-child(2) .hm-n:not(#_){background:linear-gradient(150deg,#fff,#c9d2dc 45%,#9aa8b7)}.map .hm-top li:nth-child(3) .hm-n:not(#_){background:linear-gradient(150deg,#ffe6d0,#dc9a69 45%,#b97043)}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
@@ -3786,7 +3808,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .dg-ok:not(#_){position:relative}
 .map :is(.dg-ok .lc-shd,.sqc.tgt .lc-shd):not(#_)::after{background:var(--gul,#ffe74d);scale:1.06;translate:none}
 .map .dg-over:not(#_){z-index:4}
-.map .dg-ok .sqc-slot:not(#_){box-shadow:0 0 0 2.5px var(--gul,#ffe74d);transition:scale .25s}.map .dg-over .sqc-slot:not(#_){scale:1.06;background:#fffbe0}
+.map .dg-ok .rc.sqc-slot:not(#_#_){--sl-e:#ffe74d;transition:scale .25s}.map .dg-over .rc.sqc-slot:not(#_#_){scale:1.06;--sl-f:linear-gradient(180deg,#2a7ab8,#0a4f82)}
 /* the same with the button: the picked card is lifted, the others take it with a tap anywhere on them */
 .map .sqc.sel:not(#_){transform:none}.map .sqc.sel .sqc-sh:not(#_){filter:none;scale:1.08;translate:0 -6px}
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
@@ -4045,7 +4067,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
 /* the names are set at 36px and scaled down, with the halo as a layer of its own underneath: Safari draws an outlined
    text letter by letter, so each letter's halo would cover the one before it, and it rounds the spacing of tiny text */
-.dx .dxm-k{position:relative;z-index:1;display:block;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#003c68}
+.dx .dxm-k{position:relative;z-index:1;display:block;font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#003c68}
 [data-theme="dark"] .dx .dxm-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.32)}
 [data-theme="dark"] .dx .dxm-k{color:#ffe74d}
 @media (min-width:700px){.dx .lag-hero .hm-img.dx-lmap{height:clamp(260px,38vw,360px)!important;width:100%!important;align-self:stretch}}
@@ -4154,13 +4176,14 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
 .dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:#003c68;opacity:.08}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative}
+.dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
 .dx .dxp-lim{display:flex;justify-content:space-between;font:700 12px var(--font);color:var(--muted,#5a6b7d);margin-top:4px}
-.dx .dxp-m{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
-.dx .dxp-m i{position:absolute;top:-5px;left:var(--p);width:5px;height:22px;margin-left:-2.5px;border-radius:3px;background:#003c68;box-shadow:0 0 0 2px #fff;animation:dxSlideM 1.2s var(--dx-eo) both .5s}
+.dx .dxp-m{position:relative;height:16px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 1px 0 #fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(60,30,0,.2)),linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
+.dx .dxp-m i{position:absolute;top:-4px;left:clamp(12px,var(--p),calc(100% - 12px));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#003c68 0 5px,transparent 5.5px),linear-gradient(180deg,#fff,#e6edf4);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.18),0 2px 0 #9fb0c0,0 6px 10px -3px rgba(0,34,62,.5);animation:dxSlideM 1.2s var(--dx-eo) both .5s}
 @keyframes dxSlideM{from{left:0}}
-.dx .dxp-t{position:relative;height:16px;margin-top:6px;font:700 11px var(--font);color:var(--muted,#5a6b7d)}
+.dx .dxp-t{position:relative;height:16px;margin-top:10px;font:700 11px var(--font);color:var(--muted,#5a6b7d)}
 .dx .dxp-t span{position:absolute;left:0;white-space:nowrap}
 .dx .dxp-t span+span{transform:translateX(-50%)}
 .dx .dxp-t span:last-child{transform:translateX(-60%)}
@@ -4281,7 +4304,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 <div class="facts" id="facts" aria-live="polite"></div>
 <div class="course" id="course"></div>
 <main id="view"></main>
-<nav class="bigpills" aria-label="Regler, villkor och kontakt"><button type="button" data-infomenu="1">Regler och villkor <i>↗</i></button><button type="button" data-info="contact">Kontakt <i>↗</i></button><button type="button" class="bp-wide" data-tab="leagues">Ligor <i>↗</i></button></nav>
+<nav class="bigpills" aria-label="Regler, villkor och kontakt"><button type="button" data-infomenu="1">Regler och villkor <i>→</i></button><button type="button" data-info="contact">Kontakt <i>→</i></button><button type="button" class="bp-wide" data-tab="leagues">Ligor <i>→</i></button></nav>
 
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Sektioner"></nav>
@@ -5835,6 +5858,7 @@ function dxReplay() {
 }
 /* drawings that explain the rules, in the site's navy and yellow */
 const DX_ILL = {
+  form: `<svg class="dx-ill i-form" viewBox="0 0 160 84" aria-hidden="true"><path d="M14 66 46 50 72 57 104 30 138 16V72a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6Z" fill="#e6eef5"/><path d="M14 66 46 50 72 57 104 30 138 16" fill="none" stroke="#003c68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="16" r="8.5" fill="#ffe74d" stroke="#003c68" stroke-width="3"/></svg>`,
   bank: `<svg class="dx-ill i-bank" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="58" width="92" height="40" rx="9" fill="#003c68"/><rect x="34" y="50" width="92" height="16" rx="7" fill="#0b4f86"/><text x="80" y="86" text-anchor="middle" fill="#ffe74d" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21">€10 000</text>${[
     [60, 32],
     [80, 24],
@@ -5853,7 +5877,7 @@ const DX_ILL = {
       [0, 1, 2, 3, 4]
         .map((k) => {
           const x = 17 + k * 27;
-          return `<path class="st" style="--k:${k + o}" d="M${x} ${y + 4}l9-4 9 4v15l-9 6-9-6z" fill="${c}"/>`;
+          return `<path class="st" style="--k:${k + o}" d="M${x + 9.5} ${y - 4}l2.7 1.0l5.1 -0.6l2.7 2.1l0.0 21.8l-2.3 1.9l-8.2 3.8l-8.2 -3.8l-2.3 -1.9l0.0 -21.8l2.7 -2.1l5.1 0.6z" fill="${c}"/>`;
         })
         .join(""),
     )
@@ -5932,7 +5956,7 @@ function dxPrice(i) {
   const d = pts.map(([q, v], k) => (k ? "L" : "M") + X(k) + "," + Y(v)).join(""),
     top = Math.max(t[0] * 1.45, p * 1.08),
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
-  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg>
+  return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><div class="dxp-g"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".34"/><stop offset="1" stop-color="#1a6aa8" stop-opacity=".02"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i style="top:${((Y(p) / H) * 100).toFixed(1)}%"></i></div>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div></div>`;
@@ -8079,7 +8103,7 @@ function teamView() {
     const can = swapSel !== null && (team === "A" ? !plan.a.includes(swapSel) : plan.a.includes(swapSel));
     const af = !can && !afDone && !locked;
     if (af) afDone = true;
-    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b>${team === "A" ? "A" : "B"}-lagsplats${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b><span>${can ? "" : af ? "hela laget" : locked ? "Tom plats" : "Välj löpare"}</span>${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`;
   };
   const teamRows = (list, n, team, off) => {
@@ -9766,13 +9790,13 @@ if (PACKS_ON) {
 function authCard() {
   /* forgotten password: Supabase mails a link back here, where a new password is set */
   if (authMode === "forgot")
-    return `<div class="card"><h3>Glömt lösenordet</h3>
+    return `<div class="card authcard"><h3>Glömt lösenordet</h3>
    <p class="note" style="margin:0 0 14px">Skriv e-postadressen du loggar in med, så skickar vi en länk där du väljer ett nytt lösenord.</p>
    <div class="field"><label for="authEmail">E-post</label><input class="name" id="authEmail" type="email" value="${esc(authEmail)}" autocomplete="email" autocapitalize="none" autocorrect="off" inputmode="email" enterkeyhint="send"></div>
    <div class="row" style="margin-top:6px"><button class="btn light" id="authReset" ${authBusy ? "disabled" : ""}>${authBusy ? "Ett ögonblick…" : "Skicka länken"}</button><button class="btn quiet" id="authBack">Tillbaka till inloggningen</button></div>
    ${authMsg ? `<p class="note" style="margin:12px 0 0;color:${authOk ? "var(--good)" : "var(--warn)"}">${esc(authMsg)}</p>` : ""}</div>`;
-  return `<div class="card"><h3>${authMode === "up" ? "Skapa ditt konto" : "Logga in"}</h3>
-   <p class="note" style="margin:0 0 14px">${authMode === "up" ? "Med Google eller med e-post och lösenord." : ""}</p>
+  return `<div class="card authcard"><h3>${authMode === "up" ? "Skapa ditt konto" : "Logga in"}</h3>
+   ${authMode === "up" ? `<p class="note" style="margin:0 0 14px">Med Google eller med e-post och lösenord.</p>` : ""}
    <button class="g-goog" type="button" data-google="1" ${authBusy ? "disabled" : ""}><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Fortsätt med Google</button><div class="g-or" style="margin:14px 0">eller</div>
    ${authMode === "up" ? `<label class="agree"><input type="checkbox" id="authAgree" ${authAgree ? "checked" : ""}> <span>Jag är minst 13 år och godkänner <button type="button" class="linkish" data-info="terms">villkoren</button> och <button type="button" class="linkish" data-info="privacy">integritetspolicyn</button>.</span></label>` : ""}
    ${authMode === "up" ? `<div class="field"><label for="authName">Managernamn</label><input class="name" id="authName" maxlength="24" value="${esc(authName)}" autocomplete="nickname" autocapitalize="words"></div><div class="field"><label for="authTeam">Lagnamn</label><input class="name" id="authTeam" maxlength="30" value="${esc(authTeam)}" placeholder="Syns i ligorna" autocomplete="off" autocapitalize="words"></div>` : ""}
@@ -9795,11 +9819,11 @@ function profileView() {
 
   return `<section class="pf-hero" aria-labelledby="pfT">
    <div class="pf-txt"><div class="pf-id">${mgrDot(me, 1)}<div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${myBadges.length ? `<div class="bdg-head"><button class="btn" id="medalsOpen">${medal(myBadges.find((b) => b.featured) || myBadges[0]).replace('class="md', 'class="md btn-md')}Medaljer</button></div>` : ""}
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin ? `<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin ? "checked" : ""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin ? "Visas" : "Dolda"}</span></span></label>` : ""}
   ${inviteCard()}${adminGameCard()}${igCard()}${reviewCard()}
-  <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${L.length ? seasonBars() : ""}
   <div class="grid2" style="margin-top:12px">
    <div class="card"><h3>Ditt lag</h3>
@@ -10123,7 +10147,7 @@ function chipSheet() {
   showSheet(
     "chips",
     "Chips",
-    `<div class="hd"><div><span class="eyebrow">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span><h2 style="margin:4px 0 0">Chips</h2></div><button class="btn" data-close="1">Stäng</button></div>
+    `<header class="ih"><div class="hd"><span class="wkc-k">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span><button class="btn" data-close="1">Stäng</button></div><h2>Chips</h2></header>
    <div class="chm">${E.CHIPS.map((c) => {
      const used = state.chips[c],
        on = plan.chip === c,
@@ -10584,7 +10608,7 @@ function medalSheet() {
   showSheet(
     "medals",
     "Medaljer",
-    `<div class="hd"><div><span class="eyebrow">Din profil</span><h2 style="margin:4px 0 0">Medaljer</h2><div class="sub">Välj vilken medalj som syns bredvid ditt namn i ligorna.</div></div><button class="btn" data-close="1">Klar</button></div>
+    `<header class="ih"><div class="hd"><span class="wkc-k">Din profil</span><button class="btn" data-close="1">Stäng</button></div><h2>Medaljer</h2></header><p class="note" style="margin:0 0 14px">Välj vilken medalj som syns bredvid ditt namn i ligorna.</p>
    <div class="mpick" role="radiogroup" aria-label="Medalj i ligorna">${myBadges.map((b) => `<button class="mp ${cur === b.id ? "on" : ""}" role="radio" aria-checked="${cur === b.id}" data-bdgfeat="${esc(b.id)}">${medal(b)}<span><b>${esc(b.name)}</b>${b.description ? `<span class="sub">${esc(b.description)}</span>` : ""}</span><i class="ck" aria-hidden="true"></i></button>`).join("")}
     <button class="mp none ${cur ? "" : "on"}" role="radio" aria-checked="${!cur}" data-bdgfeat=""><span class="nomd" aria-hidden="true">–</span><span><b>Ingen medalj</b><span class="sub">Visa bara ditt lagnamn.</span></span><i class="ck" aria-hidden="true"></i></button></div>`,
   );
@@ -11486,7 +11510,7 @@ function profile(i) {
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
-   ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>Köp <span>${fm(p)}</span></button>${why ? `<p>${esc(why)}</p>` : ""}`}</div>` : ""}</div>`,
+   ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>${why ? esc(why) : "Köp"} <span>${fm(p)}</span></button>`}</div>` : ""}</div>`,
   );
   fitName();
   if (opens) flyIn(i);
@@ -13773,6 +13797,8 @@ const stage =
             document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
           ),
         ];
+      /* the visitor's page has cards beside its title: the start is above them */
+      if (document.querySelector(".gh-intro")) return [W * 0.74, 62];
       return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(top * 0.46 + 33, 190)];
     };
     const ground = (x, y) =>
@@ -16461,8 +16487,8 @@ document.addEventListener("click", (ev) => {
     showSheet(
       "leave|" + c,
       "Lämna " + lgName(c),
-      `<div class="hd"><div><span class="eyebrow">Lämna ligan</span><h2 style="margin:2px 0 0">Lämna ${esc(lgName(c))}?</h2></div></div>
-      <p class="note" style="margin:10px 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
+      `<header class="ih"><div class="hd"><span class="wkc-k">Lämna ligan</span><button class="btn" data-close="1">Stäng</button></div><h2>Lämna ${esc(lgName(c))}?</h2></header>
+      <p class="note" style="margin:0 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
       <div class="lg-actions"><button class="btn danger" data-leaveok="${esc(c)}">Ja, lämna ligan</button><button class="btn" data-close="1">Avbryt</button></div>`,
     );
     return;
@@ -17873,9 +17899,8 @@ const FBK = {
 };
 function fbSheet() {
   const t = ($("#fbText") || {}).value;
-  $("#modal").innerHTML =
-    `<div class="modal" data-close="1"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Tipsa oss">
-    <h2>Tipsa oss</h2><p>Det du skickar går direkt till oss som gör spelet.</p>
+  $("#modal").innerHTML = `<div class="modal" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="Tipsa oss">
+    <header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b"><p>Det du skickar går direkt till oss som gör spelet.</p>
     <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK)
       .map(
         ([k, [ic, l]]) =>
@@ -17884,7 +17909,7 @@ function fbSheet() {
       .join("")}</div>
     <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t || "")}</textarea></div>
     <p class="note" id="fbMsg" style="margin:8px 0 0;color:var(--warn)">${esc(fbMsg)}</p>
-    <div class="row"><button class="btn on" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button><button class="btn" data-close="1">Avbryt</button></div></div></div>`;
+    <div class="row"><button class="btn go" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button></div></div></div></div>`;
   setTimeout(() => {
     const x = $("#fbText");
     x && x.focus();
@@ -17923,13 +17948,12 @@ async function fbDone(id) {
 }
 function pwSheet() {
   pwOpen = true;
-  $("#modal").innerHTML =
-    `<div class="modal"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
-    <h2>Välj ett nytt lösenord</h2><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
+  $("#modal").innerHTML = `<div class="modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
+    <header class="ih"><div class="hd"><span class="wkc-k">Ditt konto</span></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
     <div class="field"><label for="pwNew">Nytt lösenord</label><input class="name" id="pwNew" type="password" autocomplete="new-password" minlength="8"></div>
     <div class="field"><label for="pwNew2">Samma lösenord igen</label><input class="name" id="pwNew2" type="password" autocomplete="new-password" enterkeyhint="done"></div>
     <p class="note" id="pwMsg" style="margin:8px 0 0;color:var(--warn)">${esc(pwMsg)}</p>
-    <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div>`;
+    <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div></div>`;
   setTimeout(() => {
     const x = $("#pwNew");
     x && x.focus();

@@ -9,7 +9,7 @@
 .dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
 /* the names are set at 36px and scaled down, with the halo as a layer of its own underneath: Safari draws an outlined
    text letter by letter, so each letter's halo would cover the one before it, and it rounds the spacing of tiny text */
-.dx .dxm-k{position:relative;z-index:1;display:block;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#003c68}
+.dx .dxm-k{position:relative;z-index:1;display:block;font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#003c68}
 [data-theme="dark"] .dx .dxm-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.32)}
 [data-theme="dark"] .dx .dxm-k{color:#ffe74d}
 @media (min-width:700px){.dx .lag-hero .hm-img.dx-lmap{height:clamp(260px,38vw,360px)!important;width:100%!important;align-self:stretch}}
@@ -118,13 +118,14 @@
 .dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
 .dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:#003c68;opacity:.08}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative}
+.dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
 .dx .dxp-lim{display:flex;justify-content:space-between;font:700 12px var(--font);color:var(--muted,#5a6b7d);margin-top:4px}
-.dx .dxp-m{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
-.dx .dxp-m i{position:absolute;top:-5px;left:var(--p);width:5px;height:22px;margin-left:-2.5px;border-radius:3px;background:#003c68;box-shadow:0 0 0 2px #fff;animation:dxSlideM 1.2s var(--dx-eo) both .5s}
+.dx .dxp-m{position:relative;height:16px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 1px 0 #fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(60,30,0,.2)),linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
+.dx .dxp-m i{position:absolute;top:-4px;left:clamp(12px,var(--p),calc(100% - 12px));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#003c68 0 5px,transparent 5.5px),linear-gradient(180deg,#fff,#e6edf4);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.18),0 2px 0 #9fb0c0,0 6px 10px -3px rgba(0,34,62,.5);animation:dxSlideM 1.2s var(--dx-eo) both .5s}
 @keyframes dxSlideM{from{left:0}}
-.dx .dxp-t{position:relative;height:16px;margin-top:6px;font:700 11px var(--font);color:var(--muted,#5a6b7d)}
+.dx .dxp-t{position:relative;height:16px;margin-top:10px;font:700 11px var(--font);color:var(--muted,#5a6b7d)}
 .dx .dxp-t span{position:absolute;left:0;white-space:nowrap}
 .dx .dxp-t span+span{transform:translateX(-50%)}
 .dx .dxp-t span:last-child{transform:translateX(-60%)}

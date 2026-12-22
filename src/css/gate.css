@@ -14,27 +14,27 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 .g-goog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:700 15px Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.g-goog:active{transform:scale(.98)}.g-goog:disabled{opacity:.6}.g-goog .g-ico{flex:none}
 .g-link-row{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ds-line,#e3e7ec)}.g-link-row .g-goog{border-color:var(--ds-line,#dadce0)}.g-linked{display:flex;align-items:center;gap:10px}.g-linked b{display:block;font-size:14px}.g-linked small{display:block;font-size:12px;opacity:.7}
 .g-or{display:flex;align-items:center;gap:12px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
-#gate .g-link{background:none;border:0;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
+#gate .g-link{background:none;border:0;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer;justify-self:start;padding:10px 0;margin:-6px 0}
 #gate .g-msg{min-height:20px;font:600 14px/1.4 Montserrat,sans-serif;color:#ffe74d}
 #gate .g-agree{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 Montserrat,sans-serif;color:#cfe0ee;text-transform:none;letter-spacing:0}#gate .g-agree input{width:20px;height:20px;flex:none;margin-top:1px;padding:0}#gate .g-agree button{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
 #gate.up{color:#fff!important}#gate .g-up{display:none}#gate.up .g-up{display:grid;gap:16px}#gate.up .g-in-only{display:none}
 /* the form sits on a white card: the Google button, a line with "eller", labelled fields, the agreement and one dark button */
-#gate .g-card{background:#fff;color:#0b1b3b;border-radius:18px;padding:22px 20px;display:grid;gap:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+#gate .g-card{background:#fff;color:#002847;border-radius:18px;padding:22px 20px;display:grid;gap:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
 #gate .g-card form{gap:16px;margin:0}
-#gate .g-card .g-goog{border-radius:10px;border-color:#d5dbe3;font-weight:600;padding:14px 16px}
+#gate .g-card .g-goog{border-radius:999px;border-color:#d5dbe3;font-weight:600;padding:14px 16px}
 #gate .g-card .g-or{color:#6b7686;text-transform:none;letter-spacing:0;font:500 14px/1 Montserrat,sans-serif;opacity:1}.g-card .g-or::before,.g-card .g-or::after{opacity:1;background:#d5dbe3}
 #gate .g-f{display:grid;gap:8px}
-#gate .g-card label{font:700 15px/1.2 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#0b1b3b}#gate .g-card label i{font-style:normal}
-#gate .g-card input:not([type=checkbox]){font:500 16px Montserrat,sans-serif;padding:13px 14px;border-radius:10px;border:1px solid #d5dbe3;background:#fff;color:#0b1b3b;transition:border-color .15s,box-shadow .15s}
+#gate .g-card label{font:700 15px/1.2 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#002847}#gate .g-card label i{font-style:normal}
+#gate .g-card input:not([type=checkbox]){font:500 16px Montserrat,sans-serif;padding:13px 14px;border-radius:14px;border:1px solid #c3cdd8;background:#fff;color:#002847;transition:border-color .15s,box-shadow .15s}
 #gate .g-card input::placeholder{color:#8a94a3;opacity:1}
 #gate .g-card input:focus{outline:0;border-color:#003c68;box-shadow:0 0 0 3px rgba(0,60,104,.15)}
 #gate .g-pw{position:relative}#gate .g-pw input{padding-right:50px!important}
 #gate .g-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#5b6675;cursor:pointer;touch-action:manipulation}
 #gate .g-eye .g-slash{display:none}#gate .g-eye:not(.on) .g-slash{display:inline}
-#gate:not(.up) .g-card .g-agree{display:none}#gate .g-card .g-agree{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Montserrat,sans-serif;color:#0b1b3b}
-#gate .g-card .g-agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0b1b3b}
+#gate:not(.up) .g-card .g-agree{display:none}#gate .g-card .g-agree{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.45 Montserrat,sans-serif;color:#002847}
+#gate .g-card .g-agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#002847}
 #gate .g-card .g-agree button{color:#1f6fd6;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer}
-#gate .g-card button.g-go{background:#0b1b3b;color:#fff;border-radius:10px;text-transform:none;letter-spacing:0;font:700 16px Montserrat,sans-serif;padding:16px;margin-top:2px;transition:transform .12s}#gate .g-card button.g-go:active{transform:scale(.98)}
-#gate .g-card .g-link{color:#0b1b3b;justify-self:center}
+#gate .g-card button.g-go{background:linear-gradient(180deg,#fff4a6,#ffe74d 46%,#ffd81c);color:#0b0f14;border-radius:999px;text-transform:none;letter-spacing:0;font:800 16px Montserrat,sans-serif;padding:16px;margin-top:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(150,115,0,.16),0 3px 0 #c79f00,0 8px 13px -4px rgba(70,52,0,.5);transition:translate .12s,box-shadow .12s}#gate .g-card button.g-go:active{translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 #c79f00}
+#gate .g-card .g-link{color:#002847;justify-self:center}
 #gate .g-card .g-msg{color:#b42318;min-height:0}#gate .g-card .g-msg:empty{display:none}#gate .g-card .g-msg.ok{color:#067647}
-#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}
+#gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{display:inline-block;padding:8px 0;color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}

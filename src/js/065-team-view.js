@@ -23,7 +23,7 @@ function teamView() {
     const can = swapSel !== null && (team === "A" ? !plan.a.includes(swapSel) : plan.a.includes(swapSel));
     const af = !can && !afDone && !locked;
     if (af) afDone = true;
-    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b>${team === "A" ? "A" : "B"}-lagsplats${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b><span>${can ? "" : af ? "hela laget" : locked ? "Tom plats" : "Välj löpare"}</span>${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
     <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`;
   };
   const teamRows = (list, n, team, off) => {

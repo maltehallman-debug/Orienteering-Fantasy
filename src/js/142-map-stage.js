@@ -166,6 +166,8 @@ const stage =
             document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
           ),
         ];
+      /* the visitor's page has cards beside its title: the start is above them */
+      if (document.querySelector(".gh-intro")) return [W * 0.74, 62];
       return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(top * 0.46 + 33, 190)];
     };
     const ground = (x, y) =>

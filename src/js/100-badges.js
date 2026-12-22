@@ -61,7 +61,7 @@ function medalSheet() {
   showSheet(
     "medals",
     "Medaljer",
-    `<div class="hd"><div><span class="eyebrow">Din profil</span><h2 style="margin:4px 0 0">Medaljer</h2><div class="sub">Välj vilken medalj som syns bredvid ditt namn i ligorna.</div></div><button class="btn" data-close="1">Klar</button></div>
+    `<header class="ih"><div class="hd"><span class="wkc-k">Din profil</span><button class="btn" data-close="1">Stäng</button></div><h2>Medaljer</h2></header><p class="note" style="margin:0 0 14px">Välj vilken medalj som syns bredvid ditt namn i ligorna.</p>
    <div class="mpick" role="radiogroup" aria-label="Medalj i ligorna">${myBadges.map((b) => `<button class="mp ${cur === b.id ? "on" : ""}" role="radio" aria-checked="${cur === b.id}" data-bdgfeat="${esc(b.id)}">${medal(b)}<span><b>${esc(b.name)}</b>${b.description ? `<span class="sub">${esc(b.description)}</span>` : ""}</span><i class="ck" aria-hidden="true"></i></button>`).join("")}
     <button class="mp none ${cur ? "" : "on"}" role="radio" aria-checked="${!cur}" data-bdgfeat=""><span class="nomd" aria-hidden="true">–</span><span><b>Ingen medalj</b><span class="sub">Visa bara ditt lagnamn.</span></span><i class="ck" aria-hidden="true"></i></button></div>`,
   );

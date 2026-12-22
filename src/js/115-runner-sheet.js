@@ -155,7 +155,7 @@ function profile(i) {
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
-   ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>Köp <span>${fm(p)}</span></button>${why ? `<p>${esc(why)}</p>` : ""}`}</div>` : ""}</div>`,
+   ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>${why ? esc(why) : "Köp"} <span>${fm(p)}</span></button>`}</div>` : ""}</div>`,
   );
   fitName();
   if (opens) flyIn(i);

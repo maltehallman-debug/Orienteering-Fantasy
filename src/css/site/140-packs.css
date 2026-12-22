@@ -84,7 +84,7 @@
  .px-leg::before{animation:pxSpin 4s linear infinite}@keyframes pxSpin{to{--pxa:360deg}}}
 .px-tb{position:relative}.px-bd{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f26a21;color:#fff;font:800 11px/18px var(--font);text-align:center}
 #mgr .px-pf{font-size:11px;font-weight:700;opacity:.7}
-#mgr .px-pl{font:700 13px/1 var(--font);padding:0 4px 0 2px}
+#mgr .px-pl{font:700 13px/1 var(--font);padding:0 4px 0 7px}
 @media (min-width:1100px){#mgr .px-pl{display:none}#tabs .px-bd{position:static;margin-left:auto}}
 /* ===== the opening, fullscreen: dark with a slow glow, a holographic foil pack ===== */
 .px-ov{position:fixed;inset:0;z-index:2000;background:#07070f;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
