@@ -96,5 +96,3 @@ nav.tabs .ind.on{opacity:1}
 .sqc .avw .entered{right:-1cqw;bottom:-1cqw;width:13cqw;height:13cqw;font-size:8.5cqw;box-shadow:0 0 0 1.2cqw var(--rim)}
 .legend .entered{margin:0 0 0 8px;cursor:default}
 .tag.big,.tag.ent{white-space:nowrap}.tag.big{background:var(--accent);color:var(--accent-ink)}.tag.ent{background:var(--accent-tint);color:var(--accent)}
-.skipnote{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--warn) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 35%,transparent);color:var(--text-2);font-size:14px}
-.skipnote b{color:var(--text)}

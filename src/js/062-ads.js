@@ -19,6 +19,13 @@ const adSeek = () => Date.now() - adAt < 3e5;
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
   adAt = Date.now();
+  /* pressed in a sheet: it closes without a step back in the history, which would scroll the page back */
+  if (document.querySelector("#modal .modal")) {
+    try {
+      history.replaceState({ ...history.state, sheet: 0 }, "");
+    } catch (e) {}
+    closeModal();
+  }
   if (tab !== "team")
     nav(() => {
       tab = "team";

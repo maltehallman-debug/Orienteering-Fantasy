@@ -143,27 +143,6 @@ const entTag = (i) => {
   const t = "Anmäld: " + e.map((u) => compName(u.name) + " (" + dshort(u.date) + ")").join(", ");
   return `<span class="entered" title="${esc(t)}" aria-label="${esc(t)}" role="img">✓</span>`;
 };
-const skipNote = (r) => {
-  const rd = D.rounds[r],
-    nb = rd && rd.wait ? D.rounds.slice(r + 1).find((x) => !x.skip && !x.wait) : null;
-  if (nb && nb.beta) {
-    const u = sched(D.rounds.indexOf(nb)),
-      ds = u.map((x) => x.date),
-      dd = ds.length
-        ? ds[0] === ds[ds.length - 1]
-          ? dshort(ds[0])
-          : +ds[0].split("-")[2] + "–" + dshort(ds[ds.length - 1])
-        : dshort(nb.start) + " – " + dshort(nb.end);
-    return `<div class="skipnote"><b>Uppehåll till nästa betatestrunda.</b> Nästa omgång är betatestrundan på ${esc(nb.only || "")} ${dd}, där bara de loppen räknas. Inga poäng räknas och byten är fria fram till dess.</div>`;
-  }
-  if (rd && rd.wait)
-    return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan vilar spelet till lanseringen. Spelet öppnar för alla 1 mars, och nästa omgång är Sverigepremiären${D.launch && D.launch.dates ? " " + launchDates() : ""}. Inga poäng räknas och byten är fria fram till dess.</div>`;
-  if (rd && rd.pending && !rd.skip && rd.big >= 2)
-    return `<div class="skipnote ${rd.big >= 2 ? "ok" : ""}"><b>${rd.big >= 2 ? "Spelvecka" : "Kan hoppas över"}</b> · ${rd.big || 0} stor${rd.big === 1 ? "" : "a"} tävling${rd.big === 1 ? "" : "ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;
-  return rd && rd.skip
-    ? `<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big ? "bara en stor tävling" : "inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`
-    : "";
-};
 function raceTags(r) {
   if (D.rounds[r].skip) return `<span class="note">Ingen spelvecka, inga lopp räknas.</span>`;
   const c = comps(r);

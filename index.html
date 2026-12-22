@@ -1181,8 +1181,6 @@ nav.tabs .ind.on{opacity:1}
 .sqc .avw .entered{right:-1cqw;bottom:-1cqw;width:13cqw;height:13cqw;font-size:8.5cqw;box-shadow:0 0 0 1.2cqw var(--rim)}
 .legend .entered{margin:0 0 0 8px;cursor:default}
 .tag.big,.tag.ent{white-space:nowrap}.tag.big{background:var(--accent);color:var(--accent-ink)}.tag.ent{background:var(--accent-tint);color:var(--accent)}
-.skipnote{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--warn) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 35%,transparent);color:var(--text-2);font-size:14px}
-.skipnote b{color:var(--text)}
 /* ---------- blocks: the page is divided into raised panels on the map ---------- */
 .panel{position:relative;background:var(--surface-grad);border-radius:22px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);padding:clamp(16px,2.4vw,26px);margin:0 0 22px}
 .panel>h2:first-child{margin-top:0}
@@ -1221,7 +1219,6 @@ nav.tabs .ind.on{opacity:1}
 .entbox.on{background:color-mix(in srgb,var(--good) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent)}
 .entbox.on .entered{background:var(--good)}
 .entbox div{display:grid;gap:2px}.entbox b{font-size:15px}
-.skipnote.ok{background:color-mix(in srgb,var(--good) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 30%,transparent)}
 /* admin card */
 .card.admin h4{margin:16px 0 8px;font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
 .adm-list{display:grid;gap:6px}
@@ -1699,7 +1696,6 @@ td,th{border-color:#ededed!important}
 #modal .sheet[data-key="rename"] input.name:focus{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px rgba(255,255,255,.18)!important}
 #modal .sheet[data-key="rename"] #rnSave{background:#fff!important;color:#991b1b!important}
 /* the notes above the days (a pause, a skipped week) have the same shape as the day boxes, so the text stays inside */
-.skipnote{border-radius:22px!important;padding:14px 18px!important}
 /* phones: last and next week side by side on the first row, as on a computer; the week's name on its own row */
 @media (max-width:560px){.rnav>b{order:3;flex-basis:100%;text-align:center}.rnav>.btn:last-of-type{margin-left:auto}}
 /* the league table: one rounded row per team, placing (week's placing), team and manager, week, total */
@@ -3847,6 +3843,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .wkc-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-big{padding:4px 9px;border-radius:99px;background:#003c68;color:#fff;font:600 12.5px/1.2 var(--font)}
 .wkc-me{display:flex;align-items:center;margin-top:11px;font:600 14px/1.35 var(--font);color:#00603a}.wkc-me .av{--s:28px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-8px}.wkc-me>span:last-child{margin-left:10px}
 .wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc .ad-line{margin:22px 0 4px}
 .wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
 .wkc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:1px 12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc-l b{grid-column:1;font:700 16px/1.3 var(--font);color:#002847}.wkc-l button>span{grid-column:1;grid-row:2}.wkc-l em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600}.wkc-l .go-ar{grid-column:3;grid-row:1/3;animation:none!important;color:#003c68}
@@ -6936,27 +6933,6 @@ const entTag = (i) => {
   const t = "Anmäld: " + e.map((u) => compName(u.name) + " (" + dshort(u.date) + ")").join(", ");
   return `<span class="entered" title="${esc(t)}" aria-label="${esc(t)}" role="img">✓</span>`;
 };
-const skipNote = (r) => {
-  const rd = D.rounds[r],
-    nb = rd && rd.wait ? D.rounds.slice(r + 1).find((x) => !x.skip && !x.wait) : null;
-  if (nb && nb.beta) {
-    const u = sched(D.rounds.indexOf(nb)),
-      ds = u.map((x) => x.date),
-      dd = ds.length
-        ? ds[0] === ds[ds.length - 1]
-          ? dshort(ds[0])
-          : +ds[0].split("-")[2] + "–" + dshort(ds[ds.length - 1])
-        : dshort(nb.start) + " – " + dshort(nb.end);
-    return `<div class="skipnote"><b>Uppehåll till nästa betatestrunda.</b> Nästa omgång är betatestrundan på ${esc(nb.only || "")} ${dd}, där bara de loppen räknas. Inga poäng räknas och byten är fria fram till dess.</div>`;
-  }
-  if (rd && rd.wait)
-    return `<div class="skipnote"><b>Uppehåll till den officiella lanseringen.</b> Efter betatestrundan vilar spelet till lanseringen. Spelet öppnar för alla 1 mars, och nästa omgång är Sverigepremiären${D.launch && D.launch.dates ? " " + launchDates() : ""}. Inga poäng räknas och byten är fria fram till dess.</div>`;
-  if (rd && rd.pending && !rd.skip && rd.big >= 2)
-    return `<div class="skipnote ${rd.big >= 2 ? "ok" : ""}"><b>${rd.big >= 2 ? "Spelvecka" : "Kan hoppas över"}</b> · ${rd.big || 0} stor${rd.big === 1 ? "" : "a"} tävling${rd.big === 1 ? "" : "ar"} hittills (100+ deltagare och minst 5 topplöpare). Avgörs när omgången startar måndag ${dshort(rd.start)}.</div>`;
-  return rd && rd.skip
-    ? `<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big ? "bara en stor tävling" : "inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`
-    : "";
-};
 function raceTags(r) {
   if (D.rounds[r].skip) return `<span class="note">Ingen spelvecka, inga lopp räknas.</span>`;
   const c = comps(r);
@@ -7055,10 +7031,10 @@ function wkRace(x, r) {
       : ""
   }</li>`;
 }
-/* what a week without listed races says */
+/* what a week without listed races says; a week that is not played has the photo ad instead */
 function wkEmpty(r) {
   const rd = D.rounds[r];
-  if (rd.skip) return skipNote(r);
+  if (rd.skip) return adOwn() ? adUsLine() : "";
   return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
 }
 /* the next rounds that are played, whichever week is shown */
@@ -7488,6 +7464,13 @@ const adSeek = () => Date.now() - adAt < 3e5;
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
   adAt = Date.now();
+  /* pressed in a sheet: it closes without a step back in the history, which would scroll the page back */
+  if (document.querySelector("#modal .modal")) {
+    try {
+      history.replaceState({ ...history.state, sheet: 0 }, "");
+    } catch (e) {}
+    closeModal();
+  }
   if (tab !== "team")
     nav(() => {
       tab = "team";

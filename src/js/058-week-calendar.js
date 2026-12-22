@@ -41,10 +41,10 @@ function wkRace(x, r) {
       : ""
   }</li>`;
 }
-/* what a week without listed races says */
+/* what a week without listed races says; a week that is not played has the photo ad instead */
 function wkEmpty(r) {
   const rd = D.rounds[r];
-  if (rd.skip) return skipNote(r);
+  if (rd.skip) return adOwn() ? adUsLine() : "";
   return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
 }
 /* the next rounds that are played, whichever week is shown */
