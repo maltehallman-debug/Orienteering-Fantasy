@@ -52,7 +52,7 @@ function setsCard(locked) {
   const tile = (s) => {
     const [txt, kind] = setInfo(s),
       on = setInUse(s);
-    return `<li><button class="st-t ${on ? "on" : ""} ${cur === s ? "sel" : ""}" ${ed ? `data-stedit="${esc(s.id)}"` : `data-stload="${esc(s.id)}"`} aria-label="${ed ? "Ändra" : "Ladda"} ${esc(s.name)}, ${esc(txt)}" title="${esc(s.name)}"><b>${esc(s.name)}</b><small class="${kind}">${esc(txt)}</small></button></li>`;
+    return `<li><button class="st-t ${on ? "on" : ""} ${cur === s ? "sel" : ""}" ${ed ? `data-stedit="${esc(s.id)}"` : `data-stload="${esc(s.id)}"`} aria-label="${ed ? "Ändra" : "Ladda"} ${esc(s.name)}, ${esc(txt)}" title="${esc(s.name)}"><b>${esc(s.name)}</b><small class="${kind}">${kind === "cost" ? `<span>${esc(txt).replace(" −", " </span>−")}` : esc(txt)}</small></button></li>`;
   };
   const free = Array(Math.max(0, 4 - mySets.length))
     .fill(`<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu">+</button></li>`)
