@@ -95,7 +95,7 @@ function setStore(name) {
   setDraft = setMode = "";
   setUndo = null;
   buzz("ok");
-  setsDone(`${name} är sparat.`);
+  setsDone(""); /* the new tile says it */
 }
 function setLoad(id) {
   const s = mySets.find((x) => x.id === id);
