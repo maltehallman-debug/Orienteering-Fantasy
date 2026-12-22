@@ -8,14 +8,15 @@
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
 let STAGE_CTRL = [],
   STAGE_TAB = {},
-  STAGE_GEO = []; /* the races' places on the map of Sweden (DX_SWE) */
-const STAGE_KM = 1.7; /* how big Sweden is on the course */
+  STAGE_GEO = [] /* where the races stand in the week's view (dxCourse), in the measure of the map of Sweden */,
+  STAGE_KM = 1.7; /* how big that map is on the course */
 function stageCourse() {
-  const geo = dxStops().map((q) => dxXY(q[2], q[3])),
+  const geo = dxStops().map((o) => o.q),
     n = Math.max(1, geo.length);
   if (STAGE_CTRL.length === n + 5 && geo.join() === STAGE_GEO.join()) return;
   STAGE_GEO = geo;
-  /* the races lie as they do in Sweden, on every page: that is what lets the land follow them */
+  STAGE_KM = 390 / dxCourse().W;
+  /* the races lie as they do on the team page's map, on every page: that is what lets the land follow them */
   STAGE_CTRL = [
     [0, 0],
     [430, 250],
@@ -84,7 +85,8 @@ const stage =
       slip = null /* at a change of page: how far each of them was from its new place */,
       b = 0 /* how much of that is left, 1 to 0 */,
       bv = 0,
-      gate = false;
+      gate = false,
+      low = 400; /* the names of the races stay above this */
     const punched = {} /* control: when it was punched */,
       lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
       waves = [];
@@ -192,7 +194,7 @@ const stage =
     function land(pts) {
       const a = 1 - Math.min(1, Math.abs(p - stay()) * 1.25),
         n = STAGE_GEO.length;
-      if (gate || a < 0.01 || !n) return;
+      if (gate || a < 0.01 || !n || !dxCourse().sweden) return;
       sweden = sweden || new Path2D(DX_SWE.d);
       const u = STAGE_GEO[0],
         z = STAGE_GEO[n - 1],
@@ -295,7 +297,7 @@ const stage =
       g.stroke(bold);
       land(all);
       rings();
-      course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8));
+      course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8), low);
       card();
     }
     /* from 1280px the map of Sweden is a white card beside the squad: the same course, in navy */
@@ -330,12 +332,47 @@ const stage =
         return [x + (q.left + q.width / 2 - b.left) * k, y + (q.top + q.height / 2 - b.top) * k];
       });
     };
+    /* where the races' names go: a small sign under the ring if there is room, else beside or over it, clear of the other rings, their
+       numbers and the names already placed. Without room it is left out (the race opens when it is pressed) */
+    const TAG = "700 12px Montserrat,sans-serif";
+    function tagsOf(g, W, floor, pts, R) {
+      const L = pts.slice(1, races() + 1),
+        full = L.flatMap(([x, y]) => [
+          [x - R - 2, y - R - 2, x + R + 2, y + R + 2],
+          [x + R, y - R - 14, x + R + 20, y - R + 6],
+        ]),
+        apart = (a, b) => a[2] < b[0] || b[2] < a[0] || a[3] < b[1] || b[3] < a[1];
+      g.font = TAG;
+      return names.map((n, k) => {
+        const t = n.length > 16 ? n.slice(0, 15).trim() + "…" : n,
+          w = Math.ceil(g.measureText(t).width) + 18,
+          h = 22,
+          [x, y] = L[k] || [0, 0];
+        for (const [a, b] of [
+          [x - w / 2, y + R + 7],
+          [x + R + 8, y - h / 2 + 4],
+          [x - R - 8 - w, y - h / 2],
+          [x - w + R, y + R + 7],
+          [x - R, y + R + 7],
+          [x - w / 2 - 14, y - R - 7 - h],
+          [x + R + 25, y - R - h / 2 - 3],
+          [x - R - w + 6, y - R - h + 2],
+        ]) {
+          const e = [a - 2, b - 2, a + w + 2, b + h + 2];
+          if (e[3] > floor || (L.length > 1 && (e[0] < 4 || e[2] > W - 4)) || !full.every((q, i) => i === 2 * k || apart(e, q))) continue;
+          full.push(e);
+          return [a, b, w, h, t];
+        }
+        return null;
+      });
+    }
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
-    function course(g, W, H, pts, Y, word, halo, say = 1) {
-      const R = W < 700 ? 17 : 22,
+    function course(g, W, H, pts, Y, word, halo, say = 1, floor = H) {
+      const R = W < 700 ? 17 : races() > 2 ? 18 : 22,
         n = pts.length,
         here = along(pts, p),
         own = names.length ? races() : 0,
+        tags = own && say > 0 ? tagsOf(g, W, floor, pts, R) : [],
         /* the legs are clear near the runner and fade away from there, so they never compete with the text */
         leg = g.createRadialGradient(here[0], here[1], R, here[0], here[1], W < 700 ? 190 : 420);
       leg.addColorStop(0, `rgba(${Y},.8)`);
@@ -417,15 +454,21 @@ const stage =
           g.fillText(k, x + (steep ? R * 0.45 : R + 7), y - R + (steep ? -7 : 4));
         }
         if (race && say > 0) {
+          const q = tags[k - 1];
+          if (!q) continue;
+          const [a, b, w, h, name] = q;
           g.globalAlpha = say;
-          g.font = `800 13px Montserrat,sans-serif`;
+          g.fillStyle = `rgba(${halo},.82)`;
+          g.strokeStyle = `rgba(${word},.2)`;
+          g.lineWidth = 1;
+          g.beginPath();
+          g.roundRect(a, b, w, h, h / 2);
+          g.fill();
+          g.stroke();
+          g.font = TAG;
           g.textAlign = "center";
-          g.lineJoin = "round";
-          g.lineWidth = 4;
-          g.strokeStyle = `rgba(${halo},.85)`;
-          g.strokeText(names[k - 1], x, y + R + 18);
           g.fillStyle = `rgb(${word})`;
-          g.fillText(names[k - 1], x, y + R + 18);
+          g.fillText(name, a + w / 2, b + h / 2 + 4.3);
           g.textAlign = "start";
           g.globalAlpha = 1;
         }
@@ -455,7 +498,7 @@ const stage =
       last = now;
       t += dt;
       /* a critically damped spring: it can be sent somewhere else at any time and carries its speed with it */
-      const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 : 6.4;
+      const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 + 0.8 * Math.max(0, races() - 2) : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
       bv += (-49 * b - 14 * bv) * dt;
@@ -465,7 +508,7 @@ const stage =
       if (!hit && Math.abs(goal - p) < 0.02) {
         hit = true;
         punched[goal] = t;
-        wait = t + 0.32;
+        wait = t + (races() > 2 ? 0.18 : 0.32);
         const q = (shown && shown[goal]) || spot();
         waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
       } else if (hit && route.length && t > wait) {
@@ -552,12 +595,17 @@ const stage =
       const m = document.querySelector("#hero .dx-lmap"),
         n = races();
       pins = null;
-      if (!on && m && m.offsetWidth) pins = pinsOf(m, box);
-      else if (!on && w >= 700 && tab === "team" && !document.querySelector(".intro") && dxStops().length)
-        pins = STAGE_CTRL.slice(1, n + 1).map((q) => [
-          w * 0.74 + q[0] - STAGE_CTRL[1][0],
-          Math.min(top * 0.58 + 33, 190) + q[1] - STAGE_CTRL[1][1],
-        ]);
+      low = on ? h : top - 6;
+      if (!on && m && m.offsetWidth) {
+        pins = pinsOf(m, box);
+        low = docTop(m) + m.offsetHeight - 20;
+      } else if (!on && w >= 700 && tab === "team" && !document.querySelector(".intro") && dxStops().length) {
+        /* their middle to the right of the title, a little smaller than on a phone */
+        const L = STAGE_GEO,
+          mid = (k) => (Math.min(...L.map((q) => q[k])) + Math.max(...L.map((q) => q[k]))) / 2,
+          z = Math.min(330, w * 0.36) / dxCourse().W;
+        pins = L.map((q) => [w * 0.8 + (q[0] - mid(0)) * z, Math.min(top * 0.44 + 24, 150) + (q[1] - mid(1)) * z]);
+      }
       if (w && (w !== W || h !== H || !cv.width || PH < innerHeight * 1.3)) {
         W = w;
         H = h;
@@ -729,7 +777,7 @@ function stageSync() {
   stageRise();
   if (!document.documentElement.classList.contains("gated")) {
     /* the team page runs through all the week's races, one by one (a visitor sees it as one control) */
-    const on = tab === "team" && !document.querySelector(".intro") ? dxStops().map((q) => q[1]) : [];
+    const on = tab === "team" && !document.querySelector(".intro") ? dxStops().map((o) => o.id) : [];
     stage.go(on.length ? on.map((_, k) => k + 1) : [STAGE_TAB[tab]], on);
   }
 }

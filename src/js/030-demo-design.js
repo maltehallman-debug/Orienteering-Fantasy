@@ -28,6 +28,7 @@ const dxXY = (lon, lat) => {
 const DX_PLACES = [
   [/^o-event\b/i, "Borås", 12.94, 57.72],
   [/^novembertävlingarna/i, "Tullinge", 17.9, 59.2],
+  [/^stockholm indoor cup/i, "Stockholm", 18.07, 59.33],
 ];
 const dxPlace = (n) => {
   for (const p of DX_PLACES) if (p[0].test(n)) return p;
@@ -40,47 +41,142 @@ function dxRound() {
 }
 /* the arrow after "Veckokalender": in the map theme it nudges */
 const goAr = () => (MAP ? `<i class="go-ar" aria-hidden="true">→</i>` : "→");
-/* the week's places in the order they are raced: controls 1, 2 ... on the course */
-function dxStops() {
-  const seen = new Map();
-  comps(dxRound()).forEach((c) => {
-    const p = dxPlace(c.n);
-    if (p && !seen.has(p[1])) seen.set(p[1], p);
+/* a competition's own name, without its stages: "O-event, dag 1 - Sprint by Night" is O-event */
+const dxBase = (n) =>
+  n
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/(,\s| - |\s+(etapp|dag|e)\s*\d).*$/i, "")
+    .trim() || n;
+/* the week's competitions as controls, however many there are: one for each competition (all its stages, and others in the
+   same place, together), from the westernmost to the easternmost. `q` is where it stands in the view, which zooms so that
+   all of them fit; controls too close to each other are moved apart a little. If the place of any of them is not known the
+   week is an ordinary course, in the order they are run, without the map of Sweden. At most DX_MAX, the biggest ones */
+const DX_MAX = 6;
+/* places this close (km) are one control, named after the biggest town there (this list, biggest first) or, away from
+   those, after the biggest competition */
+const DX_NEAR = 30;
+const DX_TOWNS = [
+  ["Stockholm", 18.07, 59.33],
+  ["Göteborg", 11.97, 57.71],
+  ["Malmö", 13.0, 55.6],
+  ["Uppsala", 17.64, 59.86],
+  ["Linköping", 15.62, 58.41],
+  ["Örebro", 15.21, 59.27],
+  ["Västerås", 16.55, 59.61],
+  ["Helsingborg", 12.7, 56.05],
+  ["Norrköping", 16.19, 58.59],
+  ["Jönköping", 14.16, 57.78],
+  ["Umeå", 20.26, 63.83],
+  ["Borås", 12.94, 57.72],
+  ["Sundsvall", 17.31, 62.39],
+  ["Gävle", 17.14, 60.67],
+  ["Växjö", 14.81, 56.88],
+  ["Karlstad", 13.5, 59.38],
+  ["Luleå", 22.15, 65.58],
+];
+const dxKm = (a, b) => Math.hypot((a[0] - b[0]) * 111.3 * Math.cos((((a[1] + b[1]) / 2) * Math.PI) / 180), (a[1] - b[1]) * 111.3);
+let dxCourseMemo = null;
+function dxCourse() {
+  const all = comps(dxRound()),
+    key = all.map((c) => c.n + c.date).join("|");
+  if (dxCourseMemo && dxCourseMemo.key === key) return dxCourseMemo;
+  const m = new Map();
+  all.forEach((c) => {
+    const p = dxPlace(c.n),
+      id = p ? p[1] : dxBase(c.n),
+      o = m.get(id) || { id, ll: p && [p[2], p[3]], ids: [id], races: [], size: 0 };
+    o.races.push(c);
+    o.size = Math.max(o.size, (c.big || 0) * 1e4 + (c.sz || 0));
+    m.set(id, o);
   });
-  return [...seen.values()];
+  let L = [];
+  [...m.values()]
+    .sort((a, b) => b.size - a.size)
+    .forEach((o) => {
+      const g = o.ll && L.find((q) => q.ll && dxKm(q.ll, o.ll) < DX_NEAR);
+      if (!g) return L.push(o);
+      g.ids.push(...o.ids);
+      g.races = all.filter((c) => g.races.includes(c) || o.races.includes(c));
+      const t = DX_TOWNS.find((q) => dxKm([q[1], q[2]], g.ll) < DX_NEAR && dxKm([q[1], q[2]], o.ll) < DX_NEAR);
+      if (t) [g.id, g.ll] = [t[0], [t[1], t[2]]];
+    });
+  L.sort((a, b) => all.indexOf(a.races[0]) - all.indexOf(b.races[0]));
+  L.forEach((o) => (o.at = o.ll && dxXY(...o.ll)));
+  if (L.length > DX_MAX) {
+    const keep = [...L].sort((a, b) => b.size - a.size).slice(0, DX_MAX);
+    L = L.filter((o) => keep.includes(o));
+  }
+  const sweden = L.length > 0 && L.every((o) => o.at);
+  let W = 232,
+    H = 178,
+    x0 = 0,
+    y0 = 0;
+  if (sweden) {
+    L.sort((a, b) => a.at[0] - b.at[0]);
+    const xs = L.map((o) => o.at[0]),
+      ys = L.map((o) => o.at[1]),
+      dx = Math.max(...xs) - Math.min(...xs),
+      dy = Math.max(...ys) - Math.min(...ys);
+    if (L.length > 1) W = Math.max(130, dx / 0.56, dy / 0.3);
+    if (L.length === 2) W = Math.max(W, 232);
+    H = W * 0.767;
+    L.forEach((o) => (o.q = [...o.at]));
+    /* apart, but never past each other: the one further east stays further to the right */
+    for (let n = 0; n < 80; n++)
+      L.forEach((a, i) =>
+        L.slice(i + 1).forEach((b) => {
+          const gap = W * 0.05 - (b.q[0] - a.q[0]);
+          if (gap > 0) {
+            a.q[0] -= gap / 2;
+            b.q[0] += gap / 2;
+          }
+          const x = b.q[0] - a.q[0],
+            y = b.q[1] - a.q[1] || 0.01,
+            d = Math.hypot(x, y),
+            f = (W * 0.16 - d) / d / 2;
+          if (f <= 0) return;
+          a.q = [a.q[0] - x * f, a.q[1] - y * f];
+          b.q = [b.q[0] + x * f, b.q[1] + y * f];
+        }),
+      );
+    const mid = (k) => (Math.min(...L.map((o) => o.q[k])) + Math.max(...L.map((o) => o.q[k]))) / 2;
+    x0 = mid(0) - W / 2 + W * 0.04;
+    y0 = mid(1) - H / 2;
+  } else {
+    const n = L.length,
+      gap = Math.min(70, 172 / Math.max(1, n - 1));
+    L.forEach((o, k) => (o.q = [W / 2 + (k - (n - 1) / 2) * gap, H * 0.5 + (n > 1 ? (k % 2 ? -1 : 1) * (n > 3 ? 24 : 14) : 0)]));
+  }
+  return (dxCourseMemo = { key, L, sweden, W, H, x0, y0 });
 }
+const dxStops = () => dxCourse().L;
 function dxMap(cls) {
   const x = dxRound(),
-    ps = dxStops();
+    { L: ps, sweden, W, H, x0, y0 } = dxCourse();
   if (!ps.length) return "";
-  const xy = ps.map((p) => dxXY(p[2], p[3])),
-    W = 232,
-    H = 178,
-    cx = xy.reduce((a, q) => a + q[0], 0) / xy.length,
-    cy = xy.reduce((a, q) => a + q[1], 0) / xy.length,
-    x0 = cx - W / 2 + 10,
-    y0 = Math.max(-4, Math.min(448 - H, cy - H * 0.5));
   /* the course is drawn by the map stage (142-map-stage.js), as on every page; at the top of the page the land is too, so
      only the places to press are left here. The card beside the squad has its own land */
   const pins = ps
     .map(
       (p, k) =>
-        `<circle class="dxm-pin" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="Kontroll ${k + 1}, ${esc(p[1])}: visa tävlingen" cx="${xy[k][0].toFixed(1)}" cy="${xy[k][1].toFixed(1)}" r="17"/>`,
+        `<circle class="dxm-pin" role="button" tabindex="0" data-dxplace="${esc(p.id)}" aria-label="Kontroll ${k + 1}, ${esc(p.id)}: visa tävlingen" cx="${p.q[0].toFixed(1)}" cy="${p.q[1].toFixed(1)}" r="${(W * 0.073).toFixed(1)}"/>`,
     )
     .join("");
-  const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
+  const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x) ? "Helgens lopp" : "Veckans lopp"}</span>
-   ${cls === "dxm-card" ? `<svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg>` : ""}<svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg>${cls === "dxm-card" ? `<canvas class="dxm-c" aria-hidden="true"></canvas>` : ""}</div>`;
+   ${cls === "dxm-card" && sweden ? `<svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg>` : ""}<svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg>${cls === "dxm-card" ? `<canvas class="dxm-c" aria-hidden="true"></canvas>` : ""}</div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name) {
   const x = dxRound(),
-    p = DX_PLACES.find((q) => q[1] === name);
+    p = dxStops().find((q) => q.id === name);
   if (!p) return;
-  const st = comps(x).filter((c) => p[0].test(c.n));
-  if (!st.length) return;
-  const base = (st[0].n.match(/^(.+?)(?:,\s| - )/) || [0, st[0].n])[1].trim(),
+  const st = p.races,
+    here = (n) => p.ids.includes(p.at ? (dxPlace(n) || [])[1] : dxBase(compName(n))),
+    many = new Set(st.map((c) => dxBase(c.n))).size > 1; /* several competitions at one control */
+  const base = many ? name : dxBase(st[0].n),
     part = (n) => {
+      if (many) return n;
       const t = n.slice(base.length).replace(/^[,\s-]+/, "");
       return t ? t.charAt(0).toUpperCase() + t.slice(1) : n;
     };
@@ -89,11 +185,11 @@ function dxPlaceSheet(name) {
     return n.charAt(0).toUpperCase() + n.slice(1);
   };
   const sq = (picks[x] && picks[x].squad) || plan.squad || [],
-    evs = D.rounds[x].ev.filter((e) => p[0].test(D.events[e].name));
+    evs = D.rounds[x].ev.filter((e) => here(D.events[e].name));
   const mine = sq
     .map((i) => {
       const runs = E.hist[i].filter((h) => evs.includes(h.ev)),
-        ent = entOf(i, x).filter((u) => p[0].test(u.name) && !runs.some((h) => D.events[h.ev].date === u.date));
+        ent = entOf(i, x).filter((u) => here(u.name) && !runs.some((h) => D.events[h.ev].date === u.date));
       return { i, runs, ent, pts: runs.reduce((a, h) => a + h.pts, 0) };
     })
     .filter((m) => m.runs.length || m.ent.length)
@@ -103,7 +199,7 @@ function dxPlaceSheet(name) {
   showSheet(
     "dxplace",
     base,
-    `<div class="dxp-hd"><span class="eyebrow">${esc(name)} · ${hasStarted(x) ? "helgens lopp" : "veckans lopp"}</span><h2>${esc(base)}</h2><div class="sub">${esc(dshort(st[0].date))}${st.length > 1 ? " – " + esc(dshort(st[st.length - 1].date)) : ""} · ${st.length} ${st.length > 1 ? "etapper" : "lopp"}</div></div>
+    `<div class="dxp-hd"><span class="eyebrow">${p.at && !many ? esc(name) + " · " : ""}${hasStarted(x) ? "helgens lopp" : "veckans lopp"}</span><h2>${esc(base)}</h2><div class="sub">${esc(dshort(st[0].date))}${st.length > 1 ? " – " + esc(dshort(st[st.length - 1].date)) : ""} · ${st.length} ${st.length > 1 && !many ? "etapper" : "lopp"}</div></div>
    <ol class="dxp-st">${st.map((c, k) => `<li style="--k:${k}" class="${c.date < TODAY ? "done" : c.date === TODAY ? "now" : ""}"><i aria-hidden="true">${k + 1}</i><span><b>${esc(part(c.n))}</b><small>${esc(day(c.date))} ${esc(dshort(c.date))}${c.tier > 1 ? " · ×" + c.tier : ""}</small></span>${when(c.date) ? `<em>${when(c.date)}</em>` : ""}</li>`).join("")}</ol>
    ${sq.length ? `<h3 class="dxp-h">Dina löpare här</h3>${mine.length ? `<div class="dxp-my">${mine.map((m, k) => `<button class="dxp-r" style="--k:${k + st.length}" data-prof="${m.i}">${avatar(m.i, "sm")}<span><b>${esc(nameOf(m.i))}</b><small>${m.runs.length ? m.runs.length + (m.runs.length > 1 ? " lopp" : " lopp") + " klara" : ""}${m.runs.length && m.ent.length ? " · " : ""}${m.ent.length ? m.ent.length + " kvar" : ""}</small></span><em class="${m.pts < 0 ? "neg" : ""}">${m.runs.length ? sg(m.pts) + "<small>p</small>" : "Anmäld"}</em></button>`).join("")}</div>` : `<p class="note">Inga av dina löpare springer här.</p>`}` : ""}
    <button class="btn quiet dxp-wk" data-week="${x}">Hela veckokalendern →</button>`,
