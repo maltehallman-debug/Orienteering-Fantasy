@@ -73,8 +73,8 @@ admin/
 supabase/migrations/20261128_site_config.sql   tabeller, regler och funktioner
 ```
 
-Sajtens sida av det hela finns i `pipeline/build/game.template.html`. Där finns blocket "SITE CONFIGURATION", som läser
-och lägger på konfigurationen, och "the bridge to the dashboard", som tar emot meddelanden från panelen.
+Sajtens sida av det hela finns i `src/js/145-site-config.js`: blocket "SITE CONFIGURATION" läser och lägger på
+konfigurationen, och "the bridge to the dashboard" tar emot meddelanden från panelen.
 
 ## Lägga till en ny vy
 

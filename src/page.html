@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="sv" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>/* admin dashboard preview: ?sandbox=1 runs the site on a throwaway in-memory storage (no saved game, no login), so
+   nothing a test in the dashboard does can touch a real account or the game saved in this browser */
+(function(){var demo=/[?&]demo=live/.test(location.search);if(!/[?&]sandbox=1/.test(location.search)&&!demo)return;var m={};
+  var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};
+  try{Object.defineProperty(window,"localStorage",{value:s,configurable:true});Object.defineProperty(window,"sessionStorage",{value:s,configurable:true})}catch(e){}
+  window.__SANDBOX=true;
+  /* ?demo=live: a preview of a live week for looking around. The clock is set to a Saturday evening mid-round and the
+     page runs on a demo copy of the data; nothing is signed in and nothing is saved anywhere */
+  if(demo){window.__DEMO=1;var RD=Date,off=Date.parse("2026-11-07T17:30:00+01:00")-RD.now();
+    var DD=function(){var a=[].slice.call(arguments);if(!(this instanceof DD))return new RD(RD.now()+off).toString();return a.length?new (Function.prototype.bind.apply(RD,[null].concat(a)))():new RD(RD.now()+off)};
+    DD.prototype=RD.prototype;DD.now=function(){return RD.now()+off};DD.parse=RD.parse;DD.UTC=RD.UTC;window.Date=DD}})();
+</script>
+<script>/* the game lives at www.fantasyorientering.se. The old GitHub Pages and vercel.app addresses send everyone on, invite links and login links
+   included; a player's game saved in this browser (team, squads, settings, never the login) travels along in the
+   address's #fragment, which is not sent to any server, and is put back on the new site if it has none there */
+(function(){var NEW="https://www.fantasyorientering.se/";
+  if(/\.github\.io$/.test(location.hostname)||location.hostname==="fantasyorientering.vercel.app"){var h=location.hash;
+    if(!h){try{var o={},n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(orienteering-fantasy|of-)/.test(k)){o[k]=localStorage.getItem(k);n++}}
+      var j=JSON.stringify(o);if(n&&j.length<40000)h="#flytt="+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){}}
+    location.replace(NEW+location.search+h);return}
+  var m=/^#flytt=([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return;
+  try{if(!localStorage.getItem("orienteering-fantasy-v5")&&!localStorage.getItem("orienteering-fantasy-v4")){
+    var t=m[1].replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";var o=JSON.parse(decodeURIComponent(escape(atob(t))));
+    for(var k in o)if(/^(orienteering-fantasy|of-)/.test(k)&&typeof o[k]=="string")localStorage.setItem(k,o[k])}}catch(e){}
+  history.replaceState(null,"",location.pathname+location.search)})();
+</script>
+<!-- Vercel Web Analytics: page views counted without cookies or anything that identifies a visitor -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#003c68" id="themeColor">
+<meta name="color-scheme" content="only light">
+<link rel="canonical" href="https://www.fantasyorientering.se/">
+<meta name="description" content="Fantasyspelet för svensk orientering. Välj tio löpare, utmana kompisarna i en egen liga och få poäng varje vecka från de riktiga tävlingarna.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fantasy Orientering">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Fantasy Orientering">
+<meta property="og:description" content="Fantasyspelet för svensk orientering. Välj tio löpare, utmana kompisarna i en egen liga och få poäng varje vecka från de riktiga tävlingarna.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fantasy-OL">
+<title>Fantasy Orientering</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%23003c68'/%3E%3Cg transform='translate%28-.4 -.9%29 scale%28.0322%29'%3E%3Cpath d='M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z' fill='%23fff'/%3E%3Cg transform='translate%28540 240%29'%3E%3Cpath d='M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z' fill='%23ffe74d'/%3E%3Cpath d='M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235' fill='none' stroke='%23ffe74d' stroke-width='40' stroke-linecap='round'/%3E%3Crect x='-30' y='360' width='60' height='110' fill='%23ffe74d'/%3E%3Cpath d='M-140 580H140L112 470H-112Z' fill='%23ffe74d'/%3E%3Ccircle cx='0' cy='145' r='88' fill='none' stroke='%23003c68' stroke-width='34'/%3E%3C/g%3E%3Cpath d='M150 610L120 690H230ZM930 610L960 690H850Z' fill='%23c9d3dc'/%3E%3Cpath d='M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z' fill='%23e8edf2'/%3E%3Crect x='190' y='530' width='700' height='150' rx='8' fill='%23fff'/%3E%3Ctext x='540' y='652' font-family='Montserrat,Arial,sans-serif' font-weight='900' font-size='112' letter-spacing='6' fill='%23003c68' text-anchor='middle'%3EFANTASY%3C/text%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/Montserrat-latin-e56e84.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the fonts are served from this site, not from Google: a visitor's address is never sent anywhere else (SIL OFL, licences in fonts/) -->
+<style>
+{{css/fonts.css}}
+</style>
+<script>/* the game data is not part of the page: it is published on its own (the "data" branch of the repository, served by
+   GitHub) every time the results change, so new results never need a new deploy of the site. The download starts here,
+   at the top, and the game starts when it is in. jsDelivr serves the same file if GitHub does not answer. Locally the
+   build's own copy is used, and ?data=<path> picks another file on the same site. */
+window.__Dp=(function(){
+  var REPO="maltehallman-debug/Orienteering-Fantasy",v=Math.floor(Date.now()/120000),q=/[?&]data=([^&#]+)/.exec(location.search),own=q&&decodeURIComponent(q[1]);
+  if(own&&(/^[a-z]+:|^\/\//i.test(own)))own=null;
+  if(!own&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))own="pipeline/build/data.json";
+  if(window.__DEMO){own=null}
+  var urls=window.__DEMO?["https://raw.githubusercontent.com/"+REPO+"/demo/live.json?v="+v,"https://cdn.jsdelivr.net/gh/"+REPO+"@demo/live.json"]:own?[own]:["https://raw.githubusercontent.com/"+REPO+"/data/game.json?v="+v,"https://cdn.jsdelivr.net/gh/"+REPO+"@data/game.json"];
+  function get(k){if(k>=urls.length)return Promise.reject(new Error("no data"));
+    var c=typeof AbortController!=="undefined"?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},12000);
+    return fetch(urls[k],c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(d){clearTimeout(t);if(!d||!d.runners||!d.rounds)throw new Error("bad data");return d},function(e){clearTimeout(t);return get(k+1)})}
+  return get(0)})();</script>
+<script>/* closed beta: only people with an account get in. Gate from the first paint unless this browser holds a saved login;
+   the real check is the session from Supabase (onSession), which opens or closes the gate */
+try{var _sk=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(!_sk&&!window.__DEMO&&!/access_token|type=recovery/.test(location.href))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
+<style>
+{{css/gate.css}}
+</style>
+<script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
+try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
+  if(_rs!==_rd&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
+<style>html.reel-pre::after{content:"";position:fixed;inset:0;z-index:99;background:#003c68}</style>
+<script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
+document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
+/* iPhone and iPad (Safari's touch-callout support is iOS-only): Apple's Liquid Glass look. ?glass=1 previews it elsewhere */
+try{document.documentElement.classList.add("gbar");if(/[?&]glass=1/.test(location.search))document.documentElement.classList.add("glass")}catch(e){}</script>
+<style>
+{{css/site/*.css}}
+</style>
+<style id="dx-css">
+{{css/demo.css}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="g-in">
+ <svg class="g-logo" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
+ <span class="g-k">Sluten beta</span>
+ <h1 id="gateT">Fantasy Orientering</h1>
+ <p id="gLead">Spelet öppnar för alla 1 mars. Fram till dess är det bara öppet för betatestare. Logga in med ditt konto för att fortsätta.</p>
+ <div class="g-card">
+ <button class="g-goog" id="gGoogle" type="button"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gGoogleT">Fortsätt med Google</span></button>
+ <div class="g-or">eller</div>
+ <form id="gateForm" autocomplete="on" novalidate>
+  <div class="g-up">
+   <div class="g-f"><label for="gCode">Inbjudningskod <i aria-hidden="true">*</i></label><input id="gCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ange inbjudningskod" maxlength="9"></div>
+   <div class="g-f"><label for="gName">Lagledarens namn <i aria-hidden="true">*</i></label><input id="gName" maxlength="24" autocomplete="nickname" autocapitalize="words" placeholder="Ange lagledarens namn"></div>
+   <div class="g-f"><label for="gTeam">Lagets namn <i aria-hidden="true">*</i></label><input id="gTeam" maxlength="30" autocapitalize="words" placeholder="Ange lagets namn"></div>
+  </div>
+  <div class="g-f"><label for="gEmail">E-postadress <i aria-hidden="true">*</i></label><input id="gEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" placeholder="Ange din e-postadress" required></div>
+  <div class="g-f" id="gPwF"><label for="gPw" id="gPwL">Lösenord <i aria-hidden="true">*</i></label><div class="g-pw"><input id="gPw" type="password" autocomplete="current-password" placeholder="Ange lösenord" required><button type="button" id="gEye" class="g-eye" aria-label="Visa lösenordet" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="g-slash" d="M4 4l16 16"/></svg></button></div></div>
+  <label class="g-agree g-up"><input type="checkbox" id="gAgree"><span>Jag är minst 13 år, godkänner <button type="button" data-info="terms">villkoren</button> och att mina personuppgifter sparas enligt vår <button type="button" data-info="privacy">integritetspolicy</button>.</span></label>
+  <button class="g-go" id="gGo" type="submit">Logga in</button>
+  <button class="g-link g-in-only" id="gForgot" type="button">Glömt lösenordet?</button>
+ </form>
+ <div class="g-msg" id="gMsg" role="status" aria-live="polite"></div>
+ </div>
+ <button class="g-link" id="gInvite" type="button">Har du en inbjudningskod? Skapa konto</button>
+ <p class="g-foot">Fristående ideellt projekt · ingen koppling till Svensk Orientering (SOFT)</p>
+ <p class="g-foot g-links"><a href="/om/">Om spelet</a> · <a href="/integritet/">Integritetspolicy</a> · <a href="/villkor/">Villkor</a></p>
+</div></div>
+<div class="terrain" aria-hidden="true"><div class="par" id="par"><svg id="terrain" preserveAspectRatio="xMidYMid slice"></svg></div></div>
+<header class="nav"><div class="topbar"><div class="container"><span class="sect" id="tbLabel">Laget låses om</span><span class="tb-r"><span class="tb-season">Säsong 2027 · D/H 16–21</span><span class="hclock" id="hclock" role="timer" aria-live="off" title="Tid kvar tills lagen låses" hidden></span></span></div></div><div class="container nav-inner">
+  <button class="logo" type="button" data-tab="home" aria-label="Fantasy Orientering, beta, till startsidan">
+    <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
+    <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
+  <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
+  <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
+  <button type="button" class="sb-live" id="sbLive" data-tab="rounds" hidden></button>
+  <button type="button" class="sb-out" id="sbOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Logga ut</span></button>
+  <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
+</div></header>
+<div class="container">
+<div class="launchbar" id="launchbar" role="timer" aria-live="off" hidden></div>
+<div class="factsmini" id="factsMini" aria-hidden="true"></div>
+<section id="hero"></section>
+<div class="ticker" id="ticker" hidden></div>
+<div class="facts" id="facts" aria-live="polite"></div>
+<div class="course" id="course"></div>
+<main id="view"></main>
+<nav class="bigpills" aria-label="Regler, villkor och kontakt"><button type="button" data-infomenu="1">Regler och villkor <i>↗</i></button><button type="button" data-info="contact">Kontakt <i>↗</i></button><button type="button" class="bp-wide" data-tab="leagues">Ligor <i>↗</i></button></nav>
+
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Sektioner"></nav>
+<div id="modal"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="vendor/supabase-2.45.4.min.js"></script>
+<script type="text/plain" id="app">
+const D=window.__D;
+/* Eventor is paused: no links or mentions of it on the site. Set to true (and "enabled" in pipeline/eventor.json) to turn it back on */
+const EV_LINKS=false;
+{{engine.js}}
+
+{{js/*.js}}
+</script>
+<script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
+window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)},
+  function(){var h=document.documentElement;h.classList.remove("gated","reel-pre");
+    var v=document.getElementById("view")||document.body,m=document.createElement("div");m.className="card";m.style.cssText="margin:24px auto;max-width:520px;text-align:center;padding:24px";
+    m.innerHTML='<h3 style="margin:0 0 8px">Spelet kunde inte laddas</h3><p class="note" style="margin:0 0 14px">Kontrollera anslutningen och försök igen.</p><button class="btn on" onclick="location.reload()">Ladda om</button>';
+    v.innerHTML="";v.appendChild(m)});
+</script>
+</body>
+</html>

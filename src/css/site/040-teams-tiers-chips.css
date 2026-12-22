@@ -1,0 +1,148 @@
+/* ================= A/B teams, tiers, chips ================= */
+.teamhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.teamhead:first-of-type{margin-top:4px}
+.teamhead b{font-size:22px;letter-spacing:-.03em}
+.teamhead .x{font:600 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);margin-left:8px;vertical-align:3px}
+.teamhead .x.b{background:var(--surface-3);color:var(--text-2)}
+.squadwrap{position:relative}
+.squad.ab{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:1100px){.squad.ab{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.squad.ab{grid-template-columns:1fr 1fr;gap:8px}}
+.squad.ab .rc{padding:12px;gap:8px}
+.squad.ab .rc .av{--s:40px}
+.squad.ab .rc .who{font-size:15px}
+.squad.ab .rc.slot{min-height:180px}
+/* the A/B team's empty places keep their card shape: their height follows the column's width, never the other way */
+.squad.ab .rc.sqc-slot{min-height:0;min-width:0;width:100%}
+.squad.ab .rc{padding:10px 10px 12px;text-align:center}
+.squad.ab .rc .top{justify-content:center;padding-top:6px}
+.squad.ab .rc .top>span[style]{display:none}
+.squad.ab .rc .ctrl{position:absolute;right:4px;top:4px;gap:0}
+.squad.ab .rc .sw,.squad.ab .rc .rm{width:26px;height:26px}
+.squad.ab .rc .mult{display:none}
+.squad.ab .rc .who{text-align:center;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.squad.ab .rc .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.squad.ab .rc .meta{justify-content:center;flex-wrap:wrap;gap:4px 6px}
+.squad.ab .rc .meta:has(.price){justify-content:space-between;flex-wrap:nowrap}
+.squad.ab .rc .meta .sub{font-size:11.5px}
+.squad.ab .rc .price{font-size:16px}
+.squad.ab .rc .price small{font-size:9px}
+.squad.ab .rc .boost{padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
+.rc .ctrl{display:flex;gap:2px}
+.rc .sw{width:30px;height:30px;border-radius:9px;border:0;background:none;color:var(--text-3);display:grid;place-items:center;padding:0;transition:background-color .15s,color .15s,transform .12s}
+.rc .sw:active{transform:scale(.9)}
+@media (hover:hover) and (pointer:fine){.rc .sw:hover{background:var(--surface-3);color:var(--accent)}}
+.rc .sw svg{width:16px;height:16px}
+.rc.sel{box-shadow:var(--shadow),inset 0 0 0 2px var(--accent);transform:translateY(-4px)}
+.rc .tm{position:absolute;left:10px;top:10px;z-index:2;font:700 11px/1 var(--mono);padding:4px 6px;border-radius:7px;background:var(--surface-3);color:var(--text-2);transition:background-color .3s,color .3s}
+.rc .tm.hi{background:var(--accent);color:var(--accent-ink)}
+.rc .top{padding-left:0}
+.swapto{position:absolute;inset:auto 8px 8px 8px;z-index:3;border:0;border-radius:var(--r-sm);padding:10px;font-weight:700;font-size:13px;background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -10px var(--accent)}
+.rc.slot .swapto{position:static;margin-top:10px;width:100%}
+/* tiers by price */
+.tier{display:inline-flex;align-items:center;gap:4px;font:700 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px 4px 5px;border-radius:999px;white-space:nowrap}
+.tier svg{width:11px;height:11px}
+.t-gold{color:#78350f;background:linear-gradient(110deg,#fbbf24 0%,#fef3c7 12.5%,#fbbf24 25%,#f59e0b 37.5%,#fbbf24 50%,#fef3c7 62.5%,#fbbf24 75%,#f59e0b 87.5%,#fbbf24 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(180,83,9,.35),0 2px 8px -2px rgba(245,158,11,.55)}
+.t-silver{color:#1e293b;background:linear-gradient(110deg,#cbd5e1 0%,#ffffff 12.5%,#cbd5e1 25%,#94a3b8 37.5%,#cbd5e1 50%,#ffffff 62.5%,#cbd5e1 75%,#94a3b8 87.5%,#cbd5e1 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(71,85,105,.3),0 2px 8px -2px rgba(100,116,139,.45)}
+.t-bronze{color:#7c2d12;background:linear-gradient(110deg,#fb923c 0%,#ffedd5 12.5%,#fb923c 25%,#ea580c 37.5%,#fb923c 50%,#ffedd5 62.5%,#fb923c 75%,#ea580c 87.5%,#fb923c 100%);background-size:200% 100%;box-shadow:inset 0 0 0 1px rgba(154,52,18,.3),0 2px 8px -2px rgba(234,88,12,.45)}
+[data-theme="dark"] .t-gold{color:#422006;background:linear-gradient(110deg,#f59e0b 0%,#fde68a 12.5%,#f59e0b 25%,#b45309 37.5%,#f59e0b 50%,#fde68a 62.5%,#f59e0b 75%,#b45309 87.5%,#f59e0b 100%);background-size:200% 100%;}
+[data-theme="dark"] .t-silver{color:#0f172a;background:linear-gradient(110deg,#cbd5e1 0%,#f1f5f9 12.5%,#cbd5e1 25%,#64748b 37.5%,#cbd5e1 50%,#f1f5f9 62.5%,#cbd5e1 75%,#64748b 87.5%,#cbd5e1 100%);background-size:200% 100%;}
+[data-theme="dark"] .t-bronze{color:#431407;background:linear-gradient(110deg,#fb923c 0%,#fed7aa 12.5%,#fb923c 25%,#9a3412 37.5%,#fb923c 50%,#fed7aa 62.5%,#fb923c 75%,#9a3412 87.5%,#fb923c 100%);background-size:200% 100%;}
+tbody tr.tr-gold td:first-child{box-shadow:inset 4px 0 0 #f59e0b,inset 14px 0 14px -10px rgba(245,158,11,.5)}
+tbody tr.tr-silver td:first-child{box-shadow:inset 4px 0 0 #94a3b8,inset 14px 0 14px -10px rgba(148,163,184,.55)}
+tbody tr.tr-bronze td:first-child{box-shadow:inset 4px 0 0 #ea580c,inset 14px 0 14px -10px rgba(234,88,12,.4)}
+/* a little glimmer on the level's edge: a soft glow, and a spark that twinkles on it now and then, at a different
+   height and time on each row */
+tbody tr[class*="tr-"] td:first-child{position:relative}
+tbody tr.tr-gold{--glim:#f59e0b}tbody tr.tr-silver{--glim:#64748b}tbody tr.tr-bronze{--glim:#ea580c}
+tbody tr[class*="tr-"] td:first-child .glm{position:absolute;left:-4px;top:28%;width:14px;height:14px;pointer-events:none;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,#fff 0 22%,var(--glim) 60%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+tbody tr:nth-child(3n+1) td:first-child .glm{top:62%;animation-delay:-1.4s!important}
+tbody tr:nth-child(3n+2) td:first-child .glm{top:40%;animation-delay:-2.6s!important}
+tbody tr:nth-child(4n) td:first-child .glm{top:72%;animation-delay:-.6s!important}
+tbody tr:not([class*="tr-"]) .glm{display:none}
+@media (prefers-reduced-motion:no-preference){tbody tr[class*="tr-"] td:first-child .glm{animation:glimmer 3.6s ease-in-out infinite}}
+@keyframes glimmer{0%,70%,100%{opacity:0;transform:translateX(2px) scale(.3) rotate(0)}80%{opacity:1;transform:translateX(2px) scale(1) rotate(45deg)}90%{opacity:0;transform:translateX(2px) scale(.4) rotate(90deg)}}
+/* tier cards: the whole card is the metal. --t1 text accent, --t2 edge, --t3 tint, --tg glow, --tbg the plate, --tring the moving light on the edge */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* metal textures: brushed grain for gold and silver, a hammered surface for bronze, glitter on gold, fine machined
+   lines on silver. Layers: the light that follows the pointer, texture, texture, the plate. */
+:root{--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .75' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");--hammer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .14 0 0 0 0 .03 0 0 0 1.1 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");--glitter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ccircle cx='45.3' cy='21.1' r='0.5' fill='white' opacity='0.49'/%3E%3Ccircle cx='75.0' cy='51.2' r='0.5' fill='white' opacity='0.95'/%3E%3Ccircle cx='30.1' cy='12.0' r='1.0' fill='white' opacity='0.49'/%3E%3Ccircle cx='12.7' cy='59.4' r='1.3' fill='white' opacity='0.52'/%3E%3Ccircle cx='31.3' cy='87.8' r='0.5' fill='white' opacity='0.77'/%3E%3Ccircle cx='55.5' cy='136.7' r='0.5' fill='white' opacity='0.76'/%3E%3Ccircle cx='18.6' cy='58.7' r='1.3' fill='white' opacity='0.51'/%3E%3Ccircle cx='43.2' cy='114.3' r='0.7' fill='white' opacity='0.51'/%3E%3Ccircle cx='80.0' cy='26.3' r='0.5' fill='white' opacity='0.75'/%3E%3Ccircle cx='8.8' cy='8.3' r='0.7' fill='white' opacity='0.72'/%3E%3Ccircle cx='74.4' cy='108.8' r='1.0' fill='white' opacity='0.77'/%3E%3Ccircle cx='63.4' cy='42.0' r='0.7' fill='white' opacity='0.83'/%3E%3Ccircle cx='34.2' cy='80.4' r='1.3' fill='white' opacity='0.72'/%3E%3Ccircle cx='48.1' cy='62.8' r='1.3' fill='white' opacity='0.99'/%3E%3Ccircle cx='16.5' cy='58.5' r='0.8' fill='white' opacity='0.53'/%3E%3Ccircle cx='68.5' cy='5.5' r='0.5' fill='white' opacity='0.87'/%3E%3Ccircle cx='80.2' cy='122.6' r='0.8' fill='white' opacity='0.64'/%3E%3Ccircle cx='49.0' cy='69.5' r='1.0' fill='white' opacity='0.49'/%3E%3Ccircle cx='13.1' cy='37.8' r='0.5' fill='white' opacity='0.48'/%3E%3Ccircle cx='98.2' cy='90.6' r='1.0' fill='white' opacity='0.61'/%3E%3Ccircle cx='54.0' cy='93.6' r='0.5' fill='white' opacity='0.97'/%3E%3Ccircle cx='49.8' cy='85.5' r='1.0' fill='white' opacity='0.48'/%3E%3C/svg%3E")}
+.rc[class*="tier-"]{overflow:hidden;isolation:isolate;background:var(--tbg) 0 0/100% 100%;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 36px -16px var(--tg),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .5s var(--ease-out),box-shadow .35s}
+[data-theme="dark"] .rc[class*="tier-"]{box-shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -16px var(--tg),inset 0 1px 0 rgba(255,255,255,.08)}
+/* the metal edge: a 2px ring with a light running round it */
+.rc[class*="tier-"]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--tring);pointer-events:none;z-index:1;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rc[class*="tier-"] .price{color:var(--t1)}
+.rc[class*="tier-"] .cls{background:var(--t3);color:var(--t1)}
+.rc[class*="tier-"] .tm:not(.hi){background:var(--t3);color:var(--t1)}
+.rc[class*="tier-"] .sub,.rc[class*="tier-"] .meta .sub{color:color-mix(in srgb,var(--t1) 72%,var(--text-2))}
+.rc[class*="tier-"] .av:not(.ph){box-shadow:0 0 0 2.5px var(--t2),0 6px 14px -6px var(--tg)}
+.rc[class*="tier-"] .av.ph{box-shadow:0 0 0 2.5px var(--t2)}
+.rc[class*="tier-"] .boost:not(.on){background:color-mix(in srgb,var(--surface) 62%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t2) 55%,transparent);color:var(--t1);backdrop-filter:blur(4px)}
+.rc[class*="tier-"] .sw,.rc[class*="tier-"] .rm{color:color-mix(in srgb,var(--t1) 70%,transparent)}
+.rc[class*="tier-"] .who{color:var(--text)}
+[data-theme="dark"] .rc[class*="tier-"] .who{color:#fff}
+.rc[class*="tier-"]>*{position:relative;z-index:2}
+/* the metal surface: its own layer, a little larger than the card, so it can drift with a GPU transform instead of
+   repainting the card every frame. Layers: the light that follows the pointer, two textures, the plate. */
+.rc[class*="tier-"]>.top{position:static}
+.rc[class*="tier-"]>.tm,.rc[class*="tier-"] .ctrl{position:absolute;z-index:4}
+.rc[class*="tier-"] .av{position:relative;z-index:2}
+.rc.boosted[class*="tier-"]{box-shadow:0 0 0 2.5px var(--accent),0 18px 40px -14px var(--accent),inset 0 1px 0 rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:no-preference){
+  /* badge shine: the gradient repeats every half of its width and moves by exactly that much, so a loop has no seam */
+  .t-gold,.t-silver,.t-bronze{animation:chipSheen 3.2s linear infinite}
+  @keyframes chipSheen{from{background-position:0% 0}to{background-position:100% 0}}
+  /* the surface drifts back and forth (never jumps): a transform, so it runs on the GPU */
+  @keyframes plateDrift{from{transform:translate3d(-6%,-5%,0)}to{transform:translate3d(6%,5%,0)}}
+  .rc[class*="tier-"]::before{animation:ring 6s linear infinite}
+  @keyframes ring{to{--ang:360deg}}
+  @media (pointer:coarse){.rc[class*="tier-"]::before{animation:none}}
+  /* a bright sweep across the plate now and then; gold more often */
+  .rc[class*="tier-"]:not(.boosted)::after{content:"";position:absolute;z-index:3;inset:-40% auto -40% 0;width:42%;will-change:transform;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:translate3d(-170%,0,0) skewX(-18deg);animation:sweep 6s var(--ease-io) 1.2s infinite;pointer-events:none;mix-blend-mode:soft-light}
+  [data-theme="dark"] .rc[class*="tier-"]:not(.boosted)::after{mix-blend-mode:normal;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent)}
+}
+@media (hover:hover) and (pointer:fine){
+  .rc[class*="tier-"].tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.02);transition:transform .12s linear,box-shadow .35s;--spot:.55;box-shadow:0 2px 4px rgba(0,0,0,.08),0 28px 50px -18px var(--tg),inset 0 1px 0 rgba(255,255,255,.6)}
+  [data-theme="dark"] .rc[class*="tier-"].tilt{--spot:.16}
+  .rc:not(.slot):not([class*="tier-"]).tilt,#view .grid2>.card.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.02);transition:transform .12s linear,box-shadow .35s;box-shadow:0 26px 46px -20px rgba(15,23,42,.35),var(--shadow)}
+  #mrows tr{transform-origin:50% 50%}
+  #mrows tr.tilt{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.012);transition:transform .12s linear,filter .3s;position:relative;z-index:3;filter:drop-shadow(0 16px 18px rgba(15,23,42,.2))}
+  [data-theme="dark"] #mrows tr.tilt{filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+}
+/* chips */
+.chipbanner{position:absolute;z-index:6;left:50%;top:50%;pointer-events:none;text-align:center;white-space:nowrap;font:700 clamp(34px,6vw,64px)/1 var(--font);letter-spacing:-.04em;color:var(--accent);text-shadow:0 2px 0 var(--surface),0 18px 40px rgba(0,0,0,.18);opacity:0}
+.chipbanner small{display:block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);text-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes chipOn{0%{transform:perspective(500px) rotateY(-180deg) scale(.9)}100%{transform:none}}
+  .chipbanner.go{animation:banner 2.2s var(--ease-cine) forwards}
+  @keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8);filter:blur(12px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}72%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}100%{opacity:0;transform:translate(-50%,-62%) scale(.96);filter:blur(6px)}}
+  .rc.hit{animation:fxHit 1.6s var(--spring) both}
+  .rc.hit::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 40%,var(--accent) 0,transparent 70%);opacity:0;animation:fxFlash 1.4s var(--ease-cine)}
+  @keyframes fxHit{0%{transform:scale(1)}22%{transform:scale(1.08) rotate(-1.5deg)}45%{transform:scale(.98)}100%{transform:none}}
+  @keyframes fxFlash{0%{opacity:0}20%{opacity:.45}100%{opacity:0}}
+  .rc.chipped{animation:aura 2.8s ease-in-out infinite}
+  @keyframes aura{0%,100%{box-shadow:var(--shadow),inset 0 0 0 1.5px var(--accent-line)}50%{box-shadow:var(--shadow),inset 0 0 0 2px var(--accent),0 0 26px -6px var(--accent)}}
+  .rc .tm.hi{animation:tmPop .7s var(--spring)}
+  @keyframes tmPop{from{transform:scale(.4) rotate(-20deg)}}
+}
+/* theme switch: the new colours spread out from the button */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* type: system font for words, Barlow Condensed for the numbers and headings people look at.
+   Condensed faces need no negative tracking, so the tight -.04em the old face wanted goes */
+h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.stats b,.kv b,.bd-score b,.bd-stats b,.bd-week b,.teamhead b,.price,.score,.bd-brand,.logo b{font-family:var(--display);letter-spacing:0;font-weight:800}
+h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.bd-week b,.teamhead b,.logo b,.bd-brand{font-weight:700}
+.logo b{font-size:1.25em}.bd-brand{font-size:18px}
+h2{font-size:clamp(32px,4.2vw,46px);line-height:1}
+.intro h1{letter-spacing:-.005em;line-height:.9}
+.bd-score b{font-size:clamp(40px,13vw,60px);letter-spacing:-.01em}
+.bd-stats b{font-size:clamp(22px,6.4vw,28px)}
+.stats b,.kv b{font-size:1.2em}
+.facts b{font-family:var(--display);font-weight:800;letter-spacing:0;font-size:36px}@media (max-width:560px){.facts b{font-size:30px}}
+h3{font-weight:650;letter-spacing:-.01em}
+body{font-feature-settings:"tnum" 0;-webkit-font-smoothing:antialiased}
+.eyebrow,.next-k,.facts span,th,.stats span,.hl>span:first-child,.kv span,.bd-stats span,.field label{font-weight:600;letter-spacing:.04em}
+@media (max-width:640px){h2{font-size:30px}.intro h1{font-size:46px}}

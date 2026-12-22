@@ -1,0 +1,141 @@
+/* ===== Polish 2026-11: one heading style, one "more" button, calm initials, compact league rows ===== */
+/* 1: card headings read like the page headings: bold sentence case, not thin capitals */
+.card h3,.side .eyebrow:first-child,.hm-card h3{font:800 19px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:-.015em!important;color:var(--text,#0b0f14)!important;margin:2px 0 12px}
+.ev .card h3,.card .ev h3{margin:2px 0 0}
+.card .eyebrow+h3{margin-top:4px}
+/* 2: the one "see more" button */
+.btn.more{background:transparent!important;color:var(--navy,#003c68)!important;box-shadow:inset 0 0 0 1.5px currentColor!important;padding:9px 16px;font-size:12px}
+@media (hover:hover) and (pointer:fine){.btn.more:hover{background:color-mix(in srgb,var(--navy,#003c68) 7%,transparent)!important}}
+.hm-news .btn.more{margin-top:12px}
+/* 4: the lists on the home page in one rail: side by side on wide screens, swiped through on phones */
+.hm-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.hm-card{background:var(--surface,#fff);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px;min-width:0}
+.hm-card .hm-top li{padding:7px 0}
+@media (max-width:699px){
+  .hm-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:16px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:0 max(16px,env(safe-area-inset-left)) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hm-rail::-webkit-scrollbar{display:none}
+  .hm-card{flex:0 0 86%;scroll-snap-align:start;padding:16px 16px 10px}}
+/* 7: the corner and the map lines only on the card that matters most here, the manager table */
+#view .hm-news{background-image:none!important;border-radius:20px!important}
+#view .hm-news::before{display:none!important}
+/* 5: phones: a lower photo, so the greeting and the button come up the screen */
+@media (max-width:699px){.hm-img{height:clamp(190px,52vw,250px)}.hm-img img{object-position:72% 88%;transform:scale(1.15);transform-origin:72% 88%}.hm-txt{margin-top:-18px}}
+/* 8 + 11: league rows as a compact list with hairlines; your own row with a quiet tint and a navy edge */
+.lgl{gap:0!important}
+.lgl-r{background:transparent!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line);padding:9px 6px!important}
+.lgl-r:last-child{border-bottom:0}
+@media (hover:hover) and (pointer:fine){.lgl-r:hover{background:color-mix(in srgb,var(--navy,#003c68) 5%,transparent)!important}}
+.lgl-r.in{background:color-mix(in srgb,var(--navy,#003c68) 7%,transparent)!important;box-shadow:inset 3px 0 0 var(--navy,#003c68)!important;border-radius:6px!important}
+.lgl-h{padding:0 6px 6px;border-bottom:1px solid var(--line)}
+/* 9: the week placing beside the overall one, as a small labelled pill */
+.lgl-r .pl{display:flex;align-items:center;gap:5px}
+.lgl-r .pl small{font:700 10.5px/1 var(--font)!important;color:var(--text-2)!important;background:color-mix(in srgb,var(--navy,#003c68) 8%,transparent);padding:3px 5px;border-radius:6px;margin:0!important;letter-spacing:.02em}
+/* 10: initials in four calm brand tones */
+.mdot.t0{background:#dfe8f1;color:#003c68}.mdot.t1{background:#fff2a8;color:#5c4b00}.mdot.t2{background:#f5dcea;color:#8a0059}.mdot.t3{background:#e4e8ec;color:#36424e}
+[data-theme="dark"] .mdot.t0{background:#1d3550;color:#cfe0f2}[data-theme="dark"] .mdot.t1{background:#4a4210;color:#fff2a8}[data-theme="dark"] .mdot.t2{background:#4a1d38;color:#f5cfe3}[data-theme="dark"] .mdot.t3{background:#2c343d;color:#d9dee3}
+.lgl-h,.lgl-r{grid-template-columns:calc(var(--plw,52px) + 12px) minmax(0,1fr) 46px 54px!important;gap:8px!important}
+@media (max-width:430px){.lgl-h,.lgl-r{grid-template-columns:calc(var(--plw,52px) + 8px) minmax(0,1fr) 42px 48px!important;gap:6px!important}}
+
+/* ===== Runner list: smaller names with the price under them; the stats swipe sideways while the name and the
+   buy/sell button stay put ===== */
+.mkt .who{font-size:14px!important;font-weight:700}
+.mkt td .sub{font-size:12px}.mkt td .sub .mk-p{font-weight:800;color:var(--text,#0b0f14)}
+.mkt th.mk-who{white-space:nowrap}.mkt th.mk-who button{display:inline!important;white-space:nowrap!important}
+/* the runner list: the phone layout at every width */
+@media all{
+  /* no rubber-band at the ends: the bounce moved the whole table, the name and the button with it */
+  .tbl.mkt{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:none!important;-webkit-overflow-scrolling:touch}
+  .mkt table{table-layout:auto!important;width:max-content!important;min-width:100%!important}
+  .mkt th,.mkt td{display:table-cell!important;width:auto!important;white-space:nowrap}
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:10px!important;padding-right:10px!important;text-align:center}
+  .mkt td:first-child,.mkt th:first-child{position:sticky;left:0;z-index:2;background:var(--surface,#fff);max-width:none!important;width:min(52vw,230px)!important;min-width:min(52vw,230px)}
+  .mkt td:last-child,.mkt th:last-child{position:sticky;right:0;z-index:2;background:var(--surface,#fff)}
+  .mkt td:first-child{box-shadow:6px 0 8px -8px rgba(0,30,60,.35)}.mkt td:last-child{box-shadow:-6px 0 8px -8px rgba(0,30,60,.35)}
+  .mkt tr.in td:first-child,.mkt tr.in td:last-child{background:color-mix(in srgb,var(--surface,#fff) 90%,#003c68)}
+  .mkt .who-wrap>div{max-width:calc(min(52vw,230px) - 44px)!important}
+  .mkt .who{max-width:100%!important}
+  /* more room for the stats: a narrower name column, a smaller photo and a slimmer button */
+  .mkt td:first-child,.mkt th:first-child{width:min(40vw,180px)!important;min-width:min(40vw,180px)!important;padding-left:8px!important;padding-right:4px!important}
+  .mkt .who-wrap{gap:6px!important}.mkt .who-wrap .av{width:24px!important;height:24px!important;font-size:10px!important;flex:none}
+  .mkt .who-wrap>div{max-width:calc(min(40vw,180px) - 34px)!important}
+  .mkt .who{font-size:13px!important}.mkt td .sub{font-size:11px!important}
+  .mkt td:last-child,.mkt th:last-child{padding-left:4px!important;padding-right:6px!important}
+  .mkt td:last-child .btn{padding:6px 9px!important;font-size:12px!important}
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:8px!important;padding-right:8px!important}
+  .mkt .glm{display:none}
+}
+
+/* ===== Home photo: fades into the page itself (a mask, not a white overlay), so the map lines carry on below ===== */
+.hm-hero{background:transparent!important}
+.hm-img::after{display:none!important}
+.hm-img{-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%)}
+@media (min-width:700px){
+  .hm-img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 28%,rgba(0,0,0,.7) 48%,#000 66%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}}
+.th-short{display:none}@media (max-width:899px){.th-long{display:none}.th-short{display:inline}}
+@media (max-width:899px){
+  /* the whole name, over two lines if it must; the level as just its gem, the row's edge already has the colour */
+  .mkt .nm .who{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;display:inline!important}
+  .mkt .nm{line-height:1.2}
+  .mkt .tier .tier-l{display:none}.mkt .tier{padding:5px 7px!important;gap:0!important}
+}
+@media (max-width:899px){
+  /* the list uses the whole width of the screen */
+  .tbl.mkt{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;border-radius:0!important;box-shadow:none!important}
+  .mkt-panel{overflow:visible!important}
+  /* the name column and the button stay put while the stats scroll */
+  .mkt td:first-child,.mkt th:first-child{position:sticky!important;left:0!important}
+  .mkt td:last-child,.mkt th:last-child{position:sticky!important;right:0!important}
+  .mkt td:first-child,.mkt th:first-child{width:min(38vw,170px)!important;min-width:min(38vw,170px)!important;padding-left:max(12px,env(safe-area-inset-left))!important}
+  .mkt .who-wrap>div{max-width:calc(min(38vw,170px) - 30px)!important}
+  .mkt .who{font-size:12.5px!important}
+  .mkt td .sub{font-size:10.5px!important;line-height:1.3}
+  .mkt td .sub.mk-club{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)}
+  .mkt td:last-child,.mkt th:last-child{padding-right:max(12px,env(safe-area-inset-right))!important}
+}
+
+/* ===== Runner list: one-line names, tight stat columns, the sorted column in its own colour ===== */
+.mkt .nm{display:flex!important;align-items:center;gap:3px;min-width:0;flex-wrap:nowrap}
+.mkt .nm .who{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;min-width:0;flex:0 1 auto}
+.mkt .nm .idle,.mkt .nm .entered{flex:none}
+.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts{background:color-mix(in srgb,var(--navy,#003c68) 9%,transparent)!important;font-weight:800}
+th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
+.mk-s-total th.c-total,.mk-s-form th.c-form,.mk-s-avg th.c-avg,.mk-s-starts th.c-starts{background:var(--navy,#003c68)!important}
+.mk-s-total th.c-total button,.mk-s-form th.c-form button,.mk-s-avg th.c-avg button,.mk-s-starts th.c-starts button{color:#fff!important}
+@media (max-width:899px){
+  .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:5px!important;padding-right:5px!important;min-width:0}
+  .mkt th{font-size:9.5px!important;letter-spacing:.03em!important}
+}
+.mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
+.mk-l{display:inline-grid;justify-items:center}.mk-l>span{grid-area:1/1}.mk-l>span+span{visibility:hidden}
+.mk-mark{display:inline-flex;flex-direction:column;gap:3px}.mk-mark:empty{display:none}
+/* the entered (and idle) mark sits on the buy button's right corner, so it takes no width from the list */
+.mk-act{position:relative}
+.mk-act>.mk-mark{position:absolute;right:-5px;top:-5px;z-index:2;flex-direction:row;pointer-events:auto}
+.mk-act>.mk-mark .idle,.mk-act>.mk-mark .entered{width:15px!important;height:15px!important;font-size:9.5px!important;line-height:15px!important;box-shadow:0 0 0 2px var(--surface,#fff)!important}
+.mk-mark .idle,.mk-mark .entered{width:12px!important;height:12px!important;font-size:8px!important;line-height:12px!important;margin:0!important;vertical-align:middle}
+/* "Hela tabellen →" and the like: a small text link, not a big button */
+.btn.more{all:unset;cursor:pointer;display:inline-flex!important;align-items:center;gap:4px;font:700 13px/1.2 var(--font)!important;color:var(--navy,#003c68)!important;text-transform:none!important;letter-spacing:0!important;padding:6px 0!important;background:none!important;box-shadow:none!important;border:0!important;min-height:0!important}
+@media (hover:hover) and (pointer:fine){.btn.more:hover{text-decoration:underline;text-underline-offset:3px}}
+.btn.more:focus-visible{outline:2px solid var(--navy,#003c68);outline-offset:2px;border-radius:4px}
+#view p.note:empty,#view p:empty{display:none}
+@media (max-width:699px){.hm-cta{flex-wrap:nowrap!important;gap:8px}.hm-cta .btn{padding-left:16px!important;padding-right:16px!important;white-space:nowrap;font-size:12px}}
+.hm-txt h2{margin-bottom:18px!important}
+
+/* ===== Smaller everywhere on phones: a phone screen is not that small ===== */
+@media (max-width:699px){
+  h2{font-size:24px!important;margin:20px 0 10px!important}
+  .hm-txt h2{font-size:36px!important}
+  .eyebrow{font-size:10px!important}
+  .card{padding:14px 14px!important;margin-bottom:10px}
+  .card h3,.hm-card h3,.side .eyebrow:first-child{font-size:16px!important;margin-bottom:8px}
+  .btn{font-size:12px;padding:9px 14px}
+  input.name,.filters input[type=search],.filters select{padding:9px 12px!important;font-size:16px}
+  .lgl-r{padding:7px 4px!important}
+  .lgl-r .tm b{font-size:13px!important}.lgl-r .tm .sub{font-size:11px!important}
+  .lgl-r .tm .mdot{width:24px!important;height:24px!important;font-size:10.5px!important}
+  .lgl-r .pl,.lgl-r .n{font-size:13px!important}
+  .lgl-h{font-size:9.5px}
+  .hm-top li{padding:6px 0!important}.hm-who .who{font-size:13.5px!important}.hm-p{font-size:19px!important}
+  .hm-ni{padding:9px 0!important;gap:12px!important}.hm-ni b{font-size:14px!important}.hm-ni p{font-size:13px!important}
+}

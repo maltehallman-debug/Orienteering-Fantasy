@@ -1,0 +1,56 @@
+/* ---------- desktop (1100 px and wider): the header becomes a navy sidebar on the left; the page uses the rest ---------- */
+@media (min-width:1100px){
+  :root{--sbw:272px}
+  body{padding-left:var(--sbw)}
+  header.nav{position:fixed!important;left:0;top:0!important;bottom:0;width:var(--sbw);display:flex;flex-direction:column;padding:24px 16px 20px!important;
+    background:#003c68!important;box-shadow:1px 0 0 rgba(0,0,0,.08),12px 0 30px -24px rgba(0,30,60,.6)!important;overflow-y:auto;z-index:50}
+  header.nav .nav-inner{order:1;display:flex!important;flex-direction:column;align-items:stretch;gap:22px;flex:1;max-width:none;padding:0!important;min-height:0!important;height:auto!important}
+  header.nav .logo{padding:0 6px;justify-content:flex-start;gap:9px!important;flex-wrap:wrap;row-gap:8px}
+  header.nav .logo .mark{width:38px!important;height:30px!important}
+  header.nav .logo b{font-size:17px!important}
+  header.nav .logo .beta{display:inline-block!important;font-size:10px!important;padding:4px 7px 3px!important;transform:rotate(-3deg);margin-left:0}
+  header.nav nav.tabs{display:flex!important;flex-direction:column;gap:3px}
+  header.nav nav.tabs .ind{display:none!important}
+  header.nav nav.tabs{gap:6px!important}
+  header.nav nav.tabs button{display:flex;align-items:center;gap:15px;width:100%;padding:16px 16px!important;border-radius:16px;font:600 17px/1.2 var(--font)!important;color:rgba(255,255,255,.72)!important;text-align:left}
+  header.nav nav.tabs svg{display:block!important;width:25px;height:25px;flex:none}
+  header.nav nav.tabs button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff!important;font-weight:800!important}
+  header.nav nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#ffe74d}
+  @media (hover:hover) and (pointer:fine){header.nav nav.tabs button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.06);color:#fff!important}}
+  header.nav .logo{order:1}header.nav .hdr-r{order:2;margin:0!important;flex-direction:column;align-items:stretch;gap:10px!important}header.nav nav.tabs{order:3}
+  header.nav #hmenu,header.nav #hmenuPop{display:none!important}
+  header.nav #mgr.acct{flex-direction:row-reverse;justify-content:flex-end;width:100%;padding:10px!important;border-radius:16px!important;background:rgba(255,255,255,.08)!important}
+  header.nav #mgr.acct .who{display:grid!important;justify-items:start;text-align:left}
+  header.nav #mgr.acct .who b{max-width:15ch}header.nav #mgr.acct .who small{max-width:17ch}
+  header.nav #mgr.out{width:100%;justify-content:center;padding:12px 16px!important}
+  header.nav .topbar{display:none!important}
+  header.nav .topbar .container{display:grid!important;gap:8px;padding:14px!important;min-height:0!important;border-radius:16px;background:rgba(0,0,0,.28)}
+  header.nav .topbar .sect{background:none!important;color:#ffe74d!important;padding:0!important;font-size:11px!important;letter-spacing:.1em}
+  header.nav .topbar .tb-r{display:grid!important;gap:4px}
+  header.nav .topbar .tb-season{display:block!important;font-size:11px;opacity:.7;order:2}
+  header.nav .topbar .hclock{font-size:20px!important;letter-spacing:.02em}
+  #tabbar{display:none!important}
+  .factsmini{left:var(--sbw)!important;padding-top:10px!important;padding-bottom:12px!important}
+
+  .container{max-width:1240px;padding-left:44px!important;padding-right:44px!important}
+  .hm-txt{padding-left:44px!important;padding-right:44px!important}
+  .hm-hero{margin-left:calc(50% - (100vw - var(--sbw)) / 2)!important;margin-right:calc(50% - (100vw - var(--sbw)) / 2)!important}
+}
+
+.sb-lg{display:none}
+@media (min-width:1100px){
+  header.nav .sb-lg:not([hidden]){order:4;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;margin-top:-4px}
+  .sb-lg .sb-h{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:0 16px 8px}
+  .sb-lg button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-radius:14px;background:none;color:rgba(255,255,255,.8);font:600 15px/1.2 var(--font);text-align:left;cursor:pointer}
+  .sb-lg button i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;font:800 13px/1 var(--font);font-style:normal;background:rgba(255,255,255,.12);color:#fff}
+  .sb-lg button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-lg button[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff;font-weight:800}
+  .sb-lg button[aria-current="page"] i{background:#ffe74d;color:#003c68}
+  @media (hover:hover) and (pointer:fine){.sb-lg button:not([aria-current="page"]):hover{background:rgba(255,255,255,.06);color:#fff}}
+}
+/* desktop and tablet: the hero is as tall as its text, no empty band under the buttons */
+@media (min-width:700px){
+  .hm-hero{min-height:0!important;align-items:flex-end}
+  .hm-txt{padding-top:64px!important;padding-bottom:28px!important}
+}
+

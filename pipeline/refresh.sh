@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild index.html from liveresultat.orientering.se. Run from anywhere; results are cached in pipeline/data/results.
+# Rebuild the game data (build/data.json) from liveresultat.orientering.se, and the page from src/. Run from anywhere; results are cached in pipeline/data/results.
 # LIVE=1 (the quarter-hourly runs on race days): only today's races are asked for, and only from liveresultat;
 # nothing is sent to eventor.se (the calendar and entries come from the saved copies) and start lists are skipped.
 set -euo pipefail
@@ -35,5 +35,5 @@ python3 "$S/scripts/sync_locks.py" "$S"
 if [ "${LIVE:-}" != "1" ]; then node "$S/scripts/award_week1.js" "$S" || echo "week 1 medal skipped"; fi
 # challenges and packs (config/packs.json; packs are only handed out while "enabled" is true there)
 if [ "${LIVE:-}" != "1" ]; then node "$S/scripts/sync_packs.js" "$S" || echo "packs skipped"; fi
-(cd "$S" && python3 scripts/assemble.py)
-cp "$S/build/index.html" "$ROOT/index.html"
+# the page itself, from src/ (only changes when src/ or config/packs.json does)
+python3 "$S/scripts/assemble.py"
