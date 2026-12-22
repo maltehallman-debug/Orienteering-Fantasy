@@ -44,7 +44,7 @@ function rulesPage() {
     ["Löparna tävlar", "Riktiga resultat ger poäng. En bra vecka för ett helt lag är runt 100.", rlIll("podium")],
     [
       "Byt och väx",
-      `${D.freeTransfers} fria byten per omgång, sedan ${D.penalty / 10} poäng per byte. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.`,
+      `${D.freeTransfers} fria byten per omgång, varje extra byte kostar ${D.penalty / 10} poäng. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.`,
       rlIll("form"),
     ],
   ];

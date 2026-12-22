@@ -9,7 +9,7 @@
 .rl-v svg{width:86%;max-width:210px;overflow:visible}
 .rl-v .y{fill:#ffe74d}.rl-v .w{fill:#dcebf8}.rl-v .ln{fill:none;stroke:#dcebf8;stroke-linecap:round;stroke-linejoin:round}
 .rl-v text{font-family:"Barlow Condensed",var(--font);font-weight:700}.rl-v .t{font-size:18px}.rl-v .n{font-size:34px}.rl-v .n.dk{font-size:25px;fill:#002847}
-.rl-v svg>*{filter:drop-shadow(0 3px 0 rgba(0,18,38,.42))}
+.rl-v svg>:not(.dk){filter:drop-shadow(0 3px 0 rgba(0,18,38,.42))}
 /* the line to the next control stands in the gap between the boxes */
 .rl-c:not(:last-child)::after{content:"";position:absolute;left:32px;top:calc(100% + 5px);width:4px;height:26px;border-radius:2px;background:#003c68;transform-origin:50% 0}
 .rl-fan{position:relative;display:block;width:126px;height:120px}.rl-fan .ad-c{width:62px;top:22px}.rl-fan .ad-c:nth-child(1){left:-3px;rotate:-10deg}.rl-fan .ad-c:nth-child(3){right:-3px;rotate:10deg}.rl-fan .ad-c:nth-child(2){left:50%;top:9px;width:74px;margin-left:-37px;z-index:1}.rl-fan .ad-c:not(:nth-child(2)) .pc-name{visibility:hidden}
