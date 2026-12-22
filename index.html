@@ -3497,10 +3497,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* ---------- the welcome on the start page ---------- */
 .map .gh-hi:not(#_){margin:18px 0 0;font:700 19px/1.3 var(--font);color:#fff}
 .map .gh-hi+h1:not(#_){margin-top:10px!important}
-.map .gh-lead:not(#_),.map .hm-lead:not(#_){margin:20px 0 0;max-width:34em;font:500 17px/1.5 var(--font);color:var(--map-ink-2);text-wrap:pretty}
-.map .hm-lead:not(#_){margin:12px 0 22px}.map .hm-lead b{color:var(--ds-yellow);font-weight:800}
 .map #hmT:not(#_){font-size:clamp(44px,6vw,68px)!important}
-.map .gh-lead+.gh-cta{margin-top:26px}
 .gh-how{padding:28px;border-radius:24px;background:#fff}
 .map .gh-how h2:not(#_){margin:0 0 22px!important;padding:0!important;font:800 24px/1.15 var(--font)!important;letter-spacing:-.02em;color:var(--ds-ink)!important}
 .gh-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
@@ -3510,8 +3507,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .gh-how h3{margin:0;font:800 18px/1.25 var(--font);color:var(--ds-ink)}
 .gh-how p{margin:6px 0 0;font:500 15px/1.5 var(--font);color:#4a5a68;text-wrap:pretty}
 @media (max-width:760px){
-  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}.map .gh-lead:not(#_),.map .hm-lead:not(#_){font-size:16px}.map .gh-lead:not(#_){margin-top:16px}
-  .map .gh-lead+.gh-cta:not(#_){margin-top:20px}
+  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}
   .gh-how{padding:22px 20px}.gh-how ol{grid-template-columns:1fr;gap:24px}.gh-how li{grid-template-columns:44px 1fr;gap:16px}.gh-how svg{width:44px;height:44px}
   .gh-how li:not(:last-child)::after{left:21px;right:auto;top:52px;bottom:-16px;border-top:0;border-left:3px dotted rgba(0,60,104,.35)}
 }
@@ -3651,7 +3647,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
    A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
-.map{--pc-shape:polygon(50% 0%,54.9% 1.3%,59.9% 2.1%,65.1% 2.7%,70.5% 2.8%,76% 2.6%,80.8% 2.4%,85% 2.5%,88.8% 2.9%,92% 3.6%,94.9% 4.6%,97.2% 6%,98.9% 7.6%,100% 9.5%,100% 79%,99.7% 81.4%,98.7% 83.5%,97% 85.4%,94.7% 87%,91.7% 88.4%,88% 89.6%,80.8% 91.1%,74% 92.7%,67.5% 94.4%,61.3% 96.2%,55.5% 98%,50% 100%,44.5% 98%,38.7% 96.2%,32.5% 94.4%,26% 92.7%,19.2% 91.1%,12% 89.6%,8.3% 88.4%,5.3% 87%,3% 85.4%,1.3% 83.5%,0.3% 81.4%,0% 79%,0% 9.5%,1.1% 7.6%,2.8% 6%,5.1% 4.6%,8% 3.6%,11.2% 2.9%,15% 2.5%,19.2% 2.4%,24% 2.6%,29.5% 2.8%,34.9% 2.7%,40.1% 2.1%,45.1% 1.3%)}
+.map{--pc-shape:polygon(50% 0%,63% 3.4%,87% 1.4%,100% 8.5%,100% 81%,89% 87.5%,50% 100%,11% 87.5%,0% 81%,0% 8.5%,13% 1.4%,37% 3.4%)}
 .map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff3bd 0%,#f4d26a 38%,#dba936 72%,#c8942a 100%);--pc-ink:#2a1c00;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
 .map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff 0%,#e2e8ef 38%,#bdc8d4 72%,#a5b2c0 100%);--pc-ink:#0c1826;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
 .map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#ffdcbf 0%,#eaaa7b 38%,#d08a59 72%,#c17c4c 100%);--pc-ink:#2a1002;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
@@ -3700,7 +3696,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .pc-club{left:15cqw;right:15cqw;top:119cqw;font:600 max(8px,7cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
-.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00182c;opacity:.46;translate:0 9px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 54.9,1.3 59.9,2.1 65.1,2.7 70.5,2.8 76,2.6 80.8,2.4 85,2.5 88.8,2.9 92,3.6 94.9,4.6 97.2,6 98.9,7.6 100,9.5 100,79 99.7,81.4 98.7,83.5 97,85.4 94.7,87 91.7,88.4 88,89.6 80.8,91.1 74,92.7 67.5,94.4 61.3,96.2 55.5,98 50,100 44.5,98 38.7,96.2 32.5,94.4 26,92.7 19.2,91.1 12,89.6 8.3,88.4 5.3,87 3,85.4 1.3,83.5 0.3,81.4 0,79 0,9.5 1.1,7.6 2.8,6 5.1,4.6 8,3.6 11.2,2.9 15,2.5 19.2,2.4 24,2.6 29.5,2.8 34.9,2.7 40.1,2.1 45.1,1.3' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00182c;opacity:.46;translate:0 9px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::after{content:"";position:absolute;inset:9.677% 11.538%;translate:0 3px;clip-path:var(--pc-shape);background:#5d6b7a}
 .map :is(.sqc-sh,.lc-w):has(.fifa-gold)>.lc-shd:not(#_)::after{background:#7d560c}
 .map :is(.sqc-sh,.lc-w):has(.fifa-bronze)>.lc-shd:not(#_)::after{background:#65310f}
@@ -7293,14 +7289,6 @@ function ghHow() {
    ${li(2, "Utmana dina vänner", "Starta en liga och se vem som leder när helgen är slut.")}
   </ol></section>`;
 }
-/* one line under the greeting: how it stands for you right now */
-function hmLead(n) {
-  const l = liveNow();
-  if (l) return `Ditt lag är igång och har <b>${fp(l.tot)}p</b> hittills.`;
-  if (!n) return `Kul att du är här. Börja med att välja dina tio löpare.`;
-  if (n < D.squad) return `Du har ${n} av ${D.squad} löpare. Fyll på innan laget låses.`;
-  return "Ditt lag är klart. Nu väntar vi på nästa lopp.";
-}
 function guestHome() {
   const r = pr(),
     q = R(),
@@ -7396,7 +7384,7 @@ function guestHome() {
     yr.length && JSON.stringify(wk) !== JSON.stringify(yr) ? [["Årets högsta poäng", yr, ""]] : [],
   );
   return `<div class="intro gh-intro"><div class="gh-ht">${pre ? `<span class="gh-eb">Premiär ${esc(launchDates())}</span>` : ""}${MAP ? `<p class="gh-hi">Välkommen till Fantasy Orientering</p>` : ""}
-   <h1>${w("Ditt lag.", 0)}<br>${w("Riktiga lopp.", 2)}<br><em>${w("Varje helg.", 4)}</em></h1>${MAP ? `<p class="gh-lead">Välj tio orienterare och samla poäng när de tävlar på riktigt. Det är gratis att vara med.</p>` : ""}
+   <h1>${w("Ditt lag.", 0)}<br>${w("Riktiga lopp.", 2)}<br><em>${w("Varje helg.", 4)}</em></h1>
    <div class="row gh-cta">${up("Skapa konto", 1)}${inB}</div></div>
    ${cards.length ? `<div class="gh-hc"><div class="lineup gh-lineup">${cards.map((c, k) => `<div class="lu-col" style="--c:${k};--d:${[10, 18, 13][k]}">${fifaCard(c, k)}</div>`).join("")}</div></div>` : ""}</div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
@@ -7452,7 +7440,7 @@ function homeView() {
     n = plan.squad.length;
 
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>${MAP ? `<p class="hm-lead">${hmLead(n)}</p>` : ""}
+   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()

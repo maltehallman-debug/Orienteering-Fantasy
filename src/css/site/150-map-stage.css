@@ -122,10 +122,7 @@
 /* ---------- the welcome on the start page ---------- */
 .map .gh-hi:not(#_){margin:18px 0 0;font:700 19px/1.3 var(--font);color:#fff}
 .map .gh-hi+h1:not(#_){margin-top:10px!important}
-.map .gh-lead:not(#_),.map .hm-lead:not(#_){margin:20px 0 0;max-width:34em;font:500 17px/1.5 var(--font);color:var(--map-ink-2);text-wrap:pretty}
-.map .hm-lead:not(#_){margin:12px 0 22px}.map .hm-lead b{color:var(--ds-yellow);font-weight:800}
 .map #hmT:not(#_){font-size:clamp(44px,6vw,68px)!important}
-.map .gh-lead+.gh-cta{margin-top:26px}
 .gh-how{padding:28px;border-radius:24px;background:#fff}
 .map .gh-how h2:not(#_){margin:0 0 22px!important;padding:0!important;font:800 24px/1.15 var(--font)!important;letter-spacing:-.02em;color:var(--ds-ink)!important}
 .gh-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none}
@@ -135,8 +132,7 @@
 .gh-how h3{margin:0;font:800 18px/1.25 var(--font);color:var(--ds-ink)}
 .gh-how p{margin:6px 0 0;font:500 15px/1.5 var(--font);color:#4a5a68;text-wrap:pretty}
 @media (max-width:760px){
-  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}.map .gh-lead:not(#_),.map .hm-lead:not(#_){font-size:16px}.map .gh-lead:not(#_){margin-top:16px}
-  .map .gh-lead+.gh-cta:not(#_){margin-top:20px}
+  .map .gh-hi:not(#_){margin-top:14px;font-size:16px}
   .gh-how{padding:22px 20px}.gh-how ol{grid-template-columns:1fr;gap:24px}.gh-how li{grid-template-columns:44px 1fr;gap:16px}.gh-how svg{width:44px;height:44px}
   .gh-how li:not(:last-child)::after{left:21px;right:auto;top:52px;bottom:-16px;border-top:0;border-left:3px dotted rgba(0,60,104,.35)}
 }
