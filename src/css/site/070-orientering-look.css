@@ -1,0 +1,165 @@
+/* ================= Fantasy Orientering: in the style of orientering.se =================
+   Gotham-like geometric type (Montserrat), black, white and light grey with Svensk Orientering's yellow and navy,
+   flat surfaces, pill buttons in capitals, big rounded corners and the navy corner triangle on grey boxes.
+   The runner cards keep their own condensed type. */
+:root,:root[data-theme]{--font:"Montserrat","Gotham",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--mono:var(--font);
+  --display:"Montserrat","Gotham",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#f2f2f2;--surface-3:#ededed;--surface-grad:#f2f2f2;
+  --text:#000;--text-2:#595959;--text-3:#8f8f8f;--line:#dadada;--line-2:#a7a7a7;
+  --accent:#003c68;--accent-ink:#fff;--accent-press:#16283e;--accent-tint:rgba(0,60,104,.08);--accent-line:rgba(0,60,104,.35);
+  --gul:#ffe74d;--gul-2:#ffe01a;--navy:#003c68;--navy-2:#16283e;
+  --c2:#003c68;--c3:#ffc050;--contour:#d4d4d4;--hdr:#fff;--shadow:none;--shadow-lift:0 10px 30px -14px rgba(0,0,0,.25);--r:30px;--r-sm:999px}
+.lc,.sqc,.lineup,.squad,.bd-score,.sqc-sh{--display:"Barlow Condensed","Arial Narrow",sans-serif}
+body{letter-spacing:0}
+.terrain{background:#fff}.terrain svg{opacity:.5}
+/* the numbers strip sits still: no entrance, no counting up */
+.enter .facts>div,.enter .facts>div::before{animation:none!important}
+/* page changes: the new page comes in as a few blocks, from the side you went towards, in about 0.4 s. Only transform
+   and opacity (no blur, no 3D), and the cards inside the blocks do not animate on their own. The first load keeps its
+   longer entrance. */
+@media (prefers-reduced-motion:no-preference){
+  body.enter.navx #view h2::after,body.enter.navx .sbars i{animation-name:none!important}
+  #hero.still *,#hero.still *::before,#hero.still *::after{animation:none!important}
+  /* shown at once, the intro course is already drawn (its legs are otherwise drawn by their animation) */
+  @keyframes navIn{from{opacity:0;transform:translate3d(0,10px,0)}}
+  @keyframes navCard{from{opacity:0;transform:translate3d(0,16px,0)}}
+}
+h1,h2,.intro h1,.modal h2,.teamhead b,.welcome h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h2::after{display:none!important}
+.eyebrow,.next-k,.facts span,th,.stats span,.kv span,.hl>span:first-child{font-family:var(--font);font-weight:600;letter-spacing:.08em;color:var(--text-2)}
+/* header: a black utility bar, then white with the logo and plain navigation */
+.nav{background:#fff!important;box-shadow:0 1px 0 #ededed!important;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* the menu row (logo, tabs, account) stays at the top while you scroll; the yellow and black strip above it scrolls away.
+   The page clips sideways with overflow-x:clip: "hidden" made the body a scroll box of its own, and nothing could stick. */
+body{overflow-x:clip}
+.nav{top:calc(-1 * var(--tbh,28px))}
+.topbar{height:var(--tbh,28px)}.topbar .container{min-height:var(--tbh,28px)}
+/* test: the menu row that follows you down in the site's navy */
+.nav{background:#003c68!important;box-shadow:0 8px 24px -14px rgba(0,30,60,.55)!important}
+.nav .topbar{background:#000}
+.nav .logo,.nav .logo b,.nav .logo b span,.nav .logo .w1,.nav .logo .w2{color:#fff!important}
+/* the O in "Orientering" is a compass: a ring as thick as the letters with the needle inside, a little larger than
+   the letter O; the real O stays for screen readers and copying */
+.logo .ocw{display:inline-flex;justify-content:center;width:.9em;vertical-align:-.07em;margin-right:.01em}
+.logo .oc{display:block;width:.88em;height:.84em;overflow:visible}
+.logo .ocr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the needle spins, settles with a little wobble, rests, and spins again */
+.logo .ocn{transform-box:view-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){.logo .ocn{animation:ocSpin 7s cubic-bezier(.45,.05,.3,1) infinite}}
+@keyframes ocSpin{
+  0%{transform:rotate(0deg)}
+  18%{transform:rotate(400deg)}
+  22%{transform:rotate(345deg)}
+  26%{transform:rotate(372deg)}
+  30%{transform:rotate(355deg)}
+  34%,55%{transform:rotate(362deg)}
+  58%{transform:rotate(356deg)}
+  61%,64%{transform:rotate(360deg)}
+  80%{transform:rotate(-30deg)}
+  84%{transform:rotate(16deg)}
+  88%{transform:rotate(-7deg)}
+  92%,100%{transform:rotate(0deg)}
+}
+.nav .logo b span{color:var(--gul)}
+nav.tabs button{color:rgba(255,255,255,.72)!important}
+nav.tabs button[aria-selected="true"]{color:#fff!important}
+nav.tabs button[aria-selected="true"]::after{background:var(--gul)!important}
+@media (hover:hover) and (pointer:fine){nav.tabs button:hover{color:#fff!important}}
+nav.tabs .ind{background:var(--gul)!important}
+.nav .logo .mark{box-shadow:none;border-radius:0;width:44px;height:35px}
+@media (max-width:420px){.nav .logo .mark{width:38px;height:30px}}
+#mgr:not(.out){background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)!important}
+.topbar{background:#000;color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .container{display:flex;align-items:stretch;justify-content:space-between;min-height:28px}
+.topbar .sect{display:flex;align-items:center;background:var(--gul);color:#000;font-weight:700;padding:0 18px}
+.topbar .tb-r{display:flex;align-items:center;gap:14px;font-weight:500}
+.topbar .tb-season{opacity:.85}
+/* the countdown to the launch: just the time, small, in the black top bar */
+.launchbar[hidden],.hclock[hidden]{display:none!important}
+.hclock{text-transform:none;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--font);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--gul)}
+.hclock svg{width:12px;height:12px;flex:none;margin-top:-1px}
+
+.logo{gap:10px}.logo .mark{flex:none;border-radius:9px}
+.logo b{font-family:var(--font);font-weight:800;font-size:18px;letter-spacing:-.01em;color:#000;text-transform:none}
+.logo b .w1{font-weight:500}.logo b .w2{font-weight:800}.logo b span{color:#000!important}
+nav.tabs button{font-family:var(--font);font-weight:500;color:#000;font-size:15px}
+nav.tabs button[aria-selected="true"]{font-weight:700}
+nav.tabs .ind{background:var(--gul)!important;height:4px!important;bottom:0!important;border-radius:0!important}
+#mgr.out,#mgr{border-radius:999px}
+#mgr.out{background:var(--gul)!important;color:#000!important;text-transform:uppercase;font-size:12.5px;letter-spacing:.06em;font-weight:700;box-shadow:none!important}
+/* buttons: pills in capitals. Yellow fills the main action, the rest are outlined in black */
+.btn{border-radius:999px!important;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:600;font-family:var(--font);
+  background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important;padding:12px 20px}
+.btn.on,.btn.go,.btn.light,.boost.on,.bd-tabs button.on,.seg button.on{background:var(--gul)!important;color:#000!important;box-shadow:none!important}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#000!important;color:#fff!important}.btn.on:hover,.btn.go:hover{background:var(--gul-2)!important;color:#000!important}}
+.btn.quiet{box-shadow:none!important;text-decoration:underline;text-underline-offset:3px}
+.btn.danger{background:#c81e1e!important;color:#fff!important}
+/* surfaces: grey boxes with square corners and the navy corner triangle, white cards with big round corners */
+.panel,.side{background:#f2f2f2!important;border-radius:0!important;box-shadow:none!important}.panel{position:relative}
+@media (max-width:900px){.side{position:relative!important;top:auto!important}}   /* the corner triangle needs a positioned box */
+.panel::before,.side::before{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:linear-gradient(225deg,var(--navy) 50%,transparent 50%);pointer-events:none}
+.card,.kv>div,.hl,.livestrip,.rc:not([class*="tier-"]):not(.slot){background:#fff!important;border-radius:30px!important;box-shadow:none!important}
+#view>.card,#view .grid2>.card{background:#f2f2f2!important}
+.panel .card,.side .card{background:#fff!important}
+/* texture in the boxes: fine contour lines, like the printed map, drawn as vectors so they stay sharp */
+.panel,.side,#view>.card,#view .grid2>.card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cg fill='none' stroke='%23003c68' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M0,12.0 L8,13.9 L16,15.6 L24,17.2 L32,18.4 L40,19.2 L48,19.7 L56,19.8 L64,19.5 L72,18.9 L80,18.0 L88,17.0 L96,15.9 L104,14.9 L112,14.0 L120,13.2 L128,12.7 L136,12.3 L144,12.1 L152,12.0 L160,12.0 L168,12.0 L176,11.9 L184,11.7 L192,11.3 L200,10.8 L208,10.0 L216,9.1 L224,8.1 L232,7.0 L240,6.0 L248,5.1 L256,4.5 L264,4.2 L272,4.3 L280,4.8 L288,5.6 L296,6.8 L304,8.4 L312,10.1 L320,12.0'/%3E%3Cpath d='M0,41.0 L8,41.6 L16,41.7 L24,41.4 L32,40.7 L40,39.8 L48,38.6 L56,37.3 L64,36.0 L72,34.8 L80,33.8 L88,32.9 L96,32.2 L104,31.7 L112,31.3 L120,31.0 L128,30.7 L136,30.5 L144,30.1 L152,29.6 L160,29.0 L168,28.2 L176,27.3 L184,26.3 L192,25.4 L200,24.5 L208,23.8 L216,23.3 L224,23.2 L232,23.5 L240,24.2 L248,25.3 L256,26.8 L264,28.6 L272,30.6 L280,32.8 L288,34.9 L296,36.9 L304,38.6 L312,40.0 L320,41.0'/%3E%3Cpath d='M0,59.9 L8,58.6 L16,57.1 L24,55.7 L32,54.3 L40,53.1 L48,52.1 L56,51.3 L64,50.7 L72,50.3 L80,50.0 L88,49.7 L96,49.5 L104,49.2 L112,48.9 L120,48.3 L128,47.7 L136,47.0 L144,46.2 L152,45.4 L160,44.6 L168,44.1 L176,43.7 L184,43.7 L192,44.1 L200,44.9 L208,46.0 L216,47.6 L224,49.4 L232,51.4 L240,53.5 L248,55.6 L256,57.6 L264,59.3 L272,60.7 L280,61.6 L288,62.1 L296,62.2 L304,61.7 L312,61.0 L320,59.9'/%3E%3Cpath d='M0,71.7 L8,70.8 L16,70.2 L24,69.8 L32,69.6 L40,69.5 L48,69.6 L56,69.6 L64,69.6 L72,69.5 L80,69.3 L88,68.9 L96,68.4 L104,67.8 L112,67.1 L120,66.5 L128,65.9 L136,65.6 L144,65.5 L152,65.7 L160,66.3 L168,67.3 L176,68.6 L184,70.1 L192,71.9 L200,73.8 L208,75.6 L216,77.3 L224,78.8 L232,79.9 L240,80.7 L248,81.0 L256,80.9 L264,80.3 L272,79.4 L280,78.3 L288,76.9 L296,75.5 L304,74.1 L312,72.8 L320,71.7'/%3E%3Cpath d='M0,89.5 L8,89.9 L16,90.2 L24,90.5 L32,90.7 L40,90.7 L48,90.5 L56,90.2 L64,89.7 L72,89.1 L80,88.5 L88,87.9 L96,87.4 L104,87.2 L112,87.2 L120,87.6 L128,88.3 L136,89.3 L144,90.5 L152,92.0 L160,93.5 L168,95.0 L176,96.5 L184,97.7 L192,98.6 L200,99.2 L208,99.4 L216,99.2 L224,98.6 L232,97.7 L240,96.5 L248,95.2 L256,93.9 L264,92.6 L272,91.4 L280,90.5 L288,89.8 L296,89.4 L304,89.2 L312,89.3 L320,89.5'/%3E%3Cpath d='M0,110.9 L8,110.9 L16,110.7 L24,110.3 L32,109.8 L40,109.2 L48,108.6 L56,108.2 L64,107.9 L72,107.9 L80,108.2 L88,108.8 L96,109.7 L104,110.8 L112,112.2 L120,113.6 L128,115.1 L136,116.4 L144,117.5 L152,118.4 L160,118.9 L168,119.1 L176,118.8 L184,118.2 L192,117.2 L200,116.0 L208,114.7 L216,113.3 L224,112.0 L232,110.9 L240,109.9 L248,109.2 L256,108.9 L264,108.7 L272,108.9 L280,109.2 L288,109.6 L296,110.1 L304,110.5 L312,110.8 L320,110.9'/%3E%3Cpath d='M0,128.5 L8,128.2 L16,127.9 L24,127.9 L32,128.1 L40,128.6 L48,129.3 L56,130.4 L64,131.7 L72,133.2 L80,134.7 L88,136.3 L96,137.7 L104,138.9 L112,139.8 L120,140.3 L128,140.4 L136,140.1 L144,139.4 L152,138.3 L160,136.9 L168,135.4 L176,133.8 L184,132.3 L192,130.8 L200,129.6 L208,128.7 L216,128.0 L224,127.7 L232,127.7 L240,127.8 L248,128.1 L256,128.5 L264,128.9 L272,129.3 L280,129.5 L288,129.6 L296,129.5 L304,129.2 L312,128.9 L320,128.5'/%3E%3Cpath d='M0,149.2 L8,150.3 L16,151.6 L24,153.1 L32,154.7 L40,156.4 L48,158.1 L56,159.6 L64,160.8 L72,161.7 L80,162.2 L88,162.2 L96,161.7 L104,160.8 L112,159.5 L120,157.9 L128,156.1 L136,154.2 L144,152.3 L152,150.5 L160,149.0 L168,147.7 L176,146.8 L184,146.2 L192,145.9 L200,145.9 L208,146.1 L216,146.4 L224,146.8 L232,147.2 L240,147.6 L248,147.8 L256,147.9 L264,147.9 L272,147.8 L280,147.8 L288,147.7 L296,147.8 L304,148.0 L312,148.5 L320,149.2'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:320px 160px!important;background-repeat:repeat!important}
+.facts>div{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M0,12.0 L8,13.9 L16,15.6 L24,17.2 L32,18.4 L40,19.2 L48,19.7 L56,19.8 L64,19.5 L72,18.9 L80,18.0 L88,17.0 L96,15.9 L104,14.9 L112,14.0 L120,13.2 L128,12.7 L136,12.3 L144,12.1 L152,12.0 L160,12.0 L168,12.0 L176,11.9 L184,11.7 L192,11.3 L200,10.8 L208,10.0 L216,9.1 L224,8.1 L232,7.0 L240,6.0 L248,5.1 L256,4.5 L264,4.2 L272,4.3 L280,4.8 L288,5.6 L296,6.8 L304,8.4 L312,10.1 L320,12.0'/%3E%3Cpath d='M0,41.0 L8,41.6 L16,41.7 L24,41.4 L32,40.7 L40,39.8 L48,38.6 L56,37.3 L64,36.0 L72,34.8 L80,33.8 L88,32.9 L96,32.2 L104,31.7 L112,31.3 L120,31.0 L128,30.7 L136,30.5 L144,30.1 L152,29.6 L160,29.0 L168,28.2 L176,27.3 L184,26.3 L192,25.4 L200,24.5 L208,23.8 L216,23.3 L224,23.2 L232,23.5 L240,24.2 L248,25.3 L256,26.8 L264,28.6 L272,30.6 L280,32.8 L288,34.9 L296,36.9 L304,38.6 L312,40.0 L320,41.0'/%3E%3Cpath d='M0,59.9 L8,58.6 L16,57.1 L24,55.7 L32,54.3 L40,53.1 L48,52.1 L56,51.3 L64,50.7 L72,50.3 L80,50.0 L88,49.7 L96,49.5 L104,49.2 L112,48.9 L120,48.3 L128,47.7 L136,47.0 L144,46.2 L152,45.4 L160,44.6 L168,44.1 L176,43.7 L184,43.7 L192,44.1 L200,44.9 L208,46.0 L216,47.6 L224,49.4 L232,51.4 L240,53.5 L248,55.6 L256,57.6 L264,59.3 L272,60.7 L280,61.6 L288,62.1 L296,62.2 L304,61.7 L312,61.0 L320,59.9'/%3E%3Cpath d='M0,71.7 L8,70.8 L16,70.2 L24,69.8 L32,69.6 L40,69.5 L48,69.6 L56,69.6 L64,69.6 L72,69.5 L80,69.3 L88,68.9 L96,68.4 L104,67.8 L112,67.1 L120,66.5 L128,65.9 L136,65.6 L144,65.5 L152,65.7 L160,66.3 L168,67.3 L176,68.6 L184,70.1 L192,71.9 L200,73.8 L208,75.6 L216,77.3 L224,78.8 L232,79.9 L240,80.7 L248,81.0 L256,80.9 L264,80.3 L272,79.4 L280,78.3 L288,76.9 L296,75.5 L304,74.1 L312,72.8 L320,71.7'/%3E%3Cpath d='M0,89.5 L8,89.9 L16,90.2 L24,90.5 L32,90.7 L40,90.7 L48,90.5 L56,90.2 L64,89.7 L72,89.1 L80,88.5 L88,87.9 L96,87.4 L104,87.2 L112,87.2 L120,87.6 L128,88.3 L136,89.3 L144,90.5 L152,92.0 L160,93.5 L168,95.0 L176,96.5 L184,97.7 L192,98.6 L200,99.2 L208,99.4 L216,99.2 L224,98.6 L232,97.7 L240,96.5 L248,95.2 L256,93.9 L264,92.6 L272,91.4 L280,90.5 L288,89.8 L296,89.4 L304,89.2 L312,89.3 L320,89.5'/%3E%3Cpath d='M0,110.9 L8,110.9 L16,110.7 L24,110.3 L32,109.8 L40,109.2 L48,108.6 L56,108.2 L64,107.9 L72,107.9 L80,108.2 L88,108.8 L96,109.7 L104,110.8 L112,112.2 L120,113.6 L128,115.1 L136,116.4 L144,117.5 L152,118.4 L160,118.9 L168,119.1 L176,118.8 L184,118.2 L192,117.2 L200,116.0 L208,114.7 L216,113.3 L224,112.0 L232,110.9 L240,109.9 L248,109.2 L256,108.9 L264,108.7 L272,108.9 L280,109.2 L288,109.6 L296,110.1 L304,110.5 L312,110.8 L320,110.9'/%3E%3Cpath d='M0,128.5 L8,128.2 L16,127.9 L24,127.9 L32,128.1 L40,128.6 L48,129.3 L56,130.4 L64,131.7 L72,133.2 L80,134.7 L88,136.3 L96,137.7 L104,138.9 L112,139.8 L120,140.3 L128,140.4 L136,140.1 L144,139.4 L152,138.3 L160,136.9 L168,135.4 L176,133.8 L184,132.3 L192,130.8 L200,129.6 L208,128.7 L216,128.0 L224,127.7 L232,127.7 L240,127.8 L248,128.1 L256,128.5 L264,128.9 L272,129.3 L280,129.5 L288,129.6 L296,129.5 L304,129.2 L312,128.9 L320,128.5'/%3E%3Cpath d='M0,149.2 L8,150.3 L16,151.6 L24,153.1 L32,154.7 L40,156.4 L48,158.1 L56,159.6 L64,160.8 L72,161.7 L80,162.2 L88,162.2 L96,161.7 L104,160.8 L112,159.5 L120,157.9 L128,156.1 L136,154.2 L144,152.3 L152,150.5 L160,149.0 L168,147.7 L176,146.8 L184,146.2 L192,145.9 L200,145.9 L208,146.1 L216,146.4 L224,146.8 L232,147.2 L240,147.6 L248,147.8 L256,147.9 L264,147.9 L272,147.8 L280,147.8 L288,147.7 L296,147.8 L304,148.0 L312,148.5 L320,149.2'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:320px 160px!important;background-repeat:repeat!important}
+.tbl{background:#fff!important;border-radius:30px!important;box-shadow:none!important}
+th{background:#fff;color:#595959;font-size:11px}
+td,th{border-color:#ededed!important}
+/* the numbers: a yellow block, as orientering.se's yellow panels */
+.facts>div{background:var(--gul)!important;border-radius:0!important;box-shadow:none!important;color:#000}
+.facts>div::before{display:none}
+/* each number centred in its box, with its label */
+.facts>div,html.glass .facts>div{text-align:center}
+.facts span{padding-left:0!important}
+/* the slim strip under the menu while scrolling */
+.factsmini{position:fixed;left:0;right:0;z-index:39;display:flex;justify-content:center;gap:0;pointer-events:none;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  visibility:hidden;transition:visibility 0s linear .34s}
+.factsmini.show{pointer-events:auto;visibility:visible;transition:none}
+/* it slides down from behind the menu, the three boxes one after another, and slides back up the same way */
+.factsmini>div{transform:translate3d(0,-110%,0);transition:transform .3s cubic-bezier(.65,0,.35,1)}
+.factsmini.show>div{transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.factsmini.show>div:nth-child(2){transition-delay:.05s}.factsmini.show>div:nth-child(3){transition-delay:.1s}
+.factsmini>div:nth-child(1){transition-delay:.04s}.factsmini>div:nth-child(2){transition-delay:.02s}
+.factsmini>div{flex:1;max-width:220px;display:flex;align-items:baseline;justify-content:center;gap:7px;padding:8px 6px;background:var(--gul);color:#000}
+.factsmini>div:first-child{border-radius:0 0 0 16px}.factsmini>div:last-child{border-radius:0 0 16px 0}
+.factsmini>div+div{box-shadow:inset 1px 0 0 rgba(0,0,0,.12)}
+.factsmini span{font:600 9.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.factsmini b{font:800 16px/1 var(--font);font-variant-numeric:tabular-nums}
+.factsmini b.dn{color:#b91c1c}
+@media (prefers-reduced-motion:reduce){.factsmini>div,.factsmini.show>div{transition:none}}
+.facts span{color:#000!important;opacity:.75}
+.facts b{font-family:var(--font);font-weight:800;color:#000}
+@media (max-width:560px){.facts{background:var(--gul)!important;border-radius:0 0 30px 30px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .facts>div+div{box-shadow:inset 1px 0 0 rgba(0,0,0,.12)!important}}
+/* the next round: the black caption box from orientering.se's big picture */
+.next{background:#000!important;color:#fff;border-radius:0 0 50px 50px!important;box-shadow:none!important}
+.next::before{background:var(--gul)!important;width:8px!important}
+.next .next-k{color:var(--gul)!important}
+.next.skip::before{background:#ff9540!important}
+/* the season course and other accents in navy and yellow */
+.course svg .c,.course svg circle{stroke:var(--navy)}
+/* the runner list and filters */
+.filters input[type=search],.filters select,input.name{border-radius:999px!important;background:#fff!important;box-shadow:inset 0 0 0 1px #000!important;font-family:var(--font)}
+/* the lists get their own arrow, set in from the rounded edge (the browser's own sat out on the curve) */
+.filters select{-webkit-appearance:none;appearance:none;padding-right:44px!important;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center/12px 8px!important}
+/* the check boxes go on their own row under the search and the lists */
+.filters label{flex-basis:100%}
+.mkt-panel .tbl{box-shadow:none!important}
+/* bottom tab bar on phones: the Liquid Glass bar, in the site's type, the selected icon in navy */
+@media (max-width:760px){
+  .tabbar button{font-family:var(--font);font-weight:500}
+  .tabbar button[aria-selected="true"]{font-weight:700;color:var(--navy)!important}
+  .topbar .tb-season{display:none}
+  .facts span{font-size:8.5px;letter-spacing:.04em}
+}
+/* the rounds board, chips and modal sheets */
+.board{background:#f2f2f2!important;border-radius:30px!important;box-shadow:none!important}
+.modal .sheet:not([data-key="rename"]){background:#fff!important;border-radius:30px 30px 0 0!important}
+@media (min-width:641px){.modal .sheet:not([data-key="rename"]){border-radius:30px!important}}
+/* a fan project, not Svensk Orientering's site */
+.fanline{margin:40px 0 0;padding:22px 0 8px;border-top:1px solid #ededed;color:#595959;font-size:12.5px;text-align:center}
+

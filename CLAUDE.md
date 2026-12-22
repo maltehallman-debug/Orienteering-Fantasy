@@ -1,0 +1,81 @@
+# Fantasy Orientering
+
+Fantasy game for Swedish orienteering: pick ten runners for €10,000 (A team of five counts double, B team of five) and
+score on real results. Live at www.fantasyorientering.se. The site's text is Swedish; code and comments are English.
+
+## How it fits together
+
+- **The site** is one static page. `src/` is assembled into `index.html` by `pipeline/scripts/assemble.py` (plain
+  concatenation, no bundler, no npm packages). Vercel deploys every push to `main`.
+- **The game data** (runners, results, prices, rounds) is not in the page. `.github/workflows/refresh.yml` runs
+  `pipeline/refresh.sh` every night (and every 15 minutes on race days) and publishes `game.json` on the `data` branch.
+- **Accounts, squads and leagues** are in Supabase (`supabase/`). The database checks every write.
+- **The admin dashboard** is `admin/` (see `admin/README.md`). It shows the site in a frame.
+
+## Commands
+
+| | |
+|---|---|
+| `make build` | `src/` → `index.html`, `villkor/index.html`, `integritet/index.html` |
+| `make check` | build, engine rules and source checks (seconds) |
+| `make test` | the same, then every page, sheet and role in a browser (about a minute, needs Playwright) |
+| `make data && make serve` | the site on http://localhost:8000 with today's game data |
+| `make format` | the JavaScript code style (Prettier, 140 columns). CSS is one rule per line and is not reformatted |
+
+Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up live week), `?demo=live&packs=1`
+(challenges and card packs), `?data=<path>` (another data file).
+
+## Rules
+
+- **Never edit `index.html`, `villkor/` or `integritet/`.** Edit `src/`, run `make build`, commit both.
+- **To see exactly what a change affects**, save before and compare after:
+  `node tests/site.js --save /tmp/before`, make the change, `make build`, `node tests/site.js --compare /tmp/before`.
+  It compares markup and computed styles in every state; a refactoring must report no change. `--shots DIR` saves
+  screenshots (not together with `--compare`: taking them changes the markup), `--only phone-user-team` limits it.
+- **All of `src/js` runs as one script**: every top-level name is shared by every file and must be unique. Functions can
+  be used from anywhere; a top-level `const` or statement only from later files. Keep the numbers in the order.
+- **Order is the cascade in `src/css/site`**: later files win. `090-design-system.css` has the tokens (`--ds-*`); use
+  them. Change the rule that wins today instead of adding another override at the end.
+- Everything under `.dx` (`src/css/demo.css`, `src/js/030-demo-design.js`, `DX` in the code) shows only in the demo.
+- User text always goes through `esc()` before it becomes HTML.
+- `src/engine.js` is also run by the nightly scripts (`pipeline/scripts/supabase.js`): scoring must give the same
+  answer everywhere. Rule changes need a test in `tests/engine.test.js`.
+- Points are stored in tenths and money in tens of euros (172 = €1,720). Saved games use runner ids, never indexes.
+- Finished weeks are locked: `build_data.py` copies their points and prices from the published data.
+- Eventor is paused (`pipeline/eventor.json`, `EV_LINKS` in `src/page.html`). Birth years never go into the repository.
+- A new top-level file or folder that is not part of the site goes in `.vercelignore`.
+
+## Where things are
+
+`src/page.html` is the skeleton: head scripts, beta gate, header, footer, `{{includes}}`. `src/js`, in order:
+
+| File | Contents |
+|---|---|
+| 005-core | `$`, `esc`, number and date formats, avatars |
+| 010-theme-terrain, 015-opening, 020-motion | contour background, opening titles, scroll and press effects |
+| 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
+| 030-demo-design | the `DX` demo look |
+| 035-plan | A/B order, chips, boost, auto-save |
+| 040-chrome | tabs, number tiles, glass effect |
+| 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
+| 055-races-launch | races of a week, countdown, launch and legal constants |
+| 060-home | start page (visitor and player), news |
+| 070-rounds-board, 075-share-image | points page, share picture |
+| 080-packs | challenges and card packs (demo only) |
+| 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
+| 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
+| 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
+| 115-runner-sheet, 120-photos-avatar | runner profile, photo upload |
+| 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
+| 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |
+| 145-site-config | settings from the dashboard, and the bridge to it |
+| 150-haptics-eggs-menu, 155-demo-live | header menu, easter eggs, demo league |
+| 160-events | the page's main click, key and input handlers (`data-*` attributes) |
+| 170-cloud, 175-gate, 180-auth-feedback | Supabase sync, beta gate, sign-in, passwords, feedback, joining leagues |
+| 185-boot | start |
+
+`pipeline/scripts`, in the order `refresh.sh` runs them: `parse_comps`, `classes`, `fetch_results` (liveresultat) →
+`eventor`, `race_calendar`, `race_entries`, `startlists`, `oringen_ages` (other sources) → `build_dataset` (which races
+count, who is who, strength, points) → `build_data` (locked weeks, prices, `build/data.json`) → `sync_locks`,
+`award_week1`, `sync_packs` (to the database) → `assemble` (the page). Settings: `pipeline/config/packs.json`,
+`pipeline/eventor.json`, `pipeline/lock_overrides.json`, `pipeline/data/*.json`.

@@ -2,7 +2,7 @@ __pycache__/
 pipeline/data/*
 !pipeline/data/manual_events.json
 !pipeline/data/foreign_clubs.json
-pipeline/build/data.json
-pipeline/build/index.html
+pipeline/build/
+tests/.cache/
 !pipeline/data/photos.json
 !pipeline/data/photos/

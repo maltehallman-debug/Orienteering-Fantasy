@@ -1,4 +1,9 @@
-# the site is index.html and the map pictures; the data pipeline and database files stay off the web
+# only the built site goes on the web: the sources, the data pipeline, the tests and the database files stay off it
+src/
 pipeline/
 supabase/
+tests/
+Makefile
+.prettierrc.json
 README.md
+CLAUDE.md

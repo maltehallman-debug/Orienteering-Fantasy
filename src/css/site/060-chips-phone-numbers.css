@@ -1,0 +1,47 @@
+/* ================= chips: five coins and one line of explanation ================= */
+.coin{display:grid;justify-items:center;gap:7px;border:0;background:none;padding:6px 0 2px;margin:0;font:inherit;color:var(--text);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
+.coin.c-wc{--cc:#2563eb}.coin.c-tc{--cc:#d97706}.coin.c-ax{--cc:#059669}.coin.c-bb{--cc:#7c3aed}.coin.c-yo{--cc:#db2777}
+.coin .disc{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--cc) 45%,#fff) 0%,var(--cc) 55%,color-mix(in srgb,var(--cc) 72%,#000) 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -4px 8px rgba(0,0,0,.22),0 0 0 3px rgba(255,255,255,.9),0 0 0 4px color-mix(in srgb,var(--cc) 25%,transparent),0 8px 16px -8px var(--cc);
+  transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .28s var(--ease-out),filter .28s,opacity .28s}
+.coin .disc::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.5)}
+.coin .disc::after{content:"";position:absolute;left:18%;right:18%;top:7%;height:36%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
+.coin svg{position:relative;z-index:1;width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.coin b{font-size:11.5px;font-weight:650;line-height:1.15;text-align:center;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--text-2)}
+.coin.on b{color:var(--cc)}
+.coin.on .disc{transform:translateY(-3px) scale(1.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -4px 8px rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 6px var(--cc),0 16px 26px -10px var(--cc)}
+.coin:active:not(:disabled) .disc{transform:scale(.92)}
+.coin:disabled{cursor:default}
+.coin:disabled .disc{filter:grayscale(.85);opacity:.4;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(15,23,42,.08)}
+.coin.used b{color:var(--text-3)}
+@media (hover:hover) and (pointer:fine){.coin:not(:disabled):not(.on):hover .disc{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.coin .disc{transition:box-shadow .2s,opacity .2s,filter .2s}.coin.on .disc,.coin:active:not(:disabled) .disc{transform:none}}
+
+/* ================= phones: the numbers strip and the next round card, compact ================= */
+@media (max-width:560px){
+  .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:18px;margin:0 0 14px;position:relative;overflow:hidden;
+    background:var(--surface-grad);-webkit-backdrop-filter:var(--frost,none);backdrop-filter:var(--frost,none);
+    box-shadow:var(--rim,inset 0 0 0 1px var(--line)),0 12px 30px -14px rgba(15,23,42,.22)}
+  .facts>div,html.glass .facts>div{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0;padding:12px 6px 11px 10px}
+  .facts>div+div{box-shadow:inset 1px 0 0 rgba(15,23,42,.07)}
+  .facts>div::before{left:10px;right:auto;top:12px;bottom:auto;width:6px;height:6px;border-radius:50%}
+  .facts span{display:block;padding-left:10px;font-size:9px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .facts b{font-size:20px;margin-top:5px;white-space:nowrap}
+  .next{flex-wrap:nowrap;align-items:center;gap:10px;padding:14px 14px 14px 18px;margin-bottom:14px}
+  .next-k{font-size:9.5px}
+}
+
+/* admins: one switch on the profile shows or hides the admin tools (hidden by default) */
+.admsw{display:inline-flex;align-items:center;gap:12px;margin:0 0 16px;padding:8px 16px 8px 10px;border-radius:999px;cursor:pointer;-webkit-user-select:none;user-select:none;
+  background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(15,23,42,.08),inset 0 1px 0 #fff}
+.admsw input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.admsw .trk{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:rgba(120,120,128,.24);transition:background-color .2s ease}
+.admsw .trk::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.05);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.admsw input:checked+.trk{background:var(--accent)}
+.admsw input:checked+.trk::after{transform:translateX(18px)}
+.admsw input:focus-visible+.trk{outline:2px solid var(--accent);outline-offset:2px}
+.admsw b{display:block;font-size:14px;line-height:1.2}.admsw .sub{font-size:12px}
+@media (prefers-reduced-motion:reduce){.admsw .trk::after{transition:none}}
+

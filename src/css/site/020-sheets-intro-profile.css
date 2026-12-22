@@ -1,0 +1,83 @@
+/* ---------- sheets ---------- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px;overflow:auto;overscroll-behavior:contain}
+.modal .sheet{background:var(--surface);box-shadow:0 40px 90px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);border-radius:22px;width:100%;max-width:680px;padding:22px;margin-top:4vh}
+.modal .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.modal h2{margin:0;font-size:32px}
+@media (max-width:640px){
+  .modal{align-items:flex-end;padding:0}
+  .modal .sheet{max-width:none;margin:0;border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+  .modal .sheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line-2);margin:-6px auto 12px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:16px 0}
+.stats>div{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px}
+.stats b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){
+  .modal{animation:fade .2s ease-out}
+  .modal .sheet{animation:sheetIn .34s var(--spring)}
+  @keyframes fade{from{opacity:0}}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:640px){
+  .modal .sheet{animation:sheetUp .38s var(--ease-drawer)}
+  @keyframes sheetUp{from{transform:translateY(100%)}}
+}
+
+/* ---------- misc ---------- */
+/* the rules read like a catalogue: numbered entries between hairlines */
+ul.rules{list-style:none;padding:0;margin:4px 0 0;counter-reset:rl}
+ul.rules li{counter-increment:rl;position:relative;margin:0;padding:12px 0 12px 2.7em;max-width:70ch;color:var(--text-2);border-top:1px solid var(--line)}
+ul.rules li:first-child{border-top:0;padding-top:6px}ul.rules li:first-child::before{top:6px}
+ul.rules li::before{content:counter(rl,decimal-leading-zero);position:absolute;left:0;top:12px;font:600 15px/1.45 var(--display);letter-spacing:.04em;color:var(--accent)}
+ul.rules li b{color:var(--text)}
+.lb{list-style:none;padding:0;margin:8px 0 0}
+input.name{width:100%;max-width:380px}
+.field{display:grid;gap:6px;margin-bottom:10px}
+.field label{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+
+/* page changes: content rises in, cards one after another (only when a page opens, never on every click) */
+@media (prefers-reduced-motion:no-preference){
+  .enter #view>*{animation:viewIn .5s var(--ease-out) both}
+  .enter #view>*:nth-child(2){animation-delay:.05s}.enter #view>*:nth-child(3){animation-delay:.1s}.enter #view>*:nth-child(n+4){animation-delay:.15s}
+  .enter #view .rc,.enter #view .grid2>.card,.enter .facts>div,.enter #view .hl{animation:cardIn .55s var(--ease-out) both;animation-delay:calc(.08s + var(--i,0) * 55ms)}
+  .enter .facts>div:nth-child(2){--i:1}.enter .facts>div:nth-child(3){--i:2}.enter .facts>div:nth-child(4){--i:3}
+  @keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+}
+
+/* ---------- intro with a course that draws itself ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;padding:30px 0 22px}
+.intro h1{font-size:clamp(46px,6.3vw,90px);line-height:.88;letter-spacing:-.06em;font-weight:700}
+.intro h1 .w{display:inline-block;padding:.08em .05em .22em;margin:-.08em -.05em -.22em}
+.intro h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.intro h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.12em;background:var(--accent);opacity:.22;border-radius:4px;transform-origin:left}
+.intro p{color:var(--text-2);font-size:18px;margin:18px 0 0;max-width:42ch}
+.intro .row{margin-top:20px}
+@media (prefers-reduced-motion:no-preference){
+  .intro h1 .w{animation:wordUp .7s var(--ease-out) both;animation-delay:calc(var(--i) * 70ms)}
+  .intro h1 em::after{animation:mark .7s var(--ease-out) .75s both}
+  .intro p,.intro .row{animation:viewIn .6s var(--ease-out) .45s both}
+  @keyframes wordUp{from{opacity:0;transform:translateY(.5em) rotate(4deg)}}
+  @keyframes mark{from{transform:scaleX(0)}}
+  @keyframes ctlIn{from{opacity:0;transform:scale(.3)}}
+}
+@media (max-width:760px){.intro{grid-template-columns:1fr;gap:6px;padding:18px 0 10px}}
+
+/* ---------- profile ---------- */
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 12px}
+.kv>div{background:var(--surface);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.kv b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1}
+.lglist button.lgi{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:15px;font-weight:600;color:var(--text)}
+.lglist .lgi:first-child{border-top:0}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+.themes button{border:0;border-radius:var(--r);padding:0;overflow:hidden;background:none;box-shadow:inset 0 0 0 1.5px var(--line-2);text-align:left;transition:transform .2s var(--spring),box-shadow .2s}
+.themes button[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.themes button:active{transform:scale(.97)}
+.themes .sw{display:block;height:64px;position:relative}
+.themes .sw i{position:absolute;border-radius:50%}
+.themes b{display:block;padding:9px 12px 11px;font-size:14px}
+.sbars{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding:16px 0 2px;overscroll-behavior-x:contain}
+.sbars button{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:0;min-width:32px;color:var(--text-3);font:500 11px var(--mono)}
+.sbars i{display:block;width:22px;border-radius:6px 6px 3px 3px;background:var(--accent);transform-origin:bottom}
+.sbars .v{color:var(--text-2);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.enter .sbars i{animation:grow .7s var(--spring) both;animation-delay:calc(.2s + var(--k) * 45ms)}@keyframes grow{from{transform:scaleY(0)}}}
+

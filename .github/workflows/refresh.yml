@@ -100,10 +100,10 @@ jobs:
           echo "Game data published to $DATA_BRANCH ($(wc -c < game.json) bytes)"
       - name: Commit if changed
         run: |
-          if git diff --quiet -- index.html; then echo "No change"; exit 0; fi
+          if git diff --quiet -- index.html villkor integritet; then echo "No change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html villkor integritet
           git commit -m "${{ inputs.live == '1' && 'Live' || 'Daily' }} data refresh $(date -u +%F)"
           git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
           git push
