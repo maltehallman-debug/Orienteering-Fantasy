@@ -1,17 +1,16 @@
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
-   A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
+   A boosted card keeps its metal and says so with the yellow mark. */
 .map{--pc-shape:polygon(50% 0%,63% 3.4%,87% 1.4%,100% 8.5%,100% 81%,89% 87.5%,50% 100%,11% 87.5%,0% 81%,0% 8.5%,13% 1.4%,37% 3.4%)}
 .map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#ffefb0,transparent),linear-gradient(172deg,#f0cd64 0%,#d9aa3c 58%,#c59029 100%);--pc-ink:#002847;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
 .map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#fdfeff,transparent),linear-gradient(172deg,#dfe5ec 0%,#c0cad5 58%,#a9b5c2 100%);--pc-ink:#002847;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
 .map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#ffd9ba,transparent),linear-gradient(172deg,#e8aa7c 0%,#d18d5e 58%,#bf7b4c 100%);--pc-ink:#002847;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
 .map .lc.pc:not(#_){clip-path:var(--pc-shape);aspect-ratio:.7;border-radius:0;background:var(--pc-fr);color:var(--pc-ink);text-align:center;font-family:var(--display)}
-.map .lc.pc.cap:not(#_){--pc-bgc:radial-gradient(78% 50% at 62% 30%,#1f7cc4,transparent),linear-gradient(172deg,#0d5593 0%,#003c68 55%,#00264a 100%);--pc-ink:#ffeeb0;--pc-s1:#0b3f6b;--pc-s2:#062c4e;--pc-s3:#031c34;background:var(--pc-fr)}
 /* a fine light edge inside the frame, then the stock */
 .map .lc.pc:not(#_)::before{content:"";position:absolute;inset:2%;z-index:0;clip-path:var(--pc-shape);background:#fff;opacity:.6}
 .map .pc-bg{inset:2.7%;z-index:0!important;clip-path:var(--pc-shape);background:var(--pc-bgc)}
 .map .pc-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,10%),rgba(255,255,255,.75),rgba(255,255,255,0) 46%);opacity:var(--g,0)}
-.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff;opacity:.13}.map .cap .pc-art .w{opacity:.06}
+.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff;opacity:.13}
 /* the light that passes over the card now and then */
 .map .lc.pc:not(#_)::after{content:"";inset:0;clip-path:var(--pc-shape);z-index:3;mix-blend-mode:normal;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0}
 @media (prefers-reduced-motion:no-preference){.map .lc.pc:not(#_)::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(1.2s + var(--k,0)*.22s)}}
