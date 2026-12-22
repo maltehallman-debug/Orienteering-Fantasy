@@ -3648,17 +3648,16 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
    A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
 .map{--pc-shape:polygon(50% 0%,63% 3.4%,87% 1.4%,100% 8.5%,100% 81%,89% 87.5%,50% 100%,11% 87.5%,0% 81%,0% 8.5%,13% 1.4%,37% 3.4%)}
-.map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff3bd 0%,#f4d26a 38%,#dba936 72%,#c8942a 100%);--pc-ink:#2a1c00;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
-.map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#fff 0%,#e2e8ef 38%,#bdc8d4 72%,#a5b2c0 100%);--pc-ink:#0c1826;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
-.map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(95% 62% at 62% 30%,#ffdcbf 0%,#eaaa7b 38%,#d08a59 72%,#c17c4c 100%);--pc-ink:#2a1002;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
+.map .fifa-gold{--pc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#ffefb0,transparent),linear-gradient(172deg,#f0cd64 0%,#d9aa3c 58%,#c59029 100%);--pc-ink:#2a1c00;--pc-s1:#8d6516;--pc-s2:#6b4a0b;--pc-s3:#4b3305;--pc-side:#7d560c}
+.map .fifa-silver{--pc-fr:linear-gradient(150deg,#fff 0%,#c9d2dc 18%,#6d7b8b 38%,#fff 54%,#94a2b2 74%,#f4f7fa 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#fdfeff,transparent),linear-gradient(172deg,#dfe5ec 0%,#c0cad5 58%,#a9b5c2 100%);--pc-ink:#0c1826;--pc-s1:#6c7c8e;--pc-s2:#516173;--pc-s3:#364556;--pc-side:#5d6b7a}
+.map .fifa-bronze{--pc-fr:linear-gradient(150deg,#ffe6d0 0%,#d58b57 18%,#7a3d17 38%,#ffcfa8 54%,#a05a2c 74%,#ffdcc0 100%);--pc-bgc:radial-gradient(78% 50% at 62% 30%,#ffd9ba,transparent),linear-gradient(172deg,#e8aa7c 0%,#d18d5e 58%,#bf7b4c 100%);--pc-ink:#2a1002;--pc-s1:#8a4c26;--pc-s2:#6b3716;--pc-s3:#4a230a;--pc-side:#65310f}
 .map .lc.pc:not(#_){clip-path:var(--pc-shape);aspect-ratio:.7;border-radius:0;background:var(--pc-fr);color:var(--pc-ink);text-align:center;font-family:var(--display)}
-.map .lc.pc.cap:not(#_){--pc-bgc:radial-gradient(95% 62% at 62% 30%,#2f8ad0 0%,#0e5a97 36%,#003864 70%,#00274a 100%);--pc-ink:#ffeeb0;--pc-s1:#0b3f6b;--pc-s2:#062c4e;--pc-s3:#031c34;background:var(--pc-fr)}
-/* a dark seam inside the frame, then the stock with its facets */
+.map .lc.pc.cap:not(#_){--pc-bgc:radial-gradient(78% 50% at 62% 30%,#1f7cc4,transparent),linear-gradient(172deg,#0d5593 0%,#003c68 55%,#00264a 100%);--pc-ink:#ffeeb0;--pc-s1:#0b3f6b;--pc-s2:#062c4e;--pc-s3:#031c34;background:var(--pc-fr)}
+/* a dark seam inside the frame, then the stock */
 .map .lc.pc:not(#_)::before{content:"";position:absolute;inset:1.9%;z-index:0;clip-path:var(--pc-shape);background:var(--pc-s3);opacity:.75}
 .map .pc-bg{inset:2.5%;z-index:0!important;clip-path:var(--pc-shape);background:var(--pc-bgc)}
 .map .pc-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,10%),rgba(255,255,255,.75),rgba(255,255,255,0) 46%);opacity:var(--g,0)}
-.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff}.map .pc-art .k{fill:var(--pc-s3)}
-.map .cap .pc-art .w{opacity:.3}.map .cap .pc-art .k{opacity:1.5}
+.map .pc-art{position:absolute;inset:0;width:100%;height:100%}.map .pc-art .w{fill:#fff;opacity:.13}.map .cap .pc-art .w{opacity:.06}
 /* the light that passes over the card now and then */
 .map .lc.pc:not(#_)::after{content:"";inset:0;clip-path:var(--pc-shape);z-index:3;mix-blend-mode:normal;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0}
 @media (prefers-reduced-motion:no-preference){.map .lc.pc:not(#_)::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(1.2s + var(--k,0)*.22s)}}
@@ -7556,7 +7555,7 @@ function teamView() {
   })()}</div>
   ${locked ? "" : marketHtml()}`;
 }
-/* ---- the runner's card on the map theme (MAP): a player card with a metal frame, cut facets, the rating big up in the corner and the
+/* ---- the runner's card on the map theme (MAP): a player card with a metal frame, the rating big up in the corner and the
    runner large and free of any circle. One card everywhere: the team, the points page, the start page, the profile and the big card.
    Sizes come from the card's own width (cqw), a wide card shows more numbers (160-runner-cards.css).
    o: top (the big figure, else the class rating), sub (small lines under it), mult, hi (the multiplier is raised), boost,
@@ -7564,8 +7563,8 @@ function teamView() {
 const PC_KIND = ["", "DNF", "MP", "DSQ"];
 /* no photo yet: an orienteer with a headlamp, its cable and a harness, in the card's own metal */
 const PC_BUST = `<svg class="pc-bust" viewBox="0 0 100 100" aria-hidden="true"><path class="a" d="M41 44v15c0 6-5 8-15 11C12 74 5 83 3 104h94C95 83 88 74 74 70 64 67 59 65 59 59V44z"/><path class="b" d="M41 51c5 7 13 7 18 0v8c0 3 1 5 4 6.500-7 8-19 8-26 0 3-1.500 4-3.500 4-6.500z"/><path class="a" d="M50 10c-11 0-17 7.500-17 18.500C33 42 40.500 53 50 53s17-11 17-24.500C67 17.500 61 10 50 10z"/><path class="b" d="M50 10c11 0 17 7.500 17 18.500C67 42 59.500 53 50 53c5-5 8-13 8-23 0-8-3-15-8-20z"/><path class="c" d="M32.500 31C30 14 38 6 51 6c12 0 19 8 16.500 25-1.500-7-4-10-7.500-12-7 3-15 3-21 .500-3.500 2.500-5.500 6-6.500 11.500z"/><path class="b" d="M74 70c14 4 21 13 23 34H79c1-13-1-24-5-34z"/><path class="l" d="M35 67.500c6 11 24 11 30 0"/><path class="s" d="M27 71c1 12 4 22 10 33M73 71c-1 12-4 22-10 33M32 90h36"/><path class="w" d="M67 25c7 5 7 18 4 29-2 7-4 11-3 17"/><path class="s" d="M32.800 27.500C37 22.500 43 20.500 50 20.500s13 2 17.200 7"/><circle class="g" cx="50" cy="21" r="13"/><rect class="h" x="41.500" y="14.500" width="17" height="13" rx="4"/><circle class="i" cx="50" cy="21" r="4.600"/></svg>`;
-/* the facets behind the runner: a few big cuts that catch the light differently */
-const PC_ART = `<svg class="pc-art" viewBox="0 0 100 143" preserveAspectRatio="none" aria-hidden="true"><g class="w"><path d="M62 48 40-2h20z" opacity=".5"/><path d="M62 48 78-2h26v14z" opacity=".34"/><path d="M62 48 104 40v26z" opacity=".42"/><path d="M62 48-4 22V2z" opacity=".3"/><path d="M62 48-4 92V58z" opacity=".36"/><path d="M62 48 20 146h24z" opacity=".22"/></g><g class="k"><path d="M62 48 60-2h18z" opacity=".12"/><path d="M62 48 104 66v34z" opacity=".16"/><path d="M62 48-4 58V22z" opacity=".1"/><path d="M62 48-4 92v40z" opacity=".12"/><path d="M62 48 72 146h32v-30z" opacity=".12"/></g></svg>`;
+/* the metal behind the runner: smooth, with two faint straight cuts across it */
+const PC_ART = `<svg class="pc-art" viewBox="0 0 100 143" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M-2 88 102 6v34L-2 122z"/><path class="w" d="M-2 130 102 48v7L-2 137z"/></svg>`;
 function mapCard(i, o) {
   const ru = D.runners[i],
     r = o.r,
