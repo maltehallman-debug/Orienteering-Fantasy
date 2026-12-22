@@ -3450,6 +3450,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (min-width:1100px){
   .map #view>.hm-hero:not(#_) .hm-txt{padding:52px 0 34px!important}
 }
+@media (max-width:760px){.map #view>.hm-hero:not(#_) .hm-txt:not(#_){padding-top:84px!important}.map #view>.hm-hero .hm-txt h2:not(#_){font-size:min(44px,calc((100vw - 48px)/var(--hn,1)/.59))!important}}/* the title clears the arrow; --hn the letters of its name */
 /* buttons and links on the map */
 .map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);color:#fff!important;box-shadow:var(--map-rim)!important}
 .map .hm-hero .btn.more:not(#_),.map .gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
@@ -7611,7 +7612,7 @@ function homeView() {
     n = plan.squad.length;
 
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
+   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT" style="--hn:${(first || "").length + 1}">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()
