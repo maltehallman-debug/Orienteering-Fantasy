@@ -125,12 +125,18 @@
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
     .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
-    /* the side-scrolling rows move as one: their boxes have a scroll area of their own */
-    .map #view .hm-rail>*,.map #view .rail>*,.map #view .hm-rail li,.map #view .rail .lgl-r{animation:none!important}
-    .map #view .hm-rail,.map #view .rail{animation:mapBox linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+    /* side-scrolling rows: the lists fill row by row with the page (--rail), and glide into a card as it is swiped in (--card).
+       The cards themselves keep their size and place sideways: the row snaps to them */
+    .map #view :is(.hm-rail,.rail){view-timeline:--rail block;animation:none}
+    .map #view .hm-rail>*,.map #view .rail>*{view-timeline:--card inline;overflow:clip;animation:mapLift linear both!important;animation-timeline:--rail!important;animation-range:entry 0px entry 120px!important}
+    .map #view .hm-rail li,.map #view .rail .lgl-r{animation:mapRow linear both,mapSwipe linear both!important;animation-timeline:--rail,--card!important;animation-range:entry calc(30px + var(--i,0)*36px) entry calc(130px + var(--i,0)*36px),entry 8% entry calc(66% + var(--i,0)*7%)!important}
+    .map #view :is(.hm-rail,.rail)>*>h3{animation:mapSwipe linear both;animation-timeline:--card;animation-range:entry 8% entry 60%}
+    .map #view :is(.hm-rail li,.rail .lgl-r):nth-child(2){--i:1}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(3){--i:2}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(4){--i:3}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(n+5){--i:4}
     .map .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
   }
 }
+@keyframes mapSwipe{from{transform:translateX(90px)}}
+@keyframes mapLift{from{opacity:.2;translate:0 56px}}
 @keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}

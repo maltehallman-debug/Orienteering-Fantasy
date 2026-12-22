@@ -306,7 +306,7 @@ function homeView() {
    ${top.length ? `<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m, k) => `<div class="lgl-r ${m.id === cloud.uid ? "in" : ""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team && m.mgr !== m.name ? `<span class="sub">${esc(m.mgr)}</span>` : m.id === cloud.uid ? '<span class="sub">du</span>' : ""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>` : `<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
   <section class="hm-rail" aria-label="Topplistor">
    <div class="hm-card"><span class="eyebrow">${last >= 0 ? esc(rdName(D.rounds[last])) : "Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk, "Inga resultat än den här veckan.")}</div>
-   ${dxSame(wk, yr) ? "" : `<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>`}
+   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>
   ${(() => {
     const d = ownData();
     if (!d || d.n < 3) return "";

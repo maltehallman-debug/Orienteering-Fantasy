@@ -3500,12 +3500,18 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
     .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
-    /* the side-scrolling rows move as one: their boxes have a scroll area of their own */
-    .map #view .hm-rail>*,.map #view .rail>*,.map #view .hm-rail li,.map #view .rail .lgl-r{animation:none!important}
-    .map #view .hm-rail,.map #view .rail{animation:mapBox linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+    /* side-scrolling rows: the lists fill row by row with the page (--rail), and glide into a card as it is swiped in (--card).
+       The cards themselves keep their size and place sideways: the row snaps to them */
+    .map #view :is(.hm-rail,.rail){view-timeline:--rail block;animation:none}
+    .map #view .hm-rail>*,.map #view .rail>*{view-timeline:--card inline;overflow:clip;animation:mapLift linear both!important;animation-timeline:--rail!important;animation-range:entry 0px entry 120px!important}
+    .map #view .hm-rail li,.map #view .rail .lgl-r{animation:mapRow linear both,mapSwipe linear both!important;animation-timeline:--rail,--card!important;animation-range:entry calc(30px + var(--i,0)*36px) entry calc(130px + var(--i,0)*36px),entry 8% entry calc(66% + var(--i,0)*7%)!important}
+    .map #view :is(.hm-rail,.rail)>*>h3{animation:mapSwipe linear both;animation-timeline:--card;animation-range:entry 8% entry 60%}
+    .map #view :is(.hm-rail li,.rail .lgl-r):nth-child(2){--i:1}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(3){--i:2}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(4){--i:3}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(n+5){--i:4}
     .map .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
   }
 }
+@keyframes mapSwipe{from{transform:translateX(90px)}}
+@keyframes mapLift{from{opacity:.2;translate:0 56px}}
 @keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
@@ -3677,9 +3683,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @media (min-width:641px){.dx #modal .modal:not(#_){padding-top:calc(var(--dbh,0px) + 16px)!important}.dx #modal .modal .sheet:not(#_){margin-top:0!important}}
 /* home */
 .dx .lv2 .lv-hd:not(#_){grid-template-columns:auto 1fr auto}.dx .lv2 .lv-live:not(#_){justify-self:start}
-.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
-.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2)))+.hm-dots{display:none!important}
-@media (max-width:699px){.dx .hm-rail:not(#_):not(:has(>.hm-card:nth-child(2)))>.hm-card{flex-basis:100%!important}}
 @media (min-width:700px) and (max-width:1099px){
   .dx #view>.livecard:not(#_),.dx #view>.hm-news:not(#_){position:relative;z-index:2}
   .dx #view>.hm-hero .hm-txt:not(#_){padding-left:32px!important;padding-right:32px!important}
@@ -5522,10 +5525,6 @@ function dxAfter() {
   dxRowsIn();
   dxReplay();
 }
-/* the first week the year's list is the week's list: then only one of them is shown */
-function dxSame(a, b) {
-  return DX && b.length > 0 && JSON.stringify(a) === JSON.stringify(b);
-}
 /* typography for the long texts: a real multiplication sign and minus, and spaced thousands */
 function dxTypo(h) {
   return h
@@ -7142,7 +7141,7 @@ function homeView() {
    ${top.length ? `<div class="lgl" role="table" aria-label="Årets manager, topp 5">${top.map((m, k) => `<div class="lgl-r ${m.id === cloud.uid ? "in" : ""}" role="row" style="--i:${k}" data-mgr="GLOBAL|${esc(m.id)}" tabindex="0"><span class="pl" role="cell">${m.rank}</span><span class="tm" role="cell">${mgrDot(m)}<span><b class="nmb"><span class="nmt">${esc(m.name)}</span>${featTag(m.id)}</b>${m.team && m.mgr !== m.name ? `<span class="sub">${esc(m.mgr)}</span>` : m.id === cloud.uid ? '<span class="sub">du</span>' : ""}</span></span><span class="n" role="cell"><b>${fp(m.t)}p</b></span></div>`).join("")}</div>` : `<p class="note" style="margin:0">Tabellen fylls på när den första omgången är spelad.</p>`}</div>
   <section class="hm-rail" aria-label="Topplistor">
    <div class="hm-card"><span class="eyebrow">${last >= 0 ? esc(rdName(D.rounds[last])) : "Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk, "Inga resultat än den här veckan.")}</div>
-   ${dxSame(wk, yr) ? "" : `<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>`}
+   <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>
   ${(() => {
     const d = ownData();
     if (!d || d.n < 3) return "";
@@ -7240,7 +7239,7 @@ function teamView() {
       wk = last >= 0 ? E.roundBest(last, 5) : [],
       yr = seasonTop(5);
     return `<div class="side2"><div class="hm-card"><span class="eyebrow">${last >= 0 ? esc(rdName(D.rounds[last])) : "Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk, "Inga resultat än den här veckan.")}</div>
-      ${dxSame(wk, yr) ? "" : `<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>`}</div>`;
+      <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div></div>`;
   })()}</div>
   ${locked ? "" : marketHtml()}`;
 }
@@ -11587,6 +11586,10 @@ const stage =
       hit = false /* the control we stand at is punched */,
       wait = 0,
       names = [],
+      shown = null /* what the last frame showed: every control's place, and the ground's offset last */,
+      slip = null /* at a change of page: how far each of them was from its new place */,
+      b = 0 /* how much of that is left, 1 to 0 */,
+      bv = 0,
       gate = false;
     const punched = {} /* control: when it was punched */,
       lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
@@ -11681,12 +11684,20 @@ const stage =
       }
     }
 
-    function draw() {
-      if (!W || !H) return;
-      const [ax, ay] = spot(),
+    /* where everything stands now: on its way from the places it had on the page before */
+    function places() {
+      const a = spot(),
         c = at(p),
-        ox = c[0] - ax,
-        oy = c[1] - ay,
+        o = [c[0] - a[0], c[1] - a[1]],
+        L = pins && pins.length === races() ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - o[0], y - o[1]]);
+      return [...L, o];
+    }
+    function draw(keep) {
+      if (!W || !H) return;
+      const all = places();
+      if (slip && b) all.forEach((q, k) => ((q[0] += slip[k][0] * b), (q[1] += slip[k][1] * b)));
+      if (keep) shown = all.map((q) => [...q]);
+      const [ox, oy] = all.pop(),
         G = W < 700 ? 11 : 15,
         nx = Math.ceil(W / G) + 1,
         ny = Math.ceil(H / G) + 1,
@@ -11753,8 +11764,7 @@ const stage =
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
       rings();
-      const own = pins && pins.length === races();
-      course(g, W, H, own ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - ox, y - oy]), "255,231,77", "255,255,255", "0,51,88");
+      course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8));
       card();
     }
     /* from 1280px the map of Sweden is a white card beside the squad: the same course, in navy */
@@ -11790,7 +11800,7 @@ const stage =
       });
     };
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
-    function course(g, W, H, pts, Y, word, halo) {
+    function course(g, W, H, pts, Y, word, halo, say = 1) {
       const R = W < 700 ? 17 : 22,
         n = pts.length,
         here = along(pts, p),
@@ -11875,7 +11885,8 @@ const stage =
           g.font = `800 ${W < 700 ? 17 : 21}px "Barlow Condensed",sans-serif`;
           g.fillText(k, x + (steep ? R * 0.45 : R + 7), y - R + (steep ? -7 : 4));
         }
-        if (race) {
+        if (race && say > 0) {
+          g.globalAlpha = say;
           g.font = `800 13px Montserrat,sans-serif`;
           g.textAlign = "center";
           g.lineJoin = "round";
@@ -11885,6 +11896,7 @@ const stage =
           g.fillStyle = `rgb(${word})`;
           g.fillText(names[k - 1], x, y + R + 18);
           g.textAlign = "start";
+          g.globalAlpha = 1;
         }
       }
       if (Math.abs(p - goal) > 0.004 || route.length) {
@@ -11915,12 +11927,15 @@ const stage =
       const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
+      bv += (-49 * b - 14 * bv) * dt;
+      b += bv * dt;
+      if (b < 0.0005) b = bv = 0;
       /* there: punch, a short stop, and on to the next one */
       if (!hit && Math.abs(goal - p) < 0.02) {
         hit = true;
         punched[goal] = t;
         wait = t + 0.32;
-        const q = pins && goal && goal <= races() ? pins[goal - 1] : spot();
+        const q = (shown && shown[goal]) || spot();
         waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
       } else if (hit && route.length && t > wait) {
         goal = route.shift();
@@ -11937,7 +11952,7 @@ const stage =
         wv.gap = 14 + 8 * wv.t;
         if (wv.t > 1.7) waves.splice(q, 1);
       }
-      draw();
+      draw(true);
       wake();
     }
     function wake() {
@@ -12042,10 +12057,15 @@ const stage =
       if (to[0] === undefined || (key === sent && !first)) return;
       sent = key;
       names = on;
+      /* back from a page further on: the races are run already, so only the last one is punched again */
+      if (on.length && !first && p > on.length + 0.02) {
+        to.forEach((k) => (punched[k] = -9));
+        to = to.slice(-1);
+      }
       route = to.slice(1);
       goal = to[0];
       hit = false;
-      if (on.length) to.forEach((k) => delete punched[k]);
+      if (on.length) to.forEach((k) => (punched[k] = 0));
       if (first) {
         p = Math.max(0, goal - 0.6);
         v = 0;
@@ -12055,8 +12075,15 @@ const stage =
         route = [];
         to.forEach((k) => (punched[k] = -9));
       }
+      /* the course and the ground glide from where they were on the page before */
+      if (!first && !RM && shown && W) {
+        const now = places();
+        slip = shown.length === now.length ? now.map((q, k) => [shown[k][0] - q[0], shown[k][1] - q[1]]) : null;
+        b = slip ? 1 : 0;
+        bv = 0;
+      }
       first = false;
-      draw();
+      draw(true);
       wake();
     }
 
@@ -12127,12 +12154,42 @@ const stage =
       const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
       if (k) go([k]);
     });
-    return { fit, go, waves };
+    return { fit, go, waves, punched };
   })();
+/* boxes and rows already on screen when a page opens come up one after another. Further down the stylesheet moves them with
+   the scroll; where the browser cannot do that (Firefox, older Safari), they come up here as they are reached */
+const STAGE_RISE =
+  "#view>.card,#view>.board,#view .hm-card,#view .hm-news,#view .hm-lg,#view .gh-f,#view .grid2 .card,#view .hm-ni,#view .hm-top li,#view .lgl-r,.bigpills>*";
+const stageRise = (() => {
+  if (!MAP || RM || !("IntersectionObserver" in window)) return () => {};
+  const linked = CSS.supports("animation-timeline: view()"),
+    met = new WeakMap();
+  const io = new IntersectionObserver((es) => {
+    let k = 0;
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (linked && performance.now() - met.get(e.target) > 400) return;
+      e.target.animate([{ opacity: 0, translate: "0 24px" }, {}], {
+        duration: 620,
+        delay: Math.min(k++, 12) * 38,
+        easing: "cubic-bezier(.23,1,.32,1)",
+        fill: "backwards",
+      });
+    });
+  });
+  return () =>
+    document.querySelectorAll(STAGE_RISE).forEach((e) => {
+      if (met.has(e)) return;
+      met.set(e, performance.now());
+      io.observe(e);
+    });
+})();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
   stageCourse();
   stage.fit();
+  stageRise();
   if (!document.documentElement.classList.contains("gated")) {
     /* the team page runs through all the week's races, one by one (a visitor sees it as one control) */
     const on = tab === "team" && !document.querySelector(".intro") ? dxStops().map((q) => q[1]) : [];

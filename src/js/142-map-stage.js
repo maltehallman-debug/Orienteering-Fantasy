@@ -55,6 +55,10 @@ const stage =
       hit = false /* the control we stand at is punched */,
       wait = 0,
       names = [],
+      shown = null /* what the last frame showed: every control's place, and the ground's offset last */,
+      slip = null /* at a change of page: how far each of them was from its new place */,
+      b = 0 /* how much of that is left, 1 to 0 */,
+      bv = 0,
       gate = false;
     const punched = {} /* control: when it was punched */,
       lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
@@ -149,12 +153,20 @@ const stage =
       }
     }
 
-    function draw() {
-      if (!W || !H) return;
-      const [ax, ay] = spot(),
+    /* where everything stands now: on its way from the places it had on the page before */
+    function places() {
+      const a = spot(),
         c = at(p),
-        ox = c[0] - ax,
-        oy = c[1] - ay,
+        o = [c[0] - a[0], c[1] - a[1]],
+        L = pins && pins.length === races() ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - o[0], y - o[1]]);
+      return [...L, o];
+    }
+    function draw(keep) {
+      if (!W || !H) return;
+      const all = places();
+      if (slip && b) all.forEach((q, k) => ((q[0] += slip[k][0] * b), (q[1] += slip[k][1] * b)));
+      if (keep) shown = all.map((q) => [...q]);
+      const [ox, oy] = all.pop(),
         G = W < 700 ? 11 : 15,
         nx = Math.ceil(W / G) + 1,
         ny = Math.ceil(H / G) + 1,
@@ -221,8 +233,7 @@ const stage =
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
       rings();
-      const own = pins && pins.length === races();
-      course(g, W, H, own ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - ox, y - oy]), "255,231,77", "255,255,255", "0,51,88");
+      course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8));
       card();
     }
     /* from 1280px the map of Sweden is a white card beside the squad: the same course, in navy */
@@ -258,7 +269,7 @@ const stage =
       });
     };
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
-    function course(g, W, H, pts, Y, word, halo) {
+    function course(g, W, H, pts, Y, word, halo, say = 1) {
       const R = W < 700 ? 17 : 22,
         n = pts.length,
         here = along(pts, p),
@@ -343,7 +354,8 @@ const stage =
           g.font = `800 ${W < 700 ? 17 : 21}px "Barlow Condensed",sans-serif`;
           g.fillText(k, x + (steep ? R * 0.45 : R + 7), y - R + (steep ? -7 : 4));
         }
-        if (race) {
+        if (race && say > 0) {
+          g.globalAlpha = say;
           g.font = `800 13px Montserrat,sans-serif`;
           g.textAlign = "center";
           g.lineJoin = "round";
@@ -353,6 +365,7 @@ const stage =
           g.fillStyle = `rgb(${word})`;
           g.fillText(names[k - 1], x, y + R + 18);
           g.textAlign = "start";
+          g.globalAlpha = 1;
         }
       }
       if (Math.abs(p - goal) > 0.004 || route.length) {
@@ -383,12 +396,15 @@ const stage =
       const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
+      bv += (-49 * b - 14 * bv) * dt;
+      b += bv * dt;
+      if (b < 0.0005) b = bv = 0;
       /* there: punch, a short stop, and on to the next one */
       if (!hit && Math.abs(goal - p) < 0.02) {
         hit = true;
         punched[goal] = t;
         wait = t + 0.32;
-        const q = pins && goal && goal <= races() ? pins[goal - 1] : spot();
+        const q = (shown && shown[goal]) || spot();
         waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
       } else if (hit && route.length && t > wait) {
         goal = route.shift();
@@ -405,7 +421,7 @@ const stage =
         wv.gap = 14 + 8 * wv.t;
         if (wv.t > 1.7) waves.splice(q, 1);
       }
-      draw();
+      draw(true);
       wake();
     }
     function wake() {
@@ -510,10 +526,15 @@ const stage =
       if (to[0] === undefined || (key === sent && !first)) return;
       sent = key;
       names = on;
+      /* back from a page further on: the races are run already, so only the last one is punched again */
+      if (on.length && !first && p > on.length + 0.02) {
+        to.forEach((k) => (punched[k] = -9));
+        to = to.slice(-1);
+      }
       route = to.slice(1);
       goal = to[0];
       hit = false;
-      if (on.length) to.forEach((k) => delete punched[k]);
+      if (on.length) to.forEach((k) => (punched[k] = 0));
       if (first) {
         p = Math.max(0, goal - 0.6);
         v = 0;
@@ -523,8 +544,15 @@ const stage =
         route = [];
         to.forEach((k) => (punched[k] = -9));
       }
+      /* the course and the ground glide from where they were on the page before */
+      if (!first && !RM && shown && W) {
+        const now = places();
+        slip = shown.length === now.length ? now.map((q, k) => [shown[k][0] - q[0], shown[k][1] - q[1]]) : null;
+        b = slip ? 1 : 0;
+        bv = 0;
+      }
       first = false;
-      draw();
+      draw(true);
       wake();
     }
 
@@ -595,12 +623,42 @@ const stage =
       const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
       if (k) go([k]);
     });
-    return { fit, go, waves };
+    return { fit, go, waves, punched };
   })();
+/* boxes and rows already on screen when a page opens come up one after another. Further down the stylesheet moves them with
+   the scroll; where the browser cannot do that (Firefox, older Safari), they come up here as they are reached */
+const STAGE_RISE =
+  "#view>.card,#view>.board,#view .hm-card,#view .hm-news,#view .hm-lg,#view .gh-f,#view .grid2 .card,#view .hm-ni,#view .hm-top li,#view .lgl-r,.bigpills>*";
+const stageRise = (() => {
+  if (!MAP || RM || !("IntersectionObserver" in window)) return () => {};
+  const linked = CSS.supports("animation-timeline: view()"),
+    met = new WeakMap();
+  const io = new IntersectionObserver((es) => {
+    let k = 0;
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (linked && performance.now() - met.get(e.target) > 400) return;
+      e.target.animate([{ opacity: 0, translate: "0 24px" }, {}], {
+        duration: 620,
+        delay: Math.min(k++, 12) * 38,
+        easing: "cubic-bezier(.23,1,.32,1)",
+        fill: "backwards",
+      });
+    });
+  });
+  return () =>
+    document.querySelectorAll(STAGE_RISE).forEach((e) => {
+      if (met.has(e)) return;
+      met.set(e, performance.now());
+      io.observe(e);
+    });
+})();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
   stageCourse();
   stage.fit();
+  stageRise();
   if (!document.documentElement.classList.contains("gated")) {
     /* the team page runs through all the week's races, one by one (a visitor sees it as one control) */
     const on = tab === "team" && !document.querySelector(".intro") ? dxStops().map((q) => q[1]) : [];

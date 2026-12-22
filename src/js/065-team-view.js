@@ -78,7 +78,7 @@ function teamView() {
       wk = last >= 0 ? E.roundBest(last, 5) : [],
       yr = seasonTop(5);
     return `<div class="side2"><div class="hm-card"><span class="eyebrow">${last >= 0 ? esc(rdName(D.rounds[last])) : "Veckans poäng"}</span><h3>Veckans högsta poäng</h3>${topList(wk, "Inga resultat än den här veckan.")}</div>
-      ${dxSame(wk, yr) ? "" : `<div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div>`}</div>`;
+      <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div></div>`;
   })()}</div>
   ${locked ? "" : marketHtml()}`;
 }

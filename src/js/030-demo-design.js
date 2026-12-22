@@ -373,10 +373,6 @@ function dxAfter() {
   dxRowsIn();
   dxReplay();
 }
-/* the first week the year's list is the week's list: then only one of them is shown */
-function dxSame(a, b) {
-  return DX && b.length > 0 && JSON.stringify(a) === JSON.stringify(b);
-}
 /* typography for the long texts: a real multiplication sign and minus, and spaced thousands */
 function dxTypo(h) {
   return h
