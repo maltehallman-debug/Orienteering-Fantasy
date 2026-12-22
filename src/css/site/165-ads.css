@@ -19,9 +19,9 @@
 .ad-us .ad-t{padding:14px 20px 40px}.ad-us .ad-t>b{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}.ad-us .ad-t>span{font-size:15px;line-height:1.45;color:#d5e4f2}
 .ad-us .ad-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ad-ln{margin-top:18px;border-radius:14px;color:#fff;background:linear-gradient(#003c68,#002a4b);box-shadow:0 3px 0 #001c34;transition:translate .1s ease-out,box-shadow .1s ease-out}.ad-ln:has(button:active){translate:0 2px;box-shadow:0 1px 0 #001c34}
-.ad-usl,.ad-usl:active{width:100%;height:100%;margin:0;border:0;text-align:left;font:inherit;cursor:pointer;background:none;box-shadow:none;translate:none}.ad-usl .ad-t{padding-right:30px}
+.ad-usl,.ad-usl:active{width:100%;height:100%;margin:0;border:0;text-align:left;font:inherit;cursor:pointer;background:none;box-shadow:none;translate:none}.ad-usl .ad-t{padding:12px 26px 12px 12px}.ad-usl b{white-space:nowrap}
 .ad-ph{position:relative;flex:none;align-self:center;width:70px;height:58px;margin:11px 2px 11px 14px}
-.ad-ph i{position:absolute;top:4px;width:40px;height:48px;padding:3px 3px 9px;box-sizing:border-box;background:#fff;border-radius:3px;box-shadow:0 4px 8px rgba(0,12,30,.45)}.ad-ph i:first-child{left:2px;rotate:-10deg}.ad-ph i:last-child{right:3px;top:3px;rotate:7deg}
+.ad-ph i{position:absolute;top:4px;width:40px;height:48px;padding:3px 3px 9px;box-sizing:border-box;background:#fff;border-radius:3px;box-shadow:0 4px 8px rgba(0,12,30,.45)}.ad-ph i:first-child{left:2px;rotate:-10deg}.ad-ph i:nth-child(2){right:3px;top:3px;rotate:7deg}
 .map .ad-ph .pc-bust{width:34px;height:36px;border-radius:1px;--pc-s1:#2c6b9d;--pc-s2:#0d5590;--pc-s3:#002847;background:linear-gradient(#ffe74d,#ffd21f)}.map .ad-ph i:first-child .pc-bust{background:linear-gradient(#cfe4f5,#93bfe0)}
 @media (min-width:761px){.ad-us .ad-s{display:flex;align-items:center}.ad-fan{flex:0 0 44%;margin:0;height:220px}.ad-us .ad-t{padding:26px 28px 38px 10px}}
 @media (max-width:760px){.map .ad-b .btn:not(#_){flex:1 1 140px;padding-inline:6px!important;white-space:nowrap}.map .ad-fan .ad-c:nth-child(1){left:3%}.map .ad-fan .ad-c:nth-child(3){right:3%}}
@@ -37,11 +37,11 @@
 .map .ad-duel .ad-c:nth-child(n):not(#_){top:30px;width:120px;margin:0}.map .ad-duel .ad-c:nth-child(1):not(#_){left:calc(50% - 134px);right:auto;rotate:-7deg}.map .ad-duel .ad-c:nth-child(2):not(#_){left:calc(50% + 14px);rotate:7deg}
 .ad-duel em{position:absolute;z-index:2;left:50%;top:88px;display:grid;place-items:center;width:52px;height:52px;margin-left:-26px;border-radius:50%;font:800 21px/1 "Barlow Condensed",var(--font);color:#002847;background:linear-gradient(180deg,#fff4a6,#ffe74d 46%,#ffd81c);box-shadow:inset 0 1px 0 #fff,0 4px 0 #a98600,0 10px 16px rgba(0,12,30,.5)}
 .ad-ph em{position:absolute;z-index:1;left:50%;bottom:-3px;display:grid;place-items:center;width:23px;height:23px;margin-left:-11px;border-radius:50%;font:800 11px/1 "Barlow Condensed",var(--font);color:#002847;background:#ffe74d;box-shadow:0 2px 0 #a98600}
-.ad-ph img{position:absolute;left:9px;top:3px;width:52px;height:52px;border-radius:13px;box-shadow:0 3px 0 #001326,0 7px 12px rgba(0,12,30,.5)}
+.ad-line .ad-ph img{position:absolute;left:9px;top:2px;width:52px;height:52px;margin:0;border-radius:13px;box-shadow:0 3px 0 #001326,0 7px 12px rgba(0,12,30,.5)}
 /* a phone with the game among the other apps */
 .ad-phone{overflow:clip}.ad-phone>span{position:absolute;left:50%;top:24px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;align-items:center;justify-items:center;gap:15px 10px;width:186px;height:300px;margin-left:-93px;padding:38px 17px 0;border:7px solid #0a1622;border-bottom:0;border-radius:34px 34px 0 0;background:radial-gradient(90% 60% at 70% 10%,#6fb6e8,#2c7ab4 60%,#1a5c91);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3),0 0 0 1.5px #51687e,0 18px 30px rgba(0,10,24,.55)}
 .ad-phone>span::before{content:"";position:absolute;top:10px;left:50%;width:50px;height:13px;margin-left:-25px;border-radius:9px;background:#0a1622}
-.ad-phone i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ad-phone img{width:56px;height:56px;margin:-10px;border-radius:14px;box-shadow:0 4px 0 #001a30,0 12px 18px rgba(0,12,30,.55)}
+.ad-phone i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ad-phone img{width:44px;height:44px;margin:-4px;border-radius:12px;box-shadow:0 3px 0 #001a30,0 12px 18px rgba(0,12,30,.55)}
 /* the steps to the app, and the list of rivals */
 .aps{list-style:none;margin:0;padding:0;display:grid;gap:18px}.aps li{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:15px}
 .aps svg{box-sizing:border-box;width:50px;height:50px;padding:12px;border-radius:15px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--d-navy-edge)}

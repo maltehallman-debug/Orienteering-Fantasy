@@ -44,7 +44,13 @@ function wkRace(x, r) {
 /* what a week without listed races says; a week that is not played has the tips instead */
 function wkEmpty(r) {
   const rd = D.rounds[r];
-  if (rd.skip) return tips("week", "line");
+  if (rd.skip) {
+    if (!document.querySelector('#modal .sheet[data-key="week"]')) {
+      tipNext("week");
+      tipKeep("week");
+    }
+    return tips("week", "line");
+  }
   return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
 }
 /* the next rounds that are played, whichever week is shown */

@@ -358,6 +358,7 @@ function ghFx() {
 function render() {
   if (leaving) return;
   histSync();
+  tipTurn();
   fitFooter();
   setTimeout(liveCount, 0); /* the page change will draw the latest state when it lands */
   flipCapture();

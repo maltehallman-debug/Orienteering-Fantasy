@@ -1,8 +1,8 @@
-/* ---------- the tips in the boxes: they take turns ----------
+/* ---------- the tips in the boxes: a new one every time ----------
    Your photo on the card, the game as an app, a friend as a rival. A big box stands where a page has room to spare, a
-   small one on the team page. Each place has its own turn. They change by themselves while in view, follow a finger that
-   pulls them sideways, and wait while someone points at them. What is already done (the app is installed, a rival is
-   chosen) is not asked for again. */
+   small one on the team page. Every time a page with a box is opened it shows the next tip, also from one visit to the
+   next, and then it stays; a finger that pulls it sideways, or a dot, brings the others. What is already done (the app is
+   installed, a rival is chosen) is not asked for again. */
 const TIPS = {
   photo: {
     ok: () => !PHOTOS_OFF,
@@ -25,7 +25,7 @@ const TIPS = {
         "install",
         `<img src="icons/icon-192.png" width="192" height="192" alt="" draggable="false">`,
         "Spelet som app",
-        "Lägg till på hemskärmen",
+        "Lägg på hemskärmen",
       ),
   },
 };
@@ -34,13 +34,45 @@ const tipText = (h, p, ...b) =>
 const tipLine = (a, pic, h, p) =>
   `<button type="button" class="ad-line ad-usl" data-${a}="1"><span class="ad-ph" aria-hidden="true">${pic}</span><span class="ad-t"><b>${h} ${goAr()}</b><span>${p}</span></span></button>`;
 
-/* where each place is in its turn, in hundredths of a step; the pages do not all begin with the same one */
-const tipAt = {};
-const TIP_FIRST = { home: 0, team: 0, week: 0, leagues: 1, rounds: 1, profile: 2 };
-const TIP_MS = 7000;
-function tipPlace(w) {
-  if (!tipAt[w]) tipAt[w] = { x: TIP_FIRST[w] * 100, goal: TIP_FIRST[w] * 100, due: 0, s: null };
-  return tipAt[w];
+/* where each place is in its turn, in hundredths of a step. The count of each place is kept for the next visit */
+const tipAt = {},
+  TIPK = "of-tips",
+  TIP_FIRST = { home: 0, team: 1, leagues: 2, rounds: 0, profile: 1, week: 2 };
+let tipPage = null /* the page whose tip is up: a redraw of it keeps the tip */,
+  tipKept = true;
+const tipPlace = (w) => tipAt[w] || (tipAt[w] = { x: TIP_FIRST[w] * 100, goal: TIP_FIRST[w] * 100, s: null });
+function tipCounts() {
+  try {
+    return JSON.parse(localStorage.getItem(TIPK)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+function tipKeep(w) {
+  try {
+    localStorage.setItem(TIPK, JSON.stringify({ ...tipCounts(), [w]: tipPlace(w).n }));
+  } catch (e) {}
+}
+function tipNext(w) {
+  const t = tipPlace(w),
+    c = tipCounts()[w];
+  if (t.s) t.s.stop();
+  t.n = Number.isInteger(c) ? (c + 1) % 6 : TIP_FIRST[w]; /* six goes evenly round both two and three tips */
+  t.x = t.goal = t.n * 100;
+}
+/* before every drawing of the page (render): a page that has just been opened gets its next tip. It counts as seen once
+   the account is in: while the page starts it can stand on another tab for a moment */
+function tipTurn() {
+  if (!inUI()) return void (tipPage = null);
+  if (tipPage !== tab && tab in TIP_FIRST) {
+    tipNext(tab);
+    tipKept = false;
+  }
+  tipPage = tab;
+  if (dbOk && !tipKept) {
+    tipKeep(tab);
+    tipKept = true;
+  }
 }
 /* how far a tip stands from the middle: 0 is in view, 1 the next one, -1 the one before. They go round */
 function tipStyle(w, k, n) {
@@ -73,10 +105,9 @@ function tipDraw(w) {
   });
 }
 /* to a step (counted on, so the last goes forward to the first), with the speed the finger had */
-function tipGo(w, step, wait, v) {
+function tipGo(w, step, v) {
   const t = tipPlace(w);
   t.goal = step * 100;
-  t.due = Date.now() + (wait || TIP_MS);
   if (RM) {
     t.x = t.goal;
     return tipDraw(w);
@@ -88,26 +119,6 @@ function tipGo(w, step, wait, v) {
   });
   t.s.to([t.goal], v ? [v] : undefined);
 }
-if (!RM)
-  setInterval(() => {
-    if (document.hidden || tipDrag) return;
-    const md = document.querySelector("#modal .modal");
-    document.querySelectorAll("[data-tips]").forEach((r) => {
-      const w = r.dataset.tips,
-        t = tipPlace(w),
-        b = r.getBoundingClientRect(),
-        mid = b.top + b.height / 2,
-        busy =
-          r.querySelectorAll(".ad-s").length < 2 ||
-          mid < 0 ||
-          mid > innerHeight ||
-          (md && !md.contains(r)) ||
-          r.matches(":hover,:has(:focus-visible)");
-      /* the time counts from when the box came into view */
-      if (busy || !t.due) t.due = Math.max(t.due, Date.now() + (busy ? 3000 : TIP_MS));
-      else if (Date.now() > t.due) tipGo(w, Math.round(t.goal / 100) + 1);
-    });
-  }, 500);
 /* pulled sideways: it lies under the finger, and goes on the way it was sent when let go */
 let tipDrag = null,
   tipDragged = 0;
@@ -150,7 +161,7 @@ function tipDrop(e) {
     v = e.type === "pointerup" && dt > 0 && dt < 200 ? (-(e.clientX - x0) / dt / d.r.offsetWidth) * 1e5 : 0,
     at = Math.round(d.from / 100),
     to = Math.round((tipPlace(d.w).x + v * 0.18) / 100);
-  tipGo(d.w, Math.max(at - 1, Math.min(at + 1, to)), TIP_MS * 2, v);
+  tipGo(d.w, Math.max(at - 1, Math.min(at + 1, to)), v);
 }
 document.addEventListener("pointerup", tipDrop);
 document.addEventListener("pointercancel", tipDrop);
@@ -171,7 +182,7 @@ document.addEventListener(
     let by = +b.dataset.tipto - tipOn(w, n);
     if (by > n / 2) by -= n;
     if (by < -n / 2) by += n;
-    tipGo(w, Math.round(tipPlace(w).goal / 100) + by, TIP_MS * 2);
+    tipGo(w, Math.round(tipPlace(w).goal / 100) + by);
   },
   true,
 );
