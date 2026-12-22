@@ -35,6 +35,9 @@
 
 /* ---------- what stands on the map ---------- */
 .map #hero .intro h1,.map #hero .intro h1 em,.map .gh-intro h1,.map .gh-intro h1 em,.map #view>h2:not(#_),.map .hm-txt h2:not(#_),.map .pf-hero h2:not(#_){color:var(--map-ink)!important}
+.map .lgtitle h2:not(#_),.map .lghead>.btn.quiet:not(#_){color:var(--map-ink)!important}
+.map .lghead>.btn.quiet:not(#_){padding-left:0!important;padding-right:0!important}
+.map .lghead>.nudge b:not(#_){color:var(--map-ink)!important}.map .lghead>.note:not(#_){color:var(--map-ink-2)!important}.map .lghead .host:not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important}
 .map .gh-intro h1 em:not(#_),.map #hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
 .map .gh-intro h1 em::after,.map #hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
 .map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
