@@ -8,7 +8,9 @@
    ===================================================================================================================== */
 /* the map dissolves into the page: --fade (set by the script) is how far, from just above the first box and down behind it */
 :root.map{--map-fade:linear-gradient(180deg,#000 calc(100% - var(--fade,190px)),rgba(0,0,0,.86) calc(100% - var(--fade,190px)*.82),rgba(0,0,0,.5) calc(100% - var(--fade,190px)*.56),rgba(0,0,0,.16) calc(100% - var(--fade,190px)*.28),transparent);
-  --map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
+  --map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 34%,rgba(255,255,255,.02) 74%,rgba(255,255,255,.11)) rgba(255,255,255,.05);
+  --map-lens:blur(5px) saturate(190%) brightness(1.06);
+  --map-rim:inset 0 1px .5px rgba(255,255,255,.7),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.42),0 10px 24px -10px rgba(0,18,36,.55),0 2px 5px rgba(0,18,36,.14);
   --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
 .map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(90% 60% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
 .map #stage.on{opacity:1}
@@ -39,22 +41,22 @@
   .map #view>.hm-hero:not(#_) .hm-txt{padding:52px 0 34px!important}
 }
 /* buttons and links on the map */
-.map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){background:var(--map-glass)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+.map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);color:#fff!important;box-shadow:var(--map-rim)!important}
 .map .hm-hero .btn.more:not(#_),.map .gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
 .map .lag-cd:not(#_){background:var(--ds-yellow)!important;color:var(--ds-ink)!important}
 @media (hover:hover) and (pointer:fine){.map .hm-hero .btn:not(.on):not(.more):not(#_):hover,.map #hero .intro .btn:not(.go):not(#_):hover{background:#fff!important;color:var(--ds-navy)!important}}
-/* number tiles on the map: one row of dark glass */
-.map .gh-stats>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* number tiles on the map: liquid glass (--lens:1 asks 142-map-stage.js for the tab bar's lens) */
+.map .gh-stats>div:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important}
 .map .gh-stats>div:not(#_)::after{display:none}
-.map #view .pf-hero~.kv>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+.map #view .pf-hero~.kv>div:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important}
 .map .pf-hero~.kv>div span:not(#_){color:var(--map-ink-2)!important}.map .pf-hero~.kv>div b:not(#_){color:#fff!important}
 
 /* (from 1280px the player's team page has them beside the squad, on white) */
-.map body>.container:not(:has(#hero .lag-hero)) .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+.map body>.container:not(:has(#hero .lag-hero)) .facts>div:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important}
 .map body>.container:not(:has(#hero .lag-hero)) .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}
 .map body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important}
 @media (max-width:1279px){
-  .map .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+  .map .facts>div:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important}
   .map .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}.map .facts b:not(#_){color:#fff!important}.map .facts b.dn:not(#_){color:#ff9c9c!important}
 }
 /* the points board is a narrow column: its title starts where the board does */
@@ -95,7 +97,7 @@
 
 /* ---------- the bottom band: the map again, the end of the course ---------- */
 .map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;padding-top:120px;background:linear-gradient(180deg,rgba(11,85,144,0) 0,rgba(11,85,144,.16) 32px,rgba(11,85,144,.5) 62px,rgba(9,78,133,.88) 92px,#084a7f 116px,#003c68 100%)!important}
-.map .bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
+.map .bigpills>*:not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);box-shadow:var(--map-rim)!important;color:#fff!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
 @media (hover:hover) and (pointer:fine){.map .bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
 /* on phones it reaches down behind the tab bar, to the end of the page */
@@ -139,7 +141,7 @@
 @keyframes mapPop{from{opacity:0;scale:.5}}
 /* clearer surfaces for those who ask for them */
 @media (prefers-reduced-transparency:reduce){
-  :root.map{--map-glass:#0b4a7c}
+  :root.map{--map-glass:#0b4a7c;--map-lens:none}
   @media (max-width:1099px){.map header.nav:not(#_){background:#003054!important}}
   @media (max-width:760px){html.map:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
 }

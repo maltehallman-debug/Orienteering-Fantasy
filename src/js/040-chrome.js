@@ -331,8 +331,10 @@ const lgOk = (() => {
 })();
 document.documentElement.classList.toggle("lg-css", !lgOk);
 const lgMade = {};
-function lgMap(w, h) {
-  const k = w + "x" + h;
+/* the lens for a w × h box with rounded corners; without `rad` it is a capsule */
+function lgMap(w, h, rad) {
+  const r = Math.min(rad || h / 2, w / 2, h / 2),
+    k = w + "x" + h + "x" + r;
   if (lgMade[k]) return lgMade[k];
   const c = document.createElement("canvas");
   c.width = w;
@@ -340,17 +342,24 @@ function lgMap(w, h) {
   const g = c.getContext("2d"),
     im = g.createImageData(w, h),
     d = im.data;
-  const r = h / 2,
-    band = Math.min(r * 0.75, 11);
+  const band = Math.min(r * 0.75, 11);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const px = x + 0.5,
         py = y + 0.5,
         cx = Math.min(Math.max(px, r), w - r),
-        dx = px - cx,
-        dy = py - r,
-        l = Math.hypot(dx, dy) || 1e-6;
-      const dist = r - l;
+        cy = Math.min(Math.max(py, r), h - r);
+      let dx = px - cx,
+        dy = py - cy;
+      /* in the straight middle part the nearest edge decides */
+      const inner = !dx && !dy ? Math.min(cx, w - cx, cy, h - cy) : 0;
+      if (inner) {
+        if (inner === cy) dy = -1;
+        else if (inner === h - cy) dy = 1;
+        else dx = inner === cx ? -1 : 1;
+      }
+      const l = Math.hypot(dx, dy) || 1e-6;
+      const dist = inner || r - l;
       let vx = 0,
         vy = 0;
       if (dist < band) {

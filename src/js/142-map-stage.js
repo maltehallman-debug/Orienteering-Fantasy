@@ -1,8 +1,8 @@
 /* ---------- the map stage ----------
    The site is an orienteering course and every page is a control on it: Hem is the start, Lag the week's
    races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
-   changes, the camera runs along the course to the next control. The ground rises under the pointer, and a press
-   sends a wave through it. The gate uses the same stage: each field you reach is a control.
+   changes, the camera runs along the course to the next control. The ground rises under the mouse, and a press
+   is a stone dropped in water. The gate uses the same stage: each field you reach is a control.
    Shown where MAP is on (030-demo-design.js): the demo for now.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
@@ -25,6 +25,7 @@ function stageCourse() {
 /* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
 const STAGE_FADE = 190;
+const STAGE_GLASS = ".facts>div,.gh-stats>div,.pf-hero~.kv>div,.hm-hero .btn,#hero .intro .btn,.bigpills>*";
 const stage =
   MAP &&
   (() => {
@@ -79,6 +80,50 @@ const stage =
       0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.09)) +
       0.4 * Math.sin((x - y) * 0.0117 + t * 0.13);
 
+    /* a stone in water: rings follow each other out from where it fell, further and further apart, and die away.
+       `s` counts rings back from the front (0 is the first crest, -1 the next) */
+    const crest = (w, s, d) => (w.a * Math.exp(-1.15 * w.t) * Math.exp(-((s + 1.3) ** 2) / 3)) / Math.sqrt(1 + d / 170);
+    const swell = (w, d) => {
+      const s = (d - w.r) / w.gap;
+      return s > 0.6 || s < -5 ? 0 : crest(w, s, d) * Math.cos(s * 2 * Math.PI);
+    };
+    function rings() {
+      for (const w of waves) {
+        for (let s = 0; s > -5; s--) {
+          const R = w.r + s * w.gap;
+          if (R < 2) break;
+          const a = Math.min(1, crest(w, s, R) * 1.25);
+          if (a < 0.02) continue;
+          /* the light comes from the top left: that side of a crest shines, the trough behind it is dark */
+          const l = g.createLinearGradient(w.x - R, w.y - R, w.x + R, w.y + R);
+          l.addColorStop(0, `rgba(255,255,255,${0.75 * a})`);
+          l.addColorStop(0.5, `rgba(176,216,246,${0.3 * a})`);
+          l.addColorStop(1, `rgba(214,236,255,${0.55 * a})`);
+          g.strokeStyle = l;
+          g.lineWidth = 1 + 2.2 * a;
+          g.beginPath();
+          g.arc(w.x, w.y, R, 0, 7);
+          g.stroke();
+          const T = R - w.gap * 0.4;
+          if (T < 1) continue;
+          g.strokeStyle = `rgba(0,28,54,${0.34 * a})`;
+          g.lineWidth = w.gap * 0.42;
+          g.beginPath();
+          g.arc(w.x, w.y, T, 0, 7);
+          g.stroke();
+        }
+        /* the splash itself */
+        const f = 1 - w.t / 0.32;
+        if (f > 0) {
+          const l = g.createRadialGradient(w.x, w.y, 0, w.x, w.y, 26);
+          l.addColorStop(0, `rgba(255,255,255,${0.6 * f * w.a})`);
+          l.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = l;
+          g.fillRect(w.x - 26, w.y - 26, 52, 52);
+        }
+      }
+    }
+
     function draw() {
       if (!W || !H) return;
       const [ax, ay] = spot(),
@@ -93,14 +138,19 @@ const stage =
         for (let i = 0; i < nx; i++) {
           const x = i * G,
             y = j * G;
-          let z = ground(x + ox, y + oy);
+          /* seen through water: a passing ring bends the lines under it */
+          let bx = 0,
+            by = 0;
+          for (const w of waves) {
+            const d = Math.hypot(x - w.x, y - w.y) || 1,
+              m = (swell(w, d) * 15) / d;
+            bx += (x - w.x) * m;
+            by += (y - w.y) * m;
+          }
+          let z = ground(x + ox + bx, y + oy + by);
           if (lamp.a > 0.01) {
             const d = (x - lamp.x) ** 2 + (y - lamp.y) ** 2;
             if (d < 90000) z += lamp.a * 1.15 * Math.exp(-d / 11000);
-          }
-          for (const w of waves) {
-            const d = Math.hypot(x - w.x, y - w.y) - w.r;
-            if (d > -90 && d < 90) z += w.a * Math.exp(-(d * d) / 1400);
           }
           h[j * nx + i] = z;
         }
@@ -145,6 +195,7 @@ const stage =
       g.lineWidth = 1.7;
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
+      rings();
       if (!sweden) course(ox, oy);
     }
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
@@ -247,9 +298,10 @@ const stage =
       lamp.a += (lamp.ta - lamp.a) * (1 - Math.exp(-dt * 6));
       for (let q = waves.length; q--; ) {
         const wv = waves[q];
-        wv.r += 430 * dt;
-        wv.a *= Math.exp(-dt * 2.6);
-        if (wv.a < 0.03) waves.splice(q, 1);
+        wv.t += dt;
+        wv.r += (150 + 130 * Math.exp(-wv.t * 1.6)) * dt;
+        wv.gap = 21 + 11 * wv.t;
+        if (wv.t > 3.2) waves.splice(q, 1);
       }
       draw();
       wake();
@@ -258,7 +310,9 @@ const stage =
       if (!raf && !RM && seen && !document.hidden) raf = requestAnimationFrame(frame);
     }
     const wave = (x, y, a) => {
-      if (!RM && waves.length < 4) waves.push({ x, y, r: 0, a });
+      if (RM) return;
+      if (waves.length > 5) waves.shift();
+      waves.push({ x, y, a, t: 0, r: 0, gap: 21 });
       wake();
     };
     /* from the layout, not from the screen: a page that is still sliding in must not move the edge */
@@ -267,6 +321,19 @@ const stage =
       for (; el; el = el.offsetParent) y += el.offsetTop;
       return y;
     };
+    /* what stands on the map is the same liquid glass as the tab bar: the lens (040-chrome.js) for every element the
+       stylesheet marks with --lens; where the browser has no lens it keeps the stylesheet's clear glass */
+    function glass() {
+      if (!lgOk) return;
+      document.querySelectorAll(STAGE_GLASS).forEach((e) => {
+        const c = getComputedStyle(e),
+          w = Math.round(e.offsetWidth),
+          h = Math.round(e.offsetHeight),
+          on = w && h && c.getPropertyValue("--lens").trim() === "1",
+          f = on ? `url("#${lgMap(w, h, Math.min(parseFloat(c.borderTopLeftRadius) || 1, h / 2))}")` : "";
+        if (e.style.backdropFilter !== f) e.style.backdropFilter = f;
+      });
+    }
     function fit() {
       const on = root.classList.contains("gated"),
         host = on ? document.getElementById("gate") : document.body;
@@ -292,6 +359,7 @@ const stage =
         if (!lamp.a) [lamp.x, lamp.y] = spot();
         draw();
       }
+      glass();
       box.classList.add("on");
       edge();
       wake();
@@ -328,34 +396,34 @@ const stage =
       attributes: true,
       attributeFilter: ["class"],
     });
+    /* the mouse carries a lamp over the ground; a press drops a stone, and a finger drawn over the map leaves small ones */
+    let from = null;
     const point = (e, press) => {
       const b = box.getBoundingClientRect(),
         x = e.clientX - b.left,
         y = e.clientY - b.top,
-        inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height;
-      lamp.ta = inside && (press || e.pointerType === "mouse") ? 1 : 0;
+        inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height,
+        mouse = e.pointerType === "mouse";
+      if (mouse) lamp.ta = inside ? 1 : 0;
       if (!inside) return;
-      if (lamp.a < 0.03) {
-        lamp.x = x;
-        lamp.y = y;
+      if (mouse) {
+        if (lamp.a < 0.03) {
+          lamp.x = x;
+          lamp.y = y;
+        }
+        lamp.tx = x;
+        lamp.ty = y;
       }
-      lamp.tx = x;
-      lamp.ty = y;
-      if (press) wave(x, y, 0.75);
+      if (press || (from && Math.hypot(x - from[0], y - from[1]) > 64)) {
+        wave(x, y, press ? 1 : 0.4);
+        from = [x, y];
+      }
       wake();
     };
     if (!RM) {
-      addEventListener("pointermove", (e) => point(e, e.pointerType !== "mouse" && lamp.ta > 0), { passive: true });
+      addEventListener("pointermove", (e) => point(e, false), { passive: true });
       addEventListener("pointerdown", (e) => point(e, true), { passive: true });
-      ["pointerup", "pointercancel"].forEach((n) =>
-        addEventListener(
-          n,
-          (e) => {
-            if (e.pointerType !== "mouse") lamp.ta = 0;
-          },
-          { passive: true },
-        ),
-      );
+      ["pointerup", "pointercancel"].forEach((n) => addEventListener(n, () => (from = null), { passive: true }));
       root.addEventListener("pointerleave", () => (lamp.ta = 0));
     }
     /* the gate: name, e-mail and password are controls, the button is the last one */
