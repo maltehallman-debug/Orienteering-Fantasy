@@ -36,6 +36,9 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
   be used from anywhere; a top-level `const` or statement only from later files. Keep the numbers in the order.
 - **Order is the cascade in `src/css/site`**: later files win. `090-design-system.css` has the tokens (`--ds-*`); use
   them. Change the rule that wins today instead of adding another override at the end.
+- **The theme is the map** (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course, its title stands
+  on the navy map and its first box overlaps the edge (`STAGE_BOX`). A new page needs a control in `STAGE_TAB`. What stands
+  on the map uses `--map-*`. Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
 - Everything under `.dx` (`src/css/demo.css`, `src/js/030-demo-design.js`, `DX` in the code) shows only in the demo.
 - User text always goes through `esc()` before it becomes HTML.
 - `src/engine.js` is also run by the nightly scripts (`pipeline/scripts/supabase.js`): scoring must give the same
@@ -68,6 +71,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 115-runner-sheet, 120-photos-avatar | runner profile, photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
 | 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |
+| 142-map-stage | the map behind the top of every page: contours, the course, the camera |
 | 145-site-config | settings from the dashboard, and the bridge to it |
 | 150-haptics-eggs-menu, 155-demo-live | header menu, easter eggs, demo league |
 | 160-events | the page's main click, key and input handlers (`data-*` attributes) |

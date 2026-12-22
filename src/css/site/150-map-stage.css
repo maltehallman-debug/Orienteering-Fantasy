@@ -1,0 +1,143 @@
+/* =====================================================================================================================
+   THE MAP. One theme for every page: the top of the page lies on a night map (#stage, drawn by js/142-map-stage.js) and
+   the first box overlaps its edge. What stands on the map is white and yellow, what stands below it is on white boxes.
+   The bottom band closes the page with the same map. Motion follows the scroll (view timelines), so it runs both ways
+   and never holds anything up; browsers without view timelines simply show everything.
+   ===================================================================================================================== */
+:root{--map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
+  --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
+#stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--map-bg);border-radius:0 0 28px 28px;opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+#stage.on{opacity:1}
+#stage canvas{position:absolute;top:0;left:0;display:block}
+/* the lines sink into the dark at the lower edge, where the first box lies */
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,rgba(0,35,63,0),rgba(0,35,63,.75))}
+@media (min-width:1100px){#stage{left:var(--sbw);border-radius:0}}
+
+/* ---------- the header: part of the map at the top, dark glass once the page has scrolled ---------- */
+.nav .topbar{background:#002a4a!important}
+@media (max-width:1099px){
+  header.nav:not(#_){background:rgba(0,48,84,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;transition:background-color .3s ease,box-shadow .3s ease}
+  .on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media (min-width:1100px){header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
+
+/* ---------- what stands on the map ---------- */
+#hero .intro h1,#hero .intro h1 em,.gh-intro h1,.gh-intro h1 em,#view>h2:not(#_),.hm-txt h2:not(#_),.pf-hero h2:not(#_){color:var(--map-ink)!important}
+.gh-intro h1 em:not(#_),#hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
+.gh-intro h1 em::after,#hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
+#view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
+.hm-txt h2:not(#_){font-size:clamp(36px,5.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important;text-wrap:balance}
+.hm-k:not(#_){color:var(--ds-yellow)!important}
+.pf-hero .sub:not(#_){color:var(--map-ink-2)!important}
+/* the heroes give up their own pictures and backgrounds: the map is the picture */
+.hm-hero:not(#_)::before,.hm-hero:not(#_)::after{display:none!important}
+#view .hm-hero:not(#_),#hero .hm-hero:not(#_){background:none!important;box-shadow:none!important;overflow:visible!important;min-height:0!important}
+.hm-hero:not(:has(.dx-lmap)) .hm-txt:not(#_){margin-top:0!important;padding-top:58px!important;padding-bottom:22px!important}
+@media (min-width:1100px){
+  #view>.hm-hero:not(#_) .hm-txt{padding:52px 0 34px!important}
+}
+/* buttons and links on the map */
+.hm-hero .btn:not(.on):not(.more):not(#_),#hero .intro .btn:not(.go):not(#_){background:var(--map-glass)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
+.hm-hero .btn.more:not(#_),.gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
+.lag-cd:not(#_){background:var(--ds-yellow)!important;color:var(--ds-ink)!important}
+@media (hover:hover) and (pointer:fine){.hm-hero .btn:not(.on):not(.more):not(#_):hover,#hero .intro .btn:not(.go):not(#_):hover{background:#fff!important;color:var(--ds-navy)!important}}
+/* number tiles on the map: one row of dark glass */
+.gh-stats>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gh-stats>div:not(#_)::after{display:none}
+#view .pf-hero~.kv>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+.pf-hero~.kv>div span:not(#_){color:var(--map-ink-2)!important}.pf-hero~.kv>div b:not(#_){color:#fff!important}
+
+/* (from 1280px the player's team page has them beside the squad, on white) */
+body>.container:not(:has(#hero .lag-hero)) .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+body>.container:not(:has(#hero .lag-hero)) .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}
+body>.container:not(:has(#hero .lag-hero)) .facts b:not(#_){color:#fff!important}
+@media (max-width:1279px){
+  .facts>div:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important}
+  .facts span:not(#_){color:var(--map-ink-2)!important;opacity:1!important}.facts b:not(#_){color:#fff!important}.facts b.dn:not(#_){color:#ff9c9c!important}
+}
+/* the points board is a narrow column: its title starts where the board does */
+@media (min-width:1100px){#view:has(>.board)>h2:not(#_){width:100%;max-width:560px;margin-left:auto!important;margin-right:auto!important}}
+
+/* ---------- boxes: they lie on the map, so they carry a shadow ---------- */
+#view>.card:not(#_),#view>.board:not(#_),#view .grid2>.card:not(#_),#view .hm-card:not(#_),#view .squad-panel:not(#_),#view .gh-f:not(#_),#view .side:not(#_){box-shadow:0 0 0 1px rgba(0,40,71,.06),0 2px 4px rgba(0,40,71,.04),0 22px 44px -26px rgba(0,40,71,.34)!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #view .gh-f,#view .hm-card{transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s cubic-bezier(.23,1,.32,1)}
+  #view .gh-f:not(#_):hover,#view .hm-card:not(#_):hover{box-shadow:0 0 0 1px rgba(0,40,71,.06),0 4px 8px rgba(0,40,71,.05),0 34px 60px -28px rgba(0,40,71,.46)!important}
+}
+
+#view .squad-panel>h2:not(#_){margin-top:4px!important}
+
+/* ---------- the visitor's page: two of the boxes are signs, one yellow and one navy ---------- */
+.gh-f:nth-child(3):not(#_){background:var(--ds-yellow)!important}
+.gh-f:nth-child(3) .gh-mv span:not(#_){background:rgba(255,255,255,.62)}
+.gh-f:nth-child(3) .gh-mv .y:not(#_){background:var(--ds-navy);color:#fff}
+.gh-f:nth-child(3) .gh-mv .y i:not(#_){background:var(--ds-yellow);color:var(--ds-navy)}
+.gh-f:nth-child(4):not(#_){background:var(--map-bg)!important}
+.gh-f:nth-child(4) h3:not(#_),.gh-f:nth-child(4) .who:not(#_){color:#fff!important}
+.gh-f:nth-child(4) .sub:not(#_){color:var(--map-ink-2)!important}
+.gh-f:nth-child(4) li:not(#_){border-color:rgba(255,255,255,.14)!important}
+.gh-f:nth-child(4) .gh-plus:not(#_){color:var(--ds-yellow)}
+.gh-end:not(#_){background:var(--map-bg)!important}
+
+/* ---------- sheets: the same round close button everywhere (the word stays for screen readers) ---------- */
+.sheet .hd>.btn[data-close]:not(#_),.sheet .mgr-top>.btn[data-close]:not(#_){position:relative;flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;font-size:0!important;background:var(--ds-tint)!important;box-shadow:none!important;color:var(--ds-ink)!important}
+.sheet .hd>.btn[data-close]::before,.sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.sheet .hd>.btn[data-close]:not(#_):hover,.sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
+
+/* ---------- the tab bar: frosted enough to read the icons over anything ---------- */
+@media (max-width:760px){
+  html:is(.glass,.gbar) .tabbar:not(#_){background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}
+  html:is(.glass,.gbar) .tabbar:not(#_) .ind{background:rgba(0,60,104,.1)}
+}
+
+/* ---------- the bottom band: the map again, the end of the course ---------- */
+.bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;background:var(--map-bg)!important}
+.bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
+.bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.bigpills>*:hover i{transform:translate(3px,-3px)}}
+/* on phones it reaches down behind the tab bar, to the end of the page */
+@media (max-width:760px){.bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
+
+/* ---------- the gate stands on the map too ---------- */
+#gate #stage{position:fixed;inset:0;z-index:0;border-radius:0}
+#gate .g-in{position:relative;z-index:1}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* page titles rise out of the map */
+  .enter #view>h2:not(#_),.enter .pf-hero h2:not(#_){animation:mapTitle .8s cubic-bezier(.23,1,.32,1) both}
+  /* the visitor's three cards hang in the air */
+  .gh-hc .lc-w{animation:mapHover 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0)*-1.7s)}
+  .gh-hc .lu-col:nth-child(2) .lc-w{animation-duration:6.6s;animation-delay:-2s}.gh-hc .lu-col:nth-child(3) .lc-w{animation-duration:5.9s;animation-delay:-4s}
+  .gh-intro .gh-cta .btn.go::after{animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite}
+  @supports (animation-timeline:view()){
+    /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
+    #view .hm-news:not(#_),#view .hm-lg:not(#_),.gh-stack,#view .gh-f,#view .board{overflow:clip!important}
+    /* boxes come up from the ground as they are scrolled in, their rows one after another */
+    #view>.card,#view>.board,#view .hm-card,#view .gh-f,#view .gh-end,#view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    #view .hm-top li,#view .hm-ni,#view .lgl-r,#view .gh-lg>div,#view .gh-mv span{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
+    #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
+    .gh-wk span:nth-child(2){--w:1}.gh-wk span:nth-child(3){--w:2}.gh-wk span:nth-child(4){--w:3}.gh-wk span:nth-child(5){--w:4}.gh-wk span:nth-child(6){--w:5}.gh-wk span:nth-child(7){--w:6}
+    /* the side-scrolling rows move as one: their boxes have a scroll area of their own */
+    #view .hm-rail>*,#view .rail>*,#view .hm-rail li,#view .rail .lgl-r{animation:none!important}
+    #view .hm-rail,#view .rail{animation:mapBox linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+    .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
+  }
+}
+@keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
+@keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
+@keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
+@keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
+@keyframes mapRow{from{opacity:0;translate:0 22px}}
+@keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
+@keyframes mapGrow{from{scale:.2 1;opacity:.3}}
+@keyframes mapPop{from{opacity:0;scale:.5}}
+/* clearer surfaces for those who ask for them */
+@media (prefers-reduced-transparency:reduce){
+  :root{--map-glass:#0b4a7c}
+  @media (max-width:1099px){header.nav:not(#_){background:#003054!important}}
+  @media (max-width:760px){html:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
+}
+@media (prefers-contrast:more){:root{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}#stage canvas{opacity:.45}}
