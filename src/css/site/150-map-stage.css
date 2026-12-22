@@ -15,7 +15,10 @@
 .map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(80% 44% at 78% 62%,#0d5990 0%,rgba(13,89,144,0) 72%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
 /* the white page's own contour lines, the same ones as on the blue (142-map-stage.js) */
 .map body{position:relative;min-height:100svh}
-.map .terrain svg{display:none}
+/* the paper grain lies on the page itself, not on a layer fixed to the screen: Safari on a phone shows the page behind its
+   address bar too, where nothing fixed is drawn, and the grain ended in a line there */
+.map .terrain{display:none}
+html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px}
 .map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .map.gated #paper{display:none}
 .map #paper canvas{position:absolute;left:0;top:0}

@@ -3420,7 +3420,10 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(80% 44% at 78% 62%,#0d5990 0%,rgba(13,89,144,0) 72%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
 /* the white page's own contour lines, the same ones as on the blue (142-map-stage.js) */
 .map body{position:relative;min-height:100svh}
-.map .terrain svg{display:none}
+/* the paper grain lies on the page itself, not on a layer fixed to the screen: Safari on a phone shows the page behind its
+   address bar too, where nothing fixed is drawn, and the grain ended in a line there */
+.map .terrain{display:none}
+html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px}
 .map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .map.gated #paper{display:none}
 .map #paper canvas{position:absolute;left:0;top:0}
@@ -3682,14 +3685,15 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* the share button stands over the shadow of the board above it, not under */
 .map .bd-share:not(#_){position:relative;z-index:1;margin-top:20px}
 /* the glass that lies over the white page (the tab bar and the score pills): an edge and a shadow, or it can't be seen there */
-.map{--glass-3d:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
-.map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
-.map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d)!important}
+.map{--glass-3d:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13)}
+.map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13)}
+.map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)!important}
 .map .factsmini span:not(#_){color:var(--ds-ink)!important}
 /* the tab bar is cut to its shape and would cut its own shadow off: .tb-rim (142-map-stage.js) lies on it, the same shape */
 .tb-rim{display:none}
 @media (max-width:760px){
-  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d);transition:right .55s cubic-bezier(.32,.72,0,1)}
+  /* its shadow ends within the 10px under it: Safari cuts everything fixed off at the top of its address bar */
+  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:right .55s cubic-bezier(.32,.72,0,1)}
   .map .tabbar.tb-mini+.tb-rim{right:calc(100% - 76px)}
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}

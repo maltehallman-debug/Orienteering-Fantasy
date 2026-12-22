@@ -80,14 +80,15 @@
 /* the share button stands over the shadow of the board above it, not under */
 .map .bd-share:not(#_){position:relative;z-index:1;margin-top:20px}
 /* the glass that lies over the white page (the tab bar and the score pills): an edge and a shadow, or it can't be seen there */
-.map{--glass-3d:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
-.map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
-.map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d)!important}
+.map{--glass-3d:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13)}
+.map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13)}
+.map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)!important}
 .map .factsmini span:not(#_){color:var(--ds-ink)!important}
 /* the tab bar is cut to its shape and would cut its own shadow off: .tb-rim (142-map-stage.js) lies on it, the same shape */
 .tb-rim{display:none}
 @media (max-width:760px){
-  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d);transition:right .55s cubic-bezier(.32,.72,0,1)}
+  /* its shadow ends within the 10px under it: Safari cuts everything fixed off at the top of its address bar */
+  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:right .55s cubic-bezier(.32,.72,0,1)}
   .map .tabbar.tb-mini+.tb-rim{right:calc(100% - 76px)}
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
