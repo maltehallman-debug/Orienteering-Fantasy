@@ -72,6 +72,9 @@ const stage =
       goal = 0,
       begun = 0 /* where this run started, */,
       tail = 0 /* and where its trail starts: glides there when a new run begins */,
+      hd = null /* the way the arrow points, */,
+      hw = 0 /* the way it wants to, */,
+      hv = 0 /* and how fast it turns */,
       first = true,
       raf = 0,
       last = 0,
@@ -122,7 +125,7 @@ const stage =
         dx = b[0] - a[0],
         dy = b[1] - a[1],
         len = Math.hypot(dx, dy) || 1,
-        o = ((k % 2 ? 1 : -1) * Math.min(len * 0.12, 34) * (0.75 * Math.sin(f) + 0.5 * Math.sin(2 * f) + 0.28 * Math.sin(3 * f))) / len;
+        o = ((k % 2 ? 1 : -1) * Math.min(len * 0.17, 50) * (0.75 * Math.sin(f) + 0.5 * Math.sin(2 * f) + 0.28 * Math.sin(3 * f))) / len;
       return [a[0] + dx * u - dy * o, a[1] + dy * u + dx * o];
     };
     /* every control's place where the races have places of their own: they stand still, the runner comes to them */
@@ -407,7 +410,7 @@ const stage =
             g.setLineDash(run ? [] : [2, 9]);
             g.strokeStyle = leg;
             g.lineWidth = 2;
-            g.globalAlpha = run ? 1 : 0.7;
+            g.globalAlpha = run ? 0.22 : 0.7;
             g.beginPath();
             g.moveTo(a[0] + ux * from, a[1] + uy * from);
             g.lineTo(a[0] + ux * to, a[1] + uy * to);
@@ -511,46 +514,159 @@ const stage =
       }
       arrow(g, pts, here, Y, halo);
     }
-    /* the trail behind the runner, as in a GPS replay: wider than the leg, with a dark edge, fading out far behind */
+    /* the trail behind the runner, as in a GPS replay: broad at the arrow, thinner and fainter the longer ago it ran there */
     function trail(g, pts, here, Y, halo, reach) {
-      const d = p - tail,
-        n = Math.ceil(Math.abs(d) * 36);
+      const d = tail - p,
+        n = Math.ceil(Math.abs(d) * 40);
       if (n < 1) return;
-      const l = g.createRadialGradient(here[0], here[1], 0, here[0], here[1], reach),
-        e = g.createRadialGradient(here[0], here[1], 0, here[0], here[1], reach);
-      l.addColorStop(0, `rgba(${Y},.95)`);
-      l.addColorStop(0.5, `rgba(${Y},.5)`);
-      l.addColorStop(1, `rgba(${Y},0)`);
-      e.addColorStop(0, `rgba(${halo},.9)`);
-      e.addColorStop(1, `rgba(${halo},0)`);
-      const t = new Path2D();
-      for (let k = 0; k <= n; k++) t.lineTo(...way(pts, tail + (d * k) / n));
-      g.lineJoin = "round";
-      g.strokeStyle = e;
-      g.lineWidth = 8.5;
-      g.stroke(t);
-      g.strokeStyle = l;
-      g.lineWidth = 5;
-      g.stroke(t);
+      const L = [here];
+      let far = 0;
+      const run = [0];
+      for (let k = 1; k <= n && far < reach; k++) {
+        const q = way(pts, p + (d * k) / n),
+          o = L[L.length - 1];
+        far += Math.hypot(q[0] - o[0], q[1] - o[1]);
+        L.push(q);
+        run.push(far);
+      }
+      if (far < 2) return;
+      const ribbon = (w0, w1) => {
+          const l = [],
+            r = [];
+          L.forEach((q, k) => {
+            const a = L[Math.max(0, k - 1)],
+              b = L[Math.min(L.length - 1, k + 1)],
+              m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
+              w = w1 + (w0 - w1) * (1 - run[k] / reach) ** 1.4,
+              e = w * Math.min(1, (far - run[k]) / 60); /* it starts as a point */
+            l.push([q[0] - ((b[1] - a[1]) / m) * e, q[1] + ((b[0] - a[0]) / m) * e]);
+            r.push([q[0] + ((b[1] - a[1]) / m) * e, q[1] - ((b[0] - a[0]) / m) * e]);
+          });
+          g.beginPath();
+          l.concat(r.reverse()).forEach((q) => g.lineTo(...q));
+          g.fill();
+        },
+        fade = (c, stops) => {
+          const f = g.createRadialGradient(here[0], here[1], 0, here[0], here[1], reach);
+          stops.forEach(([q, a]) => f.addColorStop(q, `rgba(${c},${a})`));
+          return f;
+        };
+      g.fillStyle = fade(halo, [
+        [0, 0.75],
+        [0.6, 0.3],
+        [1, 0],
+      ]);
+      ribbon(6, 2.2);
+      g.fillStyle = fade(Y, [
+        [0, 1],
+        [0.45, 0.62],
+        [1, 0],
+      ]);
+      ribbon(3.7, 0.8);
+      g.fillStyle = fade("255,255,255", [
+        [0, 0.85],
+        [0.28, 0],
+        [1, 0],
+      ]);
+      ribbon(1.3, 0.3);
     }
-    /* the runner: an arrow that points the way it runs. It stays at the control it ran to */
+    /* where the arrow wants to point: the way it runs, and at a control toward the next one */
+    function aim(pts) {
+      const k = Math.round(p),
+        still = Math.abs(goal - p) < 0.03 && !route.length;
+      let a, b;
+      if (still && pts[k + 1]) [a, b] = [pts[k], way(pts, k + 0.3)];
+      else if (still && hd !== null) return hd;
+      else {
+        a = way(pts, Math.max(-1, p - 0.03));
+        b = way(pts, Math.min(pts.length - 1, p + 0.03));
+        if (goal < p - 0.001) [a, b] = [b, a];
+      }
+      return Math.atan2(b[1] - a[1], b[0] - a[0]);
+    }
+    const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    /* the runner: a thick arrow with a white edge, folded along the middle and lit from above, that leans into its turns. A
+       headlamp shines ahead of it. It is a little larger while it runs */
     function arrow(g, pts, here, Y, halo) {
-      const [x, y] = way(pts, Math.max(-1, p - (p < begun ? -0.05 : 0.05)));
-      g.save();
-      g.translate(...here);
-      g.rotate(Math.atan2(here[1] - y, here[0] - x));
-      g.beginPath();
-      g.moveTo(11, 0);
-      g.lineTo(-8, 7.5);
-      g.lineTo(-4.5, 0);
-      g.lineTo(-8, -7.5);
-      g.closePath();
+      const night = Y === "255,231,77",
+        a = hd === null ? aim(pts) : hd,
+        fast = Math.min(1, Math.abs(v) * 0.7),
+        z = 1.12 + 0.3 * fast,
+        lean = Math.max(-0.4, Math.min(0.4, hv * 0.07)),
+        shape = (tip, wing, notch, back) => {
+          g.beginPath();
+          g.moveTo(tip, 0);
+          g.lineTo(-back, wing * (1 - lean));
+          g.lineTo(-notch, 0);
+          g.lineTo(-back, -wing * (1 + lean));
+          g.closePath();
+        },
+        put = (dy) => {
+          g.save();
+          g.translate(here[0], here[1] + dy);
+          g.rotate(a);
+          g.scale(z * (1 + 0.08 * fast), z);
+        };
       g.lineJoin = "round";
-      g.strokeStyle = `rgb(${halo})`;
+      if (night) {
+        put(0);
+        const far = 62 + 26 * fast,
+          c = g.createRadialGradient(8, 0, 0, 8, 0, far);
+        c.addColorStop(0, "rgba(255,246,205,.21)");
+        c.addColorStop(0.4, "rgba(255,246,205,.075)");
+        c.addColorStop(1, "rgba(255,246,205,0)");
+        g.fillStyle = c;
+        for (const w of [0.5, 0.44, 0.38, 0.32, 0.26, 0.19]) {
+          g.beginPath();
+          g.moveTo(4, 0);
+          g.arc(8, 0, far, -w, w);
+          g.fill();
+        }
+        g.restore();
+      }
+      /* the shadow on the ground, the thickness, the white edge */
+      put(7 + 3 * fast);
+      g.fillStyle = g.strokeStyle = night ? "rgba(0,16,34,.36)" : "rgba(0,40,71,.2)";
       g.lineWidth = 4;
-      g.stroke();
-      g.fillStyle = `rgb(${Y})`;
+      shape(12, 8.6, 5, 9);
       g.fill();
+      g.stroke();
+      g.restore();
+      for (const [dy, c] of [
+        [2.6, night ? "#a9bccd" : "#b9c9d8"],
+        [0, "#fff"],
+      ]) {
+        put(dy);
+        g.fillStyle = g.strokeStyle = c;
+        g.lineWidth = 4.6;
+        shape(12, 8.6, 5, 9);
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
+      put(0);
+      const [lo, hi] = night
+          ? [
+              [248, 196, 12],
+              [255, 240, 130],
+            ]
+          : [
+              [0, 43, 77],
+              [24, 104, 166],
+            ],
+        side = (s) => {
+          /* how much this half faces the light, which comes from above on the left */
+          const f = 0.5 + 0.5 * Math.cos(a + (s * Math.PI) / 2 + 2.1);
+          g.fillStyle = `rgb(${lo.map((q, k) => Math.round(q + (hi[k] - q) * f)).join()})`;
+          g.beginPath();
+          g.moveTo(12, 0);
+          g.lineTo(-9, s * 8.6 * (1 - s * lean));
+          g.lineTo(-5, 0);
+          g.closePath();
+          g.fill();
+        };
+      side(1);
+      side(-1);
       g.restore();
     }
 
@@ -562,7 +678,9 @@ const stage =
       lamp.ta > 0 ||
       waves.length ||
       route.length ||
-      t - (punched[goal] || -9) < 1.3;
+      t - (punched[goal] || -9) < 1.3 ||
+      Math.abs(hv) > 0.02 ||
+      (hd !== null && Math.abs(turn(hd, hw)) > 0.01);
     function frame(now) {
       raf = 0;
       if (document.hidden) return;
@@ -579,6 +697,14 @@ const stage =
       bv += (-49 * b - 14 * bv) * dt;
       b += bv * dt;
       if (b < 0.0005) b = bv = 0;
+      /* the arrow turns with some weight: quickly while it runs, calmly where it stands */
+      if (shown) {
+        hw = aim(shown.slice(0, STAGE_CTRL.length));
+        if (hd === null) hd = hw;
+        const o = hit && !route.length ? 5.5 : 13;
+        hv += (o * o * turn(hd, hw) - 2 * o * hv) * dt;
+        hd += hv * dt;
+      }
       /* there: punch, a short stop, and on to the next one */
       if (!hit && Math.abs(goal - p) < 0.02) {
         hit = true;
