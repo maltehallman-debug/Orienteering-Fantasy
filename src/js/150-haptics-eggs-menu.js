@@ -209,6 +209,7 @@ if (DX)
   HM_ICON.team =
     '<circle cx="12" cy="8" r="3"/><path d="M6.8 19.5v-1.2a5.2 5.2 0 0 1 10.4 0v1.2"/><path d="M6.6 10.6a2.4 2.4 0 1 1 .9-4.4M17.4 10.6a2.4 2.4 0 1 0-.9-4.4M2.5 17.5c0-2 1-3.5 2.8-4M21.5 17.5c0-2-1-3.5-2.8-4"/>';
 HM_ICON.out = '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
+HM_ICON.idea = PF_IC.idea;
 const hmSvg = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open) {
@@ -218,16 +219,15 @@ function hmOpen(open) {
   if (open) {
     const nm = mgrName || (cloud.email || "").split("@")[0] || "",
       tm = myTeam || "";
+    const row = (at, ic, l, cls) =>
+      `<button type="button" role="menuitem"${cls ? ` class="${cls}"` : ""} ${at}><i class="hm-ic" aria-hidden="true">${hmSvg(ic)}</i>${l}</button>`;
     p.innerHTML =
       (dbOk
-        ? `<div class="hm-who">${myAv ? `<span class="dot"><img src="${esc(avPublic(myAv))}" alt=""></span>` : `<span class="dot">${esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span>`}<span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></div>`
+        ? `<button type="button" role="menuitem" class="hm-who" data-hmtab="profile"><span class="dot">${myAv ? `<img src="${esc(avPublic(myAv))}" alt="">` : esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span><span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></button>`
         : "") +
-      HM_ITEMS.map(
-        ([k, l]) =>
-          `<button type="button" role="menuitem" data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}">${hmSvg(k)}${l}</button>`,
-      ).join("") +
-      `<hr><button type="button" role="menuitem" class="hm-sub" data-hminfo="menu">${hmSvg("rules")}Regler och villkor</button><button type="button" role="menuitem" class="hm-sub" data-hminfo="contact">${hmSvg("contact")}Kontakt</button>` +
-      (dbOk ? `<hr><button type="button" role="menuitem" class="hm-sub hm-out" data-hmout="1">${hmSvg("out")}Logga ut</button>` : "");
+      `<div class="hm-l">${HM_ITEMS.map(([k, l]) => row(`data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}"`, k, l)).join("")}
+      <hr>${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
+      ${dbOk ? `<hr>${row('data-hmout="1"', "out", "Logga ut", "hm-out")}` : ""}</div>`;
   }
   p.hidden = !open;
   b.setAttribute("aria-expanded", open ? "true" : "false");
@@ -256,7 +256,10 @@ document.addEventListener(
         if (window.__DEMO) demoOut();
         else signOutAll();
       } else if (it.dataset.hminfo === "menu") infoMenu();
-      else infoSheet("contact");
+      else if (it.dataset.hminfo === "tips") {
+        fbMsg = "";
+        fbSheet();
+      } else infoSheet("contact");
       return;
     }
     if (!e.target.closest || !e.target.closest("#hmenuPop")) hmOpen(false);

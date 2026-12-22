@@ -11,17 +11,26 @@
 #hmenu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #hmenu:active{transform:scale(.94)}#hmenu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
 @media (hover:hover) and (pointer:fine){#hmenu:hover{background:rgba(255,255,255,.1)}}
-#hmenuPop{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ds-ink,#0b0f14);border-radius:20px;padding:8px;z-index:60;
-  box-shadow:0 24px 50px -18px rgba(0,30,60,.5),0 0 0 1px rgba(0,40,71,.08);transform-origin:top right;animation:hmIn .18s cubic-bezier(.23,1,.32,1)}
-#hmenuPop[hidden]{display:none}
-@keyframes hmIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#hmenuPop{animation:none}}
-#hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:12px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer}
-#hmenuPop button svg{width:20px;height:20px;flex:none;color:var(--ds-navy,#003c68)}
-#hmenuPop button[aria-current="page"]{background:var(--ds-tint,rgba(0,60,104,.06));font-weight:800}
-@media (hover:hover) and (pointer:fine){#hmenuPop button:hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
-#hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 8px}
-#hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}#hmenuPop .hm-out{color:var(--ds-bad,#c0352b)}
+#hmenu path{transform-origin:12px 12px;transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .15s}
+#hmenu[aria-expanded="true"] path:nth-child(1){transform:translateY(5px) rotate(45deg)}#hmenu[aria-expanded="true"] path:nth-child(2){opacity:0}#hmenu[aria-expanded="true"] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+/* the menu unfolds from its button and folds back into it (at once where display cannot be part of a transition) */
+#hmenuPop{position:absolute;right:0;top:calc(100% + 10px);width:272px;max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:linear-gradient(180deg,#fff 70%,#f1f5f9);color:var(--ds-ink,#0b0f14);border-radius:22px;z-index:60;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.1),0 4px 0 #b4c3d0,0 26px 50px -14px rgba(0,20,40,.6);
+  transform-origin:calc(100% - 20px) -10px;transition:opacity .16s,transform .3s cubic-bezier(.23,1,.32,1),display .3s allow-discrete}
+#hmenuPop[hidden]{display:none;opacity:0;transform:scale(.86) translateY(-8px);transition-duration:.13s,.16s,.16s}
+@starting-style{#hmenuPop:not([hidden]){opacity:0;transform:scale(.86) translateY(-8px)}}
+/* the bottom menu makes room for the open one: it has the same pages */
+body:has(#hmenu[aria-expanded="true"]) :is(.tabbar,.tb-rim):not(#_){opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){#hmenuPop,#hmenu path{transition:none}}
+#hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:48px;border:0;background:none;padding:5px 10px;border-radius:14px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-l{padding:8px}
+.hm-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;color:#003c68}
+.hm-ic svg{width:23px;height:23px}
+#hmenuPop .hm-l button:active{background:#dfe8f0}
+#hmenuPop button[aria-current="page"]:not(.hm-who){background:#e9f0f6;font-weight:800}
+@media (hover:hover) and (pointer:fine){#hmenuPop .hm-l button:hover{background:#eef3f8}}
+#hmenuPop button:focus-visible{outline:3px solid #1a6aa8;outline-offset:-3px}
+#hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 10px}
+#hmenuPop .hm-out{color:#b4231f}.hm-out .hm-ic{color:#b4231f}
 
 
 
@@ -36,9 +45,9 @@
   .hdr-r{gap:2px!important}#hmenu{width:34px;height:34px}#hmenu svg{width:22px;height:22px}
   #mgr.out{padding:8px 12px!important;font-size:11.5px!important}
 }
-#hmenuPop .hm-who{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;margin-bottom:4px;border-bottom:1px solid var(--ds-line,#e3e7ec)}
-#hmenuPop .hm-who .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--font);background:#ffe74d;color:#003c68;flex:none;overflow:hidden}
-#hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}
-#hmenuPop .hm-who b{display:block;font:800 15px/1.2 var(--font)}#hmenuPop .hm-who small{display:block;font:500 12.5px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
-@media (min-width:480px){#hmenuPop .hm-who{display:none}}
-
+#hmenuPop .hm-who{gap:12px;padding:14px;border-radius:22px 22px 0 0;color:#fff;background:var(--map-lines) 60% 30%/520px,linear-gradient(160deg,#0d5990,#002c50)}
+#hmenuPop .hm-who .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--font);background:#ffe74d;color:#002847;box-shadow:0 0 0 2px #fff;flex:none;overflow:hidden}
+#hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}#hmenuPop .hm-who>span+span{min-width:0}
+#hmenuPop .hm-who b{display:block;font:800 16px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hmenuPop .hm-who small{display:block;margin-top:2px;font:500 13px/1.3 var(--font);color:#cfe0ee}
+/* the narrowest phones, signed out: "Logga in" needs the room, so the name stands down and the mark stays */
+@media (max-width:359px){header.nav:has(#mgr.out) .logo b{display:none!important}}

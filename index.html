@@ -2916,17 +2916,26 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
 #hmenu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #hmenu:active{transform:scale(.94)}#hmenu[aria-expanded="true"]{background:rgba(255,255,255,.14)}
 @media (hover:hover) and (pointer:fine){#hmenu:hover{background:rgba(255,255,255,.1)}}
-#hmenuPop{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ds-ink,#0b0f14);border-radius:20px;padding:8px;z-index:60;
-  box-shadow:0 24px 50px -18px rgba(0,30,60,.5),0 0 0 1px rgba(0,40,71,.08);transform-origin:top right;animation:hmIn .18s cubic-bezier(.23,1,.32,1)}
-#hmenuPop[hidden]{display:none}
-@keyframes hmIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#hmenuPop{animation:none}}
-#hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:12px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer}
-#hmenuPop button svg{width:20px;height:20px;flex:none;color:var(--ds-navy,#003c68)}
-#hmenuPop button[aria-current="page"]{background:var(--ds-tint,rgba(0,60,104,.06));font-weight:800}
-@media (hover:hover) and (pointer:fine){#hmenuPop button:hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
-#hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 8px}
-#hmenuPop .hm-sub{color:var(--ds-ink-2,#5b6773);font-weight:500;font-size:14px}#hmenuPop .hm-out{color:var(--ds-bad,#c0352b)}
+#hmenu path{transform-origin:12px 12px;transition:transform .32s cubic-bezier(.23,1,.32,1),opacity .15s}
+#hmenu[aria-expanded="true"] path:nth-child(1){transform:translateY(5px) rotate(45deg)}#hmenu[aria-expanded="true"] path:nth-child(2){opacity:0}#hmenu[aria-expanded="true"] path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+/* the menu unfolds from its button and folds back into it (at once where display cannot be part of a transition) */
+#hmenuPop{position:absolute;right:0;top:calc(100% + 10px);width:272px;max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:linear-gradient(180deg,#fff 70%,#f1f5f9);color:var(--ds-ink,#0b0f14);border-radius:22px;z-index:60;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.1),0 4px 0 #b4c3d0,0 26px 50px -14px rgba(0,20,40,.6);
+  transform-origin:calc(100% - 20px) -10px;transition:opacity .16s,transform .3s cubic-bezier(.23,1,.32,1),display .3s allow-discrete}
+#hmenuPop[hidden]{display:none;opacity:0;transform:scale(.86) translateY(-8px);transition-duration:.13s,.16s,.16s}
+@starting-style{#hmenuPop:not([hidden]){opacity:0;transform:scale(.86) translateY(-8px)}}
+/* the bottom menu makes room for the open one: it has the same pages */
+body:has(#hmenu[aria-expanded="true"]) :is(.tabbar,.tb-rim):not(#_){opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){#hmenuPop,#hmenu path{transition:none}}
+#hmenuPop button{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:48px;border:0;background:none;padding:5px 10px;border-radius:14px;font:600 15px/1.2 var(--font);color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-l{padding:8px}
+.hm-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;color:#003c68}
+.hm-ic svg{width:23px;height:23px}
+#hmenuPop .hm-l button:active{background:#dfe8f0}
+#hmenuPop button[aria-current="page"]:not(.hm-who){background:#e9f0f6;font-weight:800}
+@media (hover:hover) and (pointer:fine){#hmenuPop .hm-l button:hover{background:#eef3f8}}
+#hmenuPop button:focus-visible{outline:3px solid #1a6aa8;outline-offset:-3px}
+#hmenuPop hr{border:0;border-top:1px solid var(--ds-line,#e3e7ec);margin:6px 10px}
+#hmenuPop .hm-out{color:#b4231f}.hm-out .hm-ic{color:#b4231f}
 
 
 
@@ -2941,12 +2950,12 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
   .hdr-r{gap:2px!important}#hmenu{width:34px;height:34px}#hmenu svg{width:22px;height:22px}
   #mgr.out{padding:8px 12px!important;font-size:11.5px!important}
 }
-#hmenuPop .hm-who{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;margin-bottom:4px;border-bottom:1px solid var(--ds-line,#e3e7ec)}
-#hmenuPop .hm-who .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--font);background:#ffe74d;color:#003c68;flex:none;overflow:hidden}
-#hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}
-#hmenuPop .hm-who b{display:block;font:800 15px/1.2 var(--font)}#hmenuPop .hm-who small{display:block;font:500 12.5px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
-@media (min-width:480px){#hmenuPop .hm-who{display:none}}
-
+#hmenuPop .hm-who{gap:12px;padding:14px;border-radius:22px 22px 0 0;color:#fff;background:var(--map-lines) 60% 30%/520px,linear-gradient(160deg,#0d5990,#002c50)}
+#hmenuPop .hm-who .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--font);background:#ffe74d;color:#002847;box-shadow:0 0 0 2px #fff;flex:none;overflow:hidden}
+#hmenuPop .hm-who .dot img{width:100%;height:100%;object-fit:cover}#hmenuPop .hm-who>span+span{min-width:0}
+#hmenuPop .hm-who b{display:block;font:800 16px/1.2 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hmenuPop .hm-who small{display:block;margin-top:2px;font:500 13px/1.3 var(--font);color:#cfe0ee}
+/* the narrowest phones, signed out: "Logga in" needs the room, so the name stands down and the mark stays */
+@media (max-width:359px){header.nav:has(#mgr.out) .logo b{display:none!important}}
 /* ---------- desktop (1100 px and wider): the header becomes a navy sidebar on the left; the page uses the rest ---------- */
 @media (min-width:1100px){
   :root{--sbw:272px}
@@ -4081,17 +4090,17 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* the lists */
 .map #view .pf-list:not(#_){padding-bottom:8px!important}
 .pf-list>h3:not(#_){margin:0 0 6px}
-.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:58px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:54px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
-.pf-row~.pf-row::before{content:"";position:absolute;left:53px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
-.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#003c68;background:linear-gradient(180deg,#f7fafc,#e1eaf2);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 2px 0 #c3d0dc;font:800 17px/1 var(--font);font-style:normal;transition:translate .12s,box-shadow .12s}
-.pf-row .pf-ic svg{width:22px;height:22px}.pf-row .pf-ic .g-ico{width:19px;height:19px}
+.pf-row~.pf-row::before{content:"";position:absolute;left:41px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
+.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;color:#003c68}
+.pf-row .pf-ic svg{width:24px;height:24px}.pf-row .pf-ic .g-ico{width:20px;height:20px}
 .pf-row>span{flex:1;min-width:0;display:grid;gap:2px}.pf-row b{font:700 15px/1.25 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-row small{font:500 13px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-go{flex:none;width:9px;height:15px;fill:none;stroke:#7d91a4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s cubic-bezier(.23,1,.32,1)}
-:is(button,label).pf-row:active .pf-ic{translate:0 2px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 0 0 #c3d0dc}
+:is(button,label).pf-row:active{opacity:.6}
 @media (hover:hover) and (pointer:fine){:is(button,label).pf-row:hover .pf-go,.pf-md:hover .pf-go{translate:4px}}
-.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f;background:linear-gradient(180deg,#fff7f6,#fbe3e1);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(180,35,31,.1),0 2px 0 #e5c0bd}
+.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f}
 .pf-row:disabled{opacity:.5}.pf-list .delbox{margin-bottom:10px}.pf-list .btn.on{margin:4px 0 12px}
 
 /* points per round: the bars share the width, the rounds to come are hollows */
@@ -4341,7 +4350,7 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
   <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
   <button type="button" class="sb-live" id="sbLive" data-tab="rounds" hidden></button>
   <button type="button" class="sb-out" id="sbOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Logga ut</span></button>
-  <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
+  <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
 <div class="launchbar" id="launchbar" role="timer" aria-live="off" hidden></div>
@@ -9858,6 +9867,7 @@ const PF_IC = {
   cam: '<path d="M4 8.5h3.2L9 6h6l1.800 2.500H20v10.500H4z"/><circle cx="12" cy="13.300" r="3.200"/>',
   bin: '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>',
   out: '<path d="M10 4.500H5.500v15H10M14 8l4 4-4 4M18 12H9.500"/>',
+  cup: '<path d="M7.5 4.5h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500v1a3 3 0 0 0 3 3M16.500 6h3v1a3 3 0 0 1-3 3M12 14v5M8 19.500h8"/>',
   idea: '<path d="M4.500 5.500h15v11H12l-4.500 3.500v-3.500h-3z"/><path d="M12 8.500v3M12 13.800v.1"/>',
   lock: '<rect x="5.500" y="11" width="13" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
 };
@@ -9871,7 +9881,7 @@ function pfLeague(c) {
   const L = standings(c).rows,
     k = L.findIndex((m) => m.id === cloud.uid);
   return pfRow(
-    esc(lgName(c).slice(0, 1).toUpperCase()),
+    "cup",
     esc(lgName(c)),
     k >= 0 && state.log.length ? `Plats ${L[k].rank || k + 1} av ${L.length}` : "",
     `data-lgopen="${esc(c)}"`,
@@ -15540,6 +15550,7 @@ if (DX)
   HM_ICON.team =
     '<circle cx="12" cy="8" r="3"/><path d="M6.8 19.5v-1.2a5.2 5.2 0 0 1 10.4 0v1.2"/><path d="M6.6 10.6a2.4 2.4 0 1 1 .9-4.4M17.4 10.6a2.4 2.4 0 1 0-.9-4.4M2.5 17.5c0-2 1-3.5 2.8-4M21.5 17.5c0-2-1-3.5-2.8-4"/>';
 HM_ICON.out = '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
+HM_ICON.idea = PF_IC.idea;
 const hmSvg = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open) {
@@ -15549,16 +15560,15 @@ function hmOpen(open) {
   if (open) {
     const nm = mgrName || (cloud.email || "").split("@")[0] || "",
       tm = myTeam || "";
+    const row = (at, ic, l, cls) =>
+      `<button type="button" role="menuitem"${cls ? ` class="${cls}"` : ""} ${at}><i class="hm-ic" aria-hidden="true">${hmSvg(ic)}</i>${l}</button>`;
     p.innerHTML =
       (dbOk
-        ? `<div class="hm-who">${myAv ? `<span class="dot"><img src="${esc(avPublic(myAv))}" alt=""></span>` : `<span class="dot">${esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span>`}<span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></div>`
+        ? `<button type="button" role="menuitem" class="hm-who" data-hmtab="profile"><span class="dot">${myAv ? `<img src="${esc(avPublic(myAv))}" alt="">` : esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span><span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></button>`
         : "") +
-      HM_ITEMS.map(
-        ([k, l]) =>
-          `<button type="button" role="menuitem" data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}">${hmSvg(k)}${l}</button>`,
-      ).join("") +
-      `<hr><button type="button" role="menuitem" class="hm-sub" data-hminfo="menu">${hmSvg("rules")}Regler och villkor</button><button type="button" role="menuitem" class="hm-sub" data-hminfo="contact">${hmSvg("contact")}Kontakt</button>` +
-      (dbOk ? `<hr><button type="button" role="menuitem" class="hm-sub hm-out" data-hmout="1">${hmSvg("out")}Logga ut</button>` : "");
+      `<div class="hm-l">${HM_ITEMS.map(([k, l]) => row(`data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}"`, k, l)).join("")}
+      <hr>${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
+      ${dbOk ? `<hr>${row('data-hmout="1"', "out", "Logga ut", "hm-out")}` : ""}</div>`;
   }
   p.hidden = !open;
   b.setAttribute("aria-expanded", open ? "true" : "false");
@@ -15587,7 +15597,10 @@ document.addEventListener(
         if (window.__DEMO) demoOut();
         else signOutAll();
       } else if (it.dataset.hminfo === "menu") infoMenu();
-      else infoSheet("contact");
+      else if (it.dataset.hminfo === "tips") {
+        fbMsg = "";
+        fbSheet();
+      } else infoSheet("contact");
       return;
     }
     if (!e.target.closest || !e.target.closest("#hmenuPop")) hmOpen(false);

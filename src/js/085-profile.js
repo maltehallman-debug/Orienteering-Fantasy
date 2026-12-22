@@ -24,6 +24,7 @@ const PF_IC = {
   cam: '<path d="M4 8.5h3.2L9 6h6l1.800 2.500H20v10.500H4z"/><circle cx="12" cy="13.300" r="3.200"/>',
   bin: '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>',
   out: '<path d="M10 4.500H5.500v15H10M14 8l4 4-4 4M18 12H9.500"/>',
+  cup: '<path d="M7.5 4.5h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500v1a3 3 0 0 0 3 3M16.500 6h3v1a3 3 0 0 1-3 3M12 14v5M8 19.500h8"/>',
   idea: '<path d="M4.500 5.500h15v11H12l-4.500 3.500v-3.500h-3z"/><path d="M12 8.500v3M12 13.800v.1"/>',
   lock: '<rect x="5.500" y="11" width="13" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
 };
@@ -37,7 +38,7 @@ function pfLeague(c) {
   const L = standings(c).rows,
     k = L.findIndex((m) => m.id === cloud.uid);
   return pfRow(
-    esc(lgName(c).slice(0, 1).toUpperCase()),
+    "cup",
     esc(lgName(c)),
     k >= 0 && state.log.length ? `Plats ${L[k].rank || k + 1} av ${L.length}` : "",
     `data-lgopen="${esc(c)}"`,

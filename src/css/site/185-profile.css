@@ -27,17 +27,17 @@
 /* the lists */
 .map #view .pf-list:not(#_){padding-bottom:8px!important}
 .pf-list>h3:not(#_){margin:0 0 6px}
-.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:58px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:54px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
-.pf-row~.pf-row::before{content:"";position:absolute;left:53px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
-.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#003c68;background:linear-gradient(180deg,#f7fafc,#e1eaf2);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 2px 0 #c3d0dc;font:800 17px/1 var(--font);font-style:normal;transition:translate .12s,box-shadow .12s}
-.pf-row .pf-ic svg{width:22px;height:22px}.pf-row .pf-ic .g-ico{width:19px;height:19px}
+.pf-row~.pf-row::before{content:"";position:absolute;left:41px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
+.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;color:#003c68}
+.pf-row .pf-ic svg{width:24px;height:24px}.pf-row .pf-ic .g-ico{width:20px;height:20px}
 .pf-row>span{flex:1;min-width:0;display:grid;gap:2px}.pf-row b{font:700 15px/1.25 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-row small{font:500 13px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-go{flex:none;width:9px;height:15px;fill:none;stroke:#7d91a4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s cubic-bezier(.23,1,.32,1)}
-:is(button,label).pf-row:active .pf-ic{translate:0 2px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 0 0 #c3d0dc}
+:is(button,label).pf-row:active{opacity:.6}
 @media (hover:hover) and (pointer:fine){:is(button,label).pf-row:hover .pf-go,.pf-md:hover .pf-go{translate:4px}}
-.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f;background:linear-gradient(180deg,#fff7f6,#fbe3e1);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(180,35,31,.1),0 2px 0 #e5c0bd}
+.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f}
 .pf-row:disabled{opacity:.5}.pf-list .delbox{margin-bottom:10px}.pf-list .btn.on{margin:4px 0 12px}
 
 /* points per round: the bars share the width, the rounds to come are hollows */
