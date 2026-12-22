@@ -449,16 +449,6 @@ main#view{padding-top:20px}
 .fixtures .tag{display:flex;justify-content:space-between;gap:10px;background:none;box-shadow:none;border-radius:0;padding:9px 0;border-top:1px dashed var(--line-2);font-size:14px}
 .fixtures .tag:first-child{border-top:0;padding-top:0}
 .wkbtn{margin-top:10px;justify-self:start;padding-left:0}
-.wk{display:grid;gap:8px}
-.wkd{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
-.wkd.empty{background:none;opacity:.6}
-.wkd .wkh{display:grid;align-content:start}
-.wkd .wkh+*{grid-column:2}.wkd>.wkr,.wkd>.sub{grid-column:2}
-.wkr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;padding:2px 0}
-.wkr a{color:inherit;text-decoration:none}
-@media (hover:hover) and (pointer:fine){.wkr a:hover{color:var(--accent);text-decoration:underline}}
-.wkr .tag{font-size:11px;padding:3px 7px}
-@media (max-width:520px){.wkd{grid-template-columns:1fr}.wkd .wkh{grid-auto-flow:column;justify-content:start;gap:8px;align-items:baseline}.wkd .wkh+*,.wkd>.wkr,.wkd>.sub{grid-column:1}}
 .nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--accent-tint);box-shadow:inset 0 0 0 1px var(--accent-line)}
 .nudge>span{display:grid;gap:2px}
 .avedit{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
@@ -1708,7 +1698,6 @@ td,th{border-color:#ededed!important}
 #modal .sheet[data-key="rename"] input.name{background:rgba(0,0,0,.28)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(254,202,202,.55)!important}
 #modal .sheet[data-key="rename"] input.name:focus{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px rgba(255,255,255,.18)!important}
 #modal .sheet[data-key="rename"] #rnSave{background:#fff!important;color:#991b1b!important}
-.wkd{border-radius:22px!important;padding:14px 18px!important}
 /* the notes above the days (a pause, a skipped week) have the same shape as the day boxes, so the text stays inside */
 .skipnote{border-radius:22px!important;padding:14px 18px!important}
 /* phones: last and next week side by side on the first row, as on a computer; the week's name on its own row */
@@ -3412,7 +3401,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
    and never holds anything up; browsers without view timelines simply show everything.
    ===================================================================================================================== */
 /* the map dissolves into the page: --fade (set by the script) is how far, from just above the first box and down behind it */
-:root.map{--map-fade:linear-gradient(180deg,#000 calc(100% - var(--fade,190px)),rgba(0,0,0,.86) calc(100% - var(--fade,190px)*.82),rgba(0,0,0,.5) calc(100% - var(--fade,190px)*.56),rgba(0,0,0,.16) calc(100% - var(--fade,190px)*.28),transparent);
+:root.map{--map-lines:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cg fill='none' stroke='%23bfe0ff'%3E%3Cpath stroke-opacity='.15' stroke-width='1' d='M579.8 490.3Q582.9 500 582.1 510.2Q581.2 520.5 576 529.4Q570.7 538.4 562.9 545.1Q555 551.7 546.6 556.9Q538.1 562 529.1 566.1Q520 570.3 510 572.1Q500 573.9 490 572.2Q479.9 570.5 471.1 565.9Q462.3 561.3 454.9 555.4Q447.4 549.4 441.2 542.4Q434.9 535.3 430.6 527Q426.3 518.6 424.5 509.3Q422.8 500 423.1 490.4Q423.5 480.7 425.8 470.9Q428.2 461 433.8 452Q439.4 443 448.6 437.2Q457.9 431.4 468.7 429.9Q479.6 428.4 489.8 429.8Q500 431.2 509.2 433.3Q518.4 435.5 527.2 438.4Q536 441.3 544.2 446Q552.4 450.7 559.3 457.4Q566.1 464.1 571.4 472.4Q576.8 480.7 579.8 490.3zM631 484.1Q635.8 500 633.8 516.6Q631.8 533.2 622.9 547.5Q613.9 561.8 601.4 572.7Q588.9 583.6 575.5 592.4Q562.2 601.2 547.5 608.2Q532.8 615.2 516.4 617.8Q500 620.4 483.8 617.2Q467.5 614 453.3 606.6Q439 599.3 426.7 589.9Q414.4 580.5 404 569.1Q393.7 557.7 386.7 544Q379.8 530.3 376.9 515.1Q373.9 500 374.1 484.2Q374.3 468.3 378.1 452.1Q381.9 435.9 391.5 421.5Q401.1 407.1 416.6 398.3Q432.1 389.5 449.8 387.5Q467.4 385.5 483.7 387.3Q500 389.1 515 392Q530 394.8 544.5 399.3Q559.1 403.9 572.4 411.6Q585.8 419.3 597.1 430.2Q608.4 441.2 617.3 454.7Q626.2 468.2 631 484.1zM658.4 480.8Q664 500 661.2 519.9Q658.4 539.9 647.4 557Q636.4 574 621.6 587.2Q606.8 600.4 590.9 611.3Q575 622.2 557.4 630.7Q539.7 639.2 519.8 642.1Q500 645 480.5 641Q461 636.9 443.8 628.1Q426.7 619.3 411.7 608.2Q396.8 597 384.2 583.3Q371.7 569.6 363.4 553.1Q355.1 536.5 351.5 518.2Q347.9 500 347.8 480.8Q347.8 461.7 352.4 442Q357 422.4 368.9 405.2Q380.9 388.1 399.8 377.9Q418.8 367.8 439.9 365.5Q461 363.3 480.5 365.1Q500 367 518.1 370Q536.2 373.1 553.8 378.5Q571.4 383.8 587.5 393.2Q603.7 402.6 617.4 415.7Q631.1 428.9 641.9 445.2Q652.7 461.5 658.4 480.8zM687 477.3Q693.4 500 689.6 523.4Q685.7 546.8 672.7 566.7Q659.6 586.6 642.4 602.2Q625.3 617.8 606.9 630.9Q588.5 644.1 567.7 654.1Q546.8 664.2 523.4 667.3Q500 670.5 477.1 665.4Q454.3 660.4 434.1 650.3Q413.9 640.1 396.2 627.2Q378.4 614.3 363.7 598.1Q348.9 582 339.2 562.5Q329.5 543 325 521.5Q320.6 500 320.3 477.3Q320 454.7 325.5 431.5Q330.9 408.2 345.5 388.3Q360 368.4 382.6 357Q405.1 345.6 429.8 343Q454.5 340.5 477.3 342.3Q500 344 521.3 347.3Q542.6 350.5 563.4 356.7Q584.2 362.9 603.2 374Q622.3 385.1 638.5 400.5Q654.8 416 667.7 435.3Q680.6 454.5 687 477.3zM748.6 469.7Q756.3 500 750 530.7Q743.6 561.4 726.1 587.3Q708.7 613.2 686.9 634.2Q665.1 655.2 641.4 673.4Q617.7 691.7 589.9 704.9Q562.2 718.1 531.1 721.3Q500 724.6 470 717.6Q440 710.6 413.3 697.6Q386.5 684.7 362.7 668.1Q338.9 651.5 319.3 630.1Q299.8 608.7 287 582.8Q274.3 556.9 267.9 528.4Q261.5 500 260.4 469.7Q259.3 439.4 267 408.5Q274.6 377.7 295.1 352.2Q315.7 326.7 346.1 312.8Q376.5 299 408.7 295.7Q440.8 292.4 470.4 293.6Q500 294.8 528.3 298.1Q556.6 301.4 584.3 309.6Q612 317.7 637.2 332.5Q662.5 347.2 684.5 367.6Q706.4 388 723.7 413.6Q741 439.3 748.6 469.7zM781.6 465.6Q789.7 500 781.9 534.5Q774.1 569 754.4 598.2Q734.6 627.3 710.6 651.3Q686.6 675.4 660 696.4Q633.5 717.3 601.9 732.1Q570.4 746.9 535.2 750.1Q500 753.2 466.2 745.2Q432.4 737.2 402.1 722.9Q371.9 708.6 344.8 690Q317.6 671.4 295.6 647.2Q273.5 622.9 259.1 593.6Q244.7 564.3 237.1 532.2Q229.5 500 228 465.5Q226.4 431.1 235.4 396.2Q244.4 361.3 268.4 333Q292.3 304.8 327 289.7Q361.6 274.7 397.6 270.8Q433.6 267 466.8 267.7Q500 268.4 532.1 271.7Q564.1 275 595.5 284.2Q626.9 293.5 655.6 310.1Q684.2 326.8 709.3 349.8Q734.4 372.8 754 401.9Q773.5 431.1 781.6 465.6zM816.8 461.2Q825.2 500 815.7 538.6Q806.2 577.1 784.2 609.7Q762.1 642.3 735.8 669.6Q709.5 696.9 679.9 720.9Q650.4 744.8 614.7 761.2Q579.1 777.5 539.6 780.5Q500 783.5 462.2 774.4Q424.4 765.3 390.3 749.7Q356.2 734.1 325.6 713.4Q295 692.7 270.3 665.4Q245.5 638.1 229.3 605.2Q213.1 572.3 204.1 536.1Q195.1 500 193.1 461.1Q191 422.2 201.7 383Q212.3 343.9 240 312.8Q267.8 281.7 306.9 265.4Q345.9 249.2 385.9 244.7Q425.9 240.2 463 240.2Q500 240.2 536.1 243.5Q572.2 246.8 607.5 257.1Q642.8 267.5 675.1 286.3Q707.5 305 735.9 330.7Q764.4 356.5 786.4 389.4Q808.4 422.3 816.8 461.2zM893.1 451.6Q901.6 500 888.4 547.2Q875.1 594.5 848.6 634.6Q822 674.8 791 709.6Q760 744.4 723.7 774.8Q687.5 805.2 642.7 824.6Q598 843.9 549 846.3Q500 848.8 453.5 837.7Q406.9 826.6 364.4 808.2Q321.9 789.9 283.7 764.6Q245.4 739.3 215 705.3Q184.6 671.2 164.2 630.4Q143.9 589.7 131.4 544.9Q119 500 116 451.3Q112.9 402.5 127.7 354.3Q142.6 306 179 269.2Q215.4 232.4 263.9 213.6Q312.5 194.7 360.9 188.3Q409.3 181.9 454.7 180Q500 178.2 544.9 181.5Q589.9 184.8 633.8 197.7Q677.7 210.7 718.1 233.8Q758.6 256.9 794.6 288.7Q830.7 320.5 857.6 361.8Q884.6 403.1 893.1 451.6zM934.2 446.4Q942.5 500 927.2 551.9Q911.9 603.8 883.2 648.1Q854.5 692.4 821.1 731.4Q787.7 770.4 747.7 804.2Q707.7 838.1 657.9 858.8Q608.2 879.6 554.1 881.7Q500 883.7 448.7 871.7Q397.5 859.7 350.4 840Q303.3 820.3 260.9 792.4Q218.5 764.6 185 726.8Q151.5 689.1 128.8 644.2Q106 599.2 91.6 549.6Q77.1 500 73.6 445.9Q70.2 391.7 87.7 338.7Q105.1 285.7 146.4 246Q187.6 206.4 241.2 186.1Q294.7 165.8 347.5 158Q400.3 150.3 450.2 147.3Q500 144.3 549.7 147.7Q599.5 151 648.1 165.4Q696.7 179.8 741.6 205.2Q786.6 230.6 826.8 265.7Q867 300.8 896.5 346.8Q925.9 392.7 934.2 446.4zM977.2 440.9Q985.1 500 967.7 556.7Q950.3 613.4 919.5 662.2Q888.6 710.9 852.8 754.4Q817 798 772.9 835.3Q728.9 872.7 673.9 894.8Q618.8 916.9 559.4 918.6Q500 920.3 443.8 907.4Q387.5 894.5 335.6 873.4Q283.6 852.3 236.9 821.7Q190.2 791.2 153.5 749.6Q116.8 707.9 91.4 658.6Q66 609.3 49.3 554.7Q32.5 500 28.8 440.2Q25.1 380.4 45.6 322.4Q66 264.5 112.5 221.9Q158.9 179.4 217.6 157.5Q276.2 135.7 333.5 126.4Q390.9 117.1 445.4 112.9Q500 108.6 554.8 112Q609.6 115.4 663.2 131.3Q716.7 147.2 766.5 175Q816.3 202.7 860.9 241.3Q905.5 280 937.4 330.9Q969.3 381.8 977.2 440.9z'/%3E%3Cpath stroke-opacity='.27' stroke-width='1.6' d='M604.8 487.3Q608.8 500 607.4 513.4Q606.1 526.7 599 538.3Q592 549.9 581.8 558.7Q571.7 567.4 560.8 574.3Q549.9 581.2 538.1 586.7Q526.3 592.2 513.1 594.5Q500 596.7 486.9 594.3Q473.8 591.9 462.4 585.9Q450.9 580 441.1 572.3Q431.3 564.6 423 555.4Q414.7 546.3 409.1 535.3Q403.5 524.3 401.2 512.2Q398.9 500 399.2 487.3Q399.5 474.7 402.6 461.7Q405.6 448.8 413.1 437.1Q420.7 425.4 432.9 418.1Q445.2 410.7 459.4 409Q473.6 407.2 486.8 408.9Q500 410.5 512 413Q524.1 415.6 535.7 419.3Q547.3 423 558 429.2Q568.7 435.4 577.8 444.1Q586.8 452.9 593.8 463.8Q600.9 474.6 604.8 487.3zM716.7 473.6Q723.8 500 718.8 526.9Q713.8 553.9 698.6 576.7Q683.4 599.5 663.9 617.7Q644.5 635.8 623.5 651.4Q602.6 667 578.4 678.6Q554.2 690.2 527.1 693.4Q500 696.7 473.7 690.7Q447.3 684.7 424 673.2Q400.7 661.6 380 646.9Q359.4 632.2 342.3 613.5Q325.2 594.9 314 572.3Q302.8 549.7 297.5 524.8Q292.2 500 291.5 473.7Q290.9 447.3 297.3 420.4Q303.8 393.5 321.1 370.8Q338.5 348.2 364.9 335.5Q391.2 322.9 419.5 320Q447.9 317.1 473.9 318.7Q500 320.3 524.7 323.6Q549.4 326.9 573.5 334Q597.6 341.1 619.6 354Q641.7 366.8 660.7 384.7Q679.6 402.5 694.6 424.9Q709.6 447.2 716.7 473.6zM853.9 456.5Q862.5 500 851.2 542.8Q839.9 585.6 815.6 621.8Q791.3 658.1 762.6 689Q733.9 719.9 701.2 747Q668.4 774.1 628.3 792Q588.3 809.9 544.2 812.6Q500 815.3 457.9 805.2Q415.9 795.1 377.7 778.2Q339.6 761.2 305.2 738.3Q270.9 715.4 243.4 684.8Q215.9 654.2 197.7 617.5Q179.5 580.7 168.9 540.4Q158.3 500 155.8 456.3Q153.2 412.7 165.8 369Q178.3 325.4 210.2 291.5Q242.1 257.6 285.8 240Q329.6 222.5 373.7 217.2Q417.8 211.8 458.9 211Q500 210.1 540.4 213.4Q580.8 216.7 620.2 228.3Q659.7 240 696 260.8Q732.2 281.7 764.4 310.4Q796.5 339.1 820.9 376.1Q845.4 413 853.9 456.5z'/%3E%3C/g%3E%3C/svg%3E");
+  --map-fade:linear-gradient(180deg,#000 calc(100% - var(--fade,190px)),rgba(0,0,0,.86) calc(100% - var(--fade,190px)*.82),rgba(0,0,0,.5) calc(100% - var(--fade,190px)*.56),rgba(0,0,0,.16) calc(100% - var(--fade,190px)*.28),transparent);
   --map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 34%,rgba(255,255,255,.02) 74%,rgba(255,255,255,.11)) rgba(255,255,255,.05);
   --map-lens:blur(5px) saturate(190%) brightness(1.06);
   --map-rim:inset 0 1px .5px rgba(255,255,255,.7),inset 0 -1px .5px rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.42),0 10px 24px -10px rgba(0,18,36,.55),0 2px 5px rgba(0,18,36,.14);
@@ -3665,7 +3655,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .chm-r.on .chm-s:not(#_){color:var(--ds-yellow)!important}
 
 /* sunk: fields, tracks and empty places */
-.map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.wkd,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
+.map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
 .map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
 
 /* pressed: down onto its own side */
@@ -3770,7 +3760,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .rp-addph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 /* the top of the profile: the card stands on a hill of contour lines, lit from behind. --rp-w the card's width, --rp-x its centre */
 .map .rp-v5{--rp-w:100px;--rp-x:68px}
-.map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cg fill='none' stroke='%23bfe0ff'%3E%3Cpath stroke-opacity='.15' stroke-width='1' d='M579.8 490.3Q582.9 500 582.1 510.2Q581.2 520.5 576 529.4Q570.7 538.4 562.9 545.1Q555 551.7 546.6 556.9Q538.1 562 529.1 566.1Q520 570.3 510 572.1Q500 573.9 490 572.2Q479.9 570.5 471.1 565.9Q462.3 561.3 454.9 555.4Q447.4 549.4 441.2 542.4Q434.9 535.3 430.6 527Q426.3 518.6 424.5 509.3Q422.8 500 423.1 490.4Q423.5 480.7 425.8 470.9Q428.2 461 433.8 452Q439.4 443 448.6 437.2Q457.9 431.4 468.7 429.9Q479.6 428.4 489.8 429.8Q500 431.2 509.2 433.3Q518.4 435.5 527.2 438.4Q536 441.3 544.2 446Q552.4 450.7 559.3 457.4Q566.1 464.1 571.4 472.4Q576.8 480.7 579.8 490.3zM631 484.1Q635.8 500 633.8 516.6Q631.8 533.2 622.9 547.5Q613.9 561.8 601.4 572.7Q588.9 583.6 575.5 592.4Q562.2 601.2 547.5 608.2Q532.8 615.2 516.4 617.8Q500 620.4 483.8 617.2Q467.5 614 453.3 606.6Q439 599.3 426.7 589.9Q414.4 580.5 404 569.1Q393.7 557.7 386.7 544Q379.8 530.3 376.9 515.1Q373.9 500 374.1 484.2Q374.3 468.3 378.1 452.1Q381.9 435.9 391.5 421.5Q401.1 407.1 416.6 398.3Q432.1 389.5 449.8 387.5Q467.4 385.5 483.7 387.3Q500 389.1 515 392Q530 394.8 544.5 399.3Q559.1 403.9 572.4 411.6Q585.8 419.3 597.1 430.2Q608.4 441.2 617.3 454.7Q626.2 468.2 631 484.1zM658.4 480.8Q664 500 661.2 519.9Q658.4 539.9 647.4 557Q636.4 574 621.6 587.2Q606.8 600.4 590.9 611.3Q575 622.2 557.4 630.7Q539.7 639.2 519.8 642.1Q500 645 480.5 641Q461 636.9 443.8 628.1Q426.7 619.3 411.7 608.2Q396.8 597 384.2 583.3Q371.7 569.6 363.4 553.1Q355.1 536.5 351.5 518.2Q347.9 500 347.8 480.8Q347.8 461.7 352.4 442Q357 422.4 368.9 405.2Q380.9 388.1 399.8 377.9Q418.8 367.8 439.9 365.5Q461 363.3 480.5 365.1Q500 367 518.1 370Q536.2 373.1 553.8 378.5Q571.4 383.8 587.5 393.2Q603.7 402.6 617.4 415.7Q631.1 428.9 641.9 445.2Q652.7 461.5 658.4 480.8zM687 477.3Q693.4 500 689.6 523.4Q685.7 546.8 672.7 566.7Q659.6 586.6 642.4 602.2Q625.3 617.8 606.9 630.9Q588.5 644.1 567.7 654.1Q546.8 664.2 523.4 667.3Q500 670.5 477.1 665.4Q454.3 660.4 434.1 650.3Q413.9 640.1 396.2 627.2Q378.4 614.3 363.7 598.1Q348.9 582 339.2 562.5Q329.5 543 325 521.5Q320.6 500 320.3 477.3Q320 454.7 325.5 431.5Q330.9 408.2 345.5 388.3Q360 368.4 382.6 357Q405.1 345.6 429.8 343Q454.5 340.5 477.3 342.3Q500 344 521.3 347.3Q542.6 350.5 563.4 356.7Q584.2 362.9 603.2 374Q622.3 385.1 638.5 400.5Q654.8 416 667.7 435.3Q680.6 454.5 687 477.3zM748.6 469.7Q756.3 500 750 530.7Q743.6 561.4 726.1 587.3Q708.7 613.2 686.9 634.2Q665.1 655.2 641.4 673.4Q617.7 691.7 589.9 704.9Q562.2 718.1 531.1 721.3Q500 724.6 470 717.6Q440 710.6 413.3 697.6Q386.5 684.7 362.7 668.1Q338.9 651.5 319.3 630.1Q299.8 608.7 287 582.8Q274.3 556.9 267.9 528.4Q261.5 500 260.4 469.7Q259.3 439.4 267 408.5Q274.6 377.7 295.1 352.2Q315.7 326.7 346.1 312.8Q376.5 299 408.7 295.7Q440.8 292.4 470.4 293.6Q500 294.8 528.3 298.1Q556.6 301.4 584.3 309.6Q612 317.7 637.2 332.5Q662.5 347.2 684.5 367.6Q706.4 388 723.7 413.6Q741 439.3 748.6 469.7zM781.6 465.6Q789.7 500 781.9 534.5Q774.1 569 754.4 598.2Q734.6 627.3 710.6 651.3Q686.6 675.4 660 696.4Q633.5 717.3 601.9 732.1Q570.4 746.9 535.2 750.1Q500 753.2 466.2 745.2Q432.4 737.2 402.1 722.9Q371.9 708.6 344.8 690Q317.6 671.4 295.6 647.2Q273.5 622.9 259.1 593.6Q244.7 564.3 237.1 532.2Q229.5 500 228 465.5Q226.4 431.1 235.4 396.2Q244.4 361.3 268.4 333Q292.3 304.8 327 289.7Q361.6 274.7 397.6 270.8Q433.6 267 466.8 267.7Q500 268.4 532.1 271.7Q564.1 275 595.5 284.2Q626.9 293.5 655.6 310.1Q684.2 326.8 709.3 349.8Q734.4 372.8 754 401.9Q773.5 431.1 781.6 465.6zM816.8 461.2Q825.2 500 815.7 538.6Q806.2 577.1 784.2 609.7Q762.1 642.3 735.8 669.6Q709.5 696.9 679.9 720.9Q650.4 744.8 614.7 761.2Q579.1 777.5 539.6 780.5Q500 783.5 462.2 774.4Q424.4 765.3 390.3 749.7Q356.2 734.1 325.6 713.4Q295 692.7 270.3 665.4Q245.5 638.1 229.3 605.2Q213.1 572.3 204.1 536.1Q195.1 500 193.1 461.1Q191 422.2 201.7 383Q212.3 343.9 240 312.8Q267.8 281.7 306.9 265.4Q345.9 249.2 385.9 244.7Q425.9 240.2 463 240.2Q500 240.2 536.1 243.5Q572.2 246.8 607.5 257.1Q642.8 267.5 675.1 286.3Q707.5 305 735.9 330.7Q764.4 356.5 786.4 389.4Q808.4 422.3 816.8 461.2zM893.1 451.6Q901.6 500 888.4 547.2Q875.1 594.5 848.6 634.6Q822 674.8 791 709.6Q760 744.4 723.7 774.8Q687.5 805.2 642.7 824.6Q598 843.9 549 846.3Q500 848.8 453.5 837.7Q406.9 826.6 364.4 808.2Q321.9 789.9 283.7 764.6Q245.4 739.3 215 705.3Q184.6 671.2 164.2 630.4Q143.9 589.7 131.4 544.9Q119 500 116 451.3Q112.9 402.5 127.7 354.3Q142.6 306 179 269.2Q215.4 232.4 263.9 213.6Q312.5 194.7 360.9 188.3Q409.3 181.9 454.7 180Q500 178.2 544.9 181.5Q589.9 184.8 633.8 197.7Q677.7 210.7 718.1 233.8Q758.6 256.9 794.6 288.7Q830.7 320.5 857.6 361.8Q884.6 403.1 893.1 451.6zM934.2 446.4Q942.5 500 927.2 551.9Q911.9 603.8 883.2 648.1Q854.5 692.4 821.1 731.4Q787.7 770.4 747.7 804.2Q707.7 838.1 657.9 858.8Q608.2 879.6 554.1 881.7Q500 883.7 448.7 871.7Q397.5 859.7 350.4 840Q303.3 820.3 260.9 792.4Q218.5 764.6 185 726.8Q151.5 689.1 128.8 644.2Q106 599.2 91.6 549.6Q77.1 500 73.6 445.9Q70.2 391.7 87.7 338.7Q105.1 285.7 146.4 246Q187.6 206.4 241.2 186.1Q294.7 165.8 347.5 158Q400.3 150.3 450.2 147.3Q500 144.3 549.7 147.7Q599.5 151 648.1 165.4Q696.7 179.8 741.6 205.2Q786.6 230.6 826.8 265.7Q867 300.8 896.5 346.8Q925.9 392.7 934.2 446.4zM977.2 440.9Q985.1 500 967.7 556.7Q950.3 613.4 919.5 662.2Q888.6 710.9 852.8 754.4Q817 798 772.9 835.3Q728.9 872.7 673.9 894.8Q618.8 916.9 559.4 918.6Q500 920.3 443.8 907.4Q387.5 894.5 335.6 873.4Q283.6 852.3 236.9 821.7Q190.2 791.2 153.5 749.6Q116.8 707.9 91.4 658.6Q66 609.3 49.3 554.7Q32.5 500 28.8 440.2Q25.1 380.4 45.6 322.4Q66 264.5 112.5 221.9Q158.9 179.4 217.6 157.5Q276.2 135.7 333.5 126.4Q390.9 117.1 445.4 112.9Q500 108.6 554.8 112Q609.6 115.4 663.2 131.3Q716.7 147.2 766.5 175Q816.3 202.7 860.9 241.3Q905.5 280 937.4 330.9Q969.3 381.8 977.2 440.9z'/%3E%3Cpath stroke-opacity='.27' stroke-width='1.6' d='M604.8 487.3Q608.8 500 607.4 513.4Q606.1 526.7 599 538.3Q592 549.9 581.8 558.7Q571.7 567.4 560.8 574.3Q549.9 581.2 538.1 586.7Q526.3 592.2 513.1 594.5Q500 596.7 486.9 594.3Q473.8 591.9 462.4 585.9Q450.9 580 441.1 572.3Q431.3 564.6 423 555.4Q414.7 546.3 409.1 535.3Q403.5 524.3 401.2 512.2Q398.9 500 399.2 487.3Q399.5 474.7 402.6 461.7Q405.6 448.8 413.1 437.1Q420.7 425.4 432.9 418.1Q445.2 410.7 459.4 409Q473.6 407.2 486.8 408.9Q500 410.5 512 413Q524.1 415.6 535.7 419.3Q547.3 423 558 429.2Q568.7 435.4 577.8 444.1Q586.8 452.9 593.8 463.8Q600.9 474.6 604.8 487.3zM716.7 473.6Q723.8 500 718.8 526.9Q713.8 553.9 698.6 576.7Q683.4 599.5 663.9 617.7Q644.5 635.8 623.5 651.4Q602.6 667 578.4 678.6Q554.2 690.2 527.1 693.4Q500 696.7 473.7 690.7Q447.3 684.7 424 673.2Q400.7 661.6 380 646.9Q359.4 632.2 342.3 613.5Q325.2 594.9 314 572.3Q302.8 549.7 297.5 524.8Q292.2 500 291.5 473.7Q290.9 447.3 297.3 420.4Q303.8 393.5 321.1 370.8Q338.5 348.2 364.9 335.5Q391.2 322.9 419.5 320Q447.9 317.1 473.9 318.7Q500 320.3 524.7 323.6Q549.4 326.9 573.5 334Q597.6 341.1 619.6 354Q641.7 366.8 660.7 384.7Q679.6 402.5 694.6 424.9Q709.6 447.2 716.7 473.6zM853.9 456.5Q862.5 500 851.2 542.8Q839.9 585.6 815.6 621.8Q791.3 658.1 762.6 689Q733.9 719.9 701.2 747Q668.4 774.1 628.3 792Q588.3 809.9 544.2 812.6Q500 815.3 457.9 805.2Q415.9 795.1 377.7 778.2Q339.6 761.2 305.2 738.3Q270.9 715.4 243.4 684.8Q215.9 654.2 197.7 617.5Q179.5 580.7 168.9 540.4Q158.3 500 155.8 456.3Q153.2 412.7 165.8 369Q178.3 325.4 210.2 291.5Q242.1 257.6 285.8 240Q329.6 222.5 373.7 217.2Q417.8 211.8 458.9 211Q500 210.1 540.4 213.4Q580.8 216.7 620.2 228.3Q659.7 240 696 260.8Q732.2 281.7 764.4 310.4Q796.5 339.1 820.9 376.1Q845.4 413 853.9 456.5z'/%3E%3C/g%3E%3C/svg%3E") calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
+.map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),var(--map-lines) calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
 .map .rp-v5 .rp-fc{width:var(--rp-w)}
 @media (min-width:641px){.map .rp-v5{--rp-w:140px;--rp-x:110px}.map .rp-v5 .rp-hd:not(#_){padding:44px 40px 44px 40px;gap:36px}}
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
@@ -3832,6 +3822,45 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (prefers-reduced-motion:no-preference){.map .rp-addph.pulse{animation:adBeat 1.5s cubic-bezier(.4,0,.2,1) .5s infinite}.rp-addph.pulse::after{animation:adRing 1.5s cubic-bezier(.2,.6,.3,1) .5s infinite}}
 @keyframes adBeat{0%,45%,100%{scale:1}18%{scale:1.06}}
 @keyframes adRing{0%,12%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(1.16,1.6)}}
+/* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
+.wkc-top{--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
+.wkc-top .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
+.wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
+.map #modal .sheet .wkc-top .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0}
+.wkc-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:8px 0 20px;text-align:center}
+.wkc-nav h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-nav div>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
+.wkc-a{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:700 19px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,20,40,.55);transition:translate .1s ease-out,box-shadow .1s ease-out}
+.wkc-a:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,20,40,.55)}.wkc-a:disabled{opacity:.32;cursor:default}
+.wkc-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 24px;border:0;background:none;color:var(--map-ink-2);font:inherit;text-decoration:none}
+.wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
+.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}button.wkc-d{cursor:pointer}button.wkc-d:active b{scale:.94}
+.wkc-d.leg::before{content:"";position:absolute;top:40px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:#ffe74d;transform-origin:0 50%}
+.wkc-d.leg:not(.race)::before{right:calc(50% + 15px);width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg::before{width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg:not(.race)::before{width:calc(100% - 30px)}
+.wkc-d.now i{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.wkc-d.lock b{background:#fff;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#fff}.wkc svg{width:15px;height:15px;display:block}
+.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
+.wkc-day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin:20px}
+.wkc-date{align-self:start;display:grid;justify-items:center;gap:3px;padding:9px 0 8px;border-radius:14px;background:#003c68;color:#fff;box-shadow:0 3px 0 #00233f}.wkc-date i{font:600 12px/1.1 var(--font)}.wkc-date b{font:800 27px/1 "Barlow Condensed",var(--font);color:#ffe74d}
+.wkc-day ul,.wkc-l{list-style:none;margin:0;padding:0}.wkc-r+.wkc-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wkc-r>b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-r a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00}
+.wkc-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-big{padding:4px 9px;border-radius:99px;background:#003c68;color:#fff;font:600 12.5px/1.2 var(--font)}
+.wkc-me{display:flex;align-items:center;margin-top:11px;font:600 14px/1.35 var(--font);color:#00603a}.wkc-me .av{--s:28px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-8px}.wkc-me>span:last-child{margin-left:10px}
+.wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
+.wkc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:1px 12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-l b{grid-column:1;font:700 16px/1.3 var(--font);color:#002847}.wkc-l button>span{grid-column:1;grid-row:2}.wkc-l em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600}.wkc-l .go-ar{grid-column:3;grid-row:1/3;animation:none!important;color:#003c68}
+.wkc-l .on{background:#eaf1f7}.wkc-l .on .go-ar{visibility:hidden}
+.wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
+@media (hover:hover) and (pointer:fine){.wkc-l button:not(.on):hover{background:#f3f6f9}.wkc-a:not(:disabled):hover{background:rgba(255,255,255,.24)}.wkc-r a:hover{text-decoration:underline}}
+@media (max-width:640px){.wkc-top{--pad:16px;margin:-26px -16px 14px;padding-top:30px}
+  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle stands on the map */
+  #modal .sheet:has(.wkc){height:88dvh;background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat,#fff!important}#modal .sheet:has(.wkc)::before{background:rgba(255,255,255,.55)}}
+/* the course is drawn from the first control to the last when the sheet opens or the week changes */
+@media (prefers-reduced-motion:no-preference){.wkc-d.race b{animation:wkcPop .45s cubic-bezier(.2,1.3,.4,1) calc(.12s + var(--i)*.07s) backwards}.wkc-d.leg::before{animation:wkcLeg .3s ease-out calc(.1s + var(--i)*.07s) backwards}.wkc-day.hit .wkc-date{animation:wkcHit .6s ease-out}}
+@keyframes wkcPop{from{scale:.4;opacity:0}}
+@keyframes wkcLeg{from{transform:scaleX(0)}}
+@keyframes wkcHit{35%{scale:1.13;background:#0d6fb5}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -4033,7 +4062,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .dx-key i{width:10px;height:10px;border-radius:3px;background:#ffe74d}.dx .dx-key i.l{background:#003c68}
 @media (min-width:641px) and (max-width:980px){.dx .gh-grid>.gh-f:last-child:nth-child(odd){grid-column:1/-1}}
 /* the week */
-.dx .dxw-e{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.dx .dxw-e b{font-weight:600}
 /* the runner sheet */
 .dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
 .dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
@@ -5773,34 +5801,6 @@ const dxFbCard = () =>
   `<div class="card dx-fbc"><h3>Hittat en bugg eller har en idé?</h3><button class="btn" id="fbOpen">Tipsa oss</button></div>`;
 const dxFbIc = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
-/* the week: the days without races share one quiet line */
-function dxWeek(days, by) {
-  const out = [],
-    nm = (d) => {
-      const n = dayName(d);
-      return n.charAt(0).toUpperCase() + n.slice(1);
-    };
-  let run = [];
-  const flush = () => {
-    if (run.length)
-      out.push(
-        `<div class="dxw-e"><b>${run.length > 1 ? nm(run[0]) + " till " + dayName(run[run.length - 1]) : nm(run[0])}</b><span>Inga lopp</span></div>`,
-      );
-    run = [];
-  };
-  days.forEach((d) => {
-    if (!by[d]) {
-      run.push(d);
-      return;
-    }
-    flush();
-    out.push(
-      `<div class="wkd"><div class="wkh"><b>${nm(d)}</b><span class="sub">${dshort(d)}</span></div>${by[d].map((x) => `<div class="wkr">${x.lr ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>` : `<span>${esc(x.n)}</span>`}${x.big ? `<span class="tag big" title="Minst 100 anmälda">Stor tävling</span>` : ""}${x.tier > 1 ? `<span class="tag w">×${x.tier}</span>` : ""}${entCount(x) ? `<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>` : ""}</div>`).join("")}</div>`,
-    );
-  });
-  flush();
-  return `<div class="wk">${out.join("")}</div>`;
-}
 /* what the colours in the visitor's week mean */
 function dxWeekKey(days, lock, race) {
   return `<div class="dx-key">${days.includes(lock) ? `<span><i class="l"></i>Laget låses</span>` : ""}${days.some((d) => race.has(d)) ? `<span><i class="r"></i>Lopp</span>` : ""}</div>`;
@@ -6957,36 +6957,6 @@ const skipNote = (r) => {
     ? `<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big ? "bara en stor tävling" : "inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`
     : "";
 };
-function weekList(r) {
-  const c = comps(r),
-    by = {};
-  c.forEach((x) => {
-    (by[x.date] = by[x.date] || []).push(x);
-  });
-  const rd = D.rounds[r],
-    days = [];
-  for (let t = Date.parse(rd.start + "T12:00:00Z"); t <= Date.parse(rd.end + "T12:00:00Z"); t += 864e5)
-    days.push(new Date(t).toISOString().slice(0, 10));
-  if (DX) return skipNote(r) + dxWeek(days, by);
-  return `${skipNote(r)}<div class="wk">${days.map((d) => `<div class="wkd ${by[d] ? "" : "empty"}"><div class="wkh"><b>${((n) => n.charAt(0).toUpperCase() + n.slice(1))(dayName(d))}</b><span class="sub">${dshort(d)}</span></div>${by[d] ? by[d].map((x) => `<div class="wkr">${x.eo && EV_LINKS ? `<a href="https://eventor.orientering.se/Events/Show/${x.eo}" target="_blank" rel="noopener">${esc(x.n)}</a>` : x.lr ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>` : `<span>${esc(x.n)}</span>`}${x.big ? `<span class="tag big">Stor</span>` : ""}${x.tier > 1 ? `<span class="tag w">×${x.tier}</span>` : ""}${entCount(x) ? `<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>` : ""}</div>`).join("") : `<div class="sub">Inga lopp</div>`}</div>`).join("")}</div>`;
-}
-
-function weekSheet(r) {
-  /* only this week and the ones ahead: weeks that are over are not shown */
-  const lo = Math.min(R(), E.R - 1);
-  if (r === undefined || r === null) r = R();
-  r = Math.max(lo, Math.min(E.R - 1, r));
-  const rd = D.rounds[r],
-    n = comps(r).length;
-  showSheet(
-    "week",
-    "Lopp i " + rdThe(rd),
-    `<div class="hd"><div><span class="eyebrow">${rdName(rd)}</span><h2 style="margin:4px 0 0">${n ? n + " lopp" : rd.launch ? "Sverigepremiären" : "Inga lopp listade än"}</h2><div class="sub">${n || !rd.launch || !D.launch ? dshort(rd.start) + " – " + dshort(rd.end) : esc(launchDates()) + " · loppen listas när de är inlagda"}</div></div><button class="btn" data-close="1">Stäng</button></div>
-   <div class="rnav" style="margin:14px 0"><button class="btn" data-week="${r - 1}" ${r <= lo ? "disabled" : ""}>Förra veckan</button><b>${r === R() ? "Den här omgången" : r === R() + 1 ? "Nästa omgång" : rdName(rd)}</b><button class="btn" data-week="${r + 1}" ${r >= E.R - 1 ? "disabled" : ""}>Nästa vecka</button></div>
-   ${weekList(r)}
-`,
-  );
-}
 function raceTags(r) {
   if (D.rounds[r].skip) return `<span class="note">Ingen spelvecka, inga lopp räknas.</span>`;
   const c = comps(r);
@@ -7041,6 +7011,120 @@ function raceTags(r) {
       .join("") +
     `<button class="btn quiet wkbtn" data-week="${r}">${all.length > 5 ? "Se alla " + c.length + " lopp" : "Veckokalender"} ${goAr()}</button>`
   );
+}
+/* ---------- the week calendar (a sheet; look in 170-week-calendar.css) ----------
+   On top, on the map: the round, when it locks, and its seven days as a course, where each day with races is a control.
+   Below: the races day by day, with the own runners who have entered, and the rounds that come next. */
+const WK_LOCK =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+const wkCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const stoDay = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
+/* how long it is to the lock, in words */
+function wkLeft(r) {
+  const h = (lockAt(r) - Date.now()) / 36e5;
+  if (h <= 0) return "Låst";
+  const d = Math.round((Date.parse(stoDay(lockAt(r))) - Date.parse(stoDay(Date.now()))) / 864e5);
+  return d > 1 ? "om " + d + " dagar" : d === 1 ? "i morgon" : h >= 1 ? "om " + Math.floor(h) + " tim" : "om " + Math.ceil(h * 60) + " min";
+}
+/* the days the week's races are on. The premiere's are known before its races are listed */
+function wkDays(r) {
+  const rd = D.rounds[r],
+    c = comps(r);
+  if (c.length) return [...new Set(c.map((x) => x.date))];
+  return rd.launch && D.launch ? (D.launch.dates || []).filter((d) => d >= rd.start && d <= rd.end) : [];
+}
+/* who in the own team has entered a race */
+const wkMine = (x, r) =>
+  inUI() && plan.squad
+    ? plan.squad.filter((i) => entOf(i, r).some((u) => u.date === x.date && compName(u.name).toLowerCase() === x.n.toLowerCase()))
+    : [];
+function wkRace(x, r) {
+  const n = entCount(x),
+    me = wkMine(x, r),
+    pl = dxPlace(x.n),
+    sub = [pl ? pl[1] : "", n ? n + " anmälda" : ""].filter(Boolean).join(" · "),
+    name = x.lr
+      ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`
+      : esc(x.n);
+  return `<li class="wkc-r"><b>${name}${x.tier > 1 ? `<i class="wkc-x">×${x.tier}</i>` : ""}</b>${sub || x.big ? `<span class="wkc-s">${x.big ? `<i class="wkc-big">Stor tävling</i>` : ""}${sub}</span>` : ""}${
+    me.length
+      ? `<span class="wkc-me">${me
+          .slice(0, 5)
+          .map((i) => avatar(i, "sm"))
+          .join("")}<span>${me.length === 1 ? esc(nameOf(me[0])) + " är anmäld" : me.length + " av dina är anmälda"}</span></span>`
+      : ""
+  }</li>`;
+}
+/* what a week without listed races says */
+function wkEmpty(r) {
+  const rd = D.rounds[r];
+  if (rd.skip) return skipNote(r);
+  return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
+}
+/* the next rounds that are played, whichever week is shown */
+function wkNext(r) {
+  const L = [];
+  for (let q = R(); q < E.R && L.length < 5; q++) if (!D.rounds[q].skip) L.push(q);
+  if (L.length < 2) return "";
+  return `<h3 class="wkc-h">Kommande omgångar</h3><ol class="wkc-l">${L.map((q) => {
+    const rd = D.rounds[q],
+      n = comps(q).length;
+    return `<li><button type="button" data-week="${q}" class="${q === r ? "on" : ""}" ${q === r ? 'aria-current="true"' : ""}><b>${rd.launch ? "Sverigepremiären" : rdName(rd)}</b><span>${rd.launch && D.launch ? launchDates() : dspan(rd.start, rd.end)}</span><em>${n ? n + " lopp" : ""}</em>${goAr()}</button></li>`;
+  }).join("")}</ol>`;
+}
+function weekSheet(r) {
+  /* only this week and the ones ahead: weeks that are over are not shown */
+  const lo = Math.min(R(), E.R - 1);
+  if (r === undefined || r === null) r = R();
+  r = Math.max(lo, Math.min(E.R - 1, r));
+  const rd = D.rounds[r],
+    c = comps(r),
+    on = wkDays(r),
+    play = !rd.skip,
+    lockD = play ? stoDay(lockAt(r)) : "",
+    today = stoDay(Date.now()),
+    days = [];
+  for (let t = Date.parse(rd.start + "T12:00:00Z"); t <= Date.parse(rd.end + "T12:00:00Z"); t += 864e5)
+    days.push(new Date(t).toISOString().slice(0, 10));
+  const strip = days
+      .map((d, k) => {
+        const race = on.includes(d),
+          n = c.filter((x) => x.date === d).length,
+          lk = d === lockD,
+          say = `${wkCap(dayName(d))} ${dshort(d)}${race ? ": " + (n ? n + " lopp" : "tävlingsdag") : ""}${lk ? ", laget låses" : ""}`,
+          /* the line runs from the first control to the last one */
+          leg = on.length && d > on[0] && d <= on[on.length - 1];
+        return `<${n ? `button type="button" data-wkday="${d}"` : "div"} class="wkc-d ${race ? "race" : ""} ${lk ? "lock" : ""} ${d === today ? "now" : ""} ${leg ? "leg" : ""}" style="--i:${k}" aria-label="${say}"><i>${wkCap(dayName(d)).slice(0, 3)}</i><b>${+d.slice(8)}</b>${lk ? `<em>${WK_LOCK}</em>` : ""}</${n ? "button" : "div"}>`;
+      })
+      .join(""),
+    list = [...new Set(c.map((x) => x.date))]
+      .map(
+        (d) =>
+          `<section class="wkc-day" id="wkd-${d}"><div class="wkc-date"><i>${wkCap(dayName(d)).slice(0, 3)}</i><b>${+d.slice(8)}</b><i>${dshort(d).replace(/^\d+\s*/, "")}</i></div><ul>${c
+            .filter((x) => x.date === d)
+            .map((x) => wkRace(x, r))
+            .join("")}</ul></section>`,
+      )
+      .join("");
+  showSheet(
+    "week",
+    "Veckokalender, " + rdThe(rd),
+    `<div class="wkc"><header class="wkc-top"><div class="hd"><span class="wkc-k">${r === R() ? "Den här omgången" : "Veckokalender"}</span><button class="btn" data-close="1">Stäng</button></div>
+   <div class="wkc-nav"><button type="button" class="wkc-a" data-week="${r - 1}" aria-label="Förra veckan" ${r <= lo ? "disabled" : ""}>←</button><div><h2>${rd.launch ? "Sverigepremiären" : rdName(rd)}</h2><span>${dspan(rd.start, rd.end)}</span></div><button type="button" class="wkc-a" data-week="${r + 1}" aria-label="Nästa vecka" ${r >= E.R - 1 ? "disabled" : ""}>→</button></div>
+   <div class="wkc-c">${strip}</div>
+   ${play ? `<p class="wkc-lk">${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Laget låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span></p>` : ""}</header>
+   ${c.length ? list : wkEmpty(r)}
+   ${wkNext(r)}</div>`,
+  );
+}
+/* a day pressed in the course: its races come into view and light up */
+function wkShow(d) {
+  const e = document.getElementById("wkd-" + d);
+  if (!e) return;
+  e.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
+  e.classList.remove("hit");
+  void e.offsetWidth;
+  e.classList.add("hit");
 }
 /* ---- Hem: the start page ---- */
 /* news on the start page, newest first. Add a line here to post something new. */
@@ -14416,8 +14500,10 @@ document.addEventListener("click", (ev) => {
   }
   if (d.week !== undefined) {
     weekSheet(+d.week);
+    document.querySelector("#modal .sheet")?.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
     return;
   }
+  if (d.wkday) return wkShow(d.wkday);
   if (d.info) {
     infoSheet(d.info);
     return;

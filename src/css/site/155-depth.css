@@ -60,7 +60,7 @@
 .map .chm-r.on .chm-s:not(#_){color:var(--ds-yellow)!important}
 
 /* sunk: fields, tracks and empty places */
-.map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.wkd,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
+.map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
 .map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
 
 /* pressed: down onto its own side */

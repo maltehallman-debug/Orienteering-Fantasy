@@ -164,36 +164,6 @@ const skipNote = (r) => {
     ? `<div class="skipnote"><b>Ingen spelvecka den här veckan.</b> ${rdName(rd)} har ${rd.big ? "bara en stor tävling" : "inga stora tävlingar"}, och en spelvecka behöver två. Inga poäng räknas, byten är fria och chips sparas.</div>`
     : "";
 };
-function weekList(r) {
-  const c = comps(r),
-    by = {};
-  c.forEach((x) => {
-    (by[x.date] = by[x.date] || []).push(x);
-  });
-  const rd = D.rounds[r],
-    days = [];
-  for (let t = Date.parse(rd.start + "T12:00:00Z"); t <= Date.parse(rd.end + "T12:00:00Z"); t += 864e5)
-    days.push(new Date(t).toISOString().slice(0, 10));
-  if (DX) return skipNote(r) + dxWeek(days, by);
-  return `${skipNote(r)}<div class="wk">${days.map((d) => `<div class="wkd ${by[d] ? "" : "empty"}"><div class="wkh"><b>${((n) => n.charAt(0).toUpperCase() + n.slice(1))(dayName(d))}</b><span class="sub">${dshort(d)}</span></div>${by[d] ? by[d].map((x) => `<div class="wkr">${x.eo && EV_LINKS ? `<a href="https://eventor.orientering.se/Events/Show/${x.eo}" target="_blank" rel="noopener">${esc(x.n)}</a>` : x.lr ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>` : `<span>${esc(x.n)}</span>`}${x.big ? `<span class="tag big">Stor</span>` : ""}${x.tier > 1 ? `<span class="tag w">×${x.tier}</span>` : ""}${entCount(x) ? `<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>` : ""}</div>`).join("") : `<div class="sub">Inga lopp</div>`}</div>`).join("")}</div>`;
-}
-
-function weekSheet(r) {
-  /* only this week and the ones ahead: weeks that are over are not shown */
-  const lo = Math.min(R(), E.R - 1);
-  if (r === undefined || r === null) r = R();
-  r = Math.max(lo, Math.min(E.R - 1, r));
-  const rd = D.rounds[r],
-    n = comps(r).length;
-  showSheet(
-    "week",
-    "Lopp i " + rdThe(rd),
-    `<div class="hd"><div><span class="eyebrow">${rdName(rd)}</span><h2 style="margin:4px 0 0">${n ? n + " lopp" : rd.launch ? "Sverigepremiären" : "Inga lopp listade än"}</h2><div class="sub">${n || !rd.launch || !D.launch ? dshort(rd.start) + " – " + dshort(rd.end) : esc(launchDates()) + " · loppen listas när de är inlagda"}</div></div><button class="btn" data-close="1">Stäng</button></div>
-   <div class="rnav" style="margin:14px 0"><button class="btn" data-week="${r - 1}" ${r <= lo ? "disabled" : ""}>Förra veckan</button><b>${r === R() ? "Den här omgången" : r === R() + 1 ? "Nästa omgång" : rdName(rd)}</b><button class="btn" data-week="${r + 1}" ${r >= E.R - 1 ? "disabled" : ""}>Nästa vecka</button></div>
-   ${weekList(r)}
-`,
-  );
-}
 function raceTags(r) {
   if (D.rounds[r].skip) return `<span class="note">Ingen spelvecka, inga lopp räknas.</span>`;
   const c = comps(r);

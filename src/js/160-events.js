@@ -41,8 +41,10 @@ document.addEventListener("click", (ev) => {
   }
   if (d.week !== undefined) {
     weekSheet(+d.week);
+    document.querySelector("#modal .sheet")?.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
     return;
   }
+  if (d.wkday) return wkShow(d.wkday);
   if (d.info) {
     infoSheet(d.info);
     return;

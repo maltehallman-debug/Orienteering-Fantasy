@@ -519,34 +519,6 @@ const dxFbCard = () =>
   `<div class="card dx-fbc"><h3>Hittat en bugg eller har en idé?</h3><button class="btn" id="fbOpen">Tipsa oss</button></div>`;
 const dxFbIc = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
-/* the week: the days without races share one quiet line */
-function dxWeek(days, by) {
-  const out = [],
-    nm = (d) => {
-      const n = dayName(d);
-      return n.charAt(0).toUpperCase() + n.slice(1);
-    };
-  let run = [];
-  const flush = () => {
-    if (run.length)
-      out.push(
-        `<div class="dxw-e"><b>${run.length > 1 ? nm(run[0]) + " till " + dayName(run[run.length - 1]) : nm(run[0])}</b><span>Inga lopp</span></div>`,
-      );
-    run = [];
-  };
-  days.forEach((d) => {
-    if (!by[d]) {
-      run.push(d);
-      return;
-    }
-    flush();
-    out.push(
-      `<div class="wkd"><div class="wkh"><b>${nm(d)}</b><span class="sub">${dshort(d)}</span></div>${by[d].map((x) => `<div class="wkr">${x.lr ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)}</a>` : `<span>${esc(x.n)}</span>`}${x.big ? `<span class="tag big" title="Minst 100 anmälda">Stor tävling</span>` : ""}${x.tier > 1 ? `<span class="tag w">×${x.tier}</span>` : ""}${entCount(x) ? `<span class="tag ent" title="Löpare i spelet som har anmält sig">${entCount(x)} anmälda</span>` : ""}</div>`).join("")}</div>`,
-    );
-  });
-  flush();
-  return `<div class="wk">${out.join("")}</div>`;
-}
 /* what the colours in the visitor's week mean */
 function dxWeekKey(days, lock, race) {
   return `<div class="dx-key">${days.includes(lock) ? `<span><i class="l"></i>Laget låses</span>` : ""}${days.some((d) => race.has(d)) ? `<span><i class="r"></i>Lopp</span>` : ""}</div>`;

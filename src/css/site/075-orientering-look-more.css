@@ -44,7 +44,6 @@
 #modal .sheet[data-key="rename"] input.name{background:rgba(0,0,0,.28)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(254,202,202,.55)!important}
 #modal .sheet[data-key="rename"] input.name:focus{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px rgba(255,255,255,.18)!important}
 #modal .sheet[data-key="rename"] #rnSave{background:#fff!important;color:#991b1b!important}
-.wkd{border-radius:22px!important;padding:14px 18px!important}
 /* the notes above the days (a pause, a skipped week) have the same shape as the day boxes, so the text stays inside */
 .skipnote{border-radius:22px!important;padding:14px 18px!important}
 /* phones: last and next week side by side on the first row, as on a computer; the week's name on its own row */

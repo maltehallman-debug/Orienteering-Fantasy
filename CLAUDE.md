@@ -62,6 +62,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 040-chrome | tabs, number tiles, glass effect |
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
 | 055-races-launch | races of a week, countdown, launch and legal constants |
+| 058-week-calendar | the week calendar: the days as a course, races, coming rounds (look in `170-week-calendar.css`) |
 | 060-home | start page (visitor and player), news |
 | 062-ads | "add your photo to your card", for players who have not; the demo can show CourseCraft there instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
