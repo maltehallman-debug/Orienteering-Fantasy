@@ -35,7 +35,7 @@ function teamView() {
 
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   ${MAP && !locked && A.length && B.length ? `<p class="dg-hint">${SWAP}<span>Håll in och dra ett kort för att byta lag</span></p>` : ""}<div class="squadwrap">
+   <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
    <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>

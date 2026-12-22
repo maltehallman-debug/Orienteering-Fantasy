@@ -26,8 +26,8 @@ function mapCard(i, o) {
     <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
-    <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><i>Inga poäng än</i></span>"}</span>
-    <span class="pc-club">${esc(clubOf(i))}</span>`;
+    <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><b>0p</b></span>"}</span>
+    <span class="pc-club" style="--fit:${Math.max(0.7, Math.min(1, 20 / clubOf(i).length)).toFixed(2)}">${esc(clubOf(i))}</span>`;
 }
 
 /* The class rating as it is shown. ru.s is how large a share of all women or men a runner beats, beginners included, so

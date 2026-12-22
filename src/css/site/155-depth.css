@@ -92,3 +92,5 @@
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}
+/* the switch for the admin tools stands on the navy map */
+.map .admsw:not(#_){background:#fff;color:var(--d-ink,#0b1220)}.map .admsw .sub:not(#_){color:#51606f}

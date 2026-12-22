@@ -312,7 +312,6 @@ async function onSession(session) {
     delete leagueUnsubs[c];
   });
   document.documentElement.classList.toggle("gated", !(session && session.user));
-  if (session && session.user) document.documentElement.classList.remove("reel-pre");
   if (!startSet) {
     startSet = true;
     const want = session && session.user ? "home" : document.documentElement.classList.contains("gated") ? null : "home";

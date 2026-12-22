@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-theme="light">
+<html lang="sv" class="dx map" data-theme="light">
 <head>
 <meta charset="utf-8">
 <script>/* admin dashboard preview: ?sandbox=1 runs the site on a throwaway in-memory storage (no saved game, no login), so
@@ -255,10 +255,6 @@ html.gated #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:ce
 #gate .g-card .g-msg{color:#b42318;min-height:0}#gate .g-card .g-msg:empty{display:none}#gate .g-card .g-msg.ok{color:#067647}
 #gate .g-foot{margin-top:18px;font:500 12px/1.4 Montserrat,sans-serif;color:#9fb7cc}#gate .g-links{margin-top:6px}#gate .g-links a{color:#cfe0ee;text-decoration:none}#gate .g-link::after,#gate .g-links a::after{content:"\00a0→"}
 </style>
-<script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
-try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
-  if(_rs!==_rd&&!window.__DEMO&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
-<style>html.reel-pre::after{content:"";position:fixed;inset:0;z-index:99;background:#003c68}</style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
 /* iPhone and iPad (Safari's touch-callout support is iOS-only): Apple's Liquid Glass look. ?glass=1 previews it elsewhere */
@@ -3564,6 +3560,12 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
   @media (max-width:760px){html.map:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
 }
 @media (prefers-contrast:more){:root.map{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}.map #stage canvas{opacity:.45}}
+/* the smallest phones: the four boxes have room for "€10 000" and "Omgångar", and the week stands clear of the course */
+@media (max-width:350px){
+  .map #facts>div:not(#_){padding-inline:3px!important}.map #facts b:not(#_){font-size:14.5px!important;letter-spacing:-.02em!important}
+  .map .kv>div:not(#_){padding-inline:3px!important}.map .kv span:not(#_){font-size:8.5px!important;letter-spacing:.02em!important}
+  .map .hm-hero:not(.lag-hero) .hm-k:not(#_){max-width:120px;line-height:1.5}
+}
 /* ---------- depth (the map theme) ----------
    Everything is a thing with a thickness, lit from above: a bright top edge, a darker side below (--edge) and a shadow on
    the ground. What can be pressed goes down when it is pressed; what is filled in or slid along is sunk into the surface.
@@ -3658,6 +3660,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}
+/* the switch for the admin tools stands on the navy map */
+.map .admsw:not(#_){background:#fff;color:var(--d-ink,#0b1220)}.map .admsw .sub:not(#_){color:#51606f}
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
    A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
@@ -3704,7 +3708,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .pc-pv i{font:600 max(8.5px,7.2cqw)/1 var(--display)}
 .map .pc-pv span{display:flex;align-items:baseline;gap:1.4cqw}
 .map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
-.map .pc-club{left:11cqw;right:11cqw;top:115.5cqw;font:600 max(8.5px,7.4cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .pc-club{left:10cqw;right:10cqw;top:115.5cqw;font:600 calc(max(8.5px,7.4cqw)*var(--fit,1))/max(10.2px,8.9cqw) var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -3714,8 +3718,8 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sqc.sel .lc-shd:not(#_)::after{background:var(--gul,#ffe74d);scale:1.07;translate:none}
 .map .sqc-sh .sw-tgt:not(#_)::before{clip-path:var(--pc-shape)}
 .map .squad.ab .rc.sqc-slot:not(#_){aspect-ratio:.7}
-/* air round every card; the smallest phones need the whole width */
-@media (min-width:361px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
+/* phones: a card fills its column, or its text gets too small; wider screens have room for air round it */
+@media (min-width:761px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:86%;margin-inline:auto}}
 @media (min-width:1100px){.map :is(.sqc-sh,.lu-col>.lc-w,.squad.ab .rc.sqc-slot):not(#_){width:92%}}
 @media (max-width:760px){.map .squadwrap .squad.ab:not(#_){row-gap:22px!important}}
 .map #cardZoom .cz-card{width:min(70vw,300px,calc((100dvh - 180px) * .7))}
@@ -3758,8 +3762,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sqc.sel:not(#_){transform:none}.map .sqc.sel .sqc-sh:not(#_){filter:none;scale:1.08;translate:0 -6px}
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
 .map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
-.map .dg-hint{display:flex;align-items:center;gap:8px;margin:-6px 0 14px;font:500 13px/1.35 var(--font);color:var(--ds-ink-2)}
-.map .dg-hint svg{width:16px;height:16px;flex:none}
 @media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}
 </style>
 <style id="dx-css">
@@ -4280,6 +4282,8 @@ const dshort = (d) => {
   const [, m, dd] = d.split("-");
   return +dd + " " + MON[+m - 1];
 };
+/* "1–7 feb", or "28 feb – 6 mar" over the end of a month */
+const dspan = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? +a.slice(8) + "–" + dshort(b) : dshort(a) + " – " + dshort(b));
 const KEY = "orienteering-fantasy-v5"; /* v5: ten runners, A and B teams, prices in thousands */
 const RM = (() => {
   try {
@@ -4559,230 +4563,6 @@ function drawTerrain() {
   el.innerHTML = out;
 }
 drawTerrain();
-/* opening titles: the first time the page is opened each day (not on a reload or a later visit that day), never when
-   arriving from an email or invite link, never with reduced motion. A tap, scroll or key press sends them off early. */
-let reelEnd = 0;
-/* the opening: a compass on the terrain, the needle swings once to north, the name, then the compass flies straight
-   into the compass O of "Orientering" in the header while the blue closes in around it. 1.9 s; any tap or key skips it */
-(function reel() {
-  const unc = () => document.documentElement.classList.remove("reel-pre");
-  const today = new Date().toISOString().slice(0, 10);
-  let seen = null;
-  try {
-    seen = localStorage.getItem("of-reel");
-  } catch (e) {}
-  /* not in the demo: its start page is the welcome */
-  if (window.__DEMO || seen === today || RM || /access_token|error=|join=|sandbox=1|edit=1/.test(location.href)) {
-    unc();
-    return;
-  }
-  try {
-    localStorage.setItem("of-reel", today);
-  } catch (e) {}
-  const cv = document.createElement("canvas");
-  cv.id = "reel";
-  cv.setAttribute("aria-hidden", "true");
-  const g = cv.getContext("2d");
-  if (!g) {
-    unc();
-    return;
-  }
-  let W = innerWidth,
-    H = innerHeight;
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  document.body.appendChild(cv);
-  document.body.classList.add("reel-hold");
-  document.documentElement.classList.remove("reel-pre");
-  const T = document.getElementById("terrain"),
-    vb = ((T && T.getAttribute("viewBox")) || "0 0 1600 1000").split(" ").map(Number);
-  const TP = T
-    ? [...T.querySelectorAll("path")]
-        .filter((p) => !/veg|lake/.test(p.getAttribute("class") || ""))
-        .map((p) => ({ p: new Path2D(p.getAttribute("d")), ix: /ix/.test(p.getAttribute("class") || "") }))
-    : [];
-  const NAVY = "#003c68",
-    YEL = "#ffe74d",
-    DUR = 2100,
-    EX = 1450;
-  const cl = (a, b, t) => Math.max(0, Math.min(1, (t - a) / (b - a))),
-    eo = (t) => 1 - Math.pow(1 - t, 3),
-    eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  /* the drawing follows the canvas's real size on screen: Safari on a phone can report a window height that differs
-     from the box the canvas fills (the address bar), and a mismatch stretches everything. Measured again if it changes */
-  let U, PORT, CX, R0, CY0;
-  const fit = () => {
-    const r = cv.getBoundingClientRect();
-    W = Math.max(1, r.width || innerWidth);
-    H = Math.max(1, r.height || innerHeight);
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    U = Math.min(W, H) / 1080;
-    PORT = H > W;
-    CX = W / 2;
-    R0 = 150 * U;
-    CY0 = H / 2 - (PORT ? 150 : 120) * U;
-  };
-  fit();
-  const FONT = '"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
-  const word = (s, x, y, size, col, sp) => {
-    g.font = `900 ${size}px ${FONT}`;
-    g.fillStyle = col;
-    g.textBaseline = "middle";
-    g.textAlign = "left";
-    let w = 0;
-    for (const c of s) w += g.measureText(c).width + sp;
-    w -= sp;
-    let cx = x - w / 2;
-    for (const c of s) {
-      g.fillText(c, cx, y);
-      cx += g.measureText(c).width + sp;
-    }
-  };
-  /* where the compass O in "Orientering" in the header is: its centre and the ring's radius (ellipse 39.2/37.2 in an 88x84 box) */
-  const oAt = () => {
-    const o = document.querySelector(".nav .oc");
-    const r = o && o.getBoundingClientRect();
-    if (!r || !r.width || r.top > H || r.bottom < 0) return null;
-    return { x: r.left + (r.width * 44) / 88, y: r.top + (r.height * 42) / 84, R: (r.width * 38.2) / 88, lw: (r.width * 9.6) / 88 };
-  };
-  let t0 = 0,
-    gone = false,
-    released = false,
-    raf = 0;
-  const frame = (now) => {
-    if (gone) return;
-    if (!t0) t0 = now;
-    const t = (now - t0) / 1000;
-    if (Math.abs(cv.clientWidth - W) > 1 || Math.abs(cv.clientHeight - H) > 1) fit();
-    if (!released && t * 1000 >= EX) {
-      released = true;
-      document.body.classList.remove("reel-hold");
-    }
-    const O = oAt(),
-      ex = eio(cl(EX / 1000, DUR / 1000, t));
-    /* the compass flies straight into the O: the header's own compass, already drawn the same way */
-    const tx = O ? O.x : CX,
-      ty = O ? O.y : CY0,
-      tR = O ? O.R : R0 * 0.2;
-    const cx = CX + (tx - CX) * ex,
-      cy = CY0 + (ty - CY0) * ex,
-      R = R0 + (tR - R0) * ex,
-      k = R / R0;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-    g.save();
-    if (ex > 0) {
-      g.beginPath();
-      g.arc(cx, cy, R * 1.4 + Math.hypot(W, H) * (1 - ex), 0, 7);
-      g.clip();
-    }
-    g.fillStyle = NAVY;
-    g.fillRect(0, 0, W, H);
-    if (TP.length) {
-      const sc = Math.max((W * 1.15) / vb[2], (H * 1.15) / vb[3]);
-      g.save();
-      g.translate(CX - (vb[2] * sc) / 2, H / 2 - (vb[3] * sc) / 2);
-      g.scale(sc, sc);
-      g.strokeStyle = `rgba(255,255,255,${0.09 * eo(cl(0, 0.35, t))})`;
-      for (const { p, ix } of TP) {
-        g.lineWidth = ((ix ? 2 : 1) * Math.max(1, 2.2 * U)) / sc;
-        g.stroke(p);
-      }
-      g.restore();
-    }
-    g.globalAlpha = eo(cl(0, 0.25, t));
-    // the ring: thin on the big compass, as thick as the header's O when it lands
-    g.strokeStyle = "#fff";
-    g.lineWidth = 5 * U * k * (1 - ex) + (O ? O.lw : 5 * U * k) * ex;
-    g.beginPath();
-    g.arc(cx, cy, R, 0, 7);
-    g.stroke();
-    // the tick marks and the centre dot fade on the way, the header's compass has neither
-    g.save();
-    g.globalAlpha *= 1 - ex;
-    g.lineWidth = 5 * U * k;
-    for (let i = 0; i < 4; i++) {
-      const a = (i * Math.PI) / 2,
-        s = Math.sin(a),
-        c = Math.cos(a);
-      g.beginPath();
-      g.moveTo(cx + s * (R - 6 * U * k), cy - c * (R - 6 * U * k));
-      g.lineTo(cx + s * (R - 28 * U * k), cy - c * (R - 28 * U * k));
-      g.stroke();
-    }
-    g.fillStyle = YEL;
-    g.beginPath();
-    g.arc(cx, cy, 10 * U * k, 0, 7);
-    g.fill();
-    g.restore();
-    // the needle swings to north, then turns to the header needle's 35 degrees and its shape as it lands
-    const q = cl(0.05, 0.75, t),
-      ang = -1.2 * Math.exp(-q * 5) * Math.cos(q * 9),
-      fa = ang + ((35 * Math.PI) / 180 - ang) * ex;
-    const len = R * (0.8 + (0.7 - 0.8) * ex),
-      hw = 18 * U * k * (1 - ex) + R * 0.209 * ex;
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(fa);
-    g.fillStyle = "#e5484d";
-    g.beginPath();
-    g.moveTo(0, -len);
-    g.lineTo(hw, 0);
-    g.lineTo(-hw, 0);
-    g.closePath();
-    g.fill();
-    g.fillStyle = "#fff";
-    g.beginPath();
-    g.moveTo(0, len);
-    g.lineTo(hw, 0);
-    g.lineTo(-hw, 0);
-    g.closePath();
-    g.fill();
-    g.restore();
-    /* the name rises in under the compass once the needle has found north, stays, and fades as the compass flies off */
-    const a = eo(cl(0.3, 0.7, t)),
-      b = eio(cl(1.3, 1.6, t)),
-      w = a * (1 - b);
-    if (w > 0) {
-      g.globalAlpha = w;
-      const dy = (1 - a) * 18 * U - b * 12 * U;
-      word("FANTASY", CX, CY0 + R0 + (PORT ? 118 : 98) * U + dy, (PORT ? 122 : 108) * U, "#fff", 2 * U);
-      word("ORIENTERING", CX, CY0 + R0 + (PORT ? 210 : 182) * U + dy, (PORT ? 66 : 58) * U, YEL, 9 * U);
-    }
-    g.restore();
-    if (t * 1000 < DUR) {
-      raf = requestAnimationFrame(frame);
-    } else end();
-  };
-  const end = () => {
-    if (gone) return;
-    gone = true;
-    cancelAnimationFrame(raf);
-    off();
-    reelEnd = performance.now();
-    document.body.classList.remove("reel-hold");
-    cv.remove();
-  };
-  const skip = () => {
-    if (gone) return;
-    gone = true;
-    cancelAnimationFrame(raf);
-    off();
-    reelEnd = performance.now();
-    document.body.classList.remove("reel-hold");
-    cv.classList.add("skip");
-    setTimeout(() => cv.remove(), 300);
-  };
-  const evs = ["pointerdown", "wheel", "keydown", "touchstart"],
-    off = () => evs.forEach((e) => removeEventListener(e, skip, true));
-  evs.forEach((e) => addEventListener(e, skip, { capture: true, passive: true }));
-  /* the compass starts at once; the name only shows at 0.45 s, by when the face has loaded */
-  try {
-    document.fonts.load("900 60px Montserrat");
-  } catch (e) {}
-  reelEnd = performance.now() + DUR;
-  raf = requestAnimationFrame(frame);
-})();
 /* photos: shown once loaded (see avatar); a photo that fails keeps the initials */
 /* a photo that has been shown once is drawn straight away next time, without fading in again: lists that are redrawn
    as you scroll would otherwise blink every photo back to the silhouette */
@@ -5382,7 +5162,8 @@ const tierOf = (i, r) => {
   return p >= t[0] ? 0 : p >= t[1] ? 1 : 2;
 };
 /* ===================================================================================================================
-   DEMO DESIGN PASS (only with ?demo=live). Everything here is off on the ordinary site:
+   THE DESIGN PASS. It was made in the demo (?demo=live) and is the whole site's look now; what is only for the made-up
+   week in the demo asks for window.__DEMO instead:
      helgens karta    the home picture becomes a map of Sweden with the week's races and how many of your runners run them
      kortets baksida  a tap on a runner card turns it over: form, next race, price change, then the full profile
      poängen flyger   the live card's points fly up into the total; league tables replay the week into today's order
@@ -5392,11 +5173,11 @@ const tierOf = (i, r) => {
      app-känsla       rows give under the finger, loading shows grey rows in the right shape, sheets get a grabber
      levande data     the runner profile draws the year's price and shows where the runner sits between Brons and Guld
    =================================================================================================================== */
-const DX = /[?&]demo=live/.test(location.search);
-if (DX) document.documentElement.classList.add("dx");
-/* the map theme (142-map-stage.js, css/site/150-map-stage.css): in the demo for now. `const MAP = true` gives it to the whole site */
+/* both are on for everyone (page.html sets the classes on <html>, so the first paint has the look too). `false` here, and the
+   classes gone there, is the look from before */
+const DX = true;
+/* the map theme (142-map-stage.js, css/site/150-map-stage.css) */
 const MAP = DX;
-if (MAP) document.documentElement.classList.add("map");
 /* Sweden, Natural Earth 1:50m, Mercator fitted to 200×440 (scale and offset kept to place the races) */
 const DX_SWE = {
   d: "M120.9,373.5L119.7,374.1L119.0,376.1L118.0,376.4L117.1,377.1L116.7,383.2L118.4,385.5L117.5,385.8L116.6,386.5L116.0,387.5L115.4,389.7L113.0,391.0L112.1,391.9L110.8,393.9L110.1,396.9L108.8,398.1L107.2,398.4L108.1,396.0L109.3,394.0L108.2,392.7L107.5,390.5L106.6,388.9L107.3,387.1L107.0,384.1L107.1,381.2L108.1,379.6L109.2,378.4L111.0,375.6L113.0,373.6L115.7,372.7L116.9,373.5L117.4,371.7L118.3,371.3L119.1,371.7ZM83.5,415.2L82.7,416.6L82.0,416.5L81.6,414.7L81.5,410.1L81.7,407.9L85,399.6L86.4,398.9L88.4,393.8L88.9,391.6L89.8,389.5L90.3,387.7L90.8,386.9L91.7,387.3L92.1,387.6L91.1,388.7L91.2,390.1L91.2,390.7L88.7,396.7L88.0,400.6L87.1,401.5ZM7.9,339.7L9.1,343.4L10.2,343.8L11.7,342.9L12.7,340.3L13.3,336.3L13.9,332.5L13.2,328.4L12.3,324.8L12.2,323.7L14.5,320.7L15.2,318.2L15.9,315.8L16.8,315.0L18.0,314.8L19.4,314.4L21.2,312.8L22.8,310.6L24.1,308.7L24.5,304.8L24.5,302.8L25.0,301.4L25.5,298.5L25.1,295.7L23.4,291.4L21.5,285.2L21.2,281.9L22.1,281.3L23.8,280.7L27.0,280.6L27.3,280.2L27.6,278.7L28.3,276.7L29.1,275.2L29.6,273.1L29.8,271.2L28.0,268.4L25.6,265.4L24.1,264.5L21.2,262.0L19.2,259.9L20.3,251.9L21.2,245.9L21.4,244.5L21.4,242.2L18.6,232.5L18.7,230.3L19.0,228.3L18.7,224.9L18.5,221.9L19.0,221.0L20.1,219.3L19.0,216.7L18.9,216.5L16.9,209.9L20.0,203.3L19.4,199.9L21.4,197.3L24.7,191.6L26.6,188.4L27.0,187.9L28.5,186.4L31.4,184.7L34.6,183.9L36.0,183.9L41.5,185.1L45.7,185.9L46.3,185.1L47.2,183.2L48.4,180.6L48.4,177.6L48.1,173.3L47.4,170.7L44.4,169.0L41.1,166.7L45.2,159.3L48.0,154.1L51.5,146.3L52.6,143.0L53.4,141.7L54.4,129.5L55.1,126.1L55.6,124.3L55.6,122.4L55.3,119.3L54.3,112.1L59.8,111.2L61.6,110.8L63.3,109.9L66.5,107.7L68.1,105.7L67.2,99.0L69.2,96.7L74.0,88.6L79.2,80.9L81.6,77.9L81.9,76.4L82.1,74.1L81.0,70.4L79.8,68.1L77.5,63.8L78.5,60.8L80.2,60.2L82.4,59.0L84.1,56.3L84.3,56.0L87.2,45.6L92.9,40.4L95.2,37.5L98.7,39.6L103.8,42.9L106.2,38.1L106.9,36.3L107.7,33.6L107.4,29.0L107.2,23.0L107.5,20.6L109.6,19.5L110.7,19.2L116.4,21.7L117.9,21.7L120.6,22.0L123.6,23.1L129.9,26.0L132.6,27.2L134.1,27.5L135.3,26.1L138.0,22.6L134.0,20.0L136.6,17.4L138.0,14.7L139.2,11.5L139.6,7.6L139.4,5.6L138.6,4.1L136.2,0.6L141.7,0.1L143.6,0L147.6,2.3L147.8,2.8L147.8,4.0L148.0,5.3L151.9,8.5L153.0,10.1L155.4,12.7L156.0,14.0L158.2,15.6L159.8,17.3L161.7,18.7L163.8,20.9L166.7,22.6L169.2,23.2L175.4,26.1L176.4,27.0L178.2,29.1L180.0,31.4L181.2,36.2L183.3,36.4L183.8,38.1L185.5,40.9L188.0,43.3L187.9,44.1L186.0,46.4L185.7,49.5L185.9,53.4L186.5,56.5L186.4,57.5L186.0,58.6L185.4,60.3L185.2,61.8L185.3,62.5L185.4,62.9L186.5,62.9L188.3,63.2L189.3,63.9L190.0,67.5L189.8,68.2L188.2,69.8L187.8,71.1L187.7,73.0L188.0,75.0L188.5,77.4L189.7,79.8L191.4,82.4L192.4,84.5L192.9,86.0L193.1,87.0L192.4,88.3L191.7,90.9L191.6,93.8L191.3,95.8L189.9,98.4L188.9,99.3L188.6,100.7L188.4,103.0L188.8,105.8L188.9,107.6L189.2,109.0L189.6,109.9L191.9,111.5L193.2,114.6L194.0,117.2L195.5,123.8L191.7,124.6L188.7,123.0L187.3,123.8L184.7,123.9L181.8,124.5L180.8,125.8L180.1,126.3L177.4,124.5L174.8,121.5L173.0,123.8L171.8,124.2L170.7,122.1L169.8,121.8L169.2,122.5L168.8,124.3L168.1,125.8L167.9,126.7L167.8,130.4L167.6,131.3L165.2,130.8L165.3,131.8L165.8,132.2L166.1,132.9L165.2,133.7L162.7,133.5L162.5,134.4L163.2,135.8L162.6,136.9L162.1,137.4L159.2,138.2L157.5,138.0L157.0,138.7L156.9,139.7L157.2,140.7L157.9,141.2L158.2,141.8L158.1,143.1L157.5,143.3L155.7,141.0L155.2,141.1L155.6,142.4L156.6,143.7L157.2,145.1L157.7,146.6L157.6,147.9L155.4,151.8L153.5,154.3L152.0,156.5L151.2,158.9L152.2,160.1L153.3,161.8L154.1,165.1L154.9,168.0L156.8,170.7L156.4,172.3L156.0,173.6L152.9,176.3L149.4,180.4L145.7,190.8L144.4,192.2L141.1,193.9L139.9,195.7L137.5,197.7L133.2,199.4L131.2,201.8L130.4,204.2L129.4,204.4L128.4,203.4L127.2,202.7L127.0,204.3L127.1,205.5L125.0,203.8L124.0,205.4L123.3,208.0L120.3,211.6L117.1,211.0L116.7,211.6L117.6,212.1L117.7,212.6L117.1,212.9L116.2,212.9L114.9,213.6L114.0,213.5L113.6,215.2L112.9,217.3L111.1,218.2L110.1,218.3L109.7,219.5L112.5,219.7L112.3,220.7L112.2,221.6L111.9,222.7L108.7,224.2L108.2,225.4L107.6,226.1L106.2,226.1L106.2,225.4L106.4,224.7L104.4,224.7L103.7,223.0L103.3,223.4L103.5,224.8L104.1,226.2L104.7,228.3L104.2,229.7L103.7,230.3L104.1,230.9L105.2,231.4L105.6,232.2L104.3,232.9L102.6,235.3L100.9,235.4L99.9,236.9L98.8,236.9L97.9,235.9L96.4,235.1L96.0,236.6L95.9,237.7L96.7,240.6L98.2,242.9L99.7,243.9L98.7,244.5L97.9,245.9L97.0,250.5L96.4,252.3L95.9,255.3L96.2,258.0L96.5,259.3L97.2,261.0L95.3,260.8L93.3,259.8L93.6,261.9L92.3,264.4L92.5,266.5L92.8,268.0L92.4,270.3L93.0,271.1L93.3,272.5L92.8,273.5L93.0,274.4L93.1,277.5L93.5,282.4L93.4,283.4L94.5,287.6L94.2,289.2L94.1,291.0L95.7,292.8L97.1,292.8L98.5,292.8L99.1,293.2L99.7,294.5L100.1,296.0L101.3,295.9L103.2,294.6L104.4,294.3L105.3,296.7L107.5,299.8L108.8,301.2L111.0,301.9L113.3,304.3L112.9,307.3L113.9,308.3L116.6,309.5L117.6,311.1L118.1,312.4L118.8,313.5L119.7,316.9L119.3,318.9L118.2,319.7L115.6,321.9L114.5,323.5L113.6,324.5L111.0,326.7L110.0,327.1L109.1,328.2L108.3,328.7L107.5,328.4L104.6,330.5L104.8,331.4L107.0,331.7L108.2,331.3L109.1,330.3L110.0,330.0L110.9,330.2L111.8,329.4L112.6,329.1L113.3,329.5L114.2,331.4L112.4,332.4L111.2,332.5L110.6,335.7L109.8,337.0L109.3,337.7L106.5,339.0L104.7,340.7L102.6,342.1L101.6,341.8L100.2,343.2L97.1,344.8L95.5,347.1L91.9,349.0L90.1,350.6L85.1,350.7L80.3,350.3L78.8,351.1L80.3,351.3L81.4,352.1L82.7,351.8L85.7,352.2L87.3,352.6L89.3,355.2L87.8,356.1L85.3,356.8L86.2,360.5L87.0,363.0L86.0,364.5L85.9,371.2L84.5,371.3L83.8,374.1L84.3,375.5L84.3,378.8L84.6,380.8L85.3,382.7L85,384.6L82.7,389.1L82.7,391.2L83.2,392.5L83.5,394.4L82.4,398.2L81.7,401.5L80.8,404.1L78.9,407.3L77.9,409.7L75.6,417.0L74.5,418.5L73.2,419.6L71.6,418.6L70.2,418.0L68.5,418.1L65.8,418.9L61.7,418.4L57.8,418.6L56.8,419.4L57.4,422.0L55.9,422.4L54.5,421.6L53.3,422.5L52.2,423.5L50.1,425.9L49.4,427.3L49.3,430.0L50.3,432.4L51.3,435.2L48.9,438.6L47.5,438.7L43.5,437.8L36.3,440L29.9,438.2L30.7,436.4L30.7,435.1L31.0,433.1L31.2,430.9L31.2,429.5L30.7,428.0L29.2,426.0L25.6,419.3L24.6,416.4L23.8,415.2L24.4,415.2L27.3,416.7L28.0,416.5L28.7,415.9L27.8,413.8L27.1,412.8L26.5,411.3L28.3,410.9L29.5,411.0L30.4,409.3L29.9,406.6L28.5,405.7L27.4,405.4L25.3,401.0L23.1,398.8L19.1,390.2L17.7,384.2L16.3,384.7L15.7,382.1L15.2,379.6L15.1,377.8L13.0,376.7L12.9,375.4L12.5,369.7L10.3,368.9L8.8,365.6L8.5,359.4L7.1,358.3L5.9,358.7L5.9,357.1L6.2,355.6L5.5,349.9L5.3,344.6L4.7,343.0L4.4,341.1L4.6,339.5L5.1,338.5L6.5,338.3ZM122.1,371.1L121.8,372.8L121.0,372.7L120.3,371.4L121.8,369.4L123.9,369.5L124.6,370.0ZM111.2,339.9L110.6,340.2L110.2,340.1L110.6,338.8L110.9,338.3L111.9,337.7L112.2,337.8ZM113.8,327.3L113.5,328.2L113.1,327.1L113.3,326.8L113.5,325.7L114.2,325.1L115.3,325.4L115.3,325.7L114.3,326.7Z",
@@ -7215,7 +6996,7 @@ const newsBody = (x) => {
 };
 const newsAllDays = () => (newsDb ? newsDb.map((n) => [n.day, n.title, n.body, null, n.id]) : NEWS);
 /* in the demo the invitation to try the demo is left out */
-const newsList = () => (DX ? newsAllDays().filter((n) => !/demo=live/.test(n[2] || "")) : newsAllDays());
+const newsList = () => (window.__DEMO ? newsAllDays().filter((n) => !/demo=live/.test(n[2] || "")) : newsAllDays());
 async function loadNews() {
   if (!cloud.sb) return;
   try {
@@ -7479,7 +7260,7 @@ function homeView() {
     n = plan.squad.length;
 
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dshort(rd.start)) + " – " + esc(dshort(rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
+   <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
   ${liveCard()}${recapCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()
@@ -7548,7 +7329,7 @@ function teamView() {
 
   return `<div class="two"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
-   ${MAP && !locked && A.length && B.length ? `<p class="dg-hint">${SWAP}<span>Håll in och dra ett kort för att byta lag</span></p>` : ""}<div class="squadwrap">
+   <div class="squadwrap">
    <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
    <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
@@ -7623,8 +7404,8 @@ function mapCard(i, o) {
     <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
-    <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><i>Inga poäng än</i></span>"}</span>
-    <span class="pc-club">${esc(clubOf(i))}</span>`;
+    <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><b>0p</b></span>"}</span>
+    <span class="pc-club" style="--fit:${Math.max(0.7, Math.min(1, 20 / clubOf(i).length)).toFixed(2)}">${esc(clubOf(i))}</span>`;
 }
 
 /* The class rating as it is shown. ru.s is how large a share of all women or men a runner beats, beginners included, so
@@ -11711,7 +11492,7 @@ function teamHero() {
       ? `<b>${cd.replace(/[a-z]/, (c) => c.toUpperCase())}</b>${soon ? `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 0 1 9 0v2.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4.6" y="10" width="14.8" height="11" rx="3" fill="currentColor"/></svg><span class="sr"> till låsning</span>` : ""}`
       : `<b>${cd}</b>${soon ? " till låsning" : ""}`;
   return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX && dxMap("hm-img")) || (MAP && " ") || `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
+   <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dspan(rd.start, rd.end))}</span><h2 id="lagT">${title}</h2>
     <div class="lag-meta"><span class="lag-cd">${left}</span><button class="btn more" data-week="${r}">Veckokalender ${goAr()}</button></div></div></section>`;
 }
 function renderHero() {
@@ -12080,18 +11861,14 @@ function render() {
   navNext = false;
   document.body.classList.toggle("navx", viaNav);
   if (opening) {
-    const hold = viaNav ? 0 : Math.max(0, reelEnd - now),
-      len = viaNav ? 1300 : 2600;
-    enterUntil = now + len + hold;
+    const len = viaNav ? 1300 : 2600;
+    enterUntil = now + len;
     clearTimeout(enterTimer);
-    enterTimer = setTimeout(
-      () => {
-        document.body.classList.remove("enter", "navx");
-        document.body.style.removeProperty("--dx");
-        document.body.style.removeProperty("--dy");
-      },
-      len + 50 + hold,
-    );
+    enterTimer = setTimeout(() => {
+      document.body.classList.remove("enter", "navx");
+      document.body.style.removeProperty("--dx");
+      document.body.style.removeProperty("--dy");
+    }, len + 50);
   }
   freshPaint = opening || lastTab !== tab;
   animNext = false;
@@ -12151,7 +11928,7 @@ function render() {
    races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
    changes, the camera runs along the course to the next control. The ground rises under the mouse, and a press
    is a stone dropped in water. The gate uses the same stage: each field you reach is a control.
-   Shown where MAP is on (030-demo-design.js): the demo for now.
+   Shown where MAP is on (030-demo-design.js): the whole site.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
 let STAGE_CTRL = [],
@@ -14892,7 +14669,7 @@ document.addEventListener("change", (ev) => {
     const fi = phForm.i,
       cut = async () => {
         const r = await cropPhoto(fl);
-        if (!MAP || !DX) return r;
+        if (!window.__DEMO) return r; /* the photo store takes JPEG only, which can't be see-through */
         phBusy = true;
         phMsg = "Tar bort bakgrunden…";
         profile(fi);
@@ -15744,7 +15521,6 @@ async function onSession(session) {
     delete leagueUnsubs[c];
   });
   document.documentElement.classList.toggle("gated", !(session && session.user));
-  if (session && session.user) document.documentElement.classList.remove("reel-pre");
   if (!startSet) {
     startSet = true;
     const want = session && session.user ? "home" : document.documentElement.classList.contains("gated") ? null : "home";
@@ -16628,7 +16404,7 @@ try {
 </script>
 <script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
 window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)},
-  function(){var h=document.documentElement;h.classList.remove("gated","reel-pre");
+  function(){var h=document.documentElement;h.classList.remove("gated");
     var v=document.getElementById("view")||document.body,m=document.createElement("div");m.className="card";m.style.cssText="margin:24px auto;max-width:520px;text-align:center;padding:24px";
     m.innerHTML='<h3 style="margin:0 0 8px">Spelet kunde inte laddas</h3><p class="note" style="margin:0 0 14px">Kontrollera anslutningen och försök igen.</p><button class="btn on" onclick="location.reload()">Ladda om</button>';
     v.innerHTML="";v.appendChild(m)});

@@ -13,6 +13,8 @@ const dshort = (d) => {
   const [, m, dd] = d.split("-");
   return +dd + " " + MON[+m - 1];
 };
+/* "1–7 feb", or "28 feb – 6 mar" over the end of a month */
+const dspan = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? +a.slice(8) + "–" + dshort(b) : dshort(a) + " – " + dshort(b));
 const KEY = "orienteering-fantasy-v5"; /* v5: ten runners, A and B teams, prices in thousands */
 const RM = (() => {
   try {

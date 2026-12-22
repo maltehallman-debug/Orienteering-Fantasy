@@ -3,7 +3,7 @@
    races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
    changes, the camera runs along the course to the next control. The ground rises under the mouse, and a press
    is a stone dropped in water. The gate uses the same stage: each field you reach is a control.
-   Shown where MAP is on (030-demo-design.js): the demo for now.
+   Shown where MAP is on (030-demo-design.js): the whole site.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
 let STAGE_CTRL = [],

@@ -36,10 +36,10 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
   be used from anywhere; a top-level `const` or statement only from later files. Keep the numbers in the order.
 - **Order is the cascade in `src/css/site`**: later files win. `090-design-system.css` has the tokens (`--ds-*`); use
   them. Change the rule that wins today instead of adding another override at the end.
-- **The map theme** is on where `MAP` is (`030-demo-design.js`; the demo for now), every rule under `.map` (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course (the week's competitions are the first ones, however many, west to east: `dxCourse()`; a competition's place goes in `DX_PLACES`, without it the week has no map of Sweden), its title stands
+- **The map theme** (`MAP` in `030-demo-design.js`) is the whole site's look. Every rule is under `.map` (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course (the week's competitions are the first ones, however many, west to east: `dxCourse()`; a competition's place goes in `DX_PLACES`, without it the week has no map of Sweden), its title stands
   on the navy map, which fades into the white page from its first box down (`STAGE_BOX`); the contours go on over the white (`#paper`), drawn from the same lines. A new page needs a control in `STAGE_TAB`. What stands
   on the map uses `--map-*`. `155-depth.css` gives every element its thickness (`--d-*`, pressed = down by `--h`). Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
-- Everything under `.dx` (`src/css/demo.css`, `src/js/030-demo-design.js`, `DX` in the code) shows only in the demo.
+- `.dx`/`DX` (`src/css/demo.css`, `src/js/030-demo-design.js`) began in the demo and is on for everyone too. What only the demo may do asks for `window.__DEMO`.
 - User text always goes through `esc()` before it becomes HTML.
 - `src/engine.js` is also run by the nightly scripts (`pipeline/scripts/supabase.js`): scoring must give the same
   answer everywhere. Rule changes need a test in `tests/engine.test.js`.
@@ -55,9 +55,9 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | File | Contents |
 |---|---|
 | 005-core | `$`, `esc`, number and date formats, avatars |
-| 010-theme-terrain, 015-opening, 020-motion | contour background, opening titles (not in the demo), scroll and press effects |
+| 010-theme-terrain, 020-motion | contour background, scroll and press effects |
 | 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
-| 030-demo-design | the `DX` demo look |
+| 030-demo-design | the `DX` look, the week's course and its places |
 | 035-plan | A/B order, chips, boost, auto-save |
 | 040-chrome | tabs, number tiles, glass effect |
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |

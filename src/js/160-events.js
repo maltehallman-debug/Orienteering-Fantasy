@@ -885,7 +885,7 @@ document.addEventListener("change", (ev) => {
     const fi = phForm.i,
       cut = async () => {
         const r = await cropPhoto(fl);
-        if (!MAP || !DX) return r;
+        if (!window.__DEMO) return r; /* the photo store takes JPEG only, which can't be see-through */
         phBusy = true;
         phMsg = "Tar bort bakgrunden…";
         profile(fi);

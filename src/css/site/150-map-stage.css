@@ -189,3 +189,9 @@
   @media (max-width:760px){html.map:is(.glass,.gbar) .tabbar:not(#_){background:#fff}}
 }
 @media (prefers-contrast:more){:root.map{--map-glass:#00233f;--map-rim:inset 0 0 0 2px #fff;--map-ink-2:#fff}.map #stage canvas{opacity:.45}}
+/* the smallest phones: the four boxes have room for "€10 000" and "Omgångar", and the week stands clear of the course */
+@media (max-width:350px){
+  .map #facts>div:not(#_){padding-inline:3px!important}.map #facts b:not(#_){font-size:14.5px!important;letter-spacing:-.02em!important}
+  .map .kv>div:not(#_){padding-inline:3px!important}.map .kv span:not(#_){font-size:8.5px!important;letter-spacing:.02em!important}
+  .map .hm-hero:not(.lag-hero) .hm-k:not(#_){max-width:120px;line-height:1.5}
+}

@@ -343,18 +343,14 @@ function render() {
   navNext = false;
   document.body.classList.toggle("navx", viaNav);
   if (opening) {
-    const hold = viaNav ? 0 : Math.max(0, reelEnd - now),
-      len = viaNav ? 1300 : 2600;
-    enterUntil = now + len + hold;
+    const len = viaNav ? 1300 : 2600;
+    enterUntil = now + len;
     clearTimeout(enterTimer);
-    enterTimer = setTimeout(
-      () => {
-        document.body.classList.remove("enter", "navx");
-        document.body.style.removeProperty("--dx");
-        document.body.style.removeProperty("--dy");
-      },
-      len + 50 + hold,
-    );
+    enterTimer = setTimeout(() => {
+      document.body.classList.remove("enter", "navx");
+      document.body.style.removeProperty("--dx");
+      document.body.style.removeProperty("--dy");
+    }, len + 50);
   }
   freshPaint = opening || lastTab !== tab;
   animNext = false;

@@ -33,7 +33,7 @@ function teamHero() {
       ? `<b>${cd.replace(/[a-z]/, (c) => c.toUpperCase())}</b>${soon ? `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 0 1 9 0v2.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4.6" y="10" width="14.8" height="11" rx="3" fill="currentColor"/></svg><span class="sr"> till låsning</span>` : ""}`
       : `<b>${cd}</b>${soon ? " till låsning" : ""}`;
   return `<section class="hm-hero lag-hero" aria-labelledby="lagT">${(DX && dxMap("hm-img")) || (MAP && " ") || `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/lag-skog-2000.jpg"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture>`}
-   <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dshort(rd.start))} – ${esc(dshort(rd.end))}</span><h2 id="lagT">${title}</h2>
+   <div class="hm-txt"><span class="hm-k">${esc(rdName(rd))} · ${esc(dspan(rd.start, rd.end))}</span><h2 id="lagT">${title}</h2>
     <div class="lag-meta"><span class="lag-cd">${left}</span><button class="btn more" data-week="${r}">Veckokalender ${goAr()}</button></div></div></section>`;
 }
 function renderHero() {

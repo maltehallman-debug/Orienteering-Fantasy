@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv" data-theme="light">
+<html lang="sv" class="dx map" data-theme="light">
 <head>
 <meta charset="utf-8">
 <script>/* admin dashboard preview: ?sandbox=1 runs the site on a throwaway in-memory storage (no saved game, no login), so
@@ -73,10 +73,6 @@ try{var _sk=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token
 <style>
 {{css/gate.css}}
 </style>
-<script>/* the opening plays on a blue screen: show the blue from the first paint so the page never flashes before it */
-try{var _rd=new Date().toISOString().slice(0,10),_rs=null;try{_rs=localStorage.getItem("of-reel")}catch(e){}
-  if(_rs!==_rd&&!window.__DEMO&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/access_token|error=|join=|sandbox=1|edit=1/.test(location.href))document.documentElement.classList.add("reel-pre")}catch(e){}</script>
-<style>html.reel-pre::after{content:"";position:fixed;inset:0;z-index:99;background:#003c68}</style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
 document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
 /* iPhone and iPad (Safari's touch-callout support is iOS-only): Apple's Liquid Glass look. ?glass=1 previews it elsewhere */
@@ -152,7 +148,7 @@ const EV_LINKS=false;
 </script>
 <script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
 window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)},
-  function(){var h=document.documentElement;h.classList.remove("gated","reel-pre");
+  function(){var h=document.documentElement;h.classList.remove("gated");
     var v=document.getElementById("view")||document.body,m=document.createElement("div");m.className="card";m.style.cssText="margin:24px auto;max-width:520px;text-align:center;padding:24px";
     m.innerHTML='<h3 style="margin:0 0 8px">Spelet kunde inte laddas</h3><p class="note" style="margin:0 0 14px">Kontrollera anslutningen och försök igen.</p><button class="btn on" onclick="location.reload()">Ladda om</button>';
     v.innerHTML="";v.appendChild(m)});
