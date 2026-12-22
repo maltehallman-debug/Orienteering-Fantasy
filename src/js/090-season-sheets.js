@@ -30,6 +30,7 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
+  flyOut();
   if (RM || md.dataset.swiped || !getComputedStyle(md).animationName) {
     $("#modal").innerHTML = "";
     return;
@@ -112,8 +113,11 @@ function closeModal(fromPop) {
       v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) : 0; /* px per ms, downwards */
     const ease = "cubic-bezier(.32,.72,0,1)";
     if (dy > Math.min(140, sh.offsetHeight * 0.3) || (v > 0.5 && dy > 24)) {
-      sh.style.transition = `transform .26s ${ease}`;
-      md.style.transition = "background-color .26s ease-out";
+      /* it leaves at the speed of the finger */
+      const ms = Math.round(Math.max(130, Math.min(280, ((sh.offsetHeight - dy) / Math.max(v, 0.4)) * 1.4)));
+      flyOut();
+      sh.style.transition = `transform ${ms}ms ${v > 0.5 ? "cubic-bezier(.2,.6,.4,1)" : ease}`;
+      md.style.transition = `background-color ${ms}ms ease-out`;
       sh.style.transform = "translate3d(0,100%,0)";
       md.style.backgroundColor = "rgba(15,23,42,0)";
       md.dataset.swiped = "1";
@@ -122,16 +126,22 @@ function closeModal(fromPop) {
         phForm = null;
         phMsg = "";
         closeModal();
-      }, 250);
+      }, ms - 10);
     } else {
-      sh.style.transition = `transform .32s ${ease}`;
-      md.style.transition = "background-color .32s ease-out";
+      /* let go too early: back up again, with the speed it had */
       sh.style.transform = "";
+      md.style.transition = "background-color .32s ease-out";
       md.style.backgroundColor = "";
-      setTimeout(() => {
-        sh.style.transition = "";
-        md.style.transition = "";
-      }, 340);
+      const back = spring(
+        [dy],
+        19,
+        1,
+        ([y]) => (sh.style.transform = y > 0.3 ? `translate3d(0,${y.toFixed(1)}px,0)` : ""),
+        () => (sh.style.transition = md.style.transition = ""),
+      );
+      sh.style.transform = `translate3d(0,${dy}px,0)`;
+      back.to([0], [v * 1000]);
+      sh.addEventListener("touchstart", back.stop, { once: true, passive: true });
     }
   };
   addEventListener("touchend", end, { passive: true });

@@ -1,0 +1,11 @@
+/* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight to and from a profile (117-card-flight.js) ---- */
+.lean{--g:var(--lf,0);transition:none!important}
+.sqc.lean .lc:not(#_),.lineup .lc.lean:not(#_){transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-6px)) scale(calc(1 + var(--lf,0)*.06))!important;transition:none!important}
+.rp-fc.lean .lc:not(#_),#cardZoom .rp-zc.lean .lc:not(#_){transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(1 + var(--lf,0)*.05))!important;transition:none!important}
+.sqc.lean .lc-shd:not(#_),.lc-w:has(.lc.lean) .lc-shd:not(#_){translate:none;transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-3px)) scale(calc(1 + var(--lf,0)*.055));transition:none}
+.sqc-sh:has(.lc.fly) .lc-shd:not(#_),.lc-w:has(.lc.fly) .lc-shd:not(#_){visibility:hidden}
+.fly:not(#_){visibility:hidden!important}
+.fly-card{position:fixed;left:0;top:0;z-index:400;pointer-events:none;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 20px 18px rgba(0,20,38,.4))}
+.fly-card .lc:not(#_){animation:none;width:100%;margin:0}
+/* a row of one box has no next box to peek at */
+@media (max-width:999px){.rail>.card:only-child:not(#_){flex-basis:100%}}

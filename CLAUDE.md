@@ -56,6 +56,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 |---|---|
 | 005-core | `$`, `esc`, number and date formats, avatars |
 | 010-theme-terrain, 020-motion | contour background, scroll and press effects |
+| 022-spring | `spring()`, the weight of what a finger moves; cards that lean (look in `175-touch-motion.css`) |
 | 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
 | 030-demo-design | the `DX` look, the week's course and its places |
 | 035-plan | A/B order, chips, boost, auto-save |
@@ -72,6 +73,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
 | 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
+| 117-card-flight | the card that flies from the squad or the list into the runner's profile and home again |
 | 115-runner-sheet, 118-photo-cutout, 120-photos-avatar | runner profile, removing a photo's background in the browser (`vendor/selfie-segmentation-*`, and `vendor/mediapipe-vision-*` for the one person who is pressed; stored next to the photo, `photo_submissions.cut`), photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
 | 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |

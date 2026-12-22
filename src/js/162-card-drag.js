@@ -63,10 +63,20 @@ if (MAP) {
     const list = targets(i);
     list.forEach((el) => el.classList.add("dg-ok"));
     root.classList.add("dg-on");
-    drag = { i, g, r, x0: x, y0: y, x, y, vx: 0, list, over: null, raf: 0 };
+    drag = { i, g, r, x0: x, y0: y, x, y, list, over: null, raf: 0, s: null };
+    drag.s = spring([0, 0, 1], 24, 0.72, pose(drag));
+    drag.s.to([0, 0, 1.12]);
     buzz("tap");
     drag.raf = requestAnimationFrame(step);
   }
+  /* the lifted card trails the finger a little, and leans into the way it moves */
+  const pose =
+    (d) =>
+    ([x, y, z]) => {
+      const lim = (q, m) => Math.max(-m, Math.min(m, q)).toFixed(2),
+        [vx, vy] = d.s ? d.s.v : [0, 0];
+      d.g.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(700px) rotateY(${lim(vx * 0.022, 26)}deg) rotateX(${lim(-vy * 0.022, 22)}deg) rotate(${lim(vx * 0.007, 9)}deg) scale(${z.toFixed(3)})`;
+    };
   /* the card you are over leaves its place for the one that is free */
   function hover(el) {
     const d = drag;
@@ -96,8 +106,7 @@ if (MAP) {
       low = innerHeight - 110,
       s = d.y < top ? (d.y - top) / 9 : d.y > low ? (d.y - low) / 9 : 0;
     if (s) scrollBy({ top: Math.max(-13, Math.min(13, s)), behavior: "instant" });
-    d.vx *= 0.86;
-    d.g.style.transform = `translate3d(${d.x - d.x0}px,${d.y - d.y0}px,0) rotate(${Math.max(-9, Math.min(9, d.vx * 0.5)).toFixed(2)}deg) scale(1.1)`;
+    d.s.to([d.x - d.x0, d.y - d.y0, 1.12]);
     const cx = d.r.left + d.r.width / 2 + d.x - d.x0,
       cy = d.r.top + d.r.height / 2 + d.y - d.y0;
     let best = null,
@@ -142,26 +151,23 @@ if (MAP) {
     /* the lifted card lands in its place, and the real one takes over */
     const home = cardEl(d.i),
       sh = home && home.querySelector(".sqc-sh");
-    if (!sh || RM) return d.g.remove();
+    if (!sh || RM) {
+      d.s.stop();
+      return d.g.remove();
+    }
     const b = sh.getBoundingClientRect();
     sh.style.visibility = "hidden";
     const end = () => {
       sh.style.visibility = "";
       d.g.remove();
     };
-    const a = d.g.animate(
-      [
-        { transform: d.g.style.transform },
-        { transform: `translate3d(${b.left - d.r.left}px,${b.top - d.r.top}px,0) rotate(0deg) scale(1)` },
-      ],
-      {
-        duration: 380,
-        easing: "cubic-bezier(.22,1.15,.36,1)",
-        fill: "forwards",
-      },
-    );
+    /* on with the speed it has, down into its place */
+    const land = spring([...d.s.x], 17, 0.78, pose(d), end);
+    d.s.stop();
+    land.v = [...d.s.v];
+    d.s = land;
+    land.to([b.left - d.r.left, b.top - d.r.top, 1]);
     d.g.classList.add("dg-down");
-    a.onfinish = a.oncancel = end;
   }
   document.addEventListener("pointerdown", (e) => {
     if (drag || !e.isPrimary || e.button || swapSel !== null || tab !== "team") return;
@@ -177,7 +183,6 @@ if (MAP) {
   });
   addEventListener("pointermove", (e) => {
     if (drag) {
-      drag.vx += e.clientX - drag.x;
       drag.x = e.clientX;
       drag.y = e.clientY;
     } else if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > (press.touch ? 9 : 6)) press.touch ? unpress() : lift();

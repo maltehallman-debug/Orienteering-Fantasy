@@ -139,6 +139,7 @@ function profile(i) {
           : v === 3
             ? `<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i, "lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
             : `<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i, "lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}</div></div></header>`;
+  const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
@@ -157,6 +158,7 @@ function profile(i) {
    ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>Köp <span>${fm(p)}</span></button>${why ? `<p>${esc(why)}</p>` : ""}`}</div>` : ""}</div>`,
   );
   fitName();
+  if (opens) flyIn(i);
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }

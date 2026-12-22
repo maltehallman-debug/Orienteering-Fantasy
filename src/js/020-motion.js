@@ -57,9 +57,8 @@ const revealIO =
                   el.classList.add("settled");
                   el.style.removeProperty("--rd");
                 }, 1700);
-              }
-              /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
-              else if (
+              } else if (
+                /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
                 el.classList.contains("rv-in") &&
                 e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : innerHeight) - 2
               ) {
@@ -103,20 +102,22 @@ if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
       let c = e.target.closest && e.target.closest(".rc:not(.slot),.sqc,.lineup .lc,.rp-fc,.rp-zc,#mrows tr,#view .grid2>.card");
       if (c && c.matches(".card") && !c.querySelector(".av")) c = null;
       if (tcard && tcard !== c) {
+        leanOff(tcard);
         tcard.classList.remove("tilt");
         tcard.style.removeProperty("--rx");
         tcard.style.removeProperty("--ry");
       }
       tcard = c;
       if (!c) return;
-      const b = c.getBoundingClientRect(),
-        x = (e.clientX - b.left) / b.width,
-        y = (e.clientY - b.top) / b.height,
-        row = c.tagName === "TR";
       const fifa = c.matches(".sqc,.lineup .lc,.rp-fc,.rp-zc");
+      const b = c.getBoundingClientRect(),
+        x = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)),
+        y = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)),
+        row = c.tagName === "TR";
+      if (fifa) return leanTo(c, x, y);
       c.classList.add("tilt");
-      c.style.setProperty("--rx", ((0.5 - y) * (row ? 9 : fifa ? 16 : 10)).toFixed(2) + "deg");
-      c.style.setProperty("--ry", ((x - 0.5) * (row ? 2.4 : fifa ? 20 : 12)).toFixed(2) + "deg");
+      c.style.setProperty("--rx", ((0.5 - y) * (row ? 9 : 10)).toFixed(2) + "deg");
+      c.style.setProperty("--ry", ((x - 0.5) * (row ? 2.4 : 12)).toFixed(2) + "deg");
       c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
     },
@@ -124,6 +125,7 @@ if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
   );
   document.addEventListener("pointerleave", () => {
     if (tcard) {
+      leanOff(tcard);
       tcard.classList.remove("tilt");
       tcard = null;
     }
@@ -152,15 +154,11 @@ if (!RM) {
     const b = c.getBoundingClientRect(),
       x = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)),
       y = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height));
-    c.classList.add("tilt");
-    c.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
-    c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
-    c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-    c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    leanTo(c, x, y);
   };
   const off = () => {
     if (tc) {
-      tc.classList.remove("tilt");
+      leanOff(tc);
       tc = null;
     }
   };

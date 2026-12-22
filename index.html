@@ -3858,6 +3858,17 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes wkcPop{from{scale:.4;opacity:0}}
 @keyframes wkcLeg{from{transform:scaleX(0)}}
 @keyframes wkcHit{35%{scale:1.13;background:#0d6fb5}}
+/* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight to and from a profile (117-card-flight.js) ---- */
+.lean{--g:var(--lf,0);transition:none!important}
+.sqc.lean .lc:not(#_),.lineup .lc.lean:not(#_){transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-6px)) scale(calc(1 + var(--lf,0)*.06))!important;transition:none!important}
+.rp-fc.lean .lc:not(#_),#cardZoom .rp-zc.lean .lc:not(#_){transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(1 + var(--lf,0)*.05))!important;transition:none!important}
+.sqc.lean .lc-shd:not(#_),.lc-w:has(.lc.lean) .lc-shd:not(#_){translate:none;transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-3px)) scale(calc(1 + var(--lf,0)*.055));transition:none}
+.sqc-sh:has(.lc.fly) .lc-shd:not(#_),.lc-w:has(.lc.fly) .lc-shd:not(#_){visibility:hidden}
+.fly:not(#_){visibility:hidden!important}
+.fly-card{position:fixed;left:0;top:0;z-index:400;pointer-events:none;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 20px 18px rgba(0,20,38,.4))}
+.fly-card .lc:not(#_){animation:none;width:100%;margin:0}
+/* a row of one box has no next box to peek at */
+@media (max-width:999px){.rail>.card:only-child:not(#_){flex-basis:100%}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -4719,9 +4730,8 @@ const revealIO =
                   el.classList.add("settled");
                   el.style.removeProperty("--rd");
                 }, 1700);
-              }
-              /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
-              else if (
+              } else if (
+                /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
                 el.classList.contains("rv-in") &&
                 e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : innerHeight) - 2
               ) {
@@ -4765,20 +4775,22 @@ if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
       let c = e.target.closest && e.target.closest(".rc:not(.slot),.sqc,.lineup .lc,.rp-fc,.rp-zc,#mrows tr,#view .grid2>.card");
       if (c && c.matches(".card") && !c.querySelector(".av")) c = null;
       if (tcard && tcard !== c) {
+        leanOff(tcard);
         tcard.classList.remove("tilt");
         tcard.style.removeProperty("--rx");
         tcard.style.removeProperty("--ry");
       }
       tcard = c;
       if (!c) return;
-      const b = c.getBoundingClientRect(),
-        x = (e.clientX - b.left) / b.width,
-        y = (e.clientY - b.top) / b.height,
-        row = c.tagName === "TR";
       const fifa = c.matches(".sqc,.lineup .lc,.rp-fc,.rp-zc");
+      const b = c.getBoundingClientRect(),
+        x = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)),
+        y = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)),
+        row = c.tagName === "TR";
+      if (fifa) return leanTo(c, x, y);
       c.classList.add("tilt");
-      c.style.setProperty("--rx", ((0.5 - y) * (row ? 9 : fifa ? 16 : 10)).toFixed(2) + "deg");
-      c.style.setProperty("--ry", ((x - 0.5) * (row ? 2.4 : fifa ? 20 : 12)).toFixed(2) + "deg");
+      c.style.setProperty("--rx", ((0.5 - y) * (row ? 9 : 10)).toFixed(2) + "deg");
+      c.style.setProperty("--ry", ((x - 0.5) * (row ? 2.4 : 12)).toFixed(2) + "deg");
       c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
     },
@@ -4786,6 +4798,7 @@ if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
   );
   document.addEventListener("pointerleave", () => {
     if (tcard) {
+      leanOff(tcard);
       tcard.classList.remove("tilt");
       tcard = null;
     }
@@ -4814,15 +4827,11 @@ if (!RM) {
     const b = c.getBoundingClientRect(),
       x = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)),
       y = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height));
-    c.classList.add("tilt");
-    c.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
-    c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
-    c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-    c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    leanTo(c, x, y);
   };
   const off = () => {
     if (tc) {
-      tc.classList.remove("tilt");
+      leanOff(tc);
       tc = null;
     }
   };
@@ -4873,6 +4882,79 @@ const centerOf = (el) => {
   const b = el.getBoundingClientRect();
   return [b.left + b.width / 2, b.top + b.height / 2];
 };
+/* ---------- springs ----------
+   What a finger moves has weight: it starts from where it is, keeps the speed it has and can be sent somewhere else at any
+   moment. spring() moves a few numbers together; `w` is how fast (about 12 calm, 26 quick), `z` how much it swings (1 none,
+   .5 a lot). draw(x) gets the numbers every frame, rest() comes when they have stopped. */
+function spring(x, w, z, draw, rest) {
+  const s = { x: [...x], v: x.map(() => 0), goal: [...x], w, z, on: false };
+  let last = 0;
+  const frame = (now) => {
+    if (!s.on) return;
+    let left = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    for (; left > 0; left -= 0.008) {
+      const dt = Math.min(0.008, left);
+      s.x.forEach((q, k) => {
+        s.v[k] += (s.w * s.w * (s.goal[k] - q) - 2 * s.z * s.w * s.v[k]) * dt;
+        s.x[k] += s.v[k] * dt;
+      });
+    }
+    if (s.x.every((q, k) => Math.abs(q - s.goal[k]) < 0.004 && Math.abs(s.v[k]) < 0.05)) {
+      s.x = [...s.goal];
+      s.v = s.v.map(() => 0);
+      s.on = false;
+      draw(s.x);
+      if (rest) rest();
+      return;
+    }
+    draw(s.x);
+    requestAnimationFrame(frame);
+  };
+  s.to = (goal, v) => {
+    s.goal = [...goal];
+    if (v) s.v = [...v];
+    if (s.on) return;
+    s.on = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  };
+  s.stop = () => (s.on = false);
+  return s;
+}
+/* a runner's card under the pointer leans toward it and catches the light there; let go, it swings back.
+   --rx/--ry how it leans, --mx/--my where the light is, --lf how far it is lifted (look in 175-touch-motion.css) */
+const leans = new WeakMap();
+function leanTo(c, x, y) {
+  let s = leans.get(c);
+  if (!s) {
+    s = spring(
+      [0, 0, 50, 20, 0],
+      17,
+      0.42,
+      ([rx, ry, mx, my, lf]) => {
+        c.classList.add("lean");
+        const p = (n, v, u) => c.style.setProperty(n, v.toFixed(2) + u);
+        p("--rx", rx, "deg");
+        p("--ry", ry, "deg");
+        p("--mx", mx, "%");
+        p("--my", my, "%");
+        p("--lf", Math.max(0, lf), "");
+      },
+      () => {
+        if (s.goal[4]) return;
+        c.classList.remove("lean");
+        ["--rx", "--ry", "--mx", "--my", "--lf"].forEach((n) => c.style.removeProperty(n));
+      },
+    );
+    leans.set(c, s);
+  }
+  s.to([(0.5 - y) * 22, (x - 0.5) * 26, x * 100, y * 100, 1]);
+}
+function leanOff(c) {
+  const s = leans.get(c);
+  if (s) s.to([0, 0, s.goal[2], s.goal[3], 0]);
+}
 /* saved squads use stable runner ids, never array positions: the data is rebuilt daily and positions shift */
 const RI = new Map(D.runners.map((r, i) => [r.id, i]));
 /* runners used to be "name|H"; now they are "name|club|H". An old id still finds its runner when only one runner has that name */
@@ -9347,6 +9429,7 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
+  flyOut();
   if (RM || md.dataset.swiped || !getComputedStyle(md).animationName) {
     $("#modal").innerHTML = "";
     return;
@@ -9429,8 +9512,11 @@ function closeModal(fromPop) {
       v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) : 0; /* px per ms, downwards */
     const ease = "cubic-bezier(.32,.72,0,1)";
     if (dy > Math.min(140, sh.offsetHeight * 0.3) || (v > 0.5 && dy > 24)) {
-      sh.style.transition = `transform .26s ${ease}`;
-      md.style.transition = "background-color .26s ease-out";
+      /* it leaves at the speed of the finger */
+      const ms = Math.round(Math.max(130, Math.min(280, ((sh.offsetHeight - dy) / Math.max(v, 0.4)) * 1.4)));
+      flyOut();
+      sh.style.transition = `transform ${ms}ms ${v > 0.5 ? "cubic-bezier(.2,.6,.4,1)" : ease}`;
+      md.style.transition = `background-color ${ms}ms ease-out`;
       sh.style.transform = "translate3d(0,100%,0)";
       md.style.backgroundColor = "rgba(15,23,42,0)";
       md.dataset.swiped = "1";
@@ -9439,16 +9525,22 @@ function closeModal(fromPop) {
         phForm = null;
         phMsg = "";
         closeModal();
-      }, 250);
+      }, ms - 10);
     } else {
-      sh.style.transition = `transform .32s ${ease}`;
-      md.style.transition = "background-color .32s ease-out";
+      /* let go too early: back up again, with the speed it had */
       sh.style.transform = "";
+      md.style.transition = "background-color .32s ease-out";
       md.style.backgroundColor = "";
-      setTimeout(() => {
-        sh.style.transition = "";
-        md.style.transition = "";
-      }, 340);
+      const back = spring(
+        [dy],
+        19,
+        1,
+        ([y]) => (sh.style.transform = y > 0.3 ? `translate3d(0,${y.toFixed(1)}px,0)` : ""),
+        () => (sh.style.transition = md.style.transition = ""),
+      );
+      sh.style.transform = `translate3d(0,${dy}px,0)`;
+      back.to([0], [v * 1000]);
+      sh.addEventListener("touchstart", back.stop, { once: true, passive: true });
     }
   };
   addEventListener("touchend", end, { passive: true });
@@ -10330,7 +10422,7 @@ function leaguesView() {
     .join("")}
    <div class="card lg-new"><h3>${myLeagues.length ? "Ny liga" : "Starta din första liga"}</h3>
     <div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
-    <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Kod, t.ex. NAMN-1A2B" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
+    <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
     ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}</div>
   </section>
   ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
@@ -10592,6 +10684,7 @@ function profile(i) {
           : v === 3
             ? `<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i, "lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
             : `<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i, "lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}</div></div></header>`;
+  const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
@@ -10610,6 +10703,7 @@ function profile(i) {
    ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>Köp <span>${fm(p)}</span></button>${why ? `<p>${esc(why)}</p>` : ""}`}</div>` : ""}</div>`,
   );
   fitName();
+  if (opens) flyIn(i);
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }
@@ -10633,6 +10727,108 @@ addEventListener("resize", () => fitName(), { passive: true });
 if (document.fonts) {
   document.fonts.ready.then(() => fitName());
   document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => fitName());
+}
+/* ---------- the card's flight ----------
+   A runner's profile opens from the card, row or picture that was pressed: the card leaves its place there, turns in the
+   air and lands in the profile. When the profile closes it flies home, if home is still on the screen. */
+let flyHomeOf = null /* where the open profile's card came from: { i, el, r: its place then, small } */,
+  flyPress = null;
+document.addEventListener(
+  "click",
+  (e) => {
+    const b = e.target.closest && e.target.closest("[data-prof]");
+    if (!b) return;
+    const row = b.closest(".sqc,.lc-w,tr,li") || b,
+      el = b.closest(".lc") || row.querySelector(".lc") || row.querySelector(".av") || b.querySelector(".av");
+    flyPress = el && { i: +b.dataset.prof, el, r: el.getBoundingClientRect(), small: !el.matches(".lc"), t: performance.now() };
+  },
+  true,
+);
+const flyPose = (r, w) => [r.left + r.width / 2, r.top + r.height / 2, w];
+/* `from` and `to` give a middle and a width in every frame, since both may move meanwhile */
+function flyCard(fc, from, to, home, done) {
+  const lc = fc.querySelector(".lc"),
+    w = fc.offsetWidth,
+    g = document.createElement("div");
+  g.className = "fly-card rp-zc";
+  g.setAttribute("aria-hidden", "true");
+  g.style.width = w + "px";
+  g.innerHTML = lc.outerHTML;
+  document.body.append(g);
+  const h = g.offsetHeight,
+    side = Math.sign(to()[0] - from()[0]) || 1;
+  const draw = ([q]) => {
+    const a = from(),
+      b = to(),
+      air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
+      mix = (k) => a[k] + (b[k] - a[k]) * q,
+      tilt = home ? 1 - q : q;
+    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(1)}px,${(mix(1) - h / 2 - air * 26).toFixed(1)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(1)}deg) rotateX(${(-air * 10).toFixed(1)}deg) rotate(${(-7 * tilt).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(3)})`;
+    /* a card that comes from a small picture grows out of it */
+    const small = home ? flyHomeOf && flyHomeOf.small && 1 - q : flyHomeOf && flyHomeOf.small && q;
+    g.style.opacity = small === false || small === null ? 1 : Math.max(0, Math.min(1, small * 3.4)).toFixed(2);
+  };
+  draw([0]);
+  const s = spring([0], home ? 15 : 12.5, home ? 0.95 : 0.8, draw, () => {
+    done();
+    /* the real card is drawn before this one goes: never a frame with neither */
+    requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
+  });
+  s.to([1]);
+}
+function flyIn(i) {
+  const p = flyPress;
+  flyPress = null;
+  flyHomeOf = null;
+  const fc = document.querySelector("#modal .rp-fc"),
+    fl = fc && fc.querySelector(".rp-fl");
+  if (RM || !MAP || !fl || !p || p.i !== i || performance.now() - p.t > 700 || !p.r.width) return;
+  flyHomeOf = p;
+  fl.querySelector(".lc")
+    .getAnimations()
+    .forEach((a) => a.finish());
+  fc.classList.add("fly");
+  if (!p.small) p.el.classList.add("fly");
+  const w = fc.offsetWidth;
+  flyCard(
+    fc,
+    () => flyPose(p.r, p.r.width),
+    () => flyPose(fl.isConnected ? fl.getBoundingClientRect() : p.r, w),
+    false,
+    () => {
+      fc.classList.remove("fly");
+      p.el.classList.remove("fly");
+    },
+  );
+}
+/* called when the profile starts to leave, however it is closed */
+function flyOut() {
+  const p = flyHomeOf,
+    fc = document.querySelector("#modal .rp-fc:not(.fly)");
+  if (!p || !fc || RM) return;
+  const el = p.el.isConnected
+    ? p.el
+    : document.querySelector(p.small ? `#view tr[data-v="${p.i}"] .av` : `#view .sqc[data-card="${p.i}"] .lc`);
+  if (!el) return;
+  const r = el.getBoundingClientRect(),
+    a = fc.getBoundingClientRect(),
+    from = flyPose(a, fc.offsetWidth);
+  if (!r.width || r.bottom < 60 || r.top > innerHeight - 60 || a.top > innerHeight) return;
+  fc.classList.add("fly");
+  if (!p.small) el.classList.add("fly");
+  flyCard(
+    fc,
+    () => from,
+    () => {
+      const b = el.isConnected ? el.getBoundingClientRect() : r;
+      return flyPose(b, b.width);
+    },
+    true,
+    () => {
+      el.classList.remove("fly");
+      flyHomeOf = null;
+    },
+  );
 }
 /* ---- a runner photo without its background (MAP): a small model finds the person, here in the browser, so the photo is not sent
    anywhere for it. It is fetched only when someone picks a photo. Whatever goes wrong, the plain photo is used and fades into the card ---- */
@@ -12276,6 +12472,7 @@ function signOutAll() {
 let navved = false; /* the player has moved between pages since the start */
 function nav(apply) {
   navved = true;
+  const from = STAGE_TAB[lastTab];
   /* the old page stays on screen while the new one is built (no fade-out, so never a blank screen), then the new one
      is swapped in and fades up as one block */
   apply();
@@ -12286,11 +12483,34 @@ function nav(apply) {
   } catch (e) {}
   render();
   settlePage();
+  pageFrom(from, STAGE_TAB[tab]);
   requestAnimationFrame(() => {
     settlePage();
     requestAnimationFrame(settlePage);
   });
   setTimeout(settlePage, 120);
+}
+/* the new page comes in from where the runner on the map is heading: its boxes one after another, the title a little further.
+   They only slide, so glass and photos show from the first frame ("dxM": settlePage leaves them alone) */
+function pageFrom(from, to) {
+  if (RM || !MAP || from === undefined || to === undefined || from === to) return;
+  const dir = to > from ? 1 : -1,
+    wide = innerWidth > 760 ? 54 : 34;
+  const slide = (el, d, k) =>
+    el.animate([{ transform: `translate3d(${dir * d}px,0,0)` }, { transform: "none" }], {
+      id: "dxMpage",
+      duration: 640,
+      delay: Math.min(k, 6) * 42,
+      easing: "cubic-bezier(.16,1,.3,1)",
+      fill: "backwards",
+      composite: "add",
+    });
+  document.querySelectorAll("#hero h1,#view>h2").forEach((el) => slide(el, wide * 1.5, 0));
+  let k = 0;
+  for (const el of document.querySelectorAll("#facts>div,#view>*:not(h2),#view .hm-side>*")) {
+    const r = el.getBoundingClientRect();
+    if (r.height && r.top < innerHeight) slide(el, wide, k++);
+  }
 }
 /* the parts above the page (intro, numbers, course, account button) are redrawn on every render, and many renders come
    in the first seconds (the login, photos, leagues answering). Writing them only when they changed, and then patching
@@ -12312,7 +12532,7 @@ function setHTML(el, html) {
 }
 /* a small DOM morph: keeps every node that is still there, changes only what differs */
 let lastTab = null;
-const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "ok"]; /* "ok": a photo that has loaded */
+const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "fly", "ok"]; /* "ok": a photo that has loaded */
 function morphNode(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && (a.dataset.card || "") !== (b.dataset.card || ""))) {
     a.replaceWith(b);
@@ -15662,10 +15882,20 @@ if (MAP) {
     const list = targets(i);
     list.forEach((el) => el.classList.add("dg-ok"));
     root.classList.add("dg-on");
-    drag = { i, g, r, x0: x, y0: y, x, y, vx: 0, list, over: null, raf: 0 };
+    drag = { i, g, r, x0: x, y0: y, x, y, list, over: null, raf: 0, s: null };
+    drag.s = spring([0, 0, 1], 24, 0.72, pose(drag));
+    drag.s.to([0, 0, 1.12]);
     buzz("tap");
     drag.raf = requestAnimationFrame(step);
   }
+  /* the lifted card trails the finger a little, and leans into the way it moves */
+  const pose =
+    (d) =>
+    ([x, y, z]) => {
+      const lim = (q, m) => Math.max(-m, Math.min(m, q)).toFixed(2),
+        [vx, vy] = d.s ? d.s.v : [0, 0];
+      d.g.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(700px) rotateY(${lim(vx * 0.022, 26)}deg) rotateX(${lim(-vy * 0.022, 22)}deg) rotate(${lim(vx * 0.007, 9)}deg) scale(${z.toFixed(3)})`;
+    };
   /* the card you are over leaves its place for the one that is free */
   function hover(el) {
     const d = drag;
@@ -15695,8 +15925,7 @@ if (MAP) {
       low = innerHeight - 110,
       s = d.y < top ? (d.y - top) / 9 : d.y > low ? (d.y - low) / 9 : 0;
     if (s) scrollBy({ top: Math.max(-13, Math.min(13, s)), behavior: "instant" });
-    d.vx *= 0.86;
-    d.g.style.transform = `translate3d(${d.x - d.x0}px,${d.y - d.y0}px,0) rotate(${Math.max(-9, Math.min(9, d.vx * 0.5)).toFixed(2)}deg) scale(1.1)`;
+    d.s.to([d.x - d.x0, d.y - d.y0, 1.12]);
     const cx = d.r.left + d.r.width / 2 + d.x - d.x0,
       cy = d.r.top + d.r.height / 2 + d.y - d.y0;
     let best = null,
@@ -15741,26 +15970,23 @@ if (MAP) {
     /* the lifted card lands in its place, and the real one takes over */
     const home = cardEl(d.i),
       sh = home && home.querySelector(".sqc-sh");
-    if (!sh || RM) return d.g.remove();
+    if (!sh || RM) {
+      d.s.stop();
+      return d.g.remove();
+    }
     const b = sh.getBoundingClientRect();
     sh.style.visibility = "hidden";
     const end = () => {
       sh.style.visibility = "";
       d.g.remove();
     };
-    const a = d.g.animate(
-      [
-        { transform: d.g.style.transform },
-        { transform: `translate3d(${b.left - d.r.left}px,${b.top - d.r.top}px,0) rotate(0deg) scale(1)` },
-      ],
-      {
-        duration: 380,
-        easing: "cubic-bezier(.22,1.15,.36,1)",
-        fill: "forwards",
-      },
-    );
+    /* on with the speed it has, down into its place */
+    const land = spring([...d.s.x], 17, 0.78, pose(d), end);
+    d.s.stop();
+    land.v = [...d.s.v];
+    d.s = land;
+    land.to([b.left - d.r.left, b.top - d.r.top, 1]);
     d.g.classList.add("dg-down");
-    a.onfinish = a.oncancel = end;
   }
   document.addEventListener("pointerdown", (e) => {
     if (drag || !e.isPrimary || e.button || swapSel !== null || tab !== "team") return;
@@ -15776,7 +16002,6 @@ if (MAP) {
   });
   addEventListener("pointermove", (e) => {
     if (drag) {
-      drag.vx += e.clientX - drag.x;
       drag.x = e.clientX;
       drag.y = e.clientY;
     } else if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > (press.touch ? 9 : 6)) press.touch ? unpress() : lift();

@@ -100,6 +100,7 @@ function signOutAll() {
 let navved = false; /* the player has moved between pages since the start */
 function nav(apply) {
   navved = true;
+  const from = STAGE_TAB[lastTab];
   /* the old page stays on screen while the new one is built (no fade-out, so never a blank screen), then the new one
      is swapped in and fades up as one block */
   apply();
@@ -110,11 +111,34 @@ function nav(apply) {
   } catch (e) {}
   render();
   settlePage();
+  pageFrom(from, STAGE_TAB[tab]);
   requestAnimationFrame(() => {
     settlePage();
     requestAnimationFrame(settlePage);
   });
   setTimeout(settlePage, 120);
+}
+/* the new page comes in from where the runner on the map is heading: its boxes one after another, the title a little further.
+   They only slide, so glass and photos show from the first frame ("dxM": settlePage leaves them alone) */
+function pageFrom(from, to) {
+  if (RM || !MAP || from === undefined || to === undefined || from === to) return;
+  const dir = to > from ? 1 : -1,
+    wide = innerWidth > 760 ? 54 : 34;
+  const slide = (el, d, k) =>
+    el.animate([{ transform: `translate3d(${dir * d}px,0,0)` }, { transform: "none" }], {
+      id: "dxMpage",
+      duration: 640,
+      delay: Math.min(k, 6) * 42,
+      easing: "cubic-bezier(.16,1,.3,1)",
+      fill: "backwards",
+      composite: "add",
+    });
+  document.querySelectorAll("#hero h1,#view>h2").forEach((el) => slide(el, wide * 1.5, 0));
+  let k = 0;
+  for (const el of document.querySelectorAll("#facts>div,#view>*:not(h2),#view .hm-side>*")) {
+    const r = el.getBoundingClientRect();
+    if (r.height && r.top < innerHeight) slide(el, wide, k++);
+  }
 }
 /* the parts above the page (intro, numbers, course, account button) are redrawn on every render, and many renders come
    in the first seconds (the login, photos, leagues answering). Writing them only when they changed, and then patching
@@ -136,7 +160,7 @@ function setHTML(el, html) {
 }
 /* a small DOM morph: keeps every node that is still there, changes only what differs */
 let lastTab = null;
-const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "ok"]; /* "ok": a photo that has loaded */
+const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "fly", "ok"]; /* "ok": a photo that has loaded */
 function morphNode(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && (a.dataset.card || "") !== (b.dataset.card || ""))) {
     a.replaceWith(b);
