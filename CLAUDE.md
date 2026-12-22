@@ -64,7 +64,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 055-races-launch | races of a week, countdown, launch and legal constants |
 | 058-week-calendar | the week calendar: the days as a course, races, coming rounds (look in `170-week-calendar.css`) |
 | 060-home | start page (visitor and player), news |
-| 062-ads | "add your photo to your card", for players who have not; the demo can show CourseCraft there instead (`?demo=live&reklam=1`) |
+| 062-ads | "add your photo to your card" ("tell a friend" for players who have); the demo can show CourseCraft there instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |

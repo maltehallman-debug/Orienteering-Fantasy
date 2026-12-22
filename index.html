@@ -7443,21 +7443,28 @@ function homeView() {
 `;
 }
 let newsAll = false;
-/* ---------- the game's own ad, for every player who has not sent a photo: find your own card, put your photo on it, tell a
-   friend. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
+/* ---------- the game's own ad, for every player: find your own card, put your photo on it. Who has sent a photo is asked to
+   tell a friend instead. In its two places the demo can show an experiment instead, unpaid ads for CourseCraft (?demo=live&reklam=1) ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
-const adOwn = () => !PHOTOS_OFF && inUI() && !myPhotos.some((x) => x.status === "approved" || x.status === "pending");
+const adOwn = () => !PHOTOS_OFF && inUI();
+const adHas = () => myPhotos.some((x) => x.status === "approved" || x.status === "pending");
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
 /* a made-up card: the headlamp figure, and on your own the mark where the photo goes */
 const adCard = (tier, d, name, you) =>
   `<span class="ad-c"><span class="lc pc fifa-${tier}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${pcBust(d)}</span>${you ? `<span class="pc-boost">${PH_CAM}Din bild</span>` : ""}<b class="pc-name">${name}</b></span></span>`;
-const adUs = () =>
-  `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
+const adUs = () => {
+  const has = adHas(),
+    find = `<button type="button" class="btn ${has ? "" : "on"}" data-adfind="1">${has ? "Hitta ett kort" : "Hitta ditt kort"}</button>`,
+    tell = `<button type="button" class="btn ${has ? "on" : ""}" data-adtell="1">Tipsa en kompis</button>`;
+  return `<section class="ad-us" aria-label="Bilder på korten"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, has ? "Kompis" : "Du", !has)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>${has ? "Få med kompisarna på korten" : "Sätt ditt ansikte på kortet"}</b><span>${has ? "Du har redan lagt till en bild. Tipsa kompisarna så att de också söker upp sig och lägger till sin." : "Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns."}</span><div class="ad-b">${has ? tell + find : find + tell}</div></div></section>`;
+};
 /* two photo prints, a friend and you, and an arrow that moves like the other ones */
-const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>Din bild på kortet ${goAr()}</b><span>Sök upp dig och lägg till</span></span></button>`;
+const adUsLine = () => {
+  const has = adHas();
+  return `<button type="button" class="ad-line ad-usl" ${has ? "data-adtell" : "data-adfind"}="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>${has ? "Kompisarna på korten" : "Din bild på kortet"} ${goAr()}</b><span>${has ? "Tipsa dem att lägga till sin bild" : "Sök upp dig och lägg till"}</span></span></button>`;
+};
 /* who came from the ad sees "Lägg till foto" pulse on the runner's profile, until it is pressed or five minutes have gone */
 let adAt = 0;
 const adSeek = () => Date.now() - adAt < 3e5;
