@@ -55,7 +55,9 @@ function setsCard(locked) {
     return `<li><button class="st-t ${on ? "on" : ""} ${cur === s ? "sel" : ""}" ${ed ? `data-stedit="${esc(s.id)}"` : `data-stload="${esc(s.id)}"`} aria-label="${ed ? "Ändra" : "Ladda"} ${esc(s.name)}, ${esc(txt)}" title="${esc(s.name)}"><b>${esc(s.name)}</b><small class="${kind}">${kind === "cost" ? `<span>${esc(txt).replace(" −", " </span>−")}` : esc(txt)}</small></button></li>`;
   };
   const free = Array(Math.max(0, 4 - mySets.length))
-    .fill(`<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu">+</button></li>`)
+    .fill(
+      `<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></li>`,
+    )
     .join("");
   return `<section class="card sets" aria-labelledby="setsT"><div class="st-h"><h3 id="setsT">Sparade lag</h3>${undo && !ed ? `<button class="st-b" data-stundo="1">Ångra</button>` : ""}${mySets.length >= 4 && mySets.length < SETS_MAX && !ed ? `<button class="st-b" data-stmode="new">Spara laget</button>` : ""}${mySets.length ? `<button class="st-b" data-stmode="edit" aria-pressed="${ed}">${ed ? "Klar" : "Ändra"}</button>` : ""}</div>
    <ul class="st-l">${mySets.map(tile).join("")}${ed ? "" : free}</ul>

@@ -2447,14 +2447,17 @@ html.cfg-picking *{cursor:crosshair!important}
 .st-h{display:flex;align-items:center;gap:8px;min-height:36px;margin-bottom:6px}.sets .st-h h3{margin:0 auto 0 0!important;font-size:16px!important}
 .st-b{border:0;background:none;padding:8px 6px;min-height:36px;font:700 13px/1.2 var(--font);color:#003c68;cursor:pointer;border-radius:8px}
 .st-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.st-l li{margin:0;padding:0;min-width:0}
-.st-t{display:flex;flex-direction:column;justify-content:center;gap:2px;width:100%;height:60px;padding:4px 6px;border:0;border-radius:12px;background:#fff;color:#002847;text-align:center;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 2px 0 #c3d0dc;transition:translate .1s ease-out}
-.st-t:active{translate:0 2px}
+.st-t{display:flex;flex-direction:column;justify-content:center;gap:2px;width:100%;height:60px;padding:4px 6px;border:0;border-radius:14px;background:linear-gradient(180deg,#fff 40%,#eef3f7);color:#002847;text-align:center;font:inherit;cursor:pointer;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.12),0 3px 0 #b4c2d0,0 8px 10px -5px rgba(0,34,62,.3);transition:translate .1s ease-out}
+.st-t:active{translate:0 2px}.st-t:focus-visible{outline:3px solid #1a6aa8;outline-offset:2px}
 .st-t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* a long name takes two lines: "Medel-distans" */
 .st-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .st-t small{font-size:11px;line-height:1.25;color:#51606f}.st-t small.on{color:#0b6b3a;font-weight:600}.st-t small.cost,.st-t small.bad{color:#a8201a;font-weight:600}
-.st-t.on{background:#fff6c2;box-shadow:inset 0 0 0 1.5px #c79a00,0 2px 0 #c79a00}.st-t.sel{box-shadow:inset 0 0 0 2px #003c68,0 2px 0 #003c68}
-.st-t.add{background:none;box-shadow:none;border:1.5px dashed rgba(0,60,104,.42);color:#003c68;font-size:22px;line-height:1;align-items:center}
+.st-t.on{background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--d-gold-edge),0 8px 10px -5px rgba(70,52,0,.45)}.st-t.on small.on{color:#4a3b00}.st-t.sel{box-shadow:inset 0 0 0 2px #003c68,0 3px 0 #003c68}
+/* a place not used yet: a hollow with a small grey button, like the empty places in the squad */
+.st-t.add{align-items:center;background:linear-gradient(180deg,#dce4ec,#e8eef3 45%);box-shadow:inset 0 3px 6px rgba(0,40,71,.2),inset 0 0 0 1px rgba(0,40,71,.13),0 1px 0 #fff}.st-t.add:active{translate:none}
+.st-t.add svg{box-sizing:border-box;width:32px;height:32px;padding:7px;border-radius:50%;fill:none;stroke:#506274;stroke-width:2.6;stroke-linecap:round;background:linear-gradient(180deg,#f6f9fb,#d9e2ea);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b3c1ce,0 5px 8px -4px rgba(0,34,62,.35);transition:translate .12s,box-shadow .12s}
+.st-t.add:active svg{translate:0 2px;box-shadow:inset 0 1px 0 #fff,0 0 0 #b3c1ce}
 .st-f{display:flex;gap:8px;align-items:center;margin:12px 0 0}.sets .st-f input.name{flex:1;min-width:0;width:100%;margin:0}.st-f .btn{flex:none;white-space:nowrap}
 .st-ed{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 -6px -6px}
 @media (max-width:420px){.st-l{gap:6px}.st-t{padding:4px 3px}.st-t b{font-size:12px}.st-t small{font-size:10.5px;letter-spacing:-.01em}
@@ -8277,7 +8280,9 @@ function setsCard(locked) {
     return `<li><button class="st-t ${on ? "on" : ""} ${cur === s ? "sel" : ""}" ${ed ? `data-stedit="${esc(s.id)}"` : `data-stload="${esc(s.id)}"`} aria-label="${ed ? "Ändra" : "Ladda"} ${esc(s.name)}, ${esc(txt)}" title="${esc(s.name)}"><b>${esc(s.name)}</b><small class="${kind}">${kind === "cost" ? `<span>${esc(txt).replace(" −", " </span>−")}` : esc(txt)}</small></button></li>`;
   };
   const free = Array(Math.max(0, 4 - mySets.length))
-    .fill(`<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu">+</button></li>`)
+    .fill(
+      `<li><button class="st-t add" data-stmode="new" aria-label="Spara laget du har nu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></li>`,
+    )
     .join("");
   return `<section class="card sets" aria-labelledby="setsT"><div class="st-h"><h3 id="setsT">Sparade lag</h3>${undo && !ed ? `<button class="st-b" data-stundo="1">Ångra</button>` : ""}${mySets.length >= 4 && mySets.length < SETS_MAX && !ed ? `<button class="st-b" data-stmode="new">Spara laget</button>` : ""}${mySets.length ? `<button class="st-b" data-stmode="edit" aria-pressed="${ed}">${ed ? "Klar" : "Ändra"}</button>` : ""}</div>
    <ul class="st-l">${mySets.map(tile).join("")}${ed ? "" : free}</ul>
