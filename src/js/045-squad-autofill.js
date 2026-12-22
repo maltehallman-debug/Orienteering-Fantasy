@@ -44,10 +44,7 @@ function squadCard(i, k, show, locked, team) {
      MAP
        ? mapCard(i, {
            sub: [D.runners[i].k],
-           mult: "×" + mult,
-           hi: mult > (team === "A" ? 2 : 1),
            boost: on,
-           r,
            tags: idleTag(i) + entTag(i),
          })
        : `

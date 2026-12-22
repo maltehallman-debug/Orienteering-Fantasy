@@ -122,7 +122,7 @@ function profile(i) {
   /* four ways to draw the top; everything below it is the same */
   const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
     MAP
-      ? mapCard(i, { sub: [esc(ru.k)], r, pv: 1 })
+      ? mapCard(i, { sub: [esc(ru.k)], pv: 1 })
       : `
     <span class="lc-rate"><b>${esc(ru.k)}</b></span><span class="lc-ph"><span class="avw">${avatar(i, "lg")}</span></span>
     <b class="lc-name">${esc(surname(nameOf(i)))}</b>
