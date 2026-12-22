@@ -595,18 +595,13 @@ const stage =
       ]);
       ribbon(1.3, 0.3);
     }
-    /* where the arrow wants to point: the way it runs, and at a control toward the next one */
+    /* where the arrow wants to point: the way it runs. At a control it keeps the way it came, until it runs on */
     function aim(pts) {
-      const k = cut ? cut.b : Math.round(p),
-        still = Math.abs(goal - p) < 0.03 && !route.length;
-      let a, b;
-      if (still && pts[k + 1]) [a, b] = [pts[k], way(pts, k + 0.3, null)];
-      else if (still && hd !== null) return hd;
-      else {
-        a = way(pts, cut ? p - 0.03 : Math.max(-1, p - 0.03));
-        b = way(pts, cut ? p + 0.03 : Math.min(pts.length - 1, p + 0.03));
-        if (goal < p - 0.001) [a, b] = [b, a];
-      }
+      const there = Math.abs(goal - p) < 0.03;
+      if (there && hd !== null) return hw;
+      let a = way(pts, cut ? p - 0.03 : Math.max(-1, p - 0.03)),
+        b = way(pts, there ? p : cut ? p + 0.03 : Math.min(pts.length - 1, p + 0.03));
+      if (goal < p - 0.001) [a, b] = [b, a];
       return Math.atan2(b[1] - a[1], b[0] - a[0]);
     }
     const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
