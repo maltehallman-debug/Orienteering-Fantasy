@@ -97,3 +97,7 @@
 @media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}
 /* the switch for the admin tools stands on the navy map */
 .map .admsw:not(#_){background:#fff;color:var(--d-ink,#0b1220)}.map .admsw .sub:not(#_){color:#51606f}
+
+/* the logo: the cup and the ribbon have their own sides in the drawing (page.html), the name gets the same edge and shade */
+.map .nav .logo .mark{filter:drop-shadow(0 2px 2px rgba(0,14,30,.5))}
+.map .nav .logo b{text-shadow:0 1px 0 #6f93b0,0 3px 4px rgba(0,14,30,.55)}
