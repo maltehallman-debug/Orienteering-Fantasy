@@ -3795,18 +3795,18 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
 .map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}
-/* ---------- unpaid ads (062-ads.js), only in the demo: dark green, so nobody takes them for a part of the game ---------- */
-.ad-box,.ad-line{display:flex;overflow:hidden;background:#17261f;color:#fff!important;text-decoration:none!important;border-radius:20px;box-shadow:0 5px 0 #0a130f,0 22px 44px -26px rgba(0,40,71,.5);transition:translate .1s ease-out,box-shadow .1s ease-out}
-.ad-box:active,.ad-line:active{translate:0 3px;box-shadow:0 2px 0 #0a130f}
+/* ---------- unpaid ads (062-ads.js), only in the demo: their own dark colour, so nobody takes them for a part of the game ---------- */
+.ad-box,.ad-line{display:flex;overflow:hidden;background:#131722;color:#fff!important;text-decoration:none!important;border-radius:20px;box-shadow:0 5px 0 #05070c,0 22px 44px -26px rgba(0,40,71,.5);transition:translate .1s ease-out,box-shadow .1s ease-out}
+.ad-box:active,.ad-line:active{translate:0 3px;box-shadow:0 2px 0 #05070c}
 .ad-box:focus-visible,.ad-line:focus-visible{outline:3px solid #ffe74d;outline-offset:3px}
-.ad-box{flex-direction:column;margin:20px 0 25px}.ad-box .ad-map{display:block;width:100%;height:150px}
+.ad-box{flex-direction:column;margin:20px 0 25px}.ad-box img{display:block;width:100%;height:auto}
 .ad-t{display:block;min-width:0}.ad-box .ad-t{padding:16px 20px 20px}.ad-t>*{display:block}
-.ad-t small{font-size:12px;line-height:1.3;color:#b9cdc2}
-.ad-box b{margin:4px 0 6px;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em}.ad-box .ad-t>span{font-size:15px;line-height:1.45;color:#dfe9e3}
+.ad-t small{font-size:12px;line-height:1.3;color:#b6bdcc}
+.ad-box b{margin:4px 0 6px;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em}.ad-box .ad-t>span{font-size:15px;line-height:1.45;color:#dde2ec}
 .ad-box i{margin-top:12px;font-style:normal;font-weight:700;font-size:15px;color:#ffe74d}
-.ad-line{align-items:stretch;border-radius:14px;margin-top:18px;box-shadow:0 3px 0 #0a130f}.ad-line .ad-map{flex:none;width:92px;height:auto;min-height:76px}.ad-line .ad-t{padding:10px 14px;align-self:center}
-.ad-line b{font-size:15px;line-height:1.3}.ad-line .ad-t>span{font-size:13px;line-height:1.35;color:#dfe9e3}
-@media (min-width:761px){.ad-box{flex-direction:row}.ad-box .ad-map{width:42%;height:auto;min-height:190px;flex:none}.ad-box .ad-t{align-self:center;padding:22px 28px}}
+.ad-line{align-items:stretch;border-radius:14px;margin-top:18px;box-shadow:0 3px 0 #05070c}.ad-line img{flex:none;width:58px;height:auto;align-self:center;margin:10px 0 10px 14px}.ad-line .ad-t{padding:12px 14px;align-self:center}
+.ad-line b{font-size:15px;line-height:1.3}.ad-line .ad-t>span{font-size:13px;line-height:1.35;color:#dde2ec}
+@media (min-width:761px){.ad-box{flex-direction:row}.ad-box img{width:48%;flex:none;align-self:center}.ad-box .ad-t{align-self:center;padding:22px 28px}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -7359,24 +7359,16 @@ function homeView() {
 }
 let newsAll = false;
 /* ---------- an experiment: unpaid ads for CourseCraft (coursecraft.se), only in the demo (?demo=live&reklam=1) ----------
-   What the texts say comes from their own front page. The drawing is ours; their logo is not used. */
+   The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
-/* a piece of an orienteering map with a course on it */
-const AD_MAP = `<svg class="ad-map" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#fff"/>
-  <path d="M-5 120C40 92 84 132 122 112S180 150 172 190H-5zM232-5C226 34 262 52 325 40V-5z" fill="#c9e8b5"/><path d="M196 70c26-14 62-8 70 12s-18 36-44 32-50-30-26-44z" fill="#ffd98a"/>
-  <path d="M-5 34C40 30 58 62 104 58S168 14 214 20" fill="none" stroke="#2ea7e0" stroke-width="3"/>
-  <g fill="none" stroke="#c9753d" stroke-width="1.4"><path d="M-5 78C50 60 86 96 140 84S236 40 325 66"/><path d="M-5 96C52 78 90 114 146 102S240 142 325 118"/><path d="M-5 146C60 126 104 160 160 142S262 170 325 146"/><ellipse cx="70" cy="22" rx="34" ry="13"/><ellipse cx="70" cy="22" rx="18" ry="6"/><ellipse cx="286" cy="92" rx="22" ry="12"/></g>
-  <path d="M120-5C132 40 110 74 134 110s14 50 8 75" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="7 4"/>
-  <g fill="none" stroke="#a626a4" stroke-width="3.2"><path d="M36 122l12 20H24z"/><path d="M46 126l46-32M114 74l52-18M190 57l56 38M247 108l-29 22"/><circle cx="102" cy="84" r="12"/><circle cx="178" cy="50" r="12"/><circle cx="257" cy="101" r="12"/><circle cx="207" cy="138" r="12"/><circle cx="207" cy="138" r="7"/></g>
-  <g fill="#a626a4" font-family="var(--font)" font-size="18" font-weight="700"><text x="84" y="66">1</text><text x="194" y="38">2</text><text x="274" y="94">3</text></g></svg>`;
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
 /* start page: a box of its own after the news */
 const adHome = () =>
   ADS_ON
     ? adLink(
         "ad-box",
-        `${AD_MAP}<span class="ad-t"><small>Obetald reklam</small><b>Lägg egna banor i webbläsaren</b><span>CourseCraft är ett banläggningsprogram för orientering. Lägg banan, gör layouten och exportera till Livelox.</span><i>coursecraft.se ↗</i></span>`,
+        `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><small>Obetald reklam</small><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
     : "";
 /* team page: one line under the week's races */
@@ -7384,7 +7376,7 @@ const adLine = () =>
   ADS_ON
     ? adLink(
         "ad-line",
-        `${AD_MAP}<span class="ad-t"><small>Obetald reklam</small><b>CourseCraft</b><span>Banläggning direkt i webbläsaren ↗</span></span>`,
+        `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><small>Obetald reklam</small><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
     : "";
 function teamView() {
