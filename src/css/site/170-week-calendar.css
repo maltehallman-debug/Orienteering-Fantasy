@@ -1,8 +1,8 @@
 /* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
-.wkc-top{--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
-.wkc-top .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
+:is(.wkc-top,.ih){--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
+:is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
 .wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
-.map #modal .sheet .wkc-top .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0}
 .wkc-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:8px 0 20px;text-align:center}
 .wkc-nav h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-nav div>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
 .wkc-a{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:700 19px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,20,40,.55);transition:translate .1s ease-out,box-shadow .1s ease-out}
@@ -30,9 +30,9 @@
 .wkc-l .on{background:#eaf1f7}.wkc-l .on .go-ar{visibility:hidden}
 .wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
 @media (hover:hover) and (pointer:fine){.wkc-l button:not(.on):hover{background:#f3f6f9}.wkc-a:not(:disabled):hover{background:rgba(255,255,255,.24)}.wkc-r a:hover{text-decoration:underline}}
-@media (max-width:640px){.wkc-top{--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle stands on the map */
-  #modal .sheet:has(.wkc){height:88dvh;background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat,#fff!important}#modal .sheet:has(.wkc)::before{background:rgba(255,255,255,.55)}}
+@media (max-width:640px){:is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
+  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle is seen on the map and on the white */
+  #modal .sheet:has(.wkc){height:88dvh}#modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
 /* the course is drawn from the first control to the last when the sheet opens or the week changes */
 @media (prefers-reduced-motion:no-preference){.wkc-d.race b{animation:wkcPop .45s cubic-bezier(.2,1.3,.4,1) calc(.12s + var(--i)*.07s) backwards}.wkc-d.leg::before{animation:wkcLeg .3s ease-out calc(.1s + var(--i)*.07s) backwards}.wkc-day.hit .wkc-date{animation:wkcHit .6s ease-out}}
 @keyframes wkcPop{from{scale:.4;opacity:0}}

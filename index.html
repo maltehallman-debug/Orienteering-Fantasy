@@ -2120,13 +2120,6 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 .side .fixtures{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ===== Bottom menu: rules and terms in one list ===== */
-.im-list{display:grid;margin-top:8px}
-.im-i{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line,#e5e9ee)}
-.im-i:last-child{border-bottom:0}
-.im-i b{font:700 15px/1.2 var(--font);color:var(--text,#0b0f14)}
-.im-i i{font-style:normal;font-size:22px;line-height:1;color:var(--navy,#003c68)}
-@media (hover:hover) and (pointer:fine){.im-i:hover b{color:var(--navy,#003c68)}}
-.im-i:focus-visible{outline:2px solid var(--navy,#003c68);outline-offset:2px;border-radius:6px}
 /* the third bottom button (Ligor) only where three fit in a row */
 @media (max-width:640px){.bigpills .bp-wide{display:none!important}}
 
@@ -3603,7 +3596,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* boxes: slabs lying on the map, as thick as the buttons and of the same white */
 .map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
   box-shadow:inset 0 2px 0 var(--d-hi),inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--e),0 6px 0 rgba(0,40,71,.1),0 14px 20px -6px rgba(0,34,62,.26),0 30px 46px -20px var(--d-ground)!important}
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival):not(.tbl):not(.dx-art):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival):not(.tbl):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
 
 /* white: buttons, tiles, round controls */
@@ -3819,10 +3812,10 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes adBeat{0%,45%,100%{scale:1}18%{scale:1.06}}
 @keyframes adRing{0%,12%{opacity:.9;transform:none}80%,100%{opacity:0;transform:scale(1.16,1.6)}}
 /* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
-.wkc-top{--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
-.wkc-top .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
+:is(.wkc-top,.ih){--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
+:is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
 .wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
-.map #modal .sheet .wkc-top .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0}
 .wkc-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:8px 0 20px;text-align:center}
 .wkc-nav h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-nav div>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
 .wkc-a{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:700 19px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,20,40,.55);transition:translate .1s ease-out,box-shadow .1s ease-out}
@@ -3850,9 +3843,9 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .wkc-l .on{background:#eaf1f7}.wkc-l .on .go-ar{visibility:hidden}
 .wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
 @media (hover:hover) and (pointer:fine){.wkc-l button:not(.on):hover{background:#f3f6f9}.wkc-a:not(:disabled):hover{background:rgba(255,255,255,.24)}.wkc-r a:hover{text-decoration:underline}}
-@media (max-width:640px){.wkc-top{--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle stands on the map */
-  #modal .sheet:has(.wkc){height:88dvh;background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat,#fff!important}#modal .sheet:has(.wkc)::before{background:rgba(255,255,255,.55)}}
+@media (max-width:640px){:is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
+  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle is seen on the map and on the white */
+  #modal .sheet:has(.wkc){height:88dvh}#modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
 /* the course is drawn from the first control to the last when the sheet opens or the week changes */
 @media (prefers-reduced-motion:no-preference){.wkc-d.race b{animation:wkcPop .45s cubic-bezier(.2,1.3,.4,1) calc(.12s + var(--i)*.07s) backwards}.wkc-d.leg::before{animation:wkcLeg .3s ease-out calc(.1s + var(--i)*.07s) backwards}.wkc-day.hit .wkc-date{animation:wkcHit .6s ease-out}}
 @keyframes wkcPop{from{scale:.4;opacity:0}}
@@ -3869,6 +3862,130 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .fly-card .lc:not(#_){animation:none;width:100%;margin:0}
 /* a row of one box has no next box to peek at */
 @media (max-width:999px){.rail>.card:only-child:not(#_){flex-basis:100%}}
+/* ---------- the rules page (112-rules-page.js): a course of six controls, a calculator, and the way on ---------- */
+.rl-course{list-style:none;margin:0;padding:0;display:grid;gap:30px 22px}
+.map #view .rl-c:not(#_){position:relative;display:grid;grid-template-columns:minmax(0,1fr) 128px;margin:0;padding:0!important;border-radius:22px!important}
+.rl-t{display:grid;grid-template-columns:36px minmax(0,1fr);align-content:center;gap:7px 11px;padding:18px 14px 19px 16px}
+.rl-t i{display:grid;place-items:center;width:36px;height:36px;box-sizing:border-box;border:3px solid #003c68;border-radius:50%;background:#fff;color:#003c68;font:700 19px/1 "Barlow Condensed",var(--font)}
+.rl-t h3:not(#_){align-self:center;margin:0;font:800 18px/1.15 var(--font);letter-spacing:-.02em;color:#002847;text-wrap:balance}
+.rl-t p{grid-column:1/3;margin:0;font:500 15px/1.45 var(--font);color:var(--ds-ink-2,#4d5a67);text-wrap:pretty}
+.rl-v{position:relative;display:grid;place-items:center;min-height:132px;overflow:clip;border-radius:0 22px 22px 0;background:var(--map-lines) center/620px,linear-gradient(160deg,#0d5990,#002c50);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(0,30,60,.3)}
+.rl-v svg{width:86%;max-width:210px;overflow:visible}
+.rl-v .y{fill:#ffe74d}.rl-v .w{fill:#dcebf8}.rl-v .ln{fill:none;stroke:#dcebf8;stroke-linecap:round;stroke-linejoin:round}
+.rl-v text{font-family:"Barlow Condensed",var(--font);font-weight:700}.rl-v .t{font-size:18px}.rl-v .n{font-size:34px}.rl-v .n.dk{font-size:25px;fill:#002847}
+.rl-v svg>*{filter:drop-shadow(0 3px 0 rgba(0,18,38,.42))}
+/* the line to the next control stands in the gap between the boxes */
+.rl-c:not(:last-child)::after{content:"";position:absolute;left:32px;top:calc(100% + 5px);width:4px;height:26px;border-radius:2px;background:#003c68;transform-origin:50% 0}
+.rl-fan{position:relative;display:block;width:126px;height:120px}.rl-fan .ad-c{width:62px;top:22px}.rl-fan .ad-c:nth-child(1){left:-3px;rotate:-10deg}.rl-fan .ad-c:nth-child(3){right:-3px;rotate:10deg}.rl-fan .ad-c:nth-child(2){left:50%;top:9px;width:74px;margin-left:-37px;z-index:1}.rl-fan .ad-c:not(:nth-child(2)) .pc-name{visibility:hidden}
+@media (min-width:761px){.rl-course{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}
+  .map #view .rl-c:not(#_){grid-template-columns:none;grid-template-rows:176px 1fr}.rl-v{order:-1;border-radius:22px 22px 0 0}.rl-t{align-content:start;padding:20px 20px 24px}
+  .rl-c:not(:last-child)::after{left:calc(100% + 1px);top:212px;width:28px;height:4px;transform-origin:0 50%}.rl-c:nth-child(3)::after{display:none}
+  .rl-fan{scale:1.3}}
+
+.rl-calc{position:relative;margin:34px 0 0;padding:24px 18px 26px;border-radius:26px;color:#fff;background:radial-gradient(80% 60% at 20% 0%,#1269ab,rgba(13,89,144,0) 75%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 6px 0 #001a30,0 30px 46px -16px rgba(0,34,62,.5)}
+.rl-calc h3:not(#_){margin:0;font:800 21px/1.2 var(--font);letter-spacing:-.02em;color:#fff}
+.rl-out output{display:flex;align-items:baseline;gap:10px;margin:10px 0 0}.rl-out output b{font:800 92px/.9 "Barlow Condensed",var(--font);letter-spacing:-.02em;color:#ffe74d;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(0,18,38,.5)}.rl-out output span{font:700 19px/1 var(--font)}
+.rl-out p{margin:8px 0 18px;font:600 15px/1.35 var(--font);color:#dcebf8}
+.rl-out ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.rl-out li{display:grid;grid-template-columns:112px minmax(0,1fr) 36px;align-items:center;gap:10px;font:600 14px/1.2 var(--font)}.rl-out li>b{text-align:right;font:700 18px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}
+.rl-out li i{height:12px;border-radius:6px;background:rgba(0,16,34,.45);box-shadow:inset 0 1px 3px rgba(0,10,24,.6);overflow:clip}
+.rl-out li em{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#fff6b8,#ffe74d 55%,#f1cf1c);transform:translateX(calc((var(--w) - 1)*100%))}
+.rl-in{display:grid;gap:19px;margin-top:26px}
+.rl-r{display:grid;gap:5px}.rl-r>span,.rl-s>span{display:flex;justify-content:space-between;align-items:baseline;font:600 15px/1.2 var(--font);color:#dcebf8}.rl-r span b{font:700 23px/1 "Barlow Condensed",var(--font);color:#fff}
+.rl-r input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-4px 0;background:none;cursor:grab;touch-action:pan-y}.rl-r input:active{cursor:grabbing}
+.rl-r input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(#ffe74d,#ffe74d) 0/calc(15px + var(--v)*(100% - 30px)) 100% no-repeat,rgba(0,16,34,.5);box-shadow:inset 0 1px 3px rgba(0,10,24,.5)}
+.rl-r input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(#ffe74d,#ffe74d) 0/calc(15px + var(--v)*(100% - 30px)) 100% no-repeat,rgba(0,16,34,.5)}
+.rl-r input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border:0;border-radius:50%;background:linear-gradient(180deg,#fff,#e3eaf1);box-shadow:inset 0 1px 0 #fff,0 3px 0 #8fa3b6,0 7px 12px rgba(0,12,30,.5);transition:scale .2s cubic-bezier(.2,1.4,.4,1)}
+.rl-r input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:linear-gradient(180deg,#fff,#e3eaf1);box-shadow:0 3px 0 #8fa3b6,0 7px 12px rgba(0,12,30,.5)}
+.rl-r input:active::-webkit-slider-thumb{scale:1.14}
+.rl-s{display:grid;gap:9px}.rl-s>div{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:15px;background:rgba(0,16,34,.42);box-shadow:inset 0 2px 5px rgba(0,10,24,.45)}
+.rl-s>div::before{content:"";position:absolute;inset:4px auto 6px 4px;width:calc((100% - 8px)/3);border-radius:11px;background:linear-gradient(180deg,#fff,#e6edf4);box-shadow:0 2px 0 #8fa3b6;transform:translateX(calc(var(--on)*100%));transition:transform .38s cubic-bezier(.2,1.15,.35,1)}
+.rl-s button{position:relative;min-height:42px;padding:4px;border:0;background:none;color:#fff;font:600 13.5px/1.15 var(--font);white-space:nowrap;cursor:pointer;transition:color .2s}.rl-s button[aria-pressed=true]{color:#002847;font-weight:700}
+.rl-xs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rl-x{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:0;border-radius:16px;font:700 16px/1 var(--font);color:#fff;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 rgba(0,18,38,.6);cursor:pointer;transition:translate .12s,box-shadow .12s,background .2s,color .2s}
+.rl-x b{font:700 22px/1 "Barlow Condensed",var(--font)}.rl-x[aria-pressed=true]{color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 4px 0 #a98600}.rl-x:active{translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 rgba(0,18,38,.6)}
+.rl-n{margin:0;font:500 13px/1.4 var(--font);color:#c3d8ea}
+.rl-calc :is(button,input):focus-visible{outline:3px solid #ffe74d;outline-offset:3px;border-radius:14px}
+@media (min-width:761px){.rl-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px;padding:34px 38px 38px}.rl-in{margin:0}.rl-out output b{font-size:128px}.rl-out ul{margin-top:26px}}
+
+/* a way on: icon, name, arrow. Also the menu */
+.rl-more{display:grid;gap:14px;margin:34px 0 8px}@media (min-width:761px){.rl-more{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+.rl-l{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:13px;width:100%;padding:12px 16px 12px 12px;border:0;border-radius:18px;text-align:left;color:#002847;background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 9px 14px -6px var(--d-ground);cursor:pointer;transition:translate .12s,box-shadow .12s}
+.rl-l:active{translate:0 3px;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 0 0 var(--d-edge)}
+.rl-l b{display:block;font:700 16px/1.25 var(--font)}.rl-l small{display:block;margin-top:2px;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67)}
+.rl-l .ii:not(#_){box-sizing:border-box;width:42px;height:42px;padding:10px;border-radius:13px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge)}
+.rl-l:focus-visible,.ih-b :is(summary,button):focus-visible{outline:3px solid #003c68;outline-offset:2px}
+
+/* ---------- the sheets about the rules (110-leagues-rules-info.js): the title stands on the map, as in the week calendar ---------- */
+.ih h2:not(#_){margin:6px 0 0;font:800 29px/1.08 var(--font);letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.ih-n{display:flex;gap:8px;margin:18px calc(var(--pad)*-1) -6px;padding:2px var(--pad) 8px;overflow-x:auto;scrollbar-width:none}.ih-n::-webkit-scrollbar{display:none}
+.ih-n button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:99px;font:600 14px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,20,40,.55);cursor:pointer;transition:translate .12s,box-shadow .12s}
+.ih-n button:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ih-n [aria-current]{color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 #a98600}
+.ih-n button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.ih-l{display:grid;gap:11px}.ih-l+.ih-l{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.ih-b{margin:0;color:#1d2a36}.ih-b>p,.ih-b details p{max-width:66ch;margin:0 0 12px;font:500 16px/1.55 var(--font);color:#33414e;text-wrap:pretty}.ih-b b{color:#002847}
+.ih-b h3:not(#_){margin:30px 0 10px;font:800 20px/1.2 var(--font);letter-spacing:-.02em;color:#002847;scroll-margin-top:24px}.ih-b h3:focus{outline:0}
+.ih-b ul,.ih-b ol{list-style:none;margin:0;padding:0}
+/* what a race tends to give, rising */
+.ih-b .ih-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;margin:2px 0 18px}
+.ih-scale li{display:grid;align-content:start;gap:5px;height:calc(88px + var(--k)*13px);box-sizing:border-box;padding:12px 4px 8px;border-radius:14px;text-align:center;color:#fff;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 var(--d-navy-edge)}
+.ih-scale li b{font:700 29px/1 "Barlow Condensed",var(--font);color:#fff}.ih-scale li span{font:600 12px/1.2 var(--font);color:#dcebf8;hyphens:auto}
+.ih-scale li:first-child{background:#dfe7ee;box-shadow:inset 0 1px 0 #fff,0 4px 0 #a9b9c8}.ih-scale li:first-child :is(b,span){color:#002847}.ih-scale li:last-child{background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 4px 0 #a98600}.ih-scale li:last-child :is(b,span){color:#002847}
+.ih-f li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 16px;padding:14px 0;border-top:1px solid var(--line)}.ih-f li:first-child{border-top:0;padding-top:4px}
+.ih-f b{font:700 17px/1.25 var(--font)}.ih-f strong{font:700 23px/1 "Barlow Condensed",var(--font);color:#003c68;white-space:nowrap}.ih-f p{grid-column:1/3;max-width:58ch;margin:0;font:500 15px/1.5 var(--font);color:var(--ds-ink-2,#4d5a67);text-wrap:pretty}
+.ih-cr{position:relative;height:46px;margin:6px 12px 14px}.ih-cr i{position:absolute;inset:0 -12px auto;height:14px;border-radius:7px;background:linear-gradient(90deg,#cfdbe6,#4b86b5 45%,#003c68 80%,#ffe74d 97%);box-shadow:inset 0 1px 2px rgba(0,30,60,.35)}.ih-cr span{position:absolute;left:calc(var(--x)*100%);top:22px;translate:-50% 0;font:700 20px/1 "Barlow Condensed",var(--font);color:#002847}
+.ih-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.ih-c li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:2px 11px;padding:12px;border-radius:18px;color:#fff;background:var(--map-lines) center/520px,var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 var(--d-navy-edge)}
+.ih-c i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 #a98600}.ih-c svg{width:23px;height:23px}
+.ih-c b{font:700 16px/1.2 var(--font);color:#fff}.ih-c span{grid-column:1/3;margin-top:7px;font:500 14px/1.35 var(--font);color:#dcebf8}.ih-c li:last-child:nth-child(odd){grid-column:1/3}
+.ih-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px!important}
+.ih-t li{display:grid;gap:4px;padding:15px 6px 13px;border-radius:14px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(60,40,0,.14),0 4px 0 var(--e)}.ih-t b{font:800 17px/1 var(--font)}.ih-t span{font:600 14px/1.2 var(--font);color:#1d2a36}
+.ih-t .g{--e:#a98600;background:linear-gradient(135deg,#fff3ae,#f3cf3d 55%,#ffe98a)}.ih-t .s{--e:#8593a1;background:linear-gradient(135deg,#f8fafc,#c3ced8 55%,#eef2f6)}.ih-t .b{--e:#8a5228;background:linear-gradient(135deg,#f6d6bb,#d99a68 55%,#f0c6a3)}
+.ih-w{display:grid;gap:13px}.ih-w li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:12px;font:500 16px/1.4 var(--font);color:#33414e}.ih-w li>span:not(#_){display:grid;place-items:center;width:24px;height:24px;margin:0;font-size:15px;cursor:default}
+.ih-b .ih-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 20px}.ih-k li{display:grid;align-content:start;gap:6px;padding:14px 8px;border-radius:16px;text-align:center;color:#fff;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 var(--d-navy-edge)}.ih-k b{font:700 27px/1 "Barlow Condensed",var(--font);color:#ffe74d;white-space:nowrap}.ih-k span{font:600 13px/1.3 var(--font);color:#dcebf8}
+/* a question that opens */
+.map .ih-b p .linkish:not(#_){display:inline;min-height:0;padding:0;margin:0;font:inherit;font-weight:700;line-height:inherit}
+.ih-b details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+.ih-b summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;font:700 16px/1.3 var(--font);color:#002847;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}.ih-b summary::-webkit-details-marker{display:none}
+.ih-b summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 7px 0 0;border:solid #003c68;border-width:0 2.5px 2.5px 0;rotate:45deg;transition:rotate .3s cubic-bezier(.2,1.2,.4,1),margin .3s}.ih-b [open]>summary::after{rotate:225deg;margin-top:5px}
+.ih-b details p{margin:0;padding:0 0 18px}
+.ih-b .ih-toc{margin:0 0 6px;padding:0 16px;border:0;border-radius:16px;background:#eef3f7}.ih-toc ol{display:grid;padding:0 0 10px!important}.ih-toc button{width:100%;min-height:42px;padding:6px 0;border:0;background:none;text-align:left;font:600 15px/1.3 var(--font);color:#003c68;cursor:pointer}
+.ih-b.legal h3:not(#_){font-size:18px;margin:28px 0 8px}.ih-b.legal p{color:#33414e}
+.ih-b.legal .note:not(#_){font:600 15px/1.45 var(--font);color:#4d5a67}
+.ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
+@media (max-width:640px){.ih-b #rmSend{flex:1 1 100%;min-height:52px}}
+@media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:rgba(255,255,255,.24)}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
+@media (min-width:641px){.ih-c{grid-template-columns:repeat(6,minmax(0,1fr))}.ih-c li:nth-child(-n+3){grid-column:span 2}.ih-c li:nth-child(n+4):not(#_){grid-column:span 3}}
+
+@media (prefers-reduced-motion:no-preference){
+  .rl-out li em{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+  .ih-b details::details-content{height:0;overflow:clip;opacity:0;transition:height .38s cubic-bezier(.2,.9,.3,1),opacity .25s,content-visibility .38s allow-discrete}.ih-b details[open]::details-content{height:auto;opacity:1}
+  .turn :is(.ih h2,.ih .wkc-k,.ih-b){animation:ihTurn .42s cubic-bezier(.2,.9,.3,1) backwards}.turn .ih-b{animation-delay:.05s}
+  .ih-scale li{animation:ihUp .5s cubic-bezier(.2,1.2,.4,1) calc(.12s + var(--k)*.07s) backwards;transform-origin:50% 100%}
+  /* the drawings and the course are made as they come into view, and follow the finger */
+  @supports (animation-timeline:view()){
+    .rl-c{view-timeline:--rl block}
+    .rl-c :is(.pop,.up,.dr,.shk,.rl-t i,.ad-c),.rl-c::after{animation:linear both;animation-timeline:--rl;transform-box:fill-box}
+    .rl-c .pop{animation-name:rlPop;transform-origin:50% 50%;animation-range:entry calc(35% + var(--k)*5%) entry calc(75% + var(--k)*5%)}
+    .rl-c .up{animation-name:rlUp;animation-range:entry calc(30% + var(--k)*15%) entry calc(75% + var(--k)*15%)}
+    .rl-c .dr{stroke-dasharray:1;animation-name:rlDr;animation-range:entry 40% entry 105%}
+    .rl-c .shk{animation-name:rlShut;animation-range:entry 60% entry 110%}
+    .rl-c .ad-c{animation-name:rlFan;animation-range:entry 20% entry 100%}
+    .rl-c .rl-t i{animation-name:rlHit;animation-range:entry 90% cover 45%}
+    .rl-c::after{animation-name:rlLeg;animation-range:cover 32% cover 48%}
+    @media (min-width:761px){.rl-c .rl-t i{animation-range:entry 70% entry 100%}.rl-c::after{animation-range:entry 60% entry 100%}}
+  }
+}
+@keyframes ihTurn{from{opacity:0;translate:26px 0}}
+@keyframes ihUp{from{transform:scaleY(.3);opacity:0}}
+@keyframes rlPop{from{scale:0}}
+@keyframes rlUp{from{transform:translateY(70%);opacity:0}}
+@keyframes rlDr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rlShut{from{transform:translateY(-14px)}}
+@keyframes rlFan{from{rotate:0deg;translate:0 26px}}
+@keyframes rlHit{50%{scale:1.16}to{background:#ffe74d;border-color:#ffe74d;color:#002847}}
+@keyframes rlLeg{from{scale:1 0}}
+@media (min-width:761px){@keyframes rlLeg{from{scale:0 1}}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -3924,8 +4041,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .dx-ill{display:block;width:100%;max-height:128px;margin:0 auto}
 .dx .dx-ill .coin{animation:dxCoin .7s var(--dx-eo) both;animation-delay:calc(.3s + var(--k)*.14s)}
 @keyframes dxCoin{from{opacity:0;transform:translateY(-22px)}}
-.dx .dx-ill .shirt{animation:dxPop .45s var(--dx-eo) both;animation-delay:calc(.2s + var(--k)*.12s)}
-.dx .dx-ill .no{animation:dxNo .9s var(--dx-eo) both .75s}
 @keyframes dxPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
 @keyframes dxNo{0%{opacity:0;transform:translateY(-12px)}40%{opacity:1;transform:none}55%{transform:translateX(-4px)}70%{transform:translateX(4px)}100%{transform:none}}
 .dx .dx-ill .ln{stroke-dasharray:1;animation:dxDraw 1.2s var(--dx-io) both .2s}
@@ -3934,11 +4049,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .dx-ill .st{transform-box:fill-box;transform-origin:bottom;animation:dxGrow .6s var(--dx-eo) both;animation-delay:calc(.2s + var(--k)*.15s)}
 .dx .dx-ill .cup{animation:dxPop .5s var(--dx-eo) both .8s}
 .dx .gh-demo .dx-ill{margin-bottom:8px}
-.dx .dx-rart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
-.dx .dx-art{display:flex;flex-direction:column;gap:4px;padding:14px!important}
-.dx .dx-art .dx-ill{background:#f2f6fa;border-radius:12px;padding:8px;box-sizing:border-box;margin-bottom:6px}
-.dx .dx-art b{font-size:15px}.dx .dx-art span{font-size:13px;color:var(--muted,#5a6b7d);line-height:1.35}
-@media (max-width:640px){.dx .dx-rart{grid-template-columns:1fr}.dx .dx-art{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto 1fr;column-gap:12px}.dx .dx-art .dx-ill{grid-row:span 2;margin:0}}
 /* the check: a navy disc with a white tick drawn in */
 .dx-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#003c68;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,40,71,.55);opacity:0;transform:translateY(8px) scale(.92);pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .3s cubic-bezier(.23,1,.32,1)}
 .dx-toast.on{opacity:1;transform:none}
@@ -4056,13 +4166,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dx .sbars .nx i{height:26px;background:none;box-shadow:inset 0 0 0 1.5px #d5dee7}
 @media (min-width:700px){.dx .sbars:not(#_){gap:20px}}
 /* rules */
-.dx .dx-rules .rules li{color:var(--ds-ink,#0b0f14)}
-.dx .dx-ex{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 8px}
-.dx .dx-ex div{display:grid;justify-items:center;gap:5px;padding:14px 4px 12px;border-radius:14px;background:#f2f6fa;color:#003c68}
-.dx .dx-ex div.y{background:#ffe74d;color:#002847}
-.dx .dx-ex b{font:900 28px/1 var(--font);letter-spacing:-.02em}.dx .dx-ex span{font:600 12px/1.1 var(--font)}
-.dx .dx-ex i{font:800 14px/1 var(--font);font-style:normal;color:var(--ds-ink-2,#5b6773)}
-.dx .dx-more{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
 /* the visitor's page */
 .dx .gh-f .dx-ill{max-height:96px}.dx .gh-ent{min-height:0}
 .dx .dx-spk{display:block;width:100%;height:76px;margin:0 0 12px}
@@ -5696,8 +5799,6 @@ const DX_ILL = {
         `<g class="coin" style="--k:${k}"><circle cx="${x}" cy="${y}" r="12" fill="#ffe74d" stroke="#d6b400" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#003c68">€</text></g>`,
     )
     .join("")}</svg>`,
-  club: `<svg class="dx-ill i-club" viewBox="0 0 160 110" aria-hidden="true">${[0, 1, 2].map((k) => `<g class="shirt" style="--k:${k}"><path transform="translate(${14 + k * 34},32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#003c68"/><text x="${32 + k * 34}" y="64" text-anchor="middle" fill="#ffe74d" font-size="11" font-weight="800">${k + 1}</text></g>`).join("")}<g class="no"><path transform="translate(116,32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#9fb3c6"/><circle cx="134" cy="54" r="17" fill="none" stroke="#d93a2b" stroke-width="3.5"/><path d="M122 66l24-24" stroke="#d93a2b" stroke-width="3.5"/></g></svg>`,
-  form: `<svg class="dx-ill i-form" viewBox="0 0 160 110" aria-hidden="true"><path d="M16 94H146" stroke="#c6d6e5" stroke-width="2"/><path class="ln" d="M20 86L50 76 74 80 102 52 134 34" pathLength="1" fill="none" stroke="#003c68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="134" cy="34" r="6" fill="#ffe74d" stroke="#003c68" stroke-width="2.5"/><g class="tag"><rect x="92" y="8" width="54" height="20" rx="6" fill="#ffe74d"/><text x="119" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#003c68">▲ €40</text></g></svg>`,
   teams: `<svg class="dx-ill i-teams" viewBox="0 0 160 84" aria-hidden="true">${[
     [8, "#003c68", 0],
     [48, "#cfe0ef", 4],
@@ -5724,15 +5825,6 @@ const DX_ILL = {
     .join("")}</svg>`,
   podium: `<svg class="dx-ill i-pod" viewBox="0 0 160 110" aria-hidden="true"><rect class="st" style="--k:1" x="22" y="58" width="38" height="40" rx="4" fill="#cfe0ef"/><rect class="st" style="--k:0" x="61" y="40" width="38" height="58" rx="4" fill="#003c68"/><rect class="st" style="--k:2" x="100" y="68" width="38" height="30" rx="4" fill="#cfe0ef"/><text x="41" y="82" text-anchor="middle" font-weight="800" font-size="16" fill="#003c68">2</text><text x="80" y="76" text-anchor="middle" font-weight="800" font-size="18" fill="#ffe74d">1</text><text x="119" y="88" text-anchor="middle" font-weight="800" font-size="15" fill="#003c68">3</text><path class="cup" d="M70 14h20v8a10 10 0 0 1-20 0zM80 32v4M74 36h12" fill="#ffe74d" stroke="#003c68" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
 };
-function dxRulesArt() {
-  return `<div class="dx-rart">${[
-    ["bank", `Tio löpare för ${fm(D.budget)}`, "Dyra stjärnor eller många fynd. Du väljer."],
-    ["club", `Högst ${D.clubMax} per klubb`, "Laget ska spegla hela Sverige, inte en klubb."],
-    ["form", "Formen styr priset", "Springer löparen bra stiger priset varje vecka."],
-  ]
-    .map(([k, h, p]) => `<div class="hm-card dx-art">${DX_ILL[k]}<b>${h}</b><span>${p}</span></div>`)
-    .join("")}</div>`;
-}
 /* the punch: buying, selling and boosting answer with a note carrying the control flag */
 let dxToastT = 0;
 function dxToast(msg) {
@@ -5898,23 +5990,6 @@ function dxSpark(i, r) {
       .map((p, k) => (k ? "L" : "M") + (4 + (k / (v.length - 1)) * 232).toFixed(1) + "," + (62 - ((p - lo) / (hi - lo)) * 50).toFixed(1))
       .join("");
   return `<svg class="dx-spk" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Priset över säsongen"><path d="${d}L236,70L4,70Z" fill="#003c68" opacity=".08"/><path d="${d}" fill="none" stroke="#003c68" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-/* the rules page: pictures first, short rules, and one example worked out from start to finish */
-function dxRules() {
-  return `<h2 style="margin-top:0">Så funkar det</h2>${dxRulesArt()}
-  <div class="grid2 dx-rules"><div class="card"><h3>Ditt lag</h3><ul class="rules">
-  <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
-  <li><b>A-laget</b> är dina första fem och får dubbla poäng. <b>B-laget</b> får vanliga poäng.</li>
-  <li><b>Boosta</b> en löpare per omgång så dubblas poängen en gång till.</li>
-  <li>${D.freeTransfers} fria byten per omgång. Varje extra byte kostar ${D.penalty / 10} poäng.</li>
-  <li>Stiger dina löpare i pris får du mer att handla för. Sjunker de får du mindre.</li>
-  <li>En omgång är en vecka. Laget låses kl 20:00 kvällen före veckans första stora tävling.</li></ul></div>
-  <div class="card"><h3>Poängen i korthet</h3>
-  <div class="dx-ex" role="img" aria-label="Exempel: 14 poäng blir 28 i A-laget och 56 med boost"><div><b>14</b><span>Löparen</span></div><i>×2</i><div><b>28</b><span>I A-laget</span></div><i>×2</i><div class="y"><b>56</b><span>Med boost</span></div></div>
-  <ul class="rules"><li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
-  <li>Starka startfält och mästerskap ger mer. En felstämpling kostar lite.</li>
-  <li>En bra vecka för ett helt lag är runt 100 poäng.</li></ul>
-  <div class="dx-more"><button type="button" class="btn more" data-info="points">Så räknas poängen →</button><button type="button" class="btn more" data-info="more">Chips, nivåer och ligor →</button></div></div></div>`;
 }
 const GEM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/></svg>`;
 /* the last game week that is over: in the live season the latest round that has ended, in a replay the round before */
@@ -10427,74 +10502,124 @@ function leaguesView() {
   </section>
   ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
 }
-function rulesView() {
-  if (DX) return dxRules();
-  return `<h2 style="margin-top:0">Så funkar det</h2>
-  <div class="grid2"><div class="card"><h3>Ditt lag</h3><ul class="rules">
-  <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
-  <li>Alla börjar med ${fm(D.budget)} vid Sverigepremiären. Sedan är budgeten vad ditt lag är värt efter veckans prisändringar, plus det som finns kvar i banken. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.</li>
-  <li><b>A-lag</b> (dina första fem) får dubbla poäng, <b>B-lag</b> får vanliga poäng.</li>
-  <li><b>Boost</b> en löpare per omgång för att dubbla poängen igen.</li>
-  <li>${D.freeTransfers} fria byten per omgång. Varje extra byte kostar ${D.penalty / 10} poäng.</li>
-  <li>En omgång är en vecka. Laget låses kvällen före veckans första stora tävling, kl 20:00, och bara lopp efter det räknas. Veckor med färre än två stora tävlingar hoppas över och får inget nummer. Omgång 1 är Sverigepremiären.</li></ul></div>
-  <div class="card"><h3>Poängen i korthet</h3><ul class="rules">
-  <li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
-  <li>Starkare startfält och mästerskap är värda mer. En felstämpling kostar lite.</li>
-  <li>En bra vecka för ett helt lag är runt 100.</li></ul></div></div>`;
-}
 /* the details live in small sheets so the rules page stays short */
+const INFO_IC = {
+  rules: '<path d="M6 21V4M6 5h12l-3 4.5L18 14H6"/>',
+  sum: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h3.5"/>',
+  chip: '<path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/>',
+  data: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
+  terms: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  privacy: '<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6zM9 12l2.2 2.2L15 10"/>',
+  contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5 12 13l7.5-5.5"/>',
+};
+const infoIc = (k) =>
+  `<svg class="ii" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${INFO_IC[k]}</svg>`;
 /* the bottom button: everything about the rules, the terms and the data in one small menu */
 function infoMenu() {
-  const it = (attr, l, sub) =>
-    `<button type="button" class="im-i" ${attr}><span><b>${l}</b>${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true">›</i></button>`;
+  const it = (attr, ic, l) =>
+    `<button type="button" class="rl-l" ${attr}>${infoIc(ic)}<span><b>${l}</b></span><i class="go-ar" aria-hidden="true">→</i></button>`;
   showSheet(
     "infomenu",
     "Regler och villkor",
-    `<div class="hd"><div><h2 style="margin:0">Regler och villkor</h2></div><button class="btn" data-close="1">Stäng</button></div>
-   <div class="im-list">${it('data-gorules="1"', "Spelets regler")}${it('data-info="points"', "Så räknas poängen")}${it('data-info="more"', "Chips, nivåer och ligor")}${it('data-info="data"', "Om datan")}${it('data-info="terms"', "Användarvillkor")}${it('data-info="privacy"', "Integritetspolicy")}${it('data-info="contact"', "Kontakt och anmälan")}</div>`,
+    `<div class="ih-m"><header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
+   <div class="ih-l">${it('data-gorules="1"', "rules", "Så funkar det")}${it('data-info="points"', "sum", "Så räknas poängen")}${it('data-info="more"', "chip", "Chips, nivåer och ligor")}${it('data-info="data"', "data", "Om datan")}</div>
+   <div class="ih-l">${it('data-info="terms"', "terms", "Användarvillkor")}${it('data-info="privacy"', "privacy", "Integritetspolicy")}${it('data-info="contact"', "contact", "Kontakt och anmälan")}</div></div>`,
   );
 }
+/* the headings of a legal text as a list at its top; a press goes there */
+function legalToc(h) {
+  const t = [];
+  h = h.replace(/<h3>(.*?)<\/h3>/g, (_, x) => `<h3 id="lgl-${t.push(x)}" tabindex="-1">${x}</h3>`);
+  return h.replace(
+    /(<p class="note">.*?<\/p>)/,
+    `$1<details class="ih-toc"><summary>Innehåll</summary><ol>${t.map((x, j) => `<li><button type="button" data-lgl="${j + 1}">${x.replace(/^\d+\. /, "")}</button></li>`).join("")}</ol></details>`,
+  );
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lgl]"),
+    h = b && document.getElementById("lgl-" + b.dataset.lgl);
+  if (!h) return;
+  h.scrollIntoView({ block: "start", behavior: RM ? "auto" : "smooth" });
+  h.focus({ preventScroll: true });
+});
+/* the sheets are one book: the row of names under the title goes straight to another one, without closing */
+const INFO_TABS = [
+  ["points", "Poäng"],
+  ["more", "Chips och nivåer"],
+  ["data", "Datan"],
+  ["terms", "Villkor"],
+  ["privacy", "Integritet"],
+  ["contact", "Kontakt"],
+];
 function infoSheet(k) {
+  if (!INFO_TABS.some(([i]) => i === k)) k = "points";
   const hd = (t, e) =>
-    `<div class="hd"><div><span class="eyebrow">${e}</span><h2 style="margin:4px 0 0">${t}</h2></div><button class="btn" data-close="1">Stäng</button></div>`;
+    `<header class="ih"><div class="hd"><span class="wkc-k">${e}</span><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
+  /* one part of the formula: what it is worth stands to the right */
+  const li = (h, v, p) => `<li><b>${h}</b><strong>${v}</strong><p>${p}</p></li>`,
+    dl = (h, p) => `<details><summary>${h}</summary><p>${p}</p></details>`,
+    n = (x) => x.toLocaleString("sv-SE");
   const body = {
     points: () =>
-      hd("Så räknas poängen", "Poäng") +
-      `<div class="info"><ul class="rules"><li><b>Dina poäng:</b> en målgång är alltid värd minst 1, ett bra lopp 2 till 5, en seger i ett starkt fält 8 eller mer, en felstämpling -1. En riktigt bra vecka för en löpare är runt 10 poäng. Så räknas de fram, före den sista skalningen:</li>
-  <li><b>2</b> för en godkänd målgång.</li>
-  <li><b>Slagna löpare:</b> var och en är värd mellan 0,1 och 2,0 beroende på den slagna löparens klassbetyg. Att slå en av de bästa i H16 är värt ungefär 20 gånger mer än att slå en nybörjare. Högst 35.</li>
-  <li><b>Fart:</b> 18 minus 80 gånger andelen efter vinnaren, aldrig under 0. En löpare 10 % efter vinnaren får 10 innan fältets styrka räknas in.</li>
-  <li><b>Pallplats:</b> 12 för seger, 7 för andraplats, 4 för tredjeplats.</li>
-  <li><b>Fältets styrka:</b> fart- och pallpoäng multipliceras med 0,75 till 1,5 beroende på hur starka de tio bästa startande är.</li>
-  <li><b>Små startfält:</b> fart- och pallpoäng skalas från 40 % med 3 i mål upp till 100 % med 20 eller fler.</li>
-  <li><b>Loppets vikt:</b> Ungdoms-SM x1,4. Swedish League, DM och andra mästerskap x1,2. Allt annat x1.</li>
-  <li><b>Felstämplat, utgått, diskvalificerad:</b> -5 före skalning. Ej start: 0.</li>
-  <li><b>Skalning:</b> loppets summa multipliceras med 0,11 och avrundas till heltal, minst 1 för en målgång.</li>
-</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">${MAP ? "Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar. " : ""}Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
+      hd("Så räknas poängen", "Regler") +
+      `<div class="info ih-b"><ol class="ih-scale" aria-label="Vad ett lopp brukar ge">${[
+        ["−1", "Fel&shy;stämpling"],
+        ["1", "I mål"],
+        ["2–5", "Bra lopp"],
+        ["8+", "Seger i ett starkt fält"],
+      ]
+        .map(([v, l], j) => `<li style="--k:${j}"><b>${v}</b><span>${l}</span></li>`)
+        .join("")}</ol><p>En riktigt bra vecka för en löpare är runt 10 poäng.</p>
+  <h3>Det här läggs ihop</h3><ul class="ih-f">
+  ${li("Målgång", "2", "För en godkänd målgång.")}
+  ${li("Slagna löpare", "högst 35", "Var och en är värd mellan 0,1 och 2,0 beroende på den slagna löparens klassbetyg. Att slå en av de bästa i H16 är värt ungefär 20 gånger mer än att slå en nybörjare.")}
+  ${li("Fart", "högst 18", "18 minus 80 gånger andelen efter vinnaren, aldrig under 0. En löpare 10 % efter vinnaren får 10 innan fältets styrka räknas in.")}
+  ${li("Pallplats", "12 · 7 · 4", "För seger, andraplats och tredjeplats.")}
+  ${li("Felstämplat, utgått, diskvalificerad", "−5", "Före skalningen, i stället för allt ovan. Ej start ger 0.")}</ul>
+  <h3>Sedan multipliceras det</h3><ul class="ih-f">
+  ${li("Fältets styrka", "×0,75–1,5", "Gäller fart och pallplats. Beror på hur starka de tio bästa startande är.")}
+  ${li("Små startfält", "40–100 %", "Gäller fart och pallplats. 40 % med 3 i mål upp till 100 % med 20 eller fler.")}
+  ${li("Loppets vikt", "×1–1,4", "Ungdoms-SM ×1,4. Swedish League, DM och andra mästerskap ×1,2. Allt annat ×1.")}
+  ${li("Skalning", "×0,11", "Loppets summa avrundas till heltal, minst 1 för en målgång.")}</ul>
+  <h3>Klassbetyg</h3>${MAP ? `<div class="ih-cr" aria-hidden="true"><i></i><span style="--x:0">40</span><span style="--x:.27">56</span><span style="--x:1">99</span></div><p>Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar.</p>` : ""}
+  <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
-      hd("Chips, nivåer och ligor", "Fler regler") +
-      `<div class="info"><ul class="rules">
-  <li><b>Chips</b>, ett användande var och ett per omgång: Vägval (fria byten), Spurt (boostad löpare ×3), Elitklass (A-laget ×2 extra), Stafett (B-laget ×2) och USM (D16- och H16-löpare får dubbla poäng).</li>
-  <li><b>Boost:</b> en boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.</li>
-  <li><b>Flyttar:</b> flytta löpare mellan A- och B-laget när som helst innan omgången startar.</li>
-  <li><b>Nivåer</b> följer priset: Guld från ${fm(D.tiers[0])}, Silver från ${fm(D.tiers[1])}, Brons under det. Priserna följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</li>
-  <li><b>Varningar:</b> ett gult ! betyder att löparen inte har tävlat de senaste 2 spelveckorna, ett rött ! att hen inte har tävlat de senaste 10 spelveckorna. En grön ✓ betyder att hen är anmäld till ett lopp den här veckan.</li>
-  <li><b>Veckor som hoppas över:</b> en spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.</li>
-  <li><b>Låsning:</b> din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.</li>
-  <li><b>Ligor:</b> andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.</li></ul></div>`,
+      hd("Chips, nivåer och ligor", "Regler") +
+      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
+        ["wc", "Fria byten"],
+        ["tc", "Boostad löpare ×3"],
+        ["ax", "A-laget ×2 extra"],
+        ["bb", "B-laget ×2"],
+        ["yo", "D16 och H16 får dubbla poäng"],
+      ]
+        .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
+        .join("")}</ul>
+  <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
+  <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
+  <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>
+  <h3>Bra att veta</h3>
+  ${dl("Boost", "En boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.")}
+  ${dl("Flytta mellan A och B", "Flytta löpare mellan A- och B-laget när som helst innan omgången startar.")}
+  ${dl("Veckor som hoppas över", "En spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.")}
+  ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
+  ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,
     data: () =>
       hd("Om datan", "Data") +
-      `<div class="info"><ul class="rules"><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
-  <li>Resultaten kommer från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.</li>
-  <li>Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den. Sidan uppdateras med nya lopp varje dag.</li><li>Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.</li>
-  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
-  <li>Spelet har ${D.runners.filter((x) => x.p).length} löpare med minst 3 starter.</li></ul></div>`,
+      `<div class="info ih-b"><ul class="ih-k"><li><b>${n(D.events.length)}</b><span>lopp sedan ${dshort(D.events[0].date)}</span></li><li><b>${n(D.runners.filter((x) => x.p).length)}</b><span>löpare med minst 3 starter</span></li><li><b>${dshort(D.asof)}</b><span>senaste resultatet</span></li></ul>
+  ${dl("Vilka lopp räknas?", `D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.`)}
+  ${dl("Var kommer resultaten ifrån?", "Från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.")}
+  ${dl("Hur ofta uppdateras det?", `Sidan uppdateras med nya lopp varje dag. Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den.`)}
+  ${dl("Lopp som pågår eller saknas", "Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.")}
+  <h3>Så sätts priset</h3>
+  ${dl("Placeringen i klassen", "Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25.")}
+  ${dl("Nya löpare", "Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen.")}
+  ${dl("Mellan två omgångar", "Ett pris höjs med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.")}</div>`,
   };
   /* ---------- terms, privacy and the contact point ---------- */
   const lk = (k, t) => `<button class="linkish" data-info="${k}">${t}</button>`;
   body.terms = () =>
     hd("Användarvillkor", "Villkor") +
-    `<div class="info legal">
+    `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}. Genom att skapa ett konto godkänner du villkoren.</p>
   <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare.</p>
   <h3>2. Inga pengar, inga priser</h3><p>Spelet är gratis. Det finns inga insatser, inga avgifter och inga vinster i pengar eller annat värde, och spelet är inte ett spel om pengar. Om deltagarna i en privat liga själva bestämmer om något pris sker det helt utanför tjänsten och på deras eget ansvar.</p>
@@ -10508,7 +10633,7 @@ function infoSheet(k) {
   <p>${lk("privacy", "Integritetspolicy")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.privacy = () =>
     hd("Integritetspolicy", "Integritet") +
-    `<div class="info legal">
+    `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}.</p>
   <h3>Personuppgiftsansvarig</h3><p>${CONTROLLER} Frågor och begäranden skickas via ${lk("contact", "kontaktformuläret")}.</p>
   <h3>Löpare i spelet</h3><p><b>Vilka uppgifter:</b> namn, klubb, klass, resultat och anmälningar i D/H 16–21 från offentliga resultat- och anmälningslistor. Inga födelsedatum, adresser eller kontaktuppgifter. Löpare under 15 år är inte med.</p>
@@ -10525,7 +10650,7 @@ function infoSheet(k) {
   <p>${lk("terms", "Användarvillkor")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.contact = () =>
     hd("Kontakt och anmälan", "Kontakt") +
-    `<div class="info"><p class="note" style="margin:0 0 12px">Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
+    `<div class="info ih-b"><p>Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
    <div class="field"><label for="rmKind">Gäller</label><select class="name" id="rmKind">${[
      ["runner", "Ta bort en löpare ur spelet"],
      ["report", "Anmäl ett namn, en bild eller en liga"],
@@ -10540,9 +10665,175 @@ function infoSheet(k) {
    <div class="field"><label for="rmContact">E-post eller telefon om du vill ha svar${rmF.kind === "rights" ? "" : " (frivilligt)"}</label><input class="name" id="rmContact" maxlength="200" value="${esc(rmF.contact)}" autocomplete="email"></div>
    <div class="row" style="margin-top:10px"><button class="btn on" id="rmSend" ${rmBusy ? "disabled" : ""}>Skicka</button>${rmStat ? `<span class="note">${esc(rmStat)}</span>` : ""}</div>
    <p class="note" style="margin:14px 0 0">${lk("privacy", "Integritetspolicy")} · ${lk("terms", "Användarvillkor")}</p></div>`;
-  const h = (body[k] || body.points)();
-  showSheet("info|" + k, "Regler", DX ? dxTypo(h) : h);
+  let h = body[k]();
+  if (k === "terms" || k === "privacy") h = legalToc(h);
+  /* from one of these sheets to another: the same sheet turns its page */
+  const sh = document.querySelector('#modal .sheet[data-key^="info|"]'),
+    turn = sh && sh.dataset.key !== "info|" + k;
+  if (turn) {
+    sh.dataset.key = "info|" + k;
+    sh.innerHTML = dxTypo(h);
+    smTag(sh, SM_DEPTH);
+    sh.classList.add("turn");
+    sh.scrollTop = sh.parentNode.scrollTop = 0;
+  } else showSheet("info|" + k, "Regler och villkor", dxTypo(h));
+  const on = document.querySelector("#modal .ih-n [aria-current]");
+  if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 }
+/* ---------- the rules page (look in 180-rules.css) ----------
+   The rules are a course: six controls in the order a week is played, each with a small drawing. Under it a calculator with
+   the real formula: move the place and the field and see what the runner scores, and what the A team and the boost do. */
+const RL_ILL = {
+  teams: () =>
+    [
+      [34, 1, "A", "×2"],
+      [84, 0, "B", "×1"],
+    ]
+      .map(
+        ([y, a, t, x]) =>
+          `<g class="${a ? "y" : "w"}"><text x="10" y="${y + 6}" class="t">${t}</text>${[0, 1, 2, 3, 4].map((k) => `<circle class="pop" style="--k:${k + (a ? 0 : 5)}" cx="${36 + k * 20}" cy="${y}" r="8"/>`).join("")}<text x="150" y="${y + 6}" class="t" text-anchor="end">${x}</text></g>`,
+      )
+      .join(""),
+  boost: () =>
+    `<path class="y pop" style="--k:1" d="M88 8 44 68h28l-8 44 50-66H82z"/><g class="w"><text x="22" y="66" class="n" text-anchor="middle">28</text></g><g class="y"><text x="136" y="66" class="n" text-anchor="middle">56</text></g>`,
+  lock: () =>
+    `<path class="ln shk" d="M60 54V38a20 20 0 0 1 40 0v16" stroke-width="8"/><rect class="y" x="42" y="52" width="76" height="54" rx="13"/><text x="80" y="87" class="n dk" text-anchor="middle">20:00</text>`,
+  podium: () =>
+    [
+      [22, 62, "2", "w"],
+      [61, 38, "1", "y"],
+      [100, 74, "3", "w"],
+    ]
+      .map(
+        ([x, y, n, c], k) =>
+          `<g class="${c} up" style="--k:${[1, 0, 2][k]}"><rect x="${x}" y="${y}" width="38" height="${120 - y}" rx="6"/><text x="${x + 19}" y="${y + 27}" class="n dk" text-anchor="middle">${n}</text></g>`,
+      )
+      .join(""),
+  form: () =>
+    `<path class="ln dr" pathLength="1" d="M12 96 42 82 66 88 98 50 142 26" stroke-width="6"/><circle class="y pop" style="--k:5" cx="142" cy="26" r="9"/>`,
+};
+const rlIll = (k) => `<svg viewBox="0 0 160 120" aria-hidden="true">${RL_ILL[k]()}</svg>`;
+function rulesPage() {
+  const steps = [
+    [
+      `Välj ${D.squad} löpare`,
+      `Från D och H 16 till 21, för ${fm(D.budget)}. Högst ${D.clubMax} från samma klubb.`,
+      `<span class="rl-fan">${adCard("silver", 1, "Silver")}${adCard("gold", 0, "Guld")}${adCard("bronze", 0, "Brons")}</span>`,
+    ],
+    ["Dela upp laget", "A-laget är fem löpare och får dubbla poäng. B-laget får vanliga poäng.", rlIll("teams")],
+    ["Boosta en löpare", "En per omgång. Då dubblas löparens poäng en gång till.", rlIll("boost")],
+    ["Laget låses", "Kl 20:00 kvällen före veckans första stora tävling. En omgång är en vecka.", rlIll("lock")],
+    ["Löparna tävlar", "Riktiga resultat ger poäng. En bra vecka för ett helt lag är runt 100.", rlIll("podium")],
+    [
+      "Byt och väx",
+      `${D.freeTransfers} fria byten per omgång, sedan ${D.penalty / 10} poäng per byte. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.`,
+      rlIll("form"),
+    ],
+  ];
+  const more = [
+    ["points", "sum", "Så räknas poängen", "Varje del av formeln"],
+    ["more", "chip", "Chips, nivåer och ligor", "Fem chips och resten av reglerna"],
+    ["data", "data", "Om datan", `${D.events.length.toLocaleString("sv-SE")} lopp och hur priset sätts`],
+  ];
+  return `<h2 style="margin-top:0">Så funkar det</h2>
+  <ol class="rl-course">${steps.map(([h, p, v], k) => `<li class="card rl-c"><div class="rl-t"><i aria-hidden="true">${k + 1}</i><h3>${h}</h3><p>${p}</p></div><div class="rl-v" aria-hidden="true">${v}</div></li>`).join("")}</ol>
+  ${rlCalc()}
+  <div class="rl-more">${more.map(([k, ic, h, p]) => `<button type="button" class="rl-l" data-info="${k}">${infoIc(ic)}<span><b>${h}</b><small>${p}</small></span>${goAr()}</button>`).join("")}</div>`;
+}
+
+/* ---------- the calculator ----------
+   p place, n runners who finish, t how strong the field is, w the weight of the race, a in the A team, b boosted. The
+   formula is the one in build_dataset.py; how strong each beaten runner is and the time behind the winner are typical
+   values, set against the real results, so the answer is "about". */
+const rlS = { p: 3, n: 40, t: 1, w: 0, a: true, b: true };
+const RL_T = [
+  ["Svagt", 0.45],
+  ["Vanligt", 0.75],
+  ["Starkt", 0.95],
+];
+const RL_W = [
+  ["Vanligt", 1],
+  ["Swedish<br>League, DM", 1.2],
+  ["Ungdoms-SM", 1.4],
+];
+function rlCount() {
+  const { p, n } = rlS,
+    t = RL_T[rlS.t][1],
+    w = RL_W[rlS.w][1] * 0.11,
+    k = (0.75 + 0.75 * t) * Math.min(1, 0.4 + (0.6 * (n - 3)) / 17);
+  let beat = 0;
+  for (let j = p + 1; j <= n; j++) beat += 0.1 + 1.9 * (t * (1 - (0.75 * (j - 1)) / (n - 1))) ** 3;
+  const part = [2, Math.min(35, beat), Math.max(0, 18 - 80 * ((0.62 * (p - 1)) / (n - 1))) * k, ([0, 12, 7, 4][p] || 0) * k].map(
+      (x) => x * w,
+    ),
+    race = Math.max(1, Math.round(part.reduce((x, y) => x + y, 0)));
+  return { part, race, all: race * (rlS.a ? 2 : 1) * (rlS.b ? 2 : 1) };
+}
+const RL_PART = ["Målgång", "Slagna löpare", "Fart", "Pallplats"];
+const rlDec = (x) => x.toFixed(1).replace(".", ",");
+const rlSum = (c) => `Loppet ${c.race}${rlS.a ? " × 2 i A-laget" : ""}${rlS.b ? " × 2 med boost" : ""}`;
+const rlFill = (k) => (k === "p" ? (rlS.p - 1) / (rlS.n - 1) : (rlS.n - 3) / 97).toFixed(3);
+function rlCalc() {
+  const c = rlCount(),
+    top = Math.max(...c.part);
+  const range = (k, l, lo, hi) =>
+      `<label class="rl-r"><span>${l}<b id="rlv-${k}">${rlS[k]}</b></span><input type="range" id="rl-${k}" min="${lo}" max="${hi}" value="${rlS[k]}" style="--v:${rlFill(k)}"></label>`,
+    seg = (k, l, o) =>
+      `<div class="rl-s" role="group" aria-label="${l}"><span>${l}</span><div style="--on:${rlS[k]}">${o.map(([x], j) => `<button type="button" data-rl="${k}${j}" aria-pressed="${rlS[k] === j}">${x}</button>`).join("")}</div></div>`,
+    sw = (k, l) => `<button type="button" class="rl-x" data-rl="${k}" aria-pressed="${rlS[k]}">${l}<b>×2</b></button>`;
+  return `<section class="rl-calc" aria-label="Räkna ut poängen"><div class="rl-out"><h3>Räkna ut poängen</h3>
+   <output for="rl-p rl-n"><b id="rlAll">${c.all}</b><span>poäng</span></output><p id="rlSum">${rlSum(c)}</p>
+   <ul>${RL_PART.map((l, k) => `<li><span>${l}</span><i><em id="rlb-${k}" style="--w:${(c.part[k] / top).toFixed(3)}"></em></i><b id="rlp-${k}">${rlDec(c.part[k])}</b></li>`).join("")}</ul></div>
+   <div class="rl-in">${range("p", "Placering", 1, rlS.n)}${range("n", "Löpare i mål", 3, 100)}${seg("t", "Startfält", RL_T)}${seg("w", "Lopp", RL_W)}
+   <div class="rl-xs">${sw("a", "A-laget")}${sw("b", "Boost")}</div><p class="rl-n">Ungefär. Tiden efter vinnaren och startfältet är typiska värden.</p></div></section>`;
+}
+/* only what changed is written, so the finger keeps its hold of the slider; the big number runs to its new value */
+let rlSpr = null;
+function rlDraw() {
+  const $id = (x) => document.getElementById(x),
+    out = $id("rlAll");
+  if (!out) return;
+  const c = rlCount(),
+    top = Math.max(...c.part);
+  for (const k of ["p", "n"]) {
+    const e = $id("rl-" + k);
+    if (k === "p") e.max = rlS.n;
+    e.value = rlS[k];
+    e.style.setProperty("--v", rlFill(k));
+    $id("rlv-" + k).textContent = rlS[k];
+  }
+  c.part.forEach((x, k) => {
+    $id("rlb-" + k).style.setProperty("--w", (x / top).toFixed(3));
+    $id("rlp-" + k).textContent = rlDec(x);
+  });
+  $id("rlSum").textContent = rlSum(c);
+  document.querySelectorAll("[data-rl]").forEach((b) => {
+    const [k, j] = b.dataset.rl;
+    b.setAttribute("aria-pressed", j === undefined ? rlS[k] : rlS[k] === +j);
+    if (j !== undefined) b.parentNode.style.setProperty("--on", rlS[k]);
+  });
+  if (RM) return void (out.textContent = c.all);
+  if (rlSpr) rlSpr.stop();
+  rlSpr = spring([+out.textContent || 0], 20, 1, ([x]) => {
+    const e = $id("rlAll");
+    if (e) e.textContent = Math.round(x);
+  });
+  rlSpr.to([c.all]);
+}
+document.addEventListener("input", (e) => {
+  const k = /^rl-([pn])$/.exec(e.target.id || "");
+  if (!k) return;
+  rlS[k[1]] = +e.target.value;
+  rlS.p = Math.min(rlS.p, rlS.n);
+  rlDraw();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rl]");
+  if (!b) return;
+  const [k, j] = b.dataset.rl;
+  rlS[k] = j === undefined ? !rlS[k] : +j;
+  rlDraw();
+});
 /* cards glide from where they were to where they are now (swaps between A and B, adds, removals) */
 let flipFrom = null;
 function flipCapture() {
@@ -12772,7 +13063,7 @@ function render() {
               ? profileView()
               : tab === "ch" && PACKS_ON
                 ? challengesView()
-                : rulesView();
+                : rulesPage();
   /* on the same tab, patch the page in place: the cards stay painted (and their photos loaded) instead of being rebuilt,
      which phones showed as the cards blinking out for a moment after a tap */
   const v = $("#view"),

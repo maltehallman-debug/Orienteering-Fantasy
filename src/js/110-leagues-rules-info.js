@@ -47,74 +47,124 @@ function leaguesView() {
   </section>
   ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
 }
-function rulesView() {
-  if (DX) return dxRules();
-  return `<h2 style="margin-top:0">Så funkar det</h2>
-  <div class="grid2"><div class="card"><h3>Ditt lag</h3><ul class="rules">
-  <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
-  <li>Alla börjar med ${fm(D.budget)} vid Sverigepremiären. Sedan är budgeten vad ditt lag är värt efter veckans prisändringar, plus det som finns kvar i banken. Stiger dina löpare i pris får du mer att handla för, sjunker de får du mindre.</li>
-  <li><b>A-lag</b> (dina första fem) får dubbla poäng, <b>B-lag</b> får vanliga poäng.</li>
-  <li><b>Boost</b> en löpare per omgång för att dubbla poängen igen.</li>
-  <li>${D.freeTransfers} fria byten per omgång. Varje extra byte kostar ${D.penalty / 10} poäng.</li>
-  <li>En omgång är en vecka. Laget låses kvällen före veckans första stora tävling, kl 20:00, och bara lopp efter det räknas. Veckor med färre än två stora tävlingar hoppas över och får inget nummer. Omgång 1 är Sverigepremiären.</li></ul></div>
-  <div class="card"><h3>Poängen i korthet</h3><ul class="rules">
-  <li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
-  <li>Starkare startfält och mästerskap är värda mer. En felstämpling kostar lite.</li>
-  <li>En bra vecka för ett helt lag är runt 100.</li></ul></div></div>`;
-}
 /* the details live in small sheets so the rules page stays short */
+const INFO_IC = {
+  rules: '<path d="M6 21V4M6 5h12l-3 4.5L18 14H6"/>',
+  sum: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h3.5"/>',
+  chip: '<path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/>',
+  data: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
+  terms: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  privacy: '<path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6zM9 12l2.2 2.2L15 10"/>',
+  contact: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5 12 13l7.5-5.5"/>',
+};
+const infoIc = (k) =>
+  `<svg class="ii" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${INFO_IC[k]}</svg>`;
 /* the bottom button: everything about the rules, the terms and the data in one small menu */
 function infoMenu() {
-  const it = (attr, l, sub) =>
-    `<button type="button" class="im-i" ${attr}><span><b>${l}</b>${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true">›</i></button>`;
+  const it = (attr, ic, l) =>
+    `<button type="button" class="rl-l" ${attr}>${infoIc(ic)}<span><b>${l}</b></span><i class="go-ar" aria-hidden="true">→</i></button>`;
   showSheet(
     "infomenu",
     "Regler och villkor",
-    `<div class="hd"><div><h2 style="margin:0">Regler och villkor</h2></div><button class="btn" data-close="1">Stäng</button></div>
-   <div class="im-list">${it('data-gorules="1"', "Spelets regler")}${it('data-info="points"', "Så räknas poängen")}${it('data-info="more"', "Chips, nivåer och ligor")}${it('data-info="data"', "Om datan")}${it('data-info="terms"', "Användarvillkor")}${it('data-info="privacy"', "Integritetspolicy")}${it('data-info="contact"', "Kontakt och anmälan")}</div>`,
+    `<div class="ih-m"><header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
+   <div class="ih-l">${it('data-gorules="1"', "rules", "Så funkar det")}${it('data-info="points"', "sum", "Så räknas poängen")}${it('data-info="more"', "chip", "Chips, nivåer och ligor")}${it('data-info="data"', "data", "Om datan")}</div>
+   <div class="ih-l">${it('data-info="terms"', "terms", "Användarvillkor")}${it('data-info="privacy"', "privacy", "Integritetspolicy")}${it('data-info="contact"', "contact", "Kontakt och anmälan")}</div></div>`,
   );
 }
+/* the headings of a legal text as a list at its top; a press goes there */
+function legalToc(h) {
+  const t = [];
+  h = h.replace(/<h3>(.*?)<\/h3>/g, (_, x) => `<h3 id="lgl-${t.push(x)}" tabindex="-1">${x}</h3>`);
+  return h.replace(
+    /(<p class="note">.*?<\/p>)/,
+    `$1<details class="ih-toc"><summary>Innehåll</summary><ol>${t.map((x, j) => `<li><button type="button" data-lgl="${j + 1}">${x.replace(/^\d+\. /, "")}</button></li>`).join("")}</ol></details>`,
+  );
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-lgl]"),
+    h = b && document.getElementById("lgl-" + b.dataset.lgl);
+  if (!h) return;
+  h.scrollIntoView({ block: "start", behavior: RM ? "auto" : "smooth" });
+  h.focus({ preventScroll: true });
+});
+/* the sheets are one book: the row of names under the title goes straight to another one, without closing */
+const INFO_TABS = [
+  ["points", "Poäng"],
+  ["more", "Chips och nivåer"],
+  ["data", "Datan"],
+  ["terms", "Villkor"],
+  ["privacy", "Integritet"],
+  ["contact", "Kontakt"],
+];
 function infoSheet(k) {
+  if (!INFO_TABS.some(([i]) => i === k)) k = "points";
   const hd = (t, e) =>
-    `<div class="hd"><div><span class="eyebrow">${e}</span><h2 style="margin:4px 0 0">${t}</h2></div><button class="btn" data-close="1">Stäng</button></div>`;
+    `<header class="ih"><div class="hd"><span class="wkc-k">${e}</span><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
+  /* one part of the formula: what it is worth stands to the right */
+  const li = (h, v, p) => `<li><b>${h}</b><strong>${v}</strong><p>${p}</p></li>`,
+    dl = (h, p) => `<details><summary>${h}</summary><p>${p}</p></details>`,
+    n = (x) => x.toLocaleString("sv-SE");
   const body = {
     points: () =>
-      hd("Så räknas poängen", "Poäng") +
-      `<div class="info"><ul class="rules"><li><b>Dina poäng:</b> en målgång är alltid värd minst 1, ett bra lopp 2 till 5, en seger i ett starkt fält 8 eller mer, en felstämpling -1. En riktigt bra vecka för en löpare är runt 10 poäng. Så räknas de fram, före den sista skalningen:</li>
-  <li><b>2</b> för en godkänd målgång.</li>
-  <li><b>Slagna löpare:</b> var och en är värd mellan 0,1 och 2,0 beroende på den slagna löparens klassbetyg. Att slå en av de bästa i H16 är värt ungefär 20 gånger mer än att slå en nybörjare. Högst 35.</li>
-  <li><b>Fart:</b> 18 minus 80 gånger andelen efter vinnaren, aldrig under 0. En löpare 10 % efter vinnaren får 10 innan fältets styrka räknas in.</li>
-  <li><b>Pallplats:</b> 12 för seger, 7 för andraplats, 4 för tredjeplats.</li>
-  <li><b>Fältets styrka:</b> fart- och pallpoäng multipliceras med 0,75 till 1,5 beroende på hur starka de tio bästa startande är.</li>
-  <li><b>Små startfält:</b> fart- och pallpoäng skalas från 40 % med 3 i mål upp till 100 % med 20 eller fler.</li>
-  <li><b>Loppets vikt:</b> Ungdoms-SM x1,4. Swedish League, DM och andra mästerskap x1,2. Allt annat x1.</li>
-  <li><b>Felstämplat, utgått, diskvalificerad:</b> -5 före skalning. Ej start: 0.</li>
-  <li><b>Skalning:</b> loppets summa multipliceras med 0,11 och avrundas till heltal, minst 1 för en målgång.</li>
-</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">${MAP ? "Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar. " : ""}Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
+      hd("Så räknas poängen", "Regler") +
+      `<div class="info ih-b"><ol class="ih-scale" aria-label="Vad ett lopp brukar ge">${[
+        ["−1", "Fel&shy;stämpling"],
+        ["1", "I mål"],
+        ["2–5", "Bra lopp"],
+        ["8+", "Seger i ett starkt fält"],
+      ]
+        .map(([v, l], j) => `<li style="--k:${j}"><b>${v}</b><span>${l}</span></li>`)
+        .join("")}</ol><p>En riktigt bra vecka för en löpare är runt 10 poäng.</p>
+  <h3>Det här läggs ihop</h3><ul class="ih-f">
+  ${li("Målgång", "2", "För en godkänd målgång.")}
+  ${li("Slagna löpare", "högst 35", "Var och en är värd mellan 0,1 och 2,0 beroende på den slagna löparens klassbetyg. Att slå en av de bästa i H16 är värt ungefär 20 gånger mer än att slå en nybörjare.")}
+  ${li("Fart", "högst 18", "18 minus 80 gånger andelen efter vinnaren, aldrig under 0. En löpare 10 % efter vinnaren får 10 innan fältets styrka räknas in.")}
+  ${li("Pallplats", "12 · 7 · 4", "För seger, andraplats och tredjeplats.")}
+  ${li("Felstämplat, utgått, diskvalificerad", "−5", "Före skalningen, i stället för allt ovan. Ej start ger 0.")}</ul>
+  <h3>Sedan multipliceras det</h3><ul class="ih-f">
+  ${li("Fältets styrka", "×0,75–1,5", "Gäller fart och pallplats. Beror på hur starka de tio bästa startande är.")}
+  ${li("Små startfält", "40–100 %", "Gäller fart och pallplats. 40 % med 3 i mål upp till 100 % med 20 eller fler.")}
+  ${li("Loppets vikt", "×1–1,4", "Ungdoms-SM ×1,4. Swedish League, DM och andra mästerskap ×1,2. Allt annat ×1.")}
+  ${li("Skalning", "×0,11", "Loppets summa avrundas till heltal, minst 1 för en målgång.")}</ul>
+  <h3>Klassbetyg</h3>${MAP ? `<div class="ih-cr" aria-hidden="true"><i></i><span style="--x:0">40</span><span style="--x:.27">56</span><span style="--x:1">99</span></div><p>Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar.</p>` : ""}
+  <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
-      hd("Chips, nivåer och ligor", "Fler regler") +
-      `<div class="info"><ul class="rules">
-  <li><b>Chips</b>, ett användande var och ett per omgång: Vägval (fria byten), Spurt (boostad löpare ×3), Elitklass (A-laget ×2 extra), Stafett (B-laget ×2) och USM (D16- och H16-löpare får dubbla poäng).</li>
-  <li><b>Boost:</b> en boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.</li>
-  <li><b>Flyttar:</b> flytta löpare mellan A- och B-laget när som helst innan omgången startar.</li>
-  <li><b>Nivåer</b> följer priset: Guld från ${fm(D.tiers[0])}, Silver från ${fm(D.tiers[1])}, Brons under det. Priserna följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</li>
-  <li><b>Varningar:</b> ett gult ! betyder att löparen inte har tävlat de senaste 2 spelveckorna, ett rött ! att hen inte har tävlat de senaste 10 spelveckorna. En grön ✓ betyder att hen är anmäld till ett lopp den här veckan.</li>
-  <li><b>Veckor som hoppas över:</b> en spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.</li>
-  <li><b>Låsning:</b> din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.</li>
-  <li><b>Ligor:</b> andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.</li></ul></div>`,
+      hd("Chips, nivåer och ligor", "Regler") +
+      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
+        ["wc", "Fria byten"],
+        ["tc", "Boostad löpare ×3"],
+        ["ax", "A-laget ×2 extra"],
+        ["bb", "B-laget ×2"],
+        ["yo", "D16 och H16 får dubbla poäng"],
+      ]
+        .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
+        .join("")}</ul>
+  <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
+  <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
+  <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>
+  <h3>Bra att veta</h3>
+  ${dl("Boost", "En boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.")}
+  ${dl("Flytta mellan A och B", "Flytta löpare mellan A- och B-laget när som helst innan omgången startar.")}
+  ${dl("Veckor som hoppas över", "En spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.")}
+  ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
+  ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,
     data: () =>
       hd("Om datan", "Data") +
-      `<div class="info"><ul class="rules"><li>D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.</li>
-  <li>Resultaten kommer från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.</li>
-  <li>Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den. Sidan uppdateras med nya lopp varje dag.</li><li>Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.</li>
-  <li>Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25. Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen. Mellan två omgångar höjs ett pris med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.</li>
-  <li>Spelet har ${D.runners.filter((x) => x.p).length} löpare med minst 3 starter.</li></ul></div>`,
+      `<div class="info ih-b"><ul class="ih-k"><li><b>${n(D.events.length)}</b><span>lopp sedan ${dshort(D.events[0].date)}</span></li><li><b>${n(D.runners.filter((x) => x.p).length)}</b><span>löpare med minst 3 starter</span></li><li><b>${dshort(D.asof)}</b><span>senaste resultatet</span></li></ul>
+  ${dl("Vilka lopp räknas?", `D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.`)}
+  ${dl("Var kommer resultaten ifrån?", "Från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.")}
+  ${dl("Hur ofta uppdateras det?", `Sidan uppdateras med nya lopp varje dag. Datan gäller till och med ${dshort(D.asof)}. Priserna för varje omgång bygger bara på lopp före den.`)}
+  ${dl("Lopp som pågår eller saknas", "Lopp som pågår, eller som inte finns på liveresultat än (som O-Event 6–8 november), visas i schemat och räknas när en klass har 3 eller fler i mål.")}
+  <h3>Så sätts priset</h3>
+  ${dl("Placeringen i klassen", "Priset kommer från löparens placering i sin klass (H16, D21 och så vidare) efter ett viktat snitt av tidigare poäng, där senare lopp väger tyngre. I varje klass kostar den bästa löparen €2 000 och resten av fältet går ner till €250. Stora klasser har fler dyra platser: i H21 kostar ungefär 60 löpare €900 eller mer, i en mindre klass som D20 ungefär 25.")}
+  ${dl("Nya löpare", "Löpare med få eller inga lopp i spelets klasser, som de som just kommit upp i 16, prissätts till stor del efter hur de gick på senaste O-Ringen.")}
+  ${dl("Mellan två omgångar", "Ett pris höjs med högst €100 (utom från €250, där det sätts fritt), och den som inte har sprungit sedan förra omgången behåller sitt pris.")}</div>`,
   };
   /* ---------- terms, privacy and the contact point ---------- */
   const lk = (k, t) => `<button class="linkish" data-info="${k}">${t}</button>`;
   body.terms = () =>
     hd("Användarvillkor", "Villkor") +
-    `<div class="info legal">
+    `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}. Genom att skapa ett konto godkänner du villkoren.</p>
   <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare.</p>
   <h3>2. Inga pengar, inga priser</h3><p>Spelet är gratis. Det finns inga insatser, inga avgifter och inga vinster i pengar eller annat värde, och spelet är inte ett spel om pengar. Om deltagarna i en privat liga själva bestämmer om något pris sker det helt utanför tjänsten och på deras eget ansvar.</p>
@@ -128,7 +178,7 @@ function infoSheet(k) {
   <p>${lk("privacy", "Integritetspolicy")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.privacy = () =>
     hd("Integritetspolicy", "Integritet") +
-    `<div class="info legal">
+    `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}.</p>
   <h3>Personuppgiftsansvarig</h3><p>${CONTROLLER} Frågor och begäranden skickas via ${lk("contact", "kontaktformuläret")}.</p>
   <h3>Löpare i spelet</h3><p><b>Vilka uppgifter:</b> namn, klubb, klass, resultat och anmälningar i D/H 16–21 från offentliga resultat- och anmälningslistor. Inga födelsedatum, adresser eller kontaktuppgifter. Löpare under 15 år är inte med.</p>
@@ -145,7 +195,7 @@ function infoSheet(k) {
   <p>${lk("terms", "Användarvillkor")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.contact = () =>
     hd("Kontakt och anmälan", "Kontakt") +
-    `<div class="info"><p class="note" style="margin:0 0 12px">Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
+    `<div class="info ih-b"><p>Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
    <div class="field"><label for="rmKind">Gäller</label><select class="name" id="rmKind">${[
      ["runner", "Ta bort en löpare ur spelet"],
      ["report", "Anmäl ett namn, en bild eller en liga"],
@@ -160,6 +210,18 @@ function infoSheet(k) {
    <div class="field"><label for="rmContact">E-post eller telefon om du vill ha svar${rmF.kind === "rights" ? "" : " (frivilligt)"}</label><input class="name" id="rmContact" maxlength="200" value="${esc(rmF.contact)}" autocomplete="email"></div>
    <div class="row" style="margin-top:10px"><button class="btn on" id="rmSend" ${rmBusy ? "disabled" : ""}>Skicka</button>${rmStat ? `<span class="note">${esc(rmStat)}</span>` : ""}</div>
    <p class="note" style="margin:14px 0 0">${lk("privacy", "Integritetspolicy")} · ${lk("terms", "Användarvillkor")}</p></div>`;
-  const h = (body[k] || body.points)();
-  showSheet("info|" + k, "Regler", DX ? dxTypo(h) : h);
+  let h = body[k]();
+  if (k === "terms" || k === "privacy") h = legalToc(h);
+  /* from one of these sheets to another: the same sheet turns its page */
+  const sh = document.querySelector('#modal .sheet[data-key^="info|"]'),
+    turn = sh && sh.dataset.key !== "info|" + k;
+  if (turn) {
+    sh.dataset.key = "info|" + k;
+    sh.innerHTML = dxTypo(h);
+    smTag(sh, SM_DEPTH);
+    sh.classList.add("turn");
+    sh.scrollTop = sh.parentNode.scrollTop = 0;
+  } else showSheet("info|" + k, "Regler och villkor", dxTypo(h));
+  const on = document.querySelector("#modal .ih-n [aria-current]");
+  if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
 }

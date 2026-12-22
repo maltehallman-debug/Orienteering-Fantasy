@@ -400,7 +400,7 @@ function render() {
               ? profileView()
               : tab === "ch" && PACKS_ON
                 ? challengesView()
-                : rulesView();
+                : rulesPage();
   /* on the same tab, patch the page in place: the cards stay painted (and their photos loaded) instead of being rebuilt,
      which phones showed as the cards blinking out for a moment after a tap */
   const v = $("#view"),

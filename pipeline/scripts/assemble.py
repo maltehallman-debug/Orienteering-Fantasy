@@ -38,10 +38,15 @@ def build_page():
     return page
 
 
-LEGAL_CSS = """body{margin:0;background:#f4f6f8;color:#0b0f14;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
-header a{color:#003c68;font-weight:800;text-decoration:none}h1{font-size:34px;line-height:1.1;margin:18px 0 8px;letter-spacing:-.02em}
-h3{font-size:18px;margin:26px 0 6px}p{margin:0 0 12px}.note{color:#5b6773;font-size:14px}a{color:#003c68}p a,li a{text-decoration:none;font-weight:600}p a::after,li a::after{content:"\\00a0→"}"""
+LEGAL_CSS = """@font-face{font-family:Montserrat;font-weight:400 800;font-display:swap;src:url(/fonts/Montserrat-latin-e56e84.woff2) format("woff2")}
+body{margin:0;background:#f2f5f8;color:#1d2a36;font:500 17px/1.6 Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{color:#fff;background:radial-gradient(90% 120% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68,#002c50);padding:22px 20px 92px}
+header>*{display:block;max-width:760px;margin:0 auto}header a{width:fit-content;margin-left:max(0px,calc(50% - 380px));color:#ffe74d;font-weight:700;text-decoration:none}
+h1{margin-top:26px!important;font-size:clamp(32px,6vw,46px);line-height:1.08;letter-spacing:-.03em}
+main{box-sizing:border-box;max-width:800px;margin:-60px auto 60px;padding:26px max(20px,env(safe-area-inset-right)) 34px max(20px,env(safe-area-inset-left));border-radius:26px;background:#fff;box-shadow:0 5px 0 #b4c2d0,0 30px 46px -20px rgba(0,34,62,.34)}
+@media (min-width:860px){main{padding:40px 52px 48px}}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;color:#002847;margin:32px 0 8px}p{max-width:68ch;margin:0 0 12px}b{color:#002847}
+.note{color:#4d5a67;font-size:15px;font-weight:600}a{color:#003c68}p a{font-weight:700;text-underline-offset:3px}a:focus-visible{outline:3px solid #ffe74d;outline-offset:3px}"""
 
 
 def build_legal(page, key):
@@ -59,7 +64,7 @@ def build_legal(page, key):
     return f'''<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Fantasy Orientering</title><meta name="robots" content="index,follow"><link rel="icon" href="/icons/icon-192.png">
 <style>{LEGAL_CSS}</style></head>
-<body><main><header><a href="/">← Fantasy Orientering</a></header><h1>{title}</h1>{body}</main></body></html>
+<body><header><a href="/">← Fantasy Orientering</a><h1>{title}</h1></header><main>{body}</main></body></html>
 '''
 
 

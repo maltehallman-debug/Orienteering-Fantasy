@@ -73,6 +73,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
 | 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
+| 112-rules-page | the rules page as a course, and the points calculator (look in `180-rules.css`, also for the rules and terms sheets in 110) |
 | 117-card-flight | the card that flies from the squad or the list into the runner's profile and home again |
 | 115-runner-sheet, 118-photo-cutout, 120-photos-avatar | runner profile, removing a photo's background in the browser (`vendor/selfie-segmentation-*`, and `vendor/mediapipe-vision-*` for the one person who is pressed; stored next to the photo, `photo_submissions.cut`), photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |

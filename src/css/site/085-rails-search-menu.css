@@ -92,13 +92,6 @@
 .side .fixtures{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ===== Bottom menu: rules and terms in one list ===== */
-.im-list{display:grid;margin-top:8px}
-.im-i{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line,#e5e9ee)}
-.im-i:last-child{border-bottom:0}
-.im-i b{font:700 15px/1.2 var(--font);color:var(--text,#0b0f14)}
-.im-i i{font-style:normal;font-size:22px;line-height:1;color:var(--navy,#003c68)}
-@media (hover:hover) and (pointer:fine){.im-i:hover b{color:var(--navy,#003c68)}}
-.im-i:focus-visible{outline:2px solid var(--navy,#003c68);outline-offset:2px;border-radius:6px}
 /* the third bottom button (Ligor) only where three fit in a row */
 @media (max-width:640px){.bigpills .bp-wide{display:none!important}}
 

@@ -335,8 +335,6 @@ const DX_ILL = {
         `<g class="coin" style="--k:${k}"><circle cx="${x}" cy="${y}" r="12" fill="#ffe74d" stroke="#d6b400" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#003c68">€</text></g>`,
     )
     .join("")}</svg>`,
-  club: `<svg class="dx-ill i-club" viewBox="0 0 160 110" aria-hidden="true">${[0, 1, 2].map((k) => `<g class="shirt" style="--k:${k}"><path transform="translate(${14 + k * 34},32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#003c68"/><text x="${32 + k * 34}" y="64" text-anchor="middle" fill="#ffe74d" font-size="11" font-weight="800">${k + 1}</text></g>`).join("")}<g class="no"><path transform="translate(116,32)" d="M6 4l8-4h8l8 4 6 10-8 4v26H8V18L0 14z" fill="#9fb3c6"/><circle cx="134" cy="54" r="17" fill="none" stroke="#d93a2b" stroke-width="3.5"/><path d="M122 66l24-24" stroke="#d93a2b" stroke-width="3.5"/></g></svg>`,
-  form: `<svg class="dx-ill i-form" viewBox="0 0 160 110" aria-hidden="true"><path d="M16 94H146" stroke="#c6d6e5" stroke-width="2"/><path class="ln" d="M20 86L50 76 74 80 102 52 134 34" pathLength="1" fill="none" stroke="#003c68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="dt" cx="134" cy="34" r="6" fill="#ffe74d" stroke="#003c68" stroke-width="2.5"/><g class="tag"><rect x="92" y="8" width="54" height="20" rx="6" fill="#ffe74d"/><text x="119" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#003c68">▲ €40</text></g></svg>`,
   teams: `<svg class="dx-ill i-teams" viewBox="0 0 160 84" aria-hidden="true">${[
     [8, "#003c68", 0],
     [48, "#cfe0ef", 4],
@@ -363,15 +361,6 @@ const DX_ILL = {
     .join("")}</svg>`,
   podium: `<svg class="dx-ill i-pod" viewBox="0 0 160 110" aria-hidden="true"><rect class="st" style="--k:1" x="22" y="58" width="38" height="40" rx="4" fill="#cfe0ef"/><rect class="st" style="--k:0" x="61" y="40" width="38" height="58" rx="4" fill="#003c68"/><rect class="st" style="--k:2" x="100" y="68" width="38" height="30" rx="4" fill="#cfe0ef"/><text x="41" y="82" text-anchor="middle" font-weight="800" font-size="16" fill="#003c68">2</text><text x="80" y="76" text-anchor="middle" font-weight="800" font-size="18" fill="#ffe74d">1</text><text x="119" y="88" text-anchor="middle" font-weight="800" font-size="15" fill="#003c68">3</text><path class="cup" d="M70 14h20v8a10 10 0 0 1-20 0zM80 32v4M74 36h12" fill="#ffe74d" stroke="#003c68" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
 };
-function dxRulesArt() {
-  return `<div class="dx-rart">${[
-    ["bank", `Tio löpare för ${fm(D.budget)}`, "Dyra stjärnor eller många fynd. Du väljer."],
-    ["club", `Högst ${D.clubMax} per klubb`, "Laget ska spegla hela Sverige, inte en klubb."],
-    ["form", "Formen styr priset", "Springer löparen bra stiger priset varje vecka."],
-  ]
-    .map(([k, h, p]) => `<div class="hm-card dx-art">${DX_ILL[k]}<b>${h}</b><span>${p}</span></div>`)
-    .join("")}</div>`;
-}
 /* the punch: buying, selling and boosting answer with a note carrying the control flag */
 let dxToastT = 0;
 function dxToast(msg) {
@@ -537,21 +526,4 @@ function dxSpark(i, r) {
       .map((p, k) => (k ? "L" : "M") + (4 + (k / (v.length - 1)) * 232).toFixed(1) + "," + (62 - ((p - lo) / (hi - lo)) * 50).toFixed(1))
       .join("");
   return `<svg class="dx-spk" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Priset över säsongen"><path d="${d}L236,70L4,70Z" fill="#003c68" opacity=".08"/><path d="${d}" fill="none" stroke="#003c68" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-/* the rules page: pictures first, short rules, and one example worked out from start to finish */
-function dxRules() {
-  return `<h2 style="margin-top:0">Så funkar det</h2>${dxRulesArt()}
-  <div class="grid2 dx-rules"><div class="card"><h3>Ditt lag</h3><ul class="rules">
-  <li>Välj ${D.squad} löpare från D och H 16 till 21 för ${fm(D.budget)}, högst ${D.clubMax} från samma klubb.</li>
-  <li><b>A-laget</b> är dina första fem och får dubbla poäng. <b>B-laget</b> får vanliga poäng.</li>
-  <li><b>Boosta</b> en löpare per omgång så dubblas poängen en gång till.</li>
-  <li>${D.freeTransfers} fria byten per omgång. Varje extra byte kostar ${D.penalty / 10} poäng.</li>
-  <li>Stiger dina löpare i pris får du mer att handla för. Sjunker de får du mindre.</li>
-  <li>En omgång är en vecka. Laget låses kl 20:00 kvällen före veckans första stora tävling.</li></ul></div>
-  <div class="card"><h3>Poängen i korthet</h3>
-  <div class="dx-ex" role="img" aria-label="Exempel: 14 poäng blir 28 i A-laget och 56 med boost"><div><b>14</b><span>Löparen</span></div><i>×2</i><div><b>28</b><span>I A-laget</span></div><i>×2</i><div class="y"><b>56</b><span>Med boost</span></div></div>
-  <ul class="rules"><li>Poäng för att gå i mål, för varje löpare du slår, för att vara nära vinnaren och för pallplats.</li>
-  <li>Starka startfält och mästerskap ger mer. En felstämpling kostar lite.</li>
-  <li>En bra vecka för ett helt lag är runt 100 poäng.</li></ul>
-  <div class="dx-more"><button type="button" class="btn more" data-info="points">Så räknas poängen →</button><button type="button" class="btn more" data-info="more">Chips, nivåer och ligor →</button></div></div></div>`;
 }
