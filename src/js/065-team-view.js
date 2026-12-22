@@ -71,6 +71,7 @@ function teamView() {
        ? ""
        : `<button class="btn go" id="play" ${errs.length || (hasStarted(r) && !fin) ? "disabled" : ""}>Spela ${rdThe(rd)}</button>`
    }
+   ${adLine()}
    ${isLive() && syncMsg ? `<p class="note" style="margin:0;color:var(--warn)">${esc(syncMsg)}</p>` : ""}
   </aside>${(() => {
     /* wide screens: beside the narrow panel, who scored most last week and this season */

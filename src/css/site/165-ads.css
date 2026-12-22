@@ -1,0 +1,12 @@
+/* ---------- unpaid ads (062-ads.js), only in the demo: dark green, so nobody takes them for a part of the game ---------- */
+.ad-box,.ad-line{display:flex;overflow:hidden;background:#17261f;color:#fff!important;text-decoration:none!important;border-radius:20px;box-shadow:0 5px 0 #0a130f,0 22px 44px -26px rgba(0,40,71,.5);transition:translate .1s ease-out,box-shadow .1s ease-out}
+.ad-box:active,.ad-line:active{translate:0 3px;box-shadow:0 2px 0 #0a130f}
+.ad-box:focus-visible,.ad-line:focus-visible{outline:3px solid #ffe74d;outline-offset:3px}
+.ad-box{flex-direction:column;margin:20px 0 25px}.ad-box .ad-map{display:block;width:100%;height:150px}
+.ad-t{display:block;min-width:0}.ad-box .ad-t{padding:16px 20px 20px}.ad-t>*{display:block}
+.ad-t small{font-size:12px;line-height:1.3;color:#b9cdc2}
+.ad-box b{margin:4px 0 6px;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em}.ad-box .ad-t>span{font-size:15px;line-height:1.45;color:#dfe9e3}
+.ad-box i{margin-top:12px;font-style:normal;font-weight:700;font-size:15px;color:#ffe74d}
+.ad-line{align-items:stretch;border-radius:14px;margin-top:18px;box-shadow:0 3px 0 #0a130f}.ad-line .ad-map{flex:none;width:92px;height:auto;min-height:76px}.ad-line .ad-t{padding:10px 14px;align-self:center}
+.ad-line b{font-size:15px;line-height:1.3}.ad-line .ad-t>span{font-size:13px;line-height:1.35;color:#dfe9e3}
+@media (min-width:761px){.ad-box{flex-direction:row}.ad-box .ad-map{width:42%;height:auto;min-height:190px;flex:none}.ad-box .ad-t{align-self:center;padding:22px 28px}}
