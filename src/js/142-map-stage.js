@@ -72,6 +72,10 @@ const stage =
       goal = 0,
       begun = 0 /* where this run started, */,
       tail = 0 /* and where its trail starts: glides there when a new run begins */,
+      cut = null /* a run past other controls goes straight there, on a leg of its own: { a, b: from and to on p, from(L): the
+                    place it left, was: how much of the course was run then } */,
+      past = null /* the trail of the run before such a leg, until it has faded: { way, p, tail } */,
+      lift = 1 /* the camera rises on such a leg: how much more of the map is seen */,
       hd = null /* the way the arrow points, */,
       hw = 0 /* the way it wants to, */,
       hv = 0 /* and how fast it turns */,
@@ -96,8 +100,18 @@ const stage =
       lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
       waves = [];
 
+    /* how far the runner has come on a leg of its own, 0 to 1; how much of the course is run; how far it is to control k */
+    const part = (C, q) => Math.max(0, Math.min(1, (q - C.a) / (C.b - C.a))),
+      ran = () => (cut ? cut.was + (cut.b - cut.was) * part(cut, p) : p),
+      off = (k) => (!cut ? Math.abs(p - k) : k === cut.b ? 1 - part(cut, p) : Math.abs(cut.was - k) + part(cut, p));
     const at = (q) => {
       if (!STAGE_CTRL.length) stageCourse();
+      if (cut) {
+        const u = part(cut, q),
+          a = cut.from(STAGE_CTRL),
+          b = STAGE_CTRL[Math.min(cut.b, STAGE_CTRL.length - 1)];
+        return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      }
       const k = Math.max(0, Math.min(STAGE_CTRL.length - 2, Math.floor(q))),
         f = q - k,
         a = STAGE_CTRL[k],
@@ -106,7 +120,7 @@ const stage =
     };
     /* on the team page the camera stands still between the first and the last race, and only the runner moves */
     const races = () => STAGE_CTRL.length - 5,
-      stay = () => Math.max(1, Math.min(races(), p));
+      stay = () => Math.max(1, Math.min(races(), cut ? cut.b : p));
     const along = (L, q) => {
       const k = Math.max(0, Math.min(L.length - 1, Math.floor(q))),
         a = L[k],
@@ -116,16 +130,20 @@ const stage =
     /* where the maps are handed out: a little before the start. On the course it is -1 */
     const maps = (L) => [L[0][0] - 112, L[0][1] - 12];
     /* the way the runner takes: a route choice that bends off the straight leg and meets it again at the controls */
-    const way = (L, q) => {
+    const way = (L, q, C = cut) => {
       const k = Math.max(-1, Math.min(L.length - 2, Math.floor(q))),
-        u = Math.max(0, Math.min(1, q - k)),
+        u = C ? part(C, q) : Math.max(0, Math.min(1, q - k)),
         f = u * Math.PI,
-        a = k < 0 ? maps(L) : L[k],
-        b = L[k + 1],
+        a = C ? C.from(L) : k < 0 ? maps(L) : L[k],
+        b = L[C ? Math.min(C.b, L.length - 1) : k + 1],
         dx = b[0] - a[0],
         dy = b[1] - a[1],
         len = Math.hypot(dx, dy) || 1,
-        o = ((k % 2 ? 1 : -1) * Math.min(len * 0.17, 50) * (0.75 * Math.sin(f) + 0.5 * Math.sin(2 * f) + 0.28 * Math.sin(3 * f))) / len;
+        o =
+          (((C ? C.b : k) % 2 ? 1 : -1) *
+            Math.min(len * 0.17, 50) *
+            (0.75 * Math.sin(f) + 0.5 * Math.sin(2 * f) + 0.28 * Math.sin(3 * f))) /
+          len;
       return [a[0] + dx * u - dy * o, a[1] + dy * u + dx * o];
     };
     /* every control's place where the races have places of their own: they stand still, the runner comes to them */
@@ -203,7 +221,7 @@ const stage =
     /* where everything stands now: on its way from the places it had on the page before */
     function places() {
       const a = spot(),
-        c = at(Math.max(0, p)),
+        c = at(cut ? p : Math.max(0, p)),
         o = [c[0] - a[0], c[1] - a[1]],
         L = pins && pins.length === races() ? layout(pins) : STAGE_CTRL.map(([x, y]) => [x - o[0], y - o[1]]);
       return [...L, o];
@@ -212,7 +230,7 @@ const stage =
        from them. It belongs to the team page and fades as the runner leaves */
     let sweden = null;
     function land(pts) {
-      const a = 1 - Math.min(1, Math.abs(p - stay()) * 1.25),
+      const a = 1 - Math.min(1, (cut ? Math.min(...STAGE_GEO.map((_, k) => off(k + 1))) : Math.abs(p - stay())) * 1.25),
         n = STAGE_GEO.length;
       if (gate || a < 0.01 || !n || !dxCourse().sweden) return;
       sweden = sweden || new Path2D(DX_SWE.d);
@@ -237,7 +255,9 @@ const stage =
       if (slip && b) all.forEach((q, k) => ((q[0] += slip[k][0] * b), (q[1] += slip[k][1] * b)));
       if (keep) shown = all.map((q) => [...q]);
       const [ox, oy] = all.pop(),
-        G = W < 700 ? 11 : 15,
+        [cx, cy] = way(all, p);
+      if (lift > 1) all.forEach((q) => ((q[0] = cx + (q[0] - cx) / lift), (q[1] = cy + (q[1] - cy) / lift)));
+      const G = W < 700 ? 11 : 15,
         y0 = gate ? 0 : P,
         nx = Math.ceil(W / G) + 1,
         ny = Math.ceil((gate ? H : PH) / G) + 1,
@@ -255,7 +275,7 @@ const stage =
             bx += (x - w.x) * m;
             by += (y - w.y) * m;
           }
-          let z = ground(x + ox + bx, y + oy + by);
+          let z = ground(cx + (x + bx - cx) * lift + ox, cy + (y + by - cy) * lift + oy);
           if (lamp.a > 0.01) {
             const d = (x - lamp.x) ** 2 + (y - lamp.y) ** 2;
             if (d < 90000) z += lamp.a * 1.15 * Math.exp(-d / 11000);
@@ -416,7 +436,7 @@ const stage =
             g.lineTo(a[0] + ux * to, a[1] + uy * to);
             g.stroke();
           },
-          done = Math.max(0, Math.min(1, p - k)) * len;
+          done = Math.max(0, Math.min(1, ran() - k)) * len;
         seg(gap, Math.min(done, len - gap), true);
         seg(Math.max(gap, done), len - gap, false);
       }
@@ -426,7 +446,7 @@ const stage =
         my = pts[0][1] - m[1],
         ml = Math.hypot(mx, my),
         to = 1 - (R * 1.2 + 5) / ml;
-      g.strokeStyle = `rgba(${Y},${0.06 + 0.84 * (1 - Math.max(0, Math.min(1, p)))})`;
+      g.strokeStyle = `rgba(${Y},${0.06 + 0.84 * (1 - Math.max(0, Math.min(1, ran())))})`;
       g.globalAlpha = 1;
       g.lineWidth = 2.5;
       g.setLineDash([7, 7]);
@@ -443,7 +463,7 @@ const stage =
       trail(g, pts, here, Y, halo, W < 700 ? 260 : 460);
       for (let k = 0; k < n; k++) {
         const [x, y] = pts[k],
-          near = Math.max(0, 1 - Math.abs(p - k) * 2.2),
+          near = Math.max(0, 1 - off(k) * 2.2),
           race = k > 0 && k <= own,
           lit = race && punched[k] ? 1 : near,
           age = punched[k] ? t - punched[k] : 9;
@@ -516,19 +536,24 @@ const stage =
     }
     /* the trail behind the runner, as in a GPS replay: broad at the arrow, thinner and fainter the longer ago it ran there */
     function trail(g, pts, here, Y, halo, reach) {
-      const d = tail - p,
-        n = Math.ceil(Math.abs(d) * 40);
-      if (n < 1) return;
-      const L = [here];
+      const L = [here],
+        run = [0];
       let far = 0;
-      const run = [0];
-      for (let k = 1; k <= n && far < reach; k++) {
-        const q = way(pts, p + (d * k) / n),
-          o = L[L.length - 1];
-        far += Math.hypot(q[0] - o[0], q[1] - o[1]);
-        L.push(q);
-        run.push(far);
-      }
+      const back = (f, p, tail) => {
+        const d = tail - p,
+          n = Math.ceil(Math.abs(d) * 40);
+        for (let k = 1; k <= n && far < reach; k++) {
+          const q = f(pts, p + (d * k) / n),
+            o = L[L.length - 1],
+            m = Math.hypot(q[0] - o[0], q[1] - o[1]);
+          if (m < 0.3) continue;
+          far += m;
+          L.push(q);
+          run.push(far);
+        }
+      };
+      back(way, p, tail);
+      if (past) back(past.way, past.p, past.tail);
       if (far < 2) return;
       const ribbon = (w0, w1) => {
           const l = [],
@@ -572,14 +597,14 @@ const stage =
     }
     /* where the arrow wants to point: the way it runs, and at a control toward the next one */
     function aim(pts) {
-      const k = Math.round(p),
+      const k = cut ? cut.b : Math.round(p),
         still = Math.abs(goal - p) < 0.03 && !route.length;
       let a, b;
-      if (still && pts[k + 1]) [a, b] = [pts[k], way(pts, k + 0.3)];
+      if (still && pts[k + 1]) [a, b] = [pts[k], way(pts, k + 0.3, null)];
       else if (still && hd !== null) return hd;
       else {
-        a = way(pts, Math.max(-1, p - 0.03));
-        b = way(pts, Math.min(pts.length - 1, p + 0.03));
+        a = way(pts, cut ? p - 0.03 : Math.max(-1, p - 0.03));
+        b = way(pts, cut ? p + 0.03 : Math.min(pts.length - 1, p + 0.03));
         if (goal < p - 0.001) [a, b] = [b, a];
       }
       return Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -679,6 +704,8 @@ const stage =
       waves.length ||
       route.length ||
       t - (punched[goal] || -9) < 1.3 ||
+      past ||
+      lift > 1.002 ||
       Math.abs(hv) > 0.02 ||
       (hd !== null && Math.abs(turn(hd, hw)) > 0.01);
     function frame(now) {
@@ -690,13 +717,22 @@ const stage =
       last = now;
       t += dt;
       /* a critically damped spring: it can be sent somewhere else at any time and carries its speed with it */
-      const w = route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 + 0.8 * Math.max(0, races() - 2) : 6.4;
+      const w = cut ? 5.2 : route.length || (goal > 1 && goal <= races() && names.length) ? 4.6 + 0.8 * Math.max(0, races() - 2) : 6.4;
       v += (w * w * (goal - p) - 2 * w * v) * dt;
       p += v * dt;
       tail += (begun - tail) * (1 - Math.exp(-dt * 6));
       bv += (-49 * b - 14 * bv) * dt;
       b += bv * dt;
+      /* on a leg of its own the view goes along with the runner, who never leaves the screen */
+      const u = cut ? part(cut, p) : 1;
+      if (cut && b) {
+        b = 1 - u;
+        bv = 0;
+      }
       if (b < 0.0005) b = bv = 0;
+      lift += ((cut ? 1 + cut.up * Math.sin(u * Math.PI) : 1) - lift) * (1 - Math.exp(-dt * 14));
+      if (lift < 1.002) lift = 1;
+      if (past && Math.abs((past.tail += (past.p - past.tail) * (1 - Math.exp(-dt * 6))) - past.p) < 0.01) past = null;
       /* the arrow turns with some weight: quickly while it runs, calmly where it stands */
       if (shown) {
         hw = aim(shown.slice(0, STAGE_CTRL.length));
@@ -714,6 +750,7 @@ const stage =
         waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
       } else if (hit && route.length && t > wait) {
         goal = route.shift();
+        leg();
         hit = false;
       }
       const k = 1 - Math.exp(-dt * 11);
@@ -844,6 +881,31 @@ const stage =
       root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);
       if (!gate && lay()) draw();
     }
+    /* the way to `goal`: along the course to a neighbour, straight there past the others. After a leg of its own the next run
+       starts anew too, from where the runner is */
+    function leg() {
+      const there = cut && Math.abs(p - cut.b) < 0.02,
+        jump = Math.abs(goal - p) > 1.3;
+      if (!cut && !jump) return;
+      const C = cut,
+        q = p,
+        dir = Math.sign(goal - q) || 1,
+        old = (L, x) => way(L, x, C);
+      past = { way: old, p: q, tail };
+      if (there && !jump) {
+        cut = null;
+        p = C.b;
+        begun = tail = p;
+        return;
+      }
+      const from = there ? (L) => L[Math.min(C.b, L.length - 1)] : (L) => old(L, q),
+        a = from(STAGE_CTRL),
+        z = STAGE_CTRL[goal];
+      const was = ran();
+      cut = { a: goal - dir * 1.6, b: goal, from, was, up: Math.max(0, Math.min(1.3, Math.hypot(z[0] - a[0], z[1] - a[1]) / 700 - 0.4)) };
+      p = begun = tail = cut.a;
+      v = dir * Math.min(Math.abs(v), 3);
+    }
     /* run to a control, or to several in turn: each is punched on the way. `on` are the names of the week's races, on their page */
     function go(to, on = []) {
       const key = to.join() + on.join();
@@ -864,6 +926,7 @@ const stage =
         v = 0;
       }
       begun = p;
+      if (!first && !RM) leg();
       if (RM) {
         p = goal = to[to.length - 1];
         begun = tail = to[0] - 1;
