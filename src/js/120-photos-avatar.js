@@ -22,10 +22,51 @@ function photoSection(i) {
   if (rel.length === 1 && !f.rel) f.rel = rel[0][0]; /* only one way it can be: already chosen */
   return `<div class="phbox"><h3>Lägg till foto</h3>
    <label class="phpick"><input type="file" id="phFile" accept="image/*" aria-label="Välj ett foto"><span class="phc">${f.url ? `<img src="${f.url}" alt="Förhandsvisning">` : PH_CAM}</span><span class="phl">${f.url ? "Byt foto" : "Välj foto"}</span></label>
+   ${f.src && f.at ? pickView(f.src, f.at, phBusy, "Blev det fel person? Tryck på den som ska vara på kortet.") : ""}
    ${rel.length > 1 ? `<div style="display:grid;gap:8px">${rel.map(([k, l]) => `<label><input type="radio" name="phRel" value="${k}" ${f.rel === k ? "checked" : ""}> ${l}</label>`).join("")}</div>` : ""}
    <label><input type="checkbox" id="phConsent" ${f.consent ? "checked" : ""}> ${rel.length === 1 && f.rel === "guardian" ? "Jag är förälder eller vårdnadshavare och godkänner att fotot visas på sidan" : "Jag har rätt att dela fotot och godkänner att det visas på sidan"}</label>
    <div class="row"><button class="btn on" id="phSend" ${phBusy || !f.blob || !f.rel || !f.consent ? "disabled" : ""}>${phBusy ? (f.blob ? "Skickar…" : "Vänta…") : "Skicka"}</button><button class="btn quiet" id="phCancel">Avbryt</button></div>
    ${phMsg ? `<p class="note" style="margin:0">${esc(phMsg)}</p>` : ""}${list}</div>`;
+}
+/* the whole photo, to press the person who should be on the card; a ring stands on the one it is now */
+const pickView = (src, at, busy, text) =>
+  `<div class="phwho"><p class="note">${text}</p><button type="button" data-phat="1" aria-label="${esc(text)}" ${busy ? "disabled" : ""}><img src="${esc(src)}" alt="" draggable="false">${at ? `<i style="left:${(at.x * 100).toFixed(1)}%;top:${(at.y * 100).toFixed(1)}%"></i>` : ""}</button></div>`;
+/* a photo was chosen in the form, or a person in it (at) */
+async function choosePhoto(fl, at) {
+  const f = phForm,
+    here = () => phForm === f && f.file === fl;
+  phMsg = "";
+  if (!at) {
+    let r;
+    try {
+      r = await cropPhoto(fl); /* checks the file first; also what is used if the background cannot go */
+    } catch (e) {
+      if (phForm !== f) return;
+      phMsg = e.message;
+      return profile(f.i);
+    }
+    if (phForm !== f) return;
+    if (f.src) URL.revokeObjectURL(f.src);
+    Object.assign(f, { file: fl, src: URL.createObjectURL(fl), at: null, blob: r.blob, url: r.url, cut: null, full: null });
+  } else f.at = at;
+  phBusy = true;
+  phMsg = at ? "Klipper ut personen…" : "Tar bort bakgrunden…";
+  profile(f.i);
+  try {
+    const x = await cutPhoto(fl, at);
+    if (!here()) return;
+    Object.assign(f, { at: x.at, blob: x.blob, url: x.url, cut: x.cut, full: x.full });
+    phMsg = "Bakgrunden är borttagen.";
+  } catch (e) {
+    if (!here()) return;
+    phMsg = at
+      ? "Det gick inte att klippa ut den personen. Prova att trycka mitt på tröjan eller ansiktet."
+      : "Bakgrunden gick inte att ta bort på den här bilden, så den tonas ut i kortet.";
+    if (!at) f.at = { x: 0.5, y: 0.5 }; /* somebody can still be pointed out */
+  } finally {
+    phBusy = false;
+  }
+  if (here()) profile(f.i);
 }
 /* square crop and re-encode in the browser: small upload, no EXIF or GPS data */
 function cropPhoto(file, max = 512) {
@@ -193,14 +234,14 @@ async function sendCut(path, blob) {
 }
 /* admin: the background goes on a photo that is already on the site. true, or false when nobody was found in it */
 let cutRun = null; /* while it works: { n, of } */
-async function cutStored(x) {
+async function cutStored(x, at) {
   const r = await fetch(photoPublic(x.path));
   if (!r.ok) throw new Error("fetch");
   let c = null;
   try {
-    c = await cutPhoto(await r.blob());
+    c = await cutPhoto(await r.blob(), at);
   } catch (e) {
-    if (e.message !== "nobody") throw e;
+    if (at || e.message !== "nobody") throw e;
   }
   const cut = c ? await sendCut(x.path, c.cut) : "";
   if (c && !cut) throw new Error("upload");
@@ -209,9 +250,10 @@ async function cutStored(x) {
     if (cut) await cloud.sb.storage.from("runner-photos").remove([cut]);
     throw new Error("save");
   }
+  if (x.cut) await cloud.sb.storage.from("runner-photos").remove([x.cut]);
   return !!cut;
 }
-async function cutMany(list) {
+async function cutMany(list, at) {
   if (cutRun || !list.length) return;
   let none = 0,
     bad = 0;
@@ -221,17 +263,18 @@ async function cutMany(list) {
     cutMsg = `Tar bort bakgrunden, foto ${cutRun.n} av ${cutRun.of}. Låt sidan vara öppen.`;
     render();
     try {
-      if (!(await cutStored(x))) none++;
+      if (!(await cutStored(x, at))) none++;
     } catch (e) {
       bad++;
     }
   }
   cutRun = null;
-  cutMsg = `Klart: ${list.length - none - bad} av ${list.length}.${none ? ` ${none} har kvar bakgrunden, ingen person hittades.` : ""}${bad ? ` ${bad} gick inte att spara, försök igen.` : ""}`;
+  cutMsg = `Klart: ${list.length - none - bad} av ${list.length}.${none ? ` ${none} har kvar bakgrunden, ingen person hittades.` : ""}${bad ? ` ${bad} gick inte, försök igen.` : ""}`;
   await loadPhotos(true);
   render();
 }
-let cutMsg = "";
+let cutMsg = "",
+  cutWho = null; /* the photo in which the admin is choosing the person */
 const cutOld = () => cutMany(okPhotos.filter((x) => x.cut == null));
 /* admin: one photo, with its background or without */
 async function toggleCut(id) {

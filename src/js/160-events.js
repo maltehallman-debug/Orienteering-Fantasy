@@ -702,6 +702,30 @@ document.addEventListener("click", (ev) => {
     cutOld();
     return;
   }
+  if (d.phwho) {
+    cutWho = cutWho === d.phwho ? null : d.phwho;
+    render();
+    return;
+  }
+  if (d.phat) {
+    if (!ev.detail) return; /* a key press has no place in the photo */
+    /* where in the photo the press was */
+    const b = t.getBoundingClientRect(),
+      at = {
+        x: Math.max(0.01, Math.min(0.99, (ev.clientX - b.left) / b.width)),
+        y: Math.max(0.01, Math.min(0.99, (ev.clientY - b.top) / b.height)),
+      };
+    if (t.closest(".phbox")) {
+      if (phForm && phForm.file && !phBusy) choosePhoto(phForm.file, at);
+    } else {
+      const x = okPhotos.find((y) => y.id === cutWho);
+      if (x && !cutRun) {
+        cutWho = null;
+        cutMany([x], at);
+      }
+    }
+    return;
+  }
   if (d.phbg) {
     toggleCut(d.phbg);
     return;
@@ -889,39 +913,7 @@ document.addEventListener("change", (ev) => {
   if (phForm && t.id === "phFile") {
     const fl = t.files && t.files[0];
     phMsg = "";
-    /* the plain crop checks the file first; then the background goes, or the plain one stays */
-    const fi = phForm.i,
-      cut = async () => {
-        const r = await cropPhoto(fl);
-        phBusy = true;
-        phMsg = "Tar bort bakgrunden…";
-        profile(fi);
-        try {
-          const x = await cutPhoto(fl);
-          phMsg = "Bakgrunden är borttagen.";
-          return x;
-        } catch (e) {
-          phMsg = "Bakgrunden gick inte att ta bort på den här bilden, så den tonas ut i kortet.";
-          return r;
-        } finally {
-          phBusy = false;
-        }
-      };
-    cut().then(
-      (r) => {
-        if (!phForm || phForm.i !== fi) return;
-        phForm.blob = r.blob;
-        phForm.cut = r.cut || null;
-        phForm.url = r.url;
-        phForm.full = r.full;
-        profile(phForm.i);
-      },
-      (e) => {
-        if (!phForm || phForm.i !== fi) return;
-        phMsg = e.message;
-        profile(phForm.i);
-      },
-    );
+    if (fl) choosePhoto(fl);
   }
   if (phForm && t.name === "phRel") {
     phForm.rel = t.value;

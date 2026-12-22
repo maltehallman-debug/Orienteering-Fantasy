@@ -34,3 +34,10 @@
   .tick path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s var(--ease-out) .45s forwards}
 }
 #fx{display:none}
+/* choosing the person in the photo */
+.phwho{width:100%;margin:12px 0}.phwho .note{margin:0 0 8px}
+.phwho button{position:relative;display:block;width:fit-content;max-width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:none;cursor:crosshair;touch-action:manipulation;transition:opacity .2s}
+.phwho button:disabled{opacity:.55;cursor:progress}.phwho button:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+.phwho img,.review .it .phwho img{display:block;width:auto;height:auto;max-width:100%;max-height:min(52vh,420px);border-radius:0}
+.phwho i{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #ffd21f;box-shadow:0 0 0 2px rgba(0,40,70,.55),inset 0 0 0 2px rgba(0,40,70,.35);pointer-events:none;transition:left .3s cubic-bezier(.2,.9,.3,1),top .3s cubic-bezier(.2,.9,.3,1)}
+.cutl .it .row{width:100%;margin:0;flex-wrap:nowrap}.cutl .it .row .btn{flex:1;padding-inline:8px!important;white-space:nowrap;font-size:11px!important;letter-spacing:.02em}

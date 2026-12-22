@@ -24,7 +24,7 @@ function cutCard() {
    <details class="cutl" ${document.querySelector(".cutl[open]") ? "open" : ""}><summary>Visa alla foton</summary><div class="review">${okPhotos
      .map((x) => {
        const i = RI.get(x.runner_id);
-       return `<div class="it"><img class="ct" loading="lazy" src="${esc(photoPublic(x.cut || x.path))}" alt=""><div><b>${esc(nameOf(i))}</b><div class="sub">${x.cut ? "Utan bakgrund" : "Med bakgrund"}</div></div><div class="row"><button class="btn" data-phbg="${esc(x.id)}" ${cutRun ? "disabled" : ""}>${x.cut ? "Visa bakgrunden" : "Ta bort bakgrunden"}</button></div></div>`;
+       return `<div class="it"><img class="ct" loading="lazy" src="${esc(photoPublic(x.cut || x.path))}" alt=""><div><b>${esc(nameOf(i))}</b><div class="sub">${x.cut ? "Utan bakgrund" : "Med bakgrund"}</div></div><div class="row"><button class="btn" data-phwho="${esc(x.id)}" ${cutRun ? "disabled" : ""}>${cutWho === x.id ? "Stäng" : "Välj person"}</button><button class="btn" data-phbg="${esc(x.id)}" ${cutRun ? "disabled" : ""}>${x.cut ? "Visa bakgrunden" : "Ta bort bakgrunden"}</button></div>${cutWho === x.id ? pickView(photoPublic(x.path), null, !!cutRun, "Tryck på den som ska vara på kortet.") : ""}</div>`;
      })
      .join("")}</div></details></div>`;
 }

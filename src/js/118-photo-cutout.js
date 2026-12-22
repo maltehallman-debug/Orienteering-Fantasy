@@ -21,6 +21,59 @@ function cutLoad() {
     });
   return cutModel;
 }
+/* a second model finds the one person at a place in the photo, also when people hold on to each other. Without it (an old
+   browser, a slow line) the photo has everybody in it that hangs together */
+const PICK_DIR = "./vendor/mediapipe-vision-0.10.21/";
+let pickModel = null;
+function pickLoad() {
+  if (!pickModel)
+    pickModel = import(PICK_DIR + "vision_bundle.mjs")
+      .then((v) =>
+        v.InteractiveSegmenter.createFromOptions(
+          { wasmLoaderPath: PICK_DIR + "vision_wasm_internal.js", wasmBinaryPath: PICK_DIR + "vision_wasm_internal.wasm" },
+          {
+            baseOptions: { modelAssetPath: PICK_DIR + "magic_touch.tflite", delegate: "CPU" },
+            outputConfidenceMasks: true,
+            outputCategoryMask: false,
+          },
+        ),
+      )
+      .catch((e) => {
+        pickModel = null;
+        throw e;
+      });
+  return pickModel;
+}
+/* the mask (0 to 1) of the person at `at` ({x, y}, shares of the picture) */
+async function pickPerson(c, at) {
+  const m = await cutWait(pickLoad(), 40000),
+    r = m.segment(c, { keypoint: at }),
+    k = r.confidenceMasks[0],
+    a = Float32Array.from(k.getAsFloat32Array());
+  r.close();
+  if (a.length !== c.width * c.height) throw new Error("mask");
+  return a;
+}
+/* where to press when nobody has: the thickest place of the biggest figure, a little rather in the middle of the photo */
+function pickSpot(m, w, h) {
+  const d = new Float32Array(w * h);
+  let best = 0,
+    at = null;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const k = y * w + x;
+      if (m[k] < 0.5) continue;
+      d[k] = 1 + (x && y ? Math.min(d[k - 1], d[k - w], d[k - w - 1]) : 0);
+      /* d is the side of the biggest filled square that ends here */
+      const cx = x - d[k] / 2,
+        v = d[k] * (1 - 0.5 * Math.abs(cx / w - 0.5));
+      if (v > best) {
+        best = v;
+        at = { x: cx / w, y: (y - d[k] / 2) / h };
+      }
+    }
+  return at;
+}
 /* the mean of every (2r+1)² square, in two passes */
 function cutBox(a, w, h, r) {
   const t = new Float32Array(a.length),
@@ -108,9 +161,9 @@ function cutAlone(al, w, h) {
     ); /* with the soft edge round it */
   for (let k = 0; k < al.length; k++) if (keep[k] <= 0 || (id[k] && size[id[k]] < min)) al[k] = 0;
 }
-/* a file in, a square picture of the person out: { cut, url } with a see-through background, the head
+/* a file in, and maybe the place of the person in it; a square picture of that person out: { cut, url } with a see-through background, the head
    near the top, and { blob, full }, the same square with the background left in (a file, and small for the lists) */
-async function cutPhoto(file) {
+async function cutPhoto(file, at) {
   const m = await cutWait(cutLoad(), 25000);
   const u = URL.createObjectURL(file),
     img = new Image();
@@ -141,6 +194,24 @@ async function cutPhoto(file) {
       M = qg.getImageData(0, 0, w, h).data,
       raw = new Float32Array(w * h);
     for (let k = 0; k < raw.length; k++) raw[k] = M[k * 4 + 3] / 255;
+    const spot = at || pickSpot(raw, w, h);
+    let one = null;
+    if (spot)
+      try {
+        one = await pickPerson(c, spot);
+      } catch (e) {
+        if (at) throw new Error("pick"); /* somebody was chosen, so never everybody instead */
+      }
+    if (one) {
+      /* the first mask has the better edge and hair, the second says whose it is */
+      const near = cutBox(
+        Float32Array.from(one, (v) => (v > 0.3 ? 1 : 0)),
+        w,
+        h,
+        Math.max(3, Math.round(w / 100)),
+      );
+      for (let k = 0; k < raw.length; k++) raw[k] = one[k] > 0.9 ? 1 : raw[k] * Math.min(1, near[k] * 2);
+    }
     const al = cutRefine(D0.data, raw, w, h);
     cutAlone(al, w, h);
     /* where the person is: rows and columns with enough of them in */
@@ -169,7 +240,7 @@ async function cutPhoto(file) {
         x0 = Math.min(x0, x);
         x1 = x;
       }
-    if (sum < w * h * 0.04 || y1 - y0 < 60) throw new Error("nobody");
+    if (sum < w * h * (at ? 0.004 : 0.04) || y1 - y0 < (at ? 30 : 60)) throw new Error("nobody");
     g.putImageData(D0, 0, 0);
     const pw = x1 - x0,
       ph = y1 - y0,
@@ -216,7 +287,7 @@ async function cutPhoto(file) {
     );
     const blob = await new Promise((ok) => bg.toBlob(ok, "image/jpeg", 0.86));
     if (!blob) throw new Error("encode");
-    return { cut, url: o.toDataURL("image/webp", 0.88), blob, full: bg.toDataURL("image/jpeg", 0.86) };
+    return { at: spot, cut, url: o.toDataURL("image/webp", 0.88), blob, full: bg.toDataURL("image/jpeg", 0.86) };
   } finally {
     URL.revokeObjectURL(u);
   }
