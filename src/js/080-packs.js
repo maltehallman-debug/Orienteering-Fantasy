@@ -67,11 +67,11 @@ function pxCard(i, o = {}) {
    <span class="lc-rate"><b>${fp(st.perWeek)}</b><small>${esc(ru.k)}</small><small>P / v</small></span>
    <span class="lc-ph">${avatar(i, "lg")}</span>
    <b class="lc-name">${esc(surname(nameOf(i)))}</b>
-   <span class="lc-st"><span><b>${kSuf(fm(E.price(i, pr())))}</b><i>Pris</i></span><span><b>${esc(String(ru.s))}</b><i>Klassbetyg</i></span></span>
+   <span class="lc-st"><span><b>${kSuf(fm(E.price(i, pr())))}</b><i>Pris</i></span><span><b>${classRating(i)}</b><i>Klassbetyg</i></span></span>
    <span class="lc-club">${esc(clubOf(i))}</span>${rar === "episk" || rar === "legendarisk" ? '<span class="holo"></span>' : ""}</${tag}>`;
   const back = o.flip
     ? `<div class="px-bk fifa-${lk}" aria-hidden="true"><span class="px-bk-k">${PXCFG.rarities[rar]}</span><b class="px-bk-n">${esc(nameOf(i))}</b><span class="px-bk-c">${esc(clubOf(i))} · ${esc(ru.k)}</span>
-   <span class="px-bk-g"><span><b>${fp(st.total)}</b><i>Poäng i år</i></span><span><b>${st.starts}</b><i>Lopp</i></span><span><b>${fp(st.perWeek)}</b><i>Poäng / vecka</i></span><span><b>${esc(String(ru.s))}</b><i>Klassbetyg</i></span></span>${PX_LOGO}</div>`
+   <span class="px-bk-g"><span><b>${fp(st.total)}</b><i>Poäng i år</i></span><span><b>${st.starts}</b><i>Lopp</i></span><span><b>${fp(st.perWeek)}</b><i>Poäng / vecka</i></span><span><b>${classRating(i)}</b><i>Klassbetyg</i></span></span>${PX_LOGO}</div>`
     : "";
   return `<span class="px-cw ${o.big ? "big" : ""} ${rar === "legendarisk" ? "px-leg" : ""} ${o.flip ? "px-fl" : ""}">${o.flip ? `<span class="px-fi">${front}${back}</span>` : front}
    ${o.cnt && n > 1 ? `<span class="cnt">×${n}</span>` : ""}</span>`;

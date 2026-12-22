@@ -3616,7 +3616,6 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* text that stands out from what it lies on: 4.5:1 for everything meant to be read (measured on the real pixels) */
 :root.map{--map-ink-2:#d9e7f3}
 .map .lc :is(.lc-club,.lc-st i,.lc-rate small:not(.hi)):not(#_){color:inherit;opacity:.92}
-.map .factsmini>div:not(#_){background:linear-gradient(180deg,#fff,rgba(247,250,253,.94))!important}
 .map .av .silh{color:#7c8a99}
 .map .bd-tabs small{opacity:1}
 .map .btn:disabled:not(#_){opacity:.62}
@@ -3646,6 +3645,20 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map #view .gh-end:not(#_#_#_){--e:var(--d-navy-edge);--d-hi:rgba(255,255,255,.3)}
 /* the share button stands over the shadow of the board above it, not under */
 .map .bd-share:not(#_){position:relative;z-index:1;margin-top:20px}
+/* the glass that lies over the white page (the tab bar and the score pills): an edge and a shadow, or it can't be seen there */
+.map{--glass-3d:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
+.map.lg-css{--glass-3d:inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 3px 0 4px -2px rgba(255,70,150,.42),inset -3px 0 4px -2px rgba(40,150,255,.45),inset 0 -8px 12px -8px rgba(0,40,71,.2),0 0 0 1px rgba(0,40,71,.13),0 14px 28px -8px rgba(0,34,62,.42),0 3px 8px rgba(0,34,62,.14)}
+.map .factsmini>div:not(#_){background:rgba(248,251,254,.46)!important;box-shadow:var(--glass-3d)!important}
+.map .factsmini span:not(#_){color:var(--ds-ink)!important}
+@media (max-width:340px){.map .factsmini span:not(#_){letter-spacing:0!important;font-size:10px!important}.map .factsmini>div:not(#_){padding-inline:8px!important;gap:5px!important}}
+/* the tab bar is cut to its shape and would cut its own shadow off: .tb-rim (142-map-stage.js) lies on it, the same shape */
+.tb-rim{display:none}
+@media (max-width:760px){
+  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d);transition:right .55s cubic-bezier(.32,.72,0,1)}
+  .map .tabbar.tb-mini+.tb-rim{right:calc(100% - 76px)}
+}
+@media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
    A boosted card is navy with the print in light gold and keeps its own metal as the frame. */
@@ -3684,13 +3697,14 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .map .pc-boost svg{width:7cqw;height:7cqw;fill:currentColor}
-/* the name, points per week and the club */
+/* the name, the price beside points per week, and the club */
 .map .pc-name{left:7cqw;right:7cqw;top:76cqw;font:800 calc(12.6cqw*var(--fit,1))/16cqw var(--font);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.map .pc-pv{left:7cqw;right:7cqw;top:95cqw;padding-top:3cqw;display:flex;align-items:baseline;justify-content:center;gap:2.4cqw;line-height:1;white-space:nowrap}
+.map .pc-pv{left:7cqw;right:7cqw;top:95cqw;padding-top:3cqw;display:flex;align-items:baseline;justify-content:center;gap:6.4cqw;line-height:1;white-space:nowrap}
 .map .pc-pv::before{content:"";position:absolute;top:0;left:12cqw;right:12cqw;height:max(1px,.6cqw);background:currentColor;opacity:.3}
-.map .pc-pv b{font:700 15cqw/.9 var(--display);font-variant-numeric:tabular-nums}
+.map .pc-pv b{font:700 12.6cqw/14cqw var(--display);font-variant-numeric:tabular-nums}
 .map .pc-pv i{font:600 max(8.5px,7.2cqw)/1 var(--display)}
-.map .pc-pv i:only-child{line-height:14cqw}
+.map .pc-pv span{display:flex;align-items:baseline;gap:1.4cqw}
+.map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
 .map .pc-club{left:11cqw;right:11cqw;top:115.5cqw;font:600 max(8.5px,7.4cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
@@ -3721,6 +3735,9 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+/* the small round pictures in lists: the card's own figure in blue-grey */
+.map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
+.map .av .pc-bust:not(#_){width:100%;height:100%}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -4309,15 +4326,18 @@ const SIL = `<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path cl
 })();
 const phSeen = new Set();
 function avatar(i, cls) {
-  const ph = runnerPhoto(i);
+  /* small round pictures keep the photo's background; only the card has the cut-out */
+  const ph = photoFull.get(D.runners[i].id) || runnerPhoto(i),
+    fig = MAP ? pcBust(D.runners[i].k[0] === "D", " silh") : SIL; /* the same figure as on the card */
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
   if (ph)
-    return `<div class="av sil ph ${cls || ""}" aria-hidden="true">${SIL}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
-  return `<div class="av sil ${cls || ""}" aria-hidden="true">${SIL}</div>`;
+    return `<div class="av sil ph ${cls || ""}" aria-hidden="true">${fig}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
+  return `<div class="av sil ${cls || ""}" aria-hidden="true">${fig}</div>`;
 }
 /* photos runners sent themselves (or a parent did), shown once approved */
-const photoUrl = new Map();
+const photoUrl = new Map(),
+  photoFull = new Map(); /* the same photo with its background, where the one on the card is a cut-out */
 /* runner photos can be switched off (true): every runner then shows initials and the photo upload is hidden. */
 const PHOTOS_OFF = false;
 const runnerPhoto = (i) => (PHOTOS_OFF ? null : photoUrl.get(D.runners[i].id) || D.runners[i].ph || null);
@@ -7553,7 +7573,7 @@ function teamView() {
 }
 /* ---- the runner's card on the map theme (MAP): a player card with a metal frame, the rating big up in the corner and the
    runner large and free of any circle. One card everywhere: the team, the points page, the start page, the profile and the big card.
-   It says five things: the points (or the class rating), the class, the name, points per week and the club.
+   It says six things: the points (or the class rating), the class, the name, the price, points per week and the club.
    Sizes come from the card's own width (cqw). o: top (the big figure, else the class rating), sub (small lines under it),
    boost, tags, pv (show the photo being chosen) ---- */
 /* no photo yet: an orienteer with a headlamp, its cable and a harness, in the card's own colours */
@@ -7562,8 +7582,8 @@ const PC_HAIR = [
   `<path class="c" d="M36 17C30 12 23 14 20 21c-4 10 1 19-.500 29C18.500 58 16 63 11.500 67c5 .500 9-1.500 12-5.500-.500 5-2.500 9-5.500 12 7-2 11.500-8.500 12.500-17C31.500 46 27 40 28.500 32c.700-4 3.500-6 7.500-6.500z"/><path class="h2" d="M31 17.500c-5 .500-8 4-8.500 9.500-.500 8 3 15 1.500 24-.500 3.500-1.500 6-3 8.500M29.500 22c-3.500 3-4.500 7-3.500 12 1.500 7 2.500 13 1 21-.500 3-1.500 5.500-2.500 7.500"/>`,
   `<path class="c" d="M50 7C37.500 6.500 30.500 15 31.800 29c.400 7 1.700 12.500 4.200 17.500.600-5-.800-9.500 1-15C43 29.500 47.500 25 50 18.500 52.500 25 57 29.500 63 31.500c1.800 5.500.400 10 1 15 2.500-5 3.800-10.500 4.200-17.500C69.500 15 62.500 6.500 50 7z"/><path class="h2" d="M50 9.500c-6.500.500-11.500 3.500-14.500 9M50 13c-5 1-8.500 3-11.500 6.500M50 9.500c6.500.500 11.500 3.500 14.500 9M50 13c5 1 8.500 3 11.500 6.500M33.800 31c.300 4 .800 7 1.600 10M66.200 31c-.300 4-.800 7-1.600 10"/><ellipse class="t" cx="33.500" cy="21.500" rx="2.200" ry="4.600" transform="rotate(14 33.500 21.500)"/>`,
 ];
-const pcBust = (d) =>
-  `<svg class="pc-bust" viewBox="0 0 100 100" aria-hidden="true"><path class="a" d="M41 44v15c0 6-5 8-15 11C12 74 5 83 3 104h94C95 83 88 74 74 70 64 67 59 65 59 59V44z"/>${d ? PC_HAIR[0] : ""}<path class="b" d="M41 51c5 7 13 7 18 0v8c0 3 1 5 4 6.500-7 8-19 8-26 0 3-1.500 4-3.500 4-6.500z"/><path class="a" d="M50 10c-11 0-17 7.500-17 18.500C33 42 40.500 53 50 53s17-11 17-24.500C67 17.500 61 10 50 10z"/><path class="b" d="M50 10c11 0 17 7.500 17 18.500C67 42 59.500 53 50 53c5-5 8-13 8-23 0-8-3-15-8-20z"/><path class="c" d="M32.500 31C30 14 38 6 51 6c12 0 19 8 16.500 25-1.500-7-4-10-7.500-12-7 3-15 3-21 .500-3.500 2.500-5.500 6-6.500 11.500z"/><path class="b" d="M74 70c14 4 21 13 23 34H79c1-13-1-24-5-34z"/><path class="l" d="M35 67.500c6 11 24 11 30 0"/>${d ? PC_HAIR[1] : ""}<path class="s" d="M27 71c1 12 4 22 10 33M73 71c-1 12-4 22-10 33M32 90h36"/><path class="w" d="M67 25c7 5 7 18 4 29-2 7-4 11-3 17"/><path class="s" d="M32.800 27.500C37 22.500 43 20.500 50 20.500s13 2 17.200 7"/><circle class="g" cx="50" cy="21" r="13"/><rect class="h" x="41.500" y="14.500" width="17" height="13" rx="4"/><circle class="i" cx="50" cy="21" r="4.600"/></svg>`;
+const pcBust = (d, cls = "") =>
+  `<svg class="pc-bust${cls}" viewBox="0 0 100 100" aria-hidden="true"><path class="a" d="M41 44v15c0 6-5 8-15 11C12 74 5 83 3 104h94C95 83 88 74 74 70 64 67 59 65 59 59V44z"/>${d ? PC_HAIR[0] : ""}<path class="b" d="M41 51c5 7 13 7 18 0v8c0 3 1 5 4 6.500-7 8-19 8-26 0 3-1.500 4-3.500 4-6.500z"/><path class="a" d="M50 10c-11 0-17 7.500-17 18.500C33 42 40.500 53 50 53s17-11 17-24.500C67 17.500 61 10 50 10z"/><path class="b" d="M50 10c11 0 17 7.500 17 18.500C67 42 59.500 53 50 53c5-5 8-13 8-23 0-8-3-15-8-20z"/><path class="c" d="M32.500 31C30 14 38 6 51 6c12 0 19 8 16.500 25-1.500-7-4-10-7.500-12-7 3-15 3-21 .500-3.500 2.500-5.500 6-6.500 11.500z"/><path class="b" d="M74 70c14 4 21 13 23 34H79c1-13-1-24-5-34z"/><path class="l" d="M35 67.500c6 11 24 11 30 0"/>${d ? PC_HAIR[1] : ""}<path class="s" d="M27 71c1 12 4 22 10 33M73 71c-1 12-4 22-10 33M32 90h36"/><path class="w" d="M67 25c7 5 7 18 4 29-2 7-4 11-3 17"/><path class="s" d="M32.800 27.500C37 22.500 43 20.500 50 20.500s13 2 17.200 7"/><circle class="g" cx="50" cy="21" r="13"/><rect class="h" x="41.500" y="14.500" width="17" height="13" rx="4"/><circle class="i" cx="50" cy="21" r="4.600"/></svg>`;
 /* the metal behind the runner: smooth, with two faint straight cuts across it */
 const PC_ART = `<svg class="pc-art" viewBox="0 0 100 143" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M-2 88 102 6v34L-2 122z"/><path class="w" d="M-2 130 102 48v7L-2 137z"/></svg>`;
 function mapCard(i, o) {
@@ -7573,14 +7593,33 @@ function mapCard(i, o) {
     fit = last.length > 10 ? Math.max(0.52, 10 / last.length) : 1;
   /* the profile shows the photo that is being chosen on the card at once */
   const ph = (o.pv && phForm && phForm.i === i && phForm.url) || runnerPhoto(i);
-  const top = String(o.top || ru.s);
+  const top = String(o.top || classRating(i));
   return `<span class="pc-bg">${PC_ART}</span>
     ${ph ? `<span class="pc-face ${/^data:image\/(webp|png)|\.(webp|png)$/.test(ph) ? "pc-cut" : "pc-photo"}"><img src="${esc(ph)}" alt=""></span>` : `<span class="pc-face">${pcBust(ru.k[0] === "D")}</span>`}
     <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
-    <span class="pc-pv">${s.weeks ? `<b>${fp(s.perWeek)}</b><i>poäng / vecka</i>` : "<i>Inga poäng än</i>"}</span>
+    <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><i>Inga poäng än</i></span>"}</span>
     <span class="pc-club">${esc(clubOf(i))}</span>`;
+}
+
+/* The class rating as it is shown. ru.s is how large a share of all women or men a runner beats, beginners included, so
+   one in ten has 90 or more. On the map theme it is the runner's place in the own class instead: the best has 99, about
+   one in fifty 90 or more, the middle 56 and the last 40. Equal runners are told apart by price. Only for show: points
+   are counted with ru.s. */
+let crMade = null;
+function classRating(i) {
+  if (!MAP) return D.runners[i].s;
+  if (!crMade || crMade.of !== D.runners) {
+    const by = {},
+      last = D.prices[D.prices.length - 1] || [],
+      val = (k) => D.runners[k].s + (last[k] || 0) / 1000;
+    D.runners.forEach((r, k) => (by[r.k] = by[r.k] || []).push(k));
+    crMade = { of: D.runners, v: [] };
+    for (const ks of Object.values(by))
+      ks.sort((a, b) => val(b) - val(a)).forEach((k, n) => (crMade.v[k] = Math.round(99 - 59 * (n / Math.max(1, ks.length - 1)) ** 0.45)));
+  }
+  return crMade.v[i];
 }
 /* ---------- rounds ---------- */
 /* ---------- the week board: score, numbers and your five, made to screenshot ---------- */
@@ -8292,11 +8331,11 @@ function pxCard(i, o = {}) {
    <span class="lc-rate"><b>${fp(st.perWeek)}</b><small>${esc(ru.k)}</small><small>P / v</small></span>
    <span class="lc-ph">${avatar(i, "lg")}</span>
    <b class="lc-name">${esc(surname(nameOf(i)))}</b>
-   <span class="lc-st"><span><b>${kSuf(fm(E.price(i, pr())))}</b><i>Pris</i></span><span><b>${esc(String(ru.s))}</b><i>Klassbetyg</i></span></span>
+   <span class="lc-st"><span><b>${kSuf(fm(E.price(i, pr())))}</b><i>Pris</i></span><span><b>${classRating(i)}</b><i>Klassbetyg</i></span></span>
    <span class="lc-club">${esc(clubOf(i))}</span>${rar === "episk" || rar === "legendarisk" ? '<span class="holo"></span>' : ""}</${tag}>`;
   const back = o.flip
     ? `<div class="px-bk fifa-${lk}" aria-hidden="true"><span class="px-bk-k">${PXCFG.rarities[rar]}</span><b class="px-bk-n">${esc(nameOf(i))}</b><span class="px-bk-c">${esc(clubOf(i))} · ${esc(ru.k)}</span>
-   <span class="px-bk-g"><span><b>${fp(st.total)}</b><i>Poäng i år</i></span><span><b>${st.starts}</b><i>Lopp</i></span><span><b>${fp(st.perWeek)}</b><i>Poäng / vecka</i></span><span><b>${esc(String(ru.s))}</b><i>Klassbetyg</i></span></span>${PX_LOGO}</div>`
+   <span class="px-bk-g"><span><b>${fp(st.total)}</b><i>Poäng i år</i></span><span><b>${st.starts}</b><i>Lopp</i></span><span><b>${fp(st.perWeek)}</b><i>Poäng / vecka</i></span><span><b>${classRating(i)}</b><i>Klassbetyg</i></span></span>${PX_LOGO}</div>`
     : "";
   return `<span class="px-cw ${o.big ? "big" : ""} ${rar === "legendarisk" ? "px-leg" : ""} ${o.flip ? "px-fl" : ""}">${o.flip ? `<span class="px-fi">${front}${back}</span>` : front}
    ${o.cnt && n > 1 ? `<span class="cnt">×${n}</span>` : ""}</span>`;
@@ -10117,7 +10156,7 @@ function infoSheet(k) {
   <li><b>Loppets vikt:</b> Ungdoms-SM x1,4. Swedish League, DM och andra mästerskap x1,2. Allt annat x1.</li>
   <li><b>Felstämplat, utgått, diskvalificerad:</b> -5 före skalning. Ej start: 0.</li>
   <li><b>Skalning:</b> loppets summa multipliceras med 0,11 och avrundas till heltal, minst 1 för en målgång.</li>
-</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
+</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">${MAP ? "Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar. " : ""}Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
       hd("Chips, nivåer och ligor", "Fler regler") +
       `<div class="info"><ul class="rules">
@@ -10298,12 +10337,12 @@ function profile(i) {
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
   const facts = `<div class="facts rp-facts">
     <div><span>Poäng</span><b>${fp(s.total)}</b></div><div><span>Per vecka</span><b>${fp(s.weeks ? s.perWeek : 0)}</b></div><div><span>Form</span><b>${s.weeks ? fp(s.form) : "–"}</b></div>
-    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${esc(String(ru.s))}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
+    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${classRating(i)}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
   /* the numbers as one table: a label on the left, the value on the right */
   const trow = (l, v, x) => `<div><dt>${l}</dt><dd>${v}${x || ""}</dd></div>`;
   const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
     ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
-    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", esc(String(ru.s)))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
+    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
@@ -10450,7 +10489,8 @@ function cutRefine(px, m, w, h) {
   }
   return o;
 }
-/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head near the top */
+/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head
+   near the top, and `full`, the same square with the background left in */
 async function cutPhoto(file) {
   const m = await cutWait(cutLoad(), 25000);
   const u = URL.createObjectURL(file),
@@ -10533,7 +10573,23 @@ async function cutPhoto(file) {
     /* Safari cannot write WebP: it gives PNG instead, which is see-through too */
     const blob = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
     if (!blob) throw new Error("encode");
-    return { blob, url: o.toDataURL("image/webp", 0.88), cut: true };
+    /* the same part of the photo with its background, for the small round pictures */
+    const n = Math.min(side, w, h),
+      z = img.naturalWidth / w,
+      bg = document.createElement("canvas");
+    bg.width = bg.height = 256;
+    bg.getContext("2d").drawImage(
+      img,
+      Math.max(0, Math.min(w - n, cx - n / 2)) * z,
+      Math.max(0, Math.min(h - n, y0 - side * 0.05)) * z,
+      n * z,
+      n * z,
+      0,
+      0,
+      256,
+      256,
+    );
+    return { blob, url: o.toDataURL("image/webp", 0.88), full: bg.toDataURL("image/jpeg", 0.86), cut: true };
   } finally {
     URL.revokeObjectURL(u);
   }
@@ -10725,6 +10781,7 @@ async function sendPhoto() {
   if (window.__DEMO) {
     /* the demo saves nothing: the photo is on the runner's card until the page is reloaded */
     photoUrl.set(D.runners[f.i].id, f.url);
+    f.full ? photoFull.set(D.runners[f.i].id, f.full) : photoFull.delete(D.runners[f.i].id);
     phForm = null;
     phMsg = "";
     render();
@@ -12706,7 +12763,16 @@ const stage =
       }
       return ready[id] && id;
     };
+    /* the edge and the shadow of the tab bar (155-depth.css) */
+    const rim = document.createElement("i");
+    rim.className = "tb-rim";
+    rim.setAttribute("aria-hidden", "true");
     function glass() {
+      const bar = document.getElementById("tabbar");
+      if (bar && bar.offsetHeight) {
+        if (!rim.isConnected) bar.after(rim);
+        rim.style.height = bar.offsetHeight + "px";
+      }
       if (!lgOk) return;
       document.querySelectorAll(STAGE_GLASS).forEach((e) => {
         const c = getComputedStyle(e),
@@ -12717,7 +12783,6 @@ const stage =
         if (e.style.backdropFilter !== f) e.style.backdropFilter = f;
       });
       /* the tab bar too, from the start and not from the first scroll */
-      const bar = document.getElementById("tabbar");
       if (bar && bar.offsetWidth && lens(bar.offsetWidth, bar.offsetHeight)) lgBar();
     }
     function fit() {
@@ -14837,6 +14902,7 @@ document.addEventListener("change", (ev) => {
         if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
         phForm.url = r.url;
+        phForm.full = r.full;
         profile(phForm.i);
       },
       (e) => {

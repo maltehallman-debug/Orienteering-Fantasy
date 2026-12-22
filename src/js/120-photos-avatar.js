@@ -185,6 +185,7 @@ async function sendPhoto() {
   if (window.__DEMO) {
     /* the demo saves nothing: the photo is on the runner's card until the page is reloaded */
     photoUrl.set(D.runners[f.i].id, f.url);
+    f.full ? photoFull.set(D.runners[f.i].id, f.full) : photoFull.delete(D.runners[f.i].id);
     phForm = null;
     phMsg = "";
     render();

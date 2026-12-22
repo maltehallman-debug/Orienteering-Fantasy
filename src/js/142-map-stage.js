@@ -639,7 +639,16 @@ const stage =
       }
       return ready[id] && id;
     };
+    /* the edge and the shadow of the tab bar (155-depth.css) */
+    const rim = document.createElement("i");
+    rim.className = "tb-rim";
+    rim.setAttribute("aria-hidden", "true");
     function glass() {
+      const bar = document.getElementById("tabbar");
+      if (bar && bar.offsetHeight) {
+        if (!rim.isConnected) bar.after(rim);
+        rim.style.height = bar.offsetHeight + "px";
+      }
       if (!lgOk) return;
       document.querySelectorAll(STAGE_GLASS).forEach((e) => {
         const c = getComputedStyle(e),
@@ -650,7 +659,6 @@ const stage =
         if (e.style.backdropFilter !== f) e.style.backdropFilter = f;
       });
       /* the tab bar too, from the start and not from the first scroll */
-      const bar = document.getElementById("tabbar");
       if (bar && bar.offsetWidth && lens(bar.offsetWidth, bar.offsetHeight)) lgBar();
     }
     function fit() {

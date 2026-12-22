@@ -36,13 +36,14 @@
 .map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .map .pc-boost svg{width:7cqw;height:7cqw;fill:currentColor}
-/* the name, points per week and the club */
+/* the name, the price beside points per week, and the club */
 .map .pc-name{left:7cqw;right:7cqw;top:76cqw;font:800 calc(12.6cqw*var(--fit,1))/16cqw var(--font);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.map .pc-pv{left:7cqw;right:7cqw;top:95cqw;padding-top:3cqw;display:flex;align-items:baseline;justify-content:center;gap:2.4cqw;line-height:1;white-space:nowrap}
+.map .pc-pv{left:7cqw;right:7cqw;top:95cqw;padding-top:3cqw;display:flex;align-items:baseline;justify-content:center;gap:6.4cqw;line-height:1;white-space:nowrap}
 .map .pc-pv::before{content:"";position:absolute;top:0;left:12cqw;right:12cqw;height:max(1px,.6cqw);background:currentColor;opacity:.3}
-.map .pc-pv b{font:700 15cqw/.9 var(--display);font-variant-numeric:tabular-nums}
+.map .pc-pv b{font:700 12.6cqw/14cqw var(--display);font-variant-numeric:tabular-nums}
 .map .pc-pv i{font:600 max(8.5px,7.2cqw)/1 var(--display)}
-.map .pc-pv i:only-child{line-height:14cqw}
+.map .pc-pv span{display:flex;align-items:baseline;gap:1.4cqw}
+.map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
 .map .pc-club{left:11cqw;right:11cqw;top:115.5cqw;font:600 max(8.5px,7.4cqw)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
 .map :is(.sqc-sh,.lc-w)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
@@ -73,3 +74,6 @@
 @media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
 .map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+/* the small round pictures in lists: the card's own figure in blue-grey */
+.map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
+.map .av .pc-bust:not(#_){width:100%;height:100%}

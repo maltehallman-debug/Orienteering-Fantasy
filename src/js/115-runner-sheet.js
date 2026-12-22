@@ -106,12 +106,12 @@ function profile(i) {
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
   const facts = `<div class="facts rp-facts">
     <div><span>Poäng</span><b>${fp(s.total)}</b></div><div><span>Per vecka</span><b>${fp(s.weeks ? s.perWeek : 0)}</b></div><div><span>Form</span><b>${s.weeks ? fp(s.form) : "–"}</b></div>
-    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${esc(String(ru.s))}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
+    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${classRating(i)}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
   /* the numbers as one table: a label on the left, the value on the right */
   const trow = (l, v, x) => `<div><dt>${l}</dt><dd>${v}${x || ""}</dd></div>`;
   const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
     ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
-    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", esc(String(ru.s)))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
+    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k

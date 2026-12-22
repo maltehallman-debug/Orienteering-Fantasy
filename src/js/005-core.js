@@ -83,15 +83,18 @@ const SIL = `<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path cl
 })();
 const phSeen = new Set();
 function avatar(i, cls) {
-  const ph = runnerPhoto(i);
+  /* small round pictures keep the photo's background; only the card has the cut-out */
+  const ph = photoFull.get(D.runners[i].id) || runnerPhoto(i),
+    fig = MAP ? pcBust(D.runners[i].k[0] === "D", " silh") : SIL; /* the same figure as on the card */
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
   if (ph)
-    return `<div class="av sil ph ${cls || ""}" aria-hidden="true">${SIL}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
-  return `<div class="av sil ${cls || ""}" aria-hidden="true">${SIL}</div>`;
+    return `<div class="av sil ph ${cls || ""}" aria-hidden="true">${fig}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
+  return `<div class="av sil ${cls || ""}" aria-hidden="true">${fig}</div>`;
 }
 /* photos runners sent themselves (or a parent did), shown once approved */
-const photoUrl = new Map();
+const photoUrl = new Map(),
+  photoFull = new Map(); /* the same photo with its background, where the one on the card is a cut-out */
 /* runner photos can be switched off (true): every runner then shows initials and the photo upload is hidden. */
 const PHOTOS_OFF = false;
 const runnerPhoto = (i) => (PHOTOS_OFF ? null : photoUrl.get(D.runners[i].id) || D.runners[i].ph || null);

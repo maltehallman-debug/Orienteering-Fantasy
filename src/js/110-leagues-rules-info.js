@@ -90,7 +90,7 @@ function infoSheet(k) {
   <li><b>Loppets vikt:</b> Ungdoms-SM x1,4. Swedish League, DM och andra mästerskap x1,2. Allt annat x1.</li>
   <li><b>Felstämplat, utgått, diskvalificerad:</b> -5 före skalning. Ej start: 0.</li>
   <li><b>Skalning:</b> loppets summa multipliceras med 0,11 och avrundas till heltal, minst 1 för en målgång.</li>
-</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
+</ul></div><div class="info"><h3>Klassbetyg</h3><p style="max-width:70ch;margin:6px 0">${MAP ? "Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar. " : ""}Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd. Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
       hd("Chips, nivåer och ligor", "Fler regler") +
       `<div class="info"><ul class="rules">

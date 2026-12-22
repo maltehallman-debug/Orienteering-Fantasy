@@ -75,7 +75,8 @@ function cutRefine(px, m, w, h) {
   }
   return o;
 }
-/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head near the top */
+/* a file in, a square picture of the person out: { blob, url } with a see-through background, the head
+   near the top, and `full`, the same square with the background left in */
 async function cutPhoto(file) {
   const m = await cutWait(cutLoad(), 25000);
   const u = URL.createObjectURL(file),
@@ -158,7 +159,23 @@ async function cutPhoto(file) {
     /* Safari cannot write WebP: it gives PNG instead, which is see-through too */
     const blob = await new Promise((ok) => o.toBlob(ok, "image/webp", 0.88));
     if (!blob) throw new Error("encode");
-    return { blob, url: o.toDataURL("image/webp", 0.88), cut: true };
+    /* the same part of the photo with its background, for the small round pictures */
+    const n = Math.min(side, w, h),
+      z = img.naturalWidth / w,
+      bg = document.createElement("canvas");
+    bg.width = bg.height = 256;
+    bg.getContext("2d").drawImage(
+      img,
+      Math.max(0, Math.min(w - n, cx - n / 2)) * z,
+      Math.max(0, Math.min(h - n, y0 - side * 0.05)) * z,
+      n * z,
+      n * z,
+      0,
+      0,
+      256,
+      256,
+    );
+    return { blob, url: o.toDataURL("image/webp", 0.88), full: bg.toDataURL("image/jpeg", 0.86), cut: true };
   } finally {
     URL.revokeObjectURL(u);
   }

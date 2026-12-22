@@ -919,6 +919,7 @@ document.addEventListener("change", (ev) => {
         if (!phForm || phForm.i !== fi) return;
         phForm.blob = r.blob;
         phForm.url = r.url;
+        phForm.full = r.full;
         profile(phForm.i);
       },
       (e) => {
