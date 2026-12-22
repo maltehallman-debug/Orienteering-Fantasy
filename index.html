@@ -453,9 +453,6 @@ main#view{padding-top:20px}
 .wkbtn{margin-top:10px;justify-self:start;padding-left:0}
 .nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--accent-tint);box-shadow:inset 0 0 0 1px var(--accent-line)}
 .nudge>span{display:grid;gap:2px}
-.avedit{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
-.avedit .mdot.big{width:64px;height:64px;font-size:26px}
-.avedit label.btn{cursor:pointer}
 .tag.w{color:var(--accent);font-weight:700}
 
 /* ---------- squad ---------- */
@@ -1239,8 +1236,6 @@ nav.tabs .ind.on{opacity:1}
 .seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line-2);overflow:hidden}
 .seg button{border:0;background:none;padding:7px 11px;font:600 13px/1 var(--font);color:var(--text-2)}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
-.fbcard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px}
-.fbcard h3{margin:0 0 4px}
 .fbkind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
 .fbkind button{border:0;border-radius:16px;padding:12px 8px;background:var(--surface-2);color:var(--text);font:600 14px/1.2 var(--font);display:grid;justify-items:center;gap:6px;cursor:pointer}
 .fbkind button i{font-style:normal;font-size:22px;line-height:1}
@@ -1853,8 +1848,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .fbdg svg.md-mini{width:15px;height:15px}
 
 .bdg-on{display:inline-block;margin-top:6px;border-radius:999px;padding:3px 9px;font:700 11px/1.2 var(--font);background:var(--navy,#003c68);color:#fff}
-.bdg-head{margin:0 0 10px}.bdg-head .btn{display:inline-flex;align-items:center;gap:8px}
-.btn svg.btn-md{width:20px;height:22px;margin:-4px 0}
 .mpick{display:grid;gap:10px;margin-top:16px}
 .mp{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font:inherit;color:inherit;transition:box-shadow .15s ease}
 .mp svg.md{flex:none;width:46px;height:54px}.mp b{display:block;font:700 15px/1.2 var(--font)}.mp .sub{display:block;font-size:12.5px;margin-top:2px}
@@ -4059,6 +4052,56 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes rlHit{50%{scale:1.16}to{background:#ffe74d;border-color:#ffe74d;color:#002847}}
 @keyframes rlLeg{from{scale:1 0}}
 @media (min-width:761px){@keyframes rlLeg{from{scale:0 1}}}
+/* ---------- the profile page (085-profile.js): the picture, the numbers, the medal shelf and the lists ---------- */
+.pf-av{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hero .pf-id .pf-av .mdot.big{width:76px!important;height:76px!important;font-size:30px!important}
+.pf-av .pf-ic{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--d-gold-edge),0 5px 8px -2px rgba(0,16,34,.6);transition:translate .12s}
+.pf-av .pf-ic svg{width:18px;height:18px}.pf-av:active .pf-ic{translate:0 2px}
+.pf-av:has(+input:focus-visible) .mdot{outline:3px solid #ffe74d;outline-offset:3px}
+
+#view .pf-hero~.kv>div:not(#_){padding:12px 4px 11px!important}
+#view .pf-hero~.kv b:not(#_#_){font:700 30px/1 "Barlow Condensed",var(--font)!important;letter-spacing:0!important;color:#ffe74d!important;margin-top:5px!important}
+
+@media (max-width:640px){#view .pf-hero~.kv span:not(#_#_){font-size:10.5px!important;letter-spacing:.01em!important}}
+/* the medal shelf */
+.map #view .pf-md:not(#_){display:grid;gap:0;width:100%;margin:0 0 12px;padding:16px 0 0!important;border:0;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pf-mh{display:flex;align-items:center;gap:9px;padding:0 18px 0 16px}.pf-mh b{font:800 17px/1.2 var(--font);letter-spacing:-.01em;color:#0b0f14}
+.pf-mh em{display:grid;place-items:center;min-width:24px;height:22px;box-sizing:border-box;padding:0 7px;border-radius:9px;background:#e6edf4;color:#003c68;font:800 12px/1 var(--font)}.pf-mh .pf-go{margin-left:auto}
+.pf-ms{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;padding:0 8px 14px}
+/* the shelf itself: a board the medals stand on, their names on its front */
+.pf-ms::before{content:"";position:absolute;inset:78px 0 0;background:linear-gradient(180deg,#fff 0,#dfe8f0 3px,#e9eff5 12px,#dde6ee);box-shadow:0 -1px 0 #c5d2de,0 -9px 12px -8px rgba(0,40,71,.28)}
+.pf-m{position:relative;display:grid;grid-template-rows:80px auto;justify-items:center;align-items:end;gap:12px;min-width:0;padding:0 3px}
+.pf-m svg.md{width:70px;height:74px;filter:drop-shadow(0 3px 2px rgba(0,34,62,.3));transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.pf-m small{align-self:start;max-width:100%;font:700 12px/1.25 var(--font);color:#33475a;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pf-m>i{display:grid;place-items:center;align-self:center;width:52px;height:52px;border-radius:50%;background:#e6edf4;color:#003c68;font:800 17px/1 var(--font)}
+@media (hover:hover) and (pointer:fine){.pf-md:hover .pf-m svg.md{transform:translateY(-4px)}}
+.map #view .pf-md:not(#_):active{transform:translateY(3px)}
+.pf-md:focus-visible,.pf-row:focus-visible{outline:3px solid #1a6aa8;outline-offset:-3px}
+
+/* the lists */
+.map #view .pf-list:not(#_){padding-bottom:8px!important}
+.pf-list>h3:not(#_){margin:0 0 6px}
+.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:58px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
+.pf-row~.pf-row::before{content:"";position:absolute;left:53px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
+.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#003c68;background:linear-gradient(180deg,#f7fafc,#e1eaf2);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 2px 0 #c3d0dc;font:800 17px/1 var(--font);font-style:normal;transition:translate .12s,box-shadow .12s}
+.pf-row .pf-ic svg{width:22px;height:22px}.pf-row .pf-ic .g-ico{width:19px;height:19px}
+.pf-row>span{flex:1;min-width:0;display:grid;gap:2px}.pf-row b{font:700 15px/1.25 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row small{font:500 13px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-go{flex:none;width:9px;height:15px;fill:none;stroke:#7d91a4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s cubic-bezier(.23,1,.32,1)}
+:is(button,label).pf-row:active .pf-ic{translate:0 2px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 0 0 #c3d0dc}
+@media (hover:hover) and (pointer:fine){:is(button,label).pf-row:hover .pf-go,.pf-md:hover .pf-go{translate:4px}}
+.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f;background:linear-gradient(180deg,#fff7f6,#fbe3e1);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(180,35,31,.1),0 2px 0 #e5c0bd}
+.pf-row:disabled{opacity:.5}.pf-list .delbox{margin-bottom:10px}.pf-list .btn.on{margin:4px 0 12px}
+
+/* points per round: the bars share the width, the rounds to come are hollows */
+.map .sbars:not(#_#_){gap:0;justify-content:space-between}
+.map .sbars>*{flex:1 0 32px}
+.map .sbars i{width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#1f78bb,#003c68 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #00213c}
+.map .sbars .v{font:700 17px/1 "Barlow Condensed",var(--font);color:#003c68}
+.dx .sbars .nx i:not(#_){height:30px;background:linear-gradient(180deg,#d9e2ea,#eef3f7);box-shadow:inset 0 2px 3px rgba(0,40,71,.2),0 1px 0 #fff}
+@media (max-width:640px){.pf-hero .pf-id>div:not(#_){padding-right:52px}.pf-hero h2:not(#_){font-size:25px!important}}
+@media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -4235,7 +4278,6 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* team */
 /* profile */
 .dx .dx-pcol{display:grid;gap:12px;align-content:start;min-width:0}.dx .dx-pcol>.card{margin:0!important}
-.dx .dx-fbc{display:grid;gap:12px;justify-items:start}.dx .dx-fbc h3{margin:0!important}
 .dx .sbars .nx{display:grid;justify-items:center;gap:5px;min-width:32px;color:var(--ds-ink-2,#5b6773);font:500 11px var(--mono)}
 .dx .sbars .nx i{height:26px;background:none;box-shadow:inset 0 0 0 1.5px #d5dee7}
 @media (min-width:700px){.dx .sbars:not(#_){gap:20px}}
@@ -6041,8 +6083,6 @@ function dxNextBars(L) {
   const no = +rdNo(D.rounds[last]) || L.length;
   return nx.map((q, k) => `<span class="nx" aria-hidden="true"><i></i><span>${no + k + 1}</span></span>`).join("");
 }
-const dxFbCard = () =>
-  `<div class="card dx-fbc"><h3>Hittat en bugg eller har en idé?</h3><button class="btn" id="fbOpen">Tipsa oss</button></div>`;
 const dxFbIc = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
 /* what the colours in the visitor's week mean */
@@ -9813,6 +9853,42 @@ function authCard() {
    ${authMode === "up" ? "" : `<div class="auth-new"><span>Ny på Fantasy Orientering?</span><button class="btn" id="authSwap">Skapa ett konto</button></div>`}
    ${authMsg ? `<p class="note" style="margin:12px 0 0;color:${authOk ? "var(--good)" : "var(--warn)"}">${esc(authMsg)}</p>` : ""}</div>`;
 }
+/* a row in a list on the profile: a tile with an icon, what it is, and an arrow when it opens something */
+const PF_IC = {
+  cam: '<path d="M4 8.5h3.2L9 6h6l1.800 2.500H20v10.500H4z"/><circle cx="12" cy="13.300" r="3.200"/>',
+  bin: '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>',
+  out: '<path d="M10 4.500H5.500v15H10M14 8l4 4-4 4M18 12H9.500"/>',
+  idea: '<path d="M4.500 5.500h15v11H12l-4.500 3.500v-3.500h-3z"/><path d="M12 8.500v3M12 13.800v.1"/>',
+  lock: '<rect x="5.500" y="11" width="13" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
+};
+const PF_GOOG =
+  '<svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const pfIc = (k) =>
+  `<i class="pf-ic" aria-hidden="true">${PF_IC[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PF_IC[k]}</svg>` : k}</i>`;
+const pfRow = (ic, h, p, at, go = 1, tag = "button") =>
+  `<${tag} class="pf-row"${tag === "button" ? ' type="button"' : ""} ${at}>${pfIc(ic)}<span><b>${h}</b>${p ? `<small>${p}</small>` : ""}</span>${go ? '<svg class="pf-go" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg>' : ""}</${tag}>`;
+function pfLeague(c) {
+  const L = standings(c).rows,
+    k = L.findIndex((m) => m.id === cloud.uid);
+  return pfRow(
+    esc(lgName(c).slice(0, 1).toUpperCase()),
+    esc(lgName(c)),
+    k >= 0 && state.log.length ? `Plats ${L[k].rank || k + 1} av ${L.length}` : "",
+    `data-lgopen="${esc(c)}"`,
+  );
+}
+/* the medals stand on a shelf, the one shown in the leagues first; the whole shelf opens the choice */
+function pfMedals() {
+  if (!myBadges.length) return "";
+  const L = myBadges.slice().sort((a, b) => !!b.featured - !!a.featured),
+    n = L.length > 4 ? 3 : 4;
+  return `<button type="button" class="card pf-md" id="medalsOpen"><span class="pf-mh"><b>Medaljer</b><em>${L.length}</em><svg class="pf-go" viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg></span><span class="pf-ms">${L.slice(
+    0,
+    n,
+  )
+    .map((b) => `<span class="pf-m">${medal(b)}<small>${esc(b.name)}</small></span>`)
+    .join("")}${L.length > n ? `<span class="pf-m"><i>+${L.length - n}</i></span>` : ""}</span></button>`;
+}
 function profileView() {
   if (!dbOk)
     return `<h2 style="margin-top:0">Profil</h2>${inviteBanner()}<div class="grid2">${authCard()}
@@ -9824,36 +9900,40 @@ function profileView() {
     best = L.slice().sort((a, b) => b.total - a.total)[0];
 
   return `<section class="pf-hero" aria-labelledby="pfT">
-   <div class="pf-txt"><div class="pf-id">${mgrDot(me, 1)}<div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+   <div class="pf-txt"><div class="pf-id"><label class="pf-av" for="avFile" title="${myAv ? "Byt bild" : "Lägg till en bild"}">${mgrDot(me, 1)}${pfIc("cam")}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}><div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
   <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
-  ${myBadges.length ? `<div class="bdg-head"><button class="btn" id="medalsOpen">${medal(myBadges.find((b) => b.featured) || myBadges[0]).replace('class="md', 'class="md btn-md')}Medaljer</button></div>` : ""}
+  ${pfMedals()}
   ${badgeAdmin(cloud.uid)}
   ${cloud.admin ? `<label class="admsw"><input type="checkbox" role="switch" id="admSw" ${showAdmin ? "checked" : ""}><span class="trk" aria-hidden="true"></span><span><b>Adminverktyg</b><span class="sub">${showAdmin ? "Visas" : "Dolda"}</span></span></label>` : ""}
   ${inviteCard()}${adminGameCard()}${igCard()}${reviewCard()}
   ${L.length ? seasonBars() : ""}
   <div class="grid2" style="margin-top:12px">
+   <div class="dx-pcol">
    <div class="card"><h3>Ditt lag</h3>
-    <div class="avedit">${mgrDot({ id: cloud.uid, name: me.name, av: myAv }, 1)}<div class="row"><label class="btn" for="avFile">${avBusy ? "Laddar upp…" : myAv ? "Byt bild" : "Lägg till en bild"}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}>${myAv ? `<button class="btn quiet" id="avDel" ${avBusy ? "disabled" : ""}>Ta bort</button>` : ""}</div></div>
-    ${avMsg ? `<p class="note" style="margin:0 0 10px;color:var(--warn)">${esc(avMsg)}</p>` : ""}
     <div class="field"><label for="teamName">Lagnamn</label><input class="name" id="teamName" maxlength="30" value="${esc(myTeam)}" placeholder="Syns i dina ligor" autocapitalize="words" enterkeyhint="done"></div>
     <div class="field"><label for="mgrName">Managernamn</label><input class="name" id="mgrName" maxlength="24" value="${esc(mgrName)}" autocapitalize="words" enterkeyhint="done"></div>
     <p class="note" id="nameMsg" style="margin:6px 0 0;color:var(--warn)">${nameOk(mgrName) && nameOk(myTeam) ? "" : "Det namnet är inte tillåtet. Välj ett annat: alla i spelet ser det."}</p>
-    <p class="note" id="cloudstat" style="margin:10px 0 0">${esc(cloudMsg || "")}</p>
-    <div class="g-link-row">${cloud.google ? `<span class="g-linked"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span><b>Google kopplat</b><small>${esc(cloud.google)}</small></span></span>` : `<button class="g-goog" type="button" data-glink="1"><svg class="g-ico" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Koppla till Google</button><small class="note">Logga in med Google i stället för lösenord.</small>`}${glMsg ? `<p class="note" style="margin:6px 0 0;color:var(--warn)">${esc(glMsg)}</p>` : ""}</div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="authOut">Logga ut</button></div></div>
-   ${DX ? '<div class="dx-pcol">' : ""}<div class="card"><h3>Dina ligor</h3>${myLeagues.length ? `<div class="lglist">${myLeagues.map((c) => `<button class="lgi" data-lgopen="${esc(c)}"><span>${esc(lgName(c))}</span><span class="sub">Öppna →</span></button>`).join("")}</div>` : `<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>${DX ? dxFbCard() + privacyCard() + "</div>" : ""}
-  </div>
-  ${
-    DX
-      ? ""
-      : `<div class="card fbcard"><div><h3>Hittat en bugg eller har en idé?</h3></div><button class="btn on" id="fbOpen">Tipsa oss</button></div>
-  ${practiceCard()}${privacyCard()}`
-  }`;
+    <p class="note" id="cloudstat" style="margin:10px 0 0">${esc(cloudMsg || "")}</p></div>
+   <div class="card pf-list"><h3>Konto</h3>
+    ${pfRow("cam", avBusy ? "Laddar upp…" : myAv ? "Byt bild" : "Lägg till en bild", "", 'for="avFile"', 1, "label")}
+    ${myAv ? pfRow("bin", "Ta bort bilden", "", `id="avDel" ${avBusy ? "disabled" : ""}`, 0) : ""}
+    ${avMsg ? `<p class="note" style="margin:4px 0 8px;color:var(--warn)">${esc(avMsg)}</p>` : ""}
+    ${cloud.google ? pfRow(PF_GOOG, "Google kopplat", esc(cloud.google), "", 0, "div") : pfRow(PF_GOOG, "Koppla till Google", "Logga in utan lösenord", 'data-glink="1"')}
+    ${glMsg ? `<p class="note" style="margin:4px 0 8px;color:var(--warn)">${esc(glMsg)}</p>` : ""}
+    ${pfRow("out", "Logga ut", "", 'id="authOut"', 0)}</div>
+   </div>
+   <div class="dx-pcol">
+   <div class="card pf-list"><h3>Dina ligor</h3>${myLeagues.length ? myLeagues.map(pfLeague).join("") : `<button class="btn on" data-tab="leagues">Starta eller gå med i en liga</button>`}</div>
+   ${privacyCard()}
+   </div>
+  </div>`;
 }
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard() {
-  return `<div class="card" style="margin-top:12px"><h3>Integritet</h3>
-   <div class="row"><button class="btn" data-info="privacy">Läs policyn</button>${dbOk && !delAsk ? `<button class="btn danger" id="delAcc">Radera mitt konto</button>` : ""}</div>
+  return `<div class="card pf-list" style="margin-top:12px"><h3>${dbOk ? "Hjälp och integritet" : "Integritet"}</h3>
+   ${dbOk ? pfRow("idea", "Tipsa oss", "Hittat en bugg eller har en idé?", 'id="fbOpen"') : ""}
+   ${pfRow("lock", "Integritetspolicy", "", 'data-info="privacy"')}
+   ${dbOk && !delAsk ? pfRow("bin", "Radera mitt konto", "", 'id="delAcc" data-bad="1"') : ""}
    ${
      dbOk && delAsk
        ? `<div class="delbox"><p style="margin:0 0 10px"><b>Radera ditt konto för gott?</b> Dina trupper, poäng, ligor du startat och din bild raderas. Det går inte att ångra.</p>

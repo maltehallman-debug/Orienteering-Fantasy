@@ -70,7 +70,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |
 | 080-packs | challenges and card packs (demo only) |
-| 085-profile, 165-welcome-names | profile page, names and Google sign-up sheets |
+| 085-profile, 165-welcome-names | profile page (look in `185-profile.css`; its lists are `pfRow()`), names and Google sign-up sheets |
 | 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
 | 096-league-edit | the pen on a league you made: rename it, take a member out, delete it (the rules are in `supabase/migrations/20261222_league_owner.sql`) |
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |

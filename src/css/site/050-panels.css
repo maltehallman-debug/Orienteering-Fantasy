@@ -44,8 +44,6 @@
 .seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line-2);overflow:hidden}
 .seg button{border:0;background:none;padding:7px 11px;font:600 13px/1 var(--font);color:var(--text-2)}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
-.fbcard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px}
-.fbcard h3{margin:0 0 4px}
 .fbkind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
 .fbkind button{border:0;border-radius:16px;padding:12px 8px;background:var(--surface-2);color:var(--text);font:600 14px/1.2 var(--font);display:grid;justify-items:center;gap:6px;cursor:pointer}
 .fbkind button i{font-style:normal;font-size:22px;line-height:1}

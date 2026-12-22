@@ -1,0 +1,50 @@
+/* ---------- the profile page (085-profile.js): the picture, the numbers, the medal shelf and the lists ---------- */
+.pf-av{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-hero .pf-id .pf-av .mdot.big{width:76px!important;height:76px!important;font-size:30px!important}
+.pf-av .pf-ic{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--d-gold-edge),0 5px 8px -2px rgba(0,16,34,.6);transition:translate .12s}
+.pf-av .pf-ic svg{width:18px;height:18px}.pf-av:active .pf-ic{translate:0 2px}
+.pf-av:has(+input:focus-visible) .mdot{outline:3px solid #ffe74d;outline-offset:3px}
+
+#view .pf-hero~.kv>div:not(#_){padding:12px 4px 11px!important}
+#view .pf-hero~.kv b:not(#_#_){font:700 30px/1 "Barlow Condensed",var(--font)!important;letter-spacing:0!important;color:#ffe74d!important;margin-top:5px!important}
+
+@media (max-width:640px){#view .pf-hero~.kv span:not(#_#_){font-size:10.5px!important;letter-spacing:.01em!important}}
+/* the medal shelf */
+.map #view .pf-md:not(#_){display:grid;gap:0;width:100%;margin:0 0 12px;padding:16px 0 0!important;border:0;overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pf-mh{display:flex;align-items:center;gap:9px;padding:0 18px 0 16px}.pf-mh b{font:800 17px/1.2 var(--font);letter-spacing:-.01em;color:#0b0f14}
+.pf-mh em{display:grid;place-items:center;min-width:24px;height:22px;box-sizing:border-box;padding:0 7px;border-radius:9px;background:#e6edf4;color:#003c68;font:800 12px/1 var(--font)}.pf-mh .pf-go{margin-left:auto}
+.pf-ms{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;padding:0 8px 14px}
+/* the shelf itself: a board the medals stand on, their names on its front */
+.pf-ms::before{content:"";position:absolute;inset:78px 0 0;background:linear-gradient(180deg,#fff 0,#dfe8f0 3px,#e9eff5 12px,#dde6ee);box-shadow:0 -1px 0 #c5d2de,0 -9px 12px -8px rgba(0,40,71,.28)}
+.pf-m{position:relative;display:grid;grid-template-rows:80px auto;justify-items:center;align-items:end;gap:12px;min-width:0;padding:0 3px}
+.pf-m svg.md{width:70px;height:74px;filter:drop-shadow(0 3px 2px rgba(0,34,62,.3));transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.pf-m small{align-self:start;max-width:100%;font:700 12px/1.25 var(--font);color:#33475a;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pf-m>i{display:grid;place-items:center;align-self:center;width:52px;height:52px;border-radius:50%;background:#e6edf4;color:#003c68;font:800 17px/1 var(--font)}
+@media (hover:hover) and (pointer:fine){.pf-md:hover .pf-m svg.md{transform:translateY(-4px)}}
+.map #view .pf-md:not(#_):active{transform:translateY(3px)}
+.pf-md:focus-visible,.pf-row:focus-visible{outline:3px solid #1a6aa8;outline-offset:-3px}
+
+/* the lists */
+.map #view .pf-list:not(#_){padding-bottom:8px!important}
+.pf-list>h3:not(#_){margin:0 0 6px}
+.pf-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;min-height:58px;padding:9px 0;border:0;background:none;color:#0b0f14;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
+.pf-row~.pf-row::before{content:"";position:absolute;left:53px;right:0;top:0;height:1px;background:var(--line,#e3e9ef)}
+.pf-row .pf-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#003c68;background:linear-gradient(180deg,#f7fafc,#e1eaf2);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 2px 0 #c3d0dc;font:800 17px/1 var(--font);font-style:normal;transition:translate .12s,box-shadow .12s}
+.pf-row .pf-ic svg{width:22px;height:22px}.pf-row .pf-ic .g-ico{width:19px;height:19px}
+.pf-row>span{flex:1;min-width:0;display:grid;gap:2px}.pf-row b{font:700 15px/1.25 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row small{font:500 13px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-go{flex:none;width:9px;height:15px;fill:none;stroke:#7d91a4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s cubic-bezier(.23,1,.32,1)}
+:is(button,label).pf-row:active .pf-ic{translate:0 2px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,60,104,.08),0 0 0 #c3d0dc}
+@media (hover:hover) and (pointer:fine){:is(button,label).pf-row:hover .pf-go,.pf-md:hover .pf-go{translate:4px}}
+.pf-row[data-bad]{color:#b4231f}.pf-row[data-bad] .pf-ic{color:#b4231f;background:linear-gradient(180deg,#fff7f6,#fbe3e1);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(180,35,31,.1),0 2px 0 #e5c0bd}
+.pf-row:disabled{opacity:.5}.pf-list .delbox{margin-bottom:10px}.pf-list .btn.on{margin:4px 0 12px}
+
+/* points per round: the bars share the width, the rounds to come are hollows */
+.map .sbars:not(#_#_){gap:0;justify-content:space-between}
+.map .sbars>*{flex:1 0 32px}
+.map .sbars i{width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#1f78bb,#003c68 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #00213c}
+.map .sbars .v{font:700 17px/1 "Barlow Condensed",var(--font);color:#003c68}
+.dx .sbars .nx i:not(#_){height:30px;background:linear-gradient(180deg,#d9e2ea,#eef3f7);box-shadow:inset 0 2px 3px rgba(0,40,71,.2),0 1px 0 #fff}
+@media (max-width:640px){.pf-hero .pf-id>div:not(#_){padding-right:52px}.pf-hero h2:not(#_){font-size:25px!important}}
+@media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}
