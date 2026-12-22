@@ -10,8 +10,9 @@ const adCard = (tier, d, name, you) =>
   `<span class="ad-c"><span class="lc pc fifa-${tier}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${pcBust(d)}</span>${you ? `<span class="pc-boost">${PH_CAM}Din bild</span>` : ""}<b class="pc-name">${name}</b></span></span>`;
 const adUs = () =>
   `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
+/* two photo prints, a friend and you, and an arrow that moves like the other ones */
 const adUsLine = () =>
-  `<button type="button" class="ad-line ad-usl" data-adfind="1">${adCard("gold", 0, "")}<span class="ad-t"><b>Din bild på kortet ↗</b><span>Sök upp dig och lägg till</span></span></button>`;
+  `<button type="button" class="ad-line ad-usl" data-adfind="1"><span class="ad-ph" aria-hidden="true"><i>${pcBust(1)}</i><i>${pcBust(0)}</i></span><span class="ad-t"><b>Din bild på kortet ${goAr()}</b><span>Sök upp dig och lägg till</span></span></button>`;
 /* the runner list, ready to type a name in. The focus is set in the press itself: a phone opens its keyboard only then */
 function adFind() {
   if (tab !== "team")
