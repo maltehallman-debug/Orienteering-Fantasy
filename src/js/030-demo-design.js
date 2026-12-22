@@ -38,14 +38,18 @@ function dxRound() {
   for (let q = LIVE; q < E.R; q++) if (hasStarted(q) && !isFinal(q) && !D.rounds[q].skip) x = q;
   return x >= 0 ? x : R();
 }
-function dxMap(cls) {
-  const x = dxRound(),
-    seen = new Map();
-  comps(x).forEach((c) => {
+/* the week's places in the order they are raced: controls 1, 2 ... on the course */
+function dxStops() {
+  const seen = new Map();
+  comps(dxRound()).forEach((c) => {
     const p = dxPlace(c.n);
     if (p && !seen.has(p[1])) seen.set(p[1], p);
   });
-  const ps = [...seen.values()];
+  return [...seen.values()];
+}
+function dxMap(cls) {
+  const x = dxRound(),
+    ps = dxStops();
   if (!ps.length) return "";
   const xy = ps.map((p) => dxXY(p[2], p[3])),
     W = 232,
@@ -54,18 +58,41 @@ function dxMap(cls) {
     cy = xy.reduce((a, q) => a + q[1], 0) / xy.length,
     x0 = cx - W / 2 + 10,
     y0 = Math.max(-4, Math.min(448 - H, cy - H * 0.5));
+  /* the course: in from the start, control to control, and on towards the next page */
+  const RAD = 9.5,
+    f = (n) => n.toFixed(1),
+    pts = [[xy[0][0] - 150, xy[0][1] - 62], ...xy, [xy[xy.length - 1][0] + 190, xy[xy.length - 1][1] + 26]],
+    ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]),
+    legs = pts
+      .slice(1)
+      .map((b, k) => {
+        const a = pts[k],
+          t = ang(a, b),
+          on = k === xy.length,
+          g0 = k ? RAD + 3 : 0,
+          g1 = on ? 0 : RAD + 3;
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) < g0 + g1) return "";
+        return `<path class="dxm-leg${on ? " on" : ""}" style="--k:${k}"${on ? "" : ' pathLength="1"'} d="M${f(a[0] + Math.cos(t) * g0)},${f(a[1] + Math.sin(t) * g0)}L${f(b[0] - Math.cos(t) * g1)},${f(b[1] - Math.sin(t) * g1)}"/>`;
+      })
+      .join("");
+  const word = (c, px, py, s) =>
+    `<g transform="translate(${f(px)} ${f(py)}) scale(.25)" text-anchor="middle"><text class="${c} h" aria-hidden="true">${s}</text><text class="${c}">${s}</text></g>`;
   const pins = ps
     .map((p, k) => {
       const [px, py] = xy[k],
-        l = px > 150,
-        X = px.toFixed(1),
-        Y = py.toFixed(1);
-      return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="16"/><circle class="r" cx="${X}" cy="${Y}" r="4"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="4"/><g transform="translate(${(l ? px - 8 : px + 8).toFixed(1)} ${(py + 3).toFixed(1)}) scale(.25)"${l ? ' text-anchor="end"' : ""}><text class="h" aria-hidden="true">${esc(p[1])}</text><text>${esc(p[1])}</text></g></g></g>`;
+        X = f(px),
+        Y = f(py),
+        /* the number stands where no leg runs, the name under the ring (over it when a leg goes straight down) */
+        out = [ang(xy[k], pts[k]), ang(xy[k], pts[k + 2])],
+        free = (t) => Math.min(...out.map((o) => Math.abs(Math.atan2(Math.sin(t - o), Math.cos(t - o))))),
+        up = free(Math.PI / 2) < 0.7,
+        t = [-45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).reduce((a, b) => (free(b) > free(a) + 0.01 ? b : a));
+      return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="Kontroll ${k + 1}, ${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="18"/><circle class="r" cx="${X}" cy="${Y}" r="${RAD}"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="${RAD}"/>${word("n", px + Math.cos(t) * (RAD + 7), py + Math.sin(t) * (RAD + 7) + 4, k + 1)}${word("p", px, up ? py - RAD - 5 : py + RAD + 11, esc(p[1]))}</g></g>`;
     })
     .join("");
   const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x) ? "Helgens lopp" : "Veckans lopp"}</span>
-   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg></div>`;
+   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${legs}${pins}</svg></div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name) {

@@ -1,18 +1,19 @@
 /* =====================================================================================================================
    THE MAP. Shown where html has the class map (MAP in js/030-demo-design.js): the demo for now.
    One theme for every page: the top of the page lies on a night map (#stage, drawn by js/142-map-stage.js) and
-   the first box overlaps its edge. What stands on the map is white and yellow, what stands below it is on white boxes.
-   The bottom band closes the page with the same map. Motion follows the scroll (view timelines), so it runs both ways
+   the map dissolves
+   into the white page behind the first box. What stands on the map is white and yellow, what stands below it is on white boxes.
+   The bottom band fades back into the same blue. Motion follows the scroll (view timelines), so it runs both ways
    and never holds anything up; browsers without view timelines simply show everything.
    ===================================================================================================================== */
-:root.map{--map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
+/* the map dissolves into the page: --fade (set by the script) is how far, from just above the first box and down behind it */
+:root.map{--map-fade:linear-gradient(180deg,#000 calc(100% - var(--fade,190px)),rgba(0,0,0,.86) calc(100% - var(--fade,190px)*.82),rgba(0,0,0,.5) calc(100% - var(--fade,190px)*.56),rgba(0,0,0,.16) calc(100% - var(--fade,190px)*.28),transparent);
+  --map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
   --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
-.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--map-bg);border-radius:0 0 28px 28px;opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(90% 60% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
 .map #stage.on{opacity:1}
 .map #stage canvas{position:absolute;top:0;left:0;display:block}
-/* the lines sink into the dark at the lower edge, where the first box lies */
-.map #stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,rgba(0,35,63,0),rgba(0,35,63,.75))}
-@media (min-width:1100px){.map #stage{left:var(--sbw);border-radius:0}}
+@media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
 /* ---------- the header: part of the map at the top, dark glass once the page has scrolled ---------- */
 .map .nav .topbar{background:#002a4a!important}
@@ -85,22 +86,23 @@
 .map .sheet .hd>.btn[data-close]::before,.map .sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
 @media (hover:hover) and (pointer:fine){.map .sheet .hd>.btn[data-close]:not(#_):hover,.map .sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
 
-/* ---------- the tab bar: frosted enough to read the icons over anything ---------- */
+/* ---------- the tab bar: the clear glass as it is; its icons turn white where the map lies under it ---------- */
 @media (max-width:760px){
-  html.map:is(.glass,.gbar) .tabbar:not(#_){background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}
-  html.map:is(.glass,.gbar) .tabbar:not(#_) .ind{background:rgba(0,60,104,.1)}
+  .map.tb-dark:is(.glass,.gbar) .tabbar button:not(#_){color:#fff!important}
+  .map.tb-dark:is(.glass,.gbar) .tabbar button[aria-selected="true"]:not(#_),
+  .map.tb-dark:is(.glass,.gbar) .tabbar button[aria-selected="true"]:not(#_) svg{color:var(--ds-yellow)!important}
 }
 
 /* ---------- the bottom band: the map again, the end of the course ---------- */
-.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;background:var(--map-bg)!important}
+.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;padding-top:120px;background:linear-gradient(180deg,rgba(11,85,144,0) 0,rgba(11,85,144,.16) 32px,rgba(11,85,144,.5) 62px,rgba(9,78,133,.88) 92px,#084a7f 116px,#003c68 100%)!important}
 .map .bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
 @media (hover:hover) and (pointer:fine){.map .bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
 /* on phones it reaches down behind the tab bar, to the end of the page */
-@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
+@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
 
 /* ---------- the gate stands on the map too ---------- */
-.map #gate #stage{position:fixed;inset:0;z-index:0;border-radius:0}
+.map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
 .map #gate .g-in{position:relative;z-index:1}
 
 /* ---------- motion ---------- */

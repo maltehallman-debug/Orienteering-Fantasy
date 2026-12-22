@@ -1,21 +1,30 @@
 /* ---------- the map stage ----------
-   The site is an orienteering course and every page is a control on it: Hem is the start, Lag 1, Poäng 2, Ligor 3,
-   Profil 4 and the rules the finish. One canvas behind the top of the page draws a living contour map. When the page
+   The site is an orienteering course and every page is a control on it: Hem is the start, Lag the week's
+   races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
    changes, the camera runs along the course to the next control. The ground rises under the pointer, and a press
    sends a wave through it. The gate uses the same stage: each field you reach is a control.
    Shown where MAP is on (030-demo-design.js): the demo for now.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
-const STAGE_CTRL = [
-  [0, 0],
-  [430, 250],
-  [980, 40],
-  [1370, 390],
-  [1900, 180],
-  [2380, 470],
-];
-const STAGE_TAB = { home: 0, team: 1, rounds: 2, leagues: 3, profile: 4, rules: 5, ch: 5 };
-/* the first box of the page: the stage ends a little below its top edge, so the box overlaps the map */
+/* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
+let STAGE_CTRL = [],
+  STAGE_TAB = {};
+function stageCourse() {
+  const n = Math.max(1, dxStops().length);
+  if (STAGE_CTRL.length === n + 5) return;
+  const more = (n - 1) * 170;
+  STAGE_CTRL = [[0, 0]];
+  for (let k = 0; k < n; k++) STAGE_CTRL.push([430 + k * 170, 250 - (k % 2) * 46]);
+  [
+    [980, 40],
+    [1370, 390],
+    [1900, 180],
+    [2380, 470],
+  ].forEach(([x, y]) => STAGE_CTRL.push([x + more, y]));
+  STAGE_TAB = { home: 0, team: 1, rounds: n + 1, leagues: n + 2, profile: n + 3, rules: n + 4, ch: n + 4 };
+}
+/* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
+const STAGE_FADE = 190;
 const stage =
   MAP &&
   (() => {
@@ -23,12 +32,14 @@ const stage =
       cv = document.createElement("canvas"),
       root = document.documentElement;
     box.id = "stage";
+    box.style.setProperty("--fade", STAGE_FADE + "px");
     box.setAttribute("aria-hidden", "true");
     box.appendChild(cv);
     document.querySelector(".terrain").after(box);
     const g = cv.getContext("2d");
     let W = 0,
       H = 0,
+      top = 0 /* where the first box starts */,
       p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2 */,
       v = 0,
       goal = 0,
@@ -37,11 +48,13 @@ const stage =
       last = 0,
       t = 0,
       seen = true,
+      sweden = false /* the phone's team page: the course runs on its map of Sweden instead (dxMap) */,
       gate = false;
     const lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
       waves = [];
 
     const at = (q) => {
+      if (!STAGE_CTRL.length) stageCourse();
       const k = Math.max(0, Math.min(STAGE_CTRL.length - 2, Math.floor(q))),
         f = q - k,
         a = STAGE_CTRL[k],
@@ -56,10 +69,10 @@ const stage =
           W * 0.83,
           Math.max(
             document.querySelector("body>.container").offsetTop + 26,
-            document.querySelector(".intro") ? 128 : Math.min(H * 0.42, 190),
+            document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
           ),
         ];
-      return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(H * 0.46, 190)];
+      return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(top * 0.46 + 33, 190)];
     };
     const ground = (x, y) =>
       Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.11)) +
@@ -132,8 +145,7 @@ const stage =
       g.lineWidth = 1.7;
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
-      /* the demo's team page has a map of its own there: Sweden with the week's races */
-      if (!document.querySelector("#hero .dx-lmap")) course(ox, oy);
+      if (!sweden) course(ox, oy);
     }
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
     function course(ox, oy) {
@@ -260,10 +272,12 @@ const stage =
         host = on ? document.getElementById("gate") : document.body;
       if (host && box.parentElement !== host) on ? host.prepend(box) : document.querySelector(".terrain").after(box);
       gate = on;
+      const m = document.querySelector("#hero .dx-lmap");
+      sweden = !!m && m.offsetWidth > 0;
       if (!on) {
-        const b = document.querySelector(STAGE_BOX),
-          y = b ? docTop(b) : 200;
-        box.style.height = Math.round(Math.max(190, Math.min(y + (innerWidth < 700 ? 56 : 72), 1100))) + "px";
+        const b = document.querySelector(STAGE_BOX);
+        top = Math.max(134, Math.min(b ? docTop(b) : 200, 1040));
+        box.style.height = Math.round(top + STAGE_FADE - 12) + "px";
       } else box.style.height = "";
       const w = box.clientWidth,
         h = on ? box.clientHeight : parseInt(box.style.height, 10),
@@ -285,6 +299,10 @@ const stage =
     /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
       root.classList.toggle("on-map", !gate && scrollY < 8);
+      /* the tab bar's icons: white while the map or the bottom band is behind them */
+      const y = scrollY + innerHeight - 40,
+        band = document.querySelector(".bigpills");
+      root.classList.toggle("tb-dark", !gate && (y < top - 10 || (!!band && y > docTop(band) + 78)));
     }
     function go(k) {
       if (k === undefined || (k === goal && !first)) return;
@@ -350,6 +368,7 @@ const stage =
   })();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
+  stageCourse();
   stage.fit();
   if (!document.documentElement.classList.contains("gated")) stage.go(STAGE_TAB[tab]);
 }

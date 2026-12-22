@@ -3376,18 +3376,19 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* =====================================================================================================================
    THE MAP. Shown where html has the class map (MAP in js/030-demo-design.js): the demo for now.
    One theme for every page: the top of the page lies on a night map (#stage, drawn by js/142-map-stage.js) and
-   the first box overlaps its edge. What stands on the map is white and yellow, what stands below it is on white boxes.
-   The bottom band closes the page with the same map. Motion follows the scroll (view timelines), so it runs both ways
+   the map dissolves
+   into the white page behind the first box. What stands on the map is white and yellow, what stands below it is on white boxes.
+   The bottom band fades back into the same blue. Motion follows the scroll (view timelines), so it runs both ways
    and never holds anything up; browsers without view timelines simply show everything.
    ===================================================================================================================== */
-:root.map{--map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
+/* the map dissolves into the page: --fade (set by the script) is how far, from just above the first box and down behind it */
+:root.map{--map-fade:linear-gradient(180deg,#000 calc(100% - var(--fade,190px)),rgba(0,0,0,.86) calc(100% - var(--fade,190px)*.82),rgba(0,0,0,.5) calc(100% - var(--fade,190px)*.56),rgba(0,0,0,.16) calc(100% - var(--fade,190px)*.28),transparent);
+  --map-ink:#fff;--map-ink-2:#c3d8ea;--map-glass:rgba(255,255,255,.09);--map-rim:inset 0 0 0 1px rgba(255,255,255,.16);
   --map-bg:radial-gradient(90% 70% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#00335a 55%,#00233f 100%)}
-.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--map-bg);border-radius:0 0 28px 28px;opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
+.map #stage{position:absolute;top:0;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(90% 60% at 78% 0%,#0d5990 0%,rgba(13,89,144,0) 70%),linear-gradient(180deg,#003c68 0%,#003c68 45%,#0b5590 100%);-webkit-mask-image:var(--map-fade);mask-image:var(--map-fade);opacity:0;transition:opacity .5s ease,height .6s cubic-bezier(.32,.72,0,1)}
 .map #stage.on{opacity:1}
 .map #stage canvas{position:absolute;top:0;left:0;display:block}
-/* the lines sink into the dark at the lower edge, where the first box lies */
-.map #stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,rgba(0,35,63,0),rgba(0,35,63,.75))}
-@media (min-width:1100px){.map #stage{left:var(--sbw);border-radius:0}}
+@media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
 /* ---------- the header: part of the map at the top, dark glass once the page has scrolled ---------- */
 .map .nav .topbar{background:#002a4a!important}
@@ -3460,22 +3461,23 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .map .sheet .hd>.btn[data-close]::before,.map .sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
 @media (hover:hover) and (pointer:fine){.map .sheet .hd>.btn[data-close]:not(#_):hover,.map .sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
 
-/* ---------- the tab bar: frosted enough to read the icons over anything ---------- */
+/* ---------- the tab bar: the clear glass as it is; its icons turn white where the map lies under it ---------- */
 @media (max-width:760px){
-  html.map:is(.glass,.gbar) .tabbar:not(#_){background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}
-  html.map:is(.glass,.gbar) .tabbar:not(#_) .ind{background:rgba(0,60,104,.1)}
+  .map.tb-dark:is(.glass,.gbar) .tabbar button:not(#_){color:#fff!important}
+  .map.tb-dark:is(.glass,.gbar) .tabbar button[aria-selected="true"]:not(#_),
+  .map.tb-dark:is(.glass,.gbar) .tabbar button[aria-selected="true"]:not(#_) svg{color:var(--ds-yellow)!important}
 }
 
 /* ---------- the bottom band: the map again, the end of the course ---------- */
-.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;background:var(--map-bg)!important}
+.map .bigpills:not(#_){position:relative;isolation:isolate;overflow:clip;padding-top:120px;background:linear-gradient(180deg,rgba(11,85,144,0) 0,rgba(11,85,144,.16) 32px,rgba(11,85,144,.5) 62px,rgba(9,78,133,.88) 92px,#084a7f 116px,#003c68 100%)!important}
 .map .bigpills>*:not(#_){background:var(--map-glass)!important;box-shadow:var(--map-rim)!important;color:#fff!important}
 .map .bigpills i{transition:transform .25s cubic-bezier(.23,1,.32,1)}
 @media (hover:hover) and (pointer:fine){.map .bigpills>*:not(#_):hover{background:var(--ds-yellow)!important;color:var(--ds-ink)!important}.map .bigpills>*:hover i{transform:translate(3px,-3px)}}
 /* on phones it reaches down behind the tab bar, to the end of the page */
-@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
+@media (max-width:760px){.map .bigpills:not(#_){--tb:calc(86px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*var(--tb))!important;padding-bottom:calc(22px + var(--tb))}}
 
 /* ---------- the gate stands on the map too ---------- */
-.map #gate #stage{position:fixed;inset:0;z-index:0;border-radius:0}
+.map #gate #stage{position:fixed;inset:0;z-index:0;-webkit-mask-image:none;mask-image:none}
 .map #gate .g-in{position:relative;z-index:1}
 
 /* ---------- motion ---------- */
@@ -3528,15 +3530,23 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dx-lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* on narrow screens it lies on the night map (150-map-stage.css): light land, white names */
 .dx .lag-hero .dxm-land{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.45)}.dx .lag-hero .dxm-pin text{fill:#fff}.dx .lag-hero .dxm-pin text.h{fill:#003358;stroke:#003358}
+.dx .lag-hero :is(.dxm-leg,.dxm-pin .d,.dxm-pin .r){stroke:#ffe74d}
+.dx .lag-hero .dxm-pin .d{fill:rgba(0,51,88,.4)}
+.dx .lag-hero .dxm-pin text.n:not(.h){fill:#ffe74d}
 .dx .dxm-land{fill:color-mix(in srgb,#003c68 9%,transparent);stroke:color-mix(in srgb,#003c68 40%,transparent);stroke-width:.8;stroke-linejoin:round}
 /* the names are set at 36px and scaled down, with the halo as a layer of its own underneath: Safari draws an outlined
    text letter by letter, so each letter's halo would cover the one before it, and it rounds the spacing of tiny text */
 .dx .dxm-pin text{fill:#003c68;stroke:none;font:800 36px var(--font);letter-spacing:.02em;text-rendering:geometricPrecision}
 .dx .dxm-pin text.h{fill:#fff;stroke:#fff;stroke-width:12px;stroke-linejoin:round}
-.dx .dxm-pin .d{fill:#ffe74d;stroke:#003c68;stroke-width:1.5;transform-box:fill-box;transform-origin:center}
-.dx .dxm-pin .r{fill:none;stroke:#e0a800;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
+.dx .dxm-leg{fill:none;stroke:#003c68;stroke-width:1.3;stroke-linecap:round}
+.dx .dxm-leg.on{stroke-dasharray:.6 5;stroke-width:1.6;opacity:.75}
+.dx .dxm-pin text.n{font:800 52px "Barlow Condensed",var(--font)}
+.dx .dxm-pin .d{fill:rgba(255,255,255,.5);stroke:#003c68;stroke-width:1.7;transform-box:fill-box;transform-origin:center}
+.dx .dxm-pin .r{fill:none;stroke:#003c68;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
 .dx .dxm-k{position:relative;z-index:1;display:block;font:800 10px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#003c68}
 [data-theme="dark"] .dx .dxm-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.32)}
+[data-theme="dark"] .dx :is(.dxm-leg,.dxm-pin .d,.dxm-pin .r){stroke:#ffe74d}
+[data-theme="dark"] .dx .dxm-pin .d{fill:rgba(11,18,32,.5)}
 [data-theme="dark"] .dx .dxm-pin text{fill:#fff}
 [data-theme="dark"] .dx .dxm-pin text.h{fill:#0b1220;stroke:#0b1220}
 [data-theme="dark"] .dx .dxm-k{color:#ffe74d}
@@ -3546,16 +3556,20 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .dx .dxm-pin .hit{fill:transparent}
 .dx .dxm-pin .pg{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.23,1,.32,1)}
 .dx .dxm-pin .d{transition:fill .2s ease,stroke-width .2s ease}
-@media (hover:hover) and (pointer:fine){.dx .dxm-pin:hover .pg{transform:translateY(-1.5px) scale(1.12)}.dx .dxm-pin:hover .d{fill:#ffd400;stroke-width:2}}
+@media (hover:hover) and (pointer:fine){.dx .dxm-pin:hover .pg{transform:translateY(-1.5px) scale(1.12)}.dx .dxm-pin:hover .d{stroke-width:2.4}}
 .dx .dxm-pin:active .pg{transform:scale(.94);transition-duration:.1s}
-.dx .dxm-pin:focus-visible .d{stroke-width:2.5}
+.dx .dxm-pin:focus-visible .d{stroke-width:3}
 @media (prefers-reduced-motion:no-preference){
-  .dx .dxm-pin .pg{animation:dxMDrop .6s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(.15s + var(--k)*.14s)}
+  .dx .dxm-pin .pg{animation:dxMDrop .6s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(.15s + var(--k)*.45s)}
+  .dx .dxm-leg:not(.on){stroke-dasharray:1;animation:dxMLeg .5s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(.1s + var(--k)*.45s)}
+  .dx .dxm-leg.on{animation:dxMOn .5s ease both;animation-delay:calc(.1s + var(--k)*.45s)}
   .dx .dxm-pin .r{animation:dxMRing 2.6s cubic-bezier(.23,1,.32,1) infinite;animation-delay:calc(.9s + var(--k)*.6s)}
   .dx .dxm-pin:hover .r{animation-duration:1.3s}
 }
 @keyframes dxMDrop{from{opacity:0;transform:translateY(-10px) scale(.7)}}
-@keyframes dxMRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(3.6);opacity:0}}
+@keyframes dxMLeg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dxMOn{from{opacity:0}}
+@keyframes dxMRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(2.1);opacity:0}}
 .dx .lag-hero .hm-img.dx-lmap img{display:none}
 .dx .lag-hero .dxm-k{display:none}
 .dx .dxm-card{display:none}
@@ -5192,14 +5206,18 @@ function dxRound() {
   for (let q = LIVE; q < E.R; q++) if (hasStarted(q) && !isFinal(q) && !D.rounds[q].skip) x = q;
   return x >= 0 ? x : R();
 }
-function dxMap(cls) {
-  const x = dxRound(),
-    seen = new Map();
-  comps(x).forEach((c) => {
+/* the week's places in the order they are raced: controls 1, 2 ... on the course */
+function dxStops() {
+  const seen = new Map();
+  comps(dxRound()).forEach((c) => {
     const p = dxPlace(c.n);
     if (p && !seen.has(p[1])) seen.set(p[1], p);
   });
-  const ps = [...seen.values()];
+  return [...seen.values()];
+}
+function dxMap(cls) {
+  const x = dxRound(),
+    ps = dxStops();
   if (!ps.length) return "";
   const xy = ps.map((p) => dxXY(p[2], p[3])),
     W = 232,
@@ -5208,18 +5226,41 @@ function dxMap(cls) {
     cy = xy.reduce((a, q) => a + q[1], 0) / xy.length,
     x0 = cx - W / 2 + 10,
     y0 = Math.max(-4, Math.min(448 - H, cy - H * 0.5));
+  /* the course: in from the start, control to control, and on towards the next page */
+  const RAD = 9.5,
+    f = (n) => n.toFixed(1),
+    pts = [[xy[0][0] - 150, xy[0][1] - 62], ...xy, [xy[xy.length - 1][0] + 190, xy[xy.length - 1][1] + 26]],
+    ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]),
+    legs = pts
+      .slice(1)
+      .map((b, k) => {
+        const a = pts[k],
+          t = ang(a, b),
+          on = k === xy.length,
+          g0 = k ? RAD + 3 : 0,
+          g1 = on ? 0 : RAD + 3;
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) < g0 + g1) return "";
+        return `<path class="dxm-leg${on ? " on" : ""}" style="--k:${k}"${on ? "" : ' pathLength="1"'} d="M${f(a[0] + Math.cos(t) * g0)},${f(a[1] + Math.sin(t) * g0)}L${f(b[0] - Math.cos(t) * g1)},${f(b[1] - Math.sin(t) * g1)}"/>`;
+      })
+      .join("");
+  const word = (c, px, py, s) =>
+    `<g transform="translate(${f(px)} ${f(py)}) scale(.25)" text-anchor="middle"><text class="${c} h" aria-hidden="true">${s}</text><text class="${c}">${s}</text></g>`;
   const pins = ps
     .map((p, k) => {
       const [px, py] = xy[k],
-        l = px > 150,
-        X = px.toFixed(1),
-        Y = py.toFixed(1);
-      return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="16"/><circle class="r" cx="${X}" cy="${Y}" r="4"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="4"/><g transform="translate(${(l ? px - 8 : px + 8).toFixed(1)} ${(py + 3).toFixed(1)}) scale(.25)"${l ? ' text-anchor="end"' : ""}><text class="h" aria-hidden="true">${esc(p[1])}</text><text>${esc(p[1])}</text></g></g></g>`;
+        X = f(px),
+        Y = f(py),
+        /* the number stands where no leg runs, the name under the ring (over it when a leg goes straight down) */
+        out = [ang(xy[k], pts[k]), ang(xy[k], pts[k + 2])],
+        free = (t) => Math.min(...out.map((o) => Math.abs(Math.atan2(Math.sin(t - o), Math.cos(t - o))))),
+        up = free(Math.PI / 2) < 0.7,
+        t = [-45, -135, -90, 0, 180].map((d) => (d * Math.PI) / 180).reduce((a, b) => (free(b) > free(a) + 0.01 ? b : a));
+      return `<g class="dxm-pin" style="--k:${k}" role="button" tabindex="0" data-dxplace="${esc(p[1])}" aria-label="Kontroll ${k + 1}, ${esc(p[1])}: visa tävlingen"><circle class="hit" cx="${X}" cy="${Y}" r="18"/><circle class="r" cx="${X}" cy="${Y}" r="${RAD}"/><g class="pg"><circle class="d" cx="${X}" cy="${Y}" r="${RAD}"/>${word("n", px + Math.cos(t) * (RAD + 7), py + Math.sin(t) * (RAD + 7) + 4, k + 1)}${word("p", px, up ? py - RAD - 5 : py + RAD + 11, esc(p[1]))}</g></g>`;
     })
     .join("");
   const vb = `viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${W} ${H}" preserveAspectRatio="xMidYMid slice"`;
   return `<div class="${cls} dx-lmap"><span class="dxm-k">${hasStarted(x) ? "Helgens lopp" : "Veckans lopp"}</span>
-   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${pins}</svg></div>`;
+   <svg class="dxm-bg" ${vb} aria-hidden="true"><path class="dxm-land" d="${DX_SWE.d}"/></svg><svg ${vb} role="group" aria-label="Karta över ${hasStarted(x) ? "helgens" : "veckans"} lopp">${legs}${pins}</svg></div>`;
 }
 /* a place on the map opens its competition: the stages, when they run, and how your runners did there */
 function dxPlaceSheet(name) {
@@ -11525,23 +11566,32 @@ function render() {
   if (MAP) stageSync();
 }
 /* ---------- the map stage ----------
-   The site is an orienteering course and every page is a control on it: Hem is the start, Lag 1, Poäng 2, Ligor 3,
-   Profil 4 and the rules the finish. One canvas behind the top of the page draws a living contour map. When the page
+   The site is an orienteering course and every page is a control on it: Hem is the start, Lag the week's
+   races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
    changes, the camera runs along the course to the next control. The ground rises under the pointer, and a press
    sends a wave through it. The gate uses the same stage: each field you reach is a control.
    Shown where MAP is on (030-demo-design.js): the demo for now.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
-const STAGE_CTRL = [
-  [0, 0],
-  [430, 250],
-  [980, 40],
-  [1370, 390],
-  [1900, 180],
-  [2380, 470],
-];
-const STAGE_TAB = { home: 0, team: 1, rounds: 2, leagues: 3, profile: 4, rules: 5, ch: 5 };
-/* the first box of the page: the stage ends a little below its top edge, so the box overlaps the map */
+/* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
+let STAGE_CTRL = [],
+  STAGE_TAB = {};
+function stageCourse() {
+  const n = Math.max(1, dxStops().length);
+  if (STAGE_CTRL.length === n + 5) return;
+  const more = (n - 1) * 170;
+  STAGE_CTRL = [[0, 0]];
+  for (let k = 0; k < n; k++) STAGE_CTRL.push([430 + k * 170, 250 - (k % 2) * 46]);
+  [
+    [980, 40],
+    [1370, 390],
+    [1900, 180],
+    [2380, 470],
+  ].forEach(([x, y]) => STAGE_CTRL.push([x + more, y]));
+  STAGE_TAB = { home: 0, team: 1, rounds: n + 1, leagues: n + 2, profile: n + 3, rules: n + 4, ch: n + 4 };
+}
+/* the first box of the page: from just above it and STAGE_FADE px down, the map fades into the white page */
 const STAGE_BOX = "#view .gh-f,#view .panel,#view .board,#view .card,#view .hm-card,#view .livecard,#view .lg-locked";
+const STAGE_FADE = 190;
 const stage =
   MAP &&
   (() => {
@@ -11549,12 +11599,14 @@ const stage =
       cv = document.createElement("canvas"),
       root = document.documentElement;
     box.id = "stage";
+    box.style.setProperty("--fade", STAGE_FADE + "px");
     box.setAttribute("aria-hidden", "true");
     box.appendChild(cv);
     document.querySelector(".terrain").after(box);
     const g = cv.getContext("2d");
     let W = 0,
       H = 0,
+      top = 0 /* where the first box starts */,
       p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2 */,
       v = 0,
       goal = 0,
@@ -11563,11 +11615,13 @@ const stage =
       last = 0,
       t = 0,
       seen = true,
+      sweden = false /* the phone's team page: the course runs on its map of Sweden instead (dxMap) */,
       gate = false;
     const lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
       waves = [];
 
     const at = (q) => {
+      if (!STAGE_CTRL.length) stageCourse();
       const k = Math.max(0, Math.min(STAGE_CTRL.length - 2, Math.floor(q))),
         f = q - k,
         a = STAGE_CTRL[k],
@@ -11582,10 +11636,10 @@ const stage =
           W * 0.83,
           Math.max(
             document.querySelector("body>.container").offsetTop + 26,
-            document.querySelector(".intro") ? 128 : Math.min(H * 0.42, 190),
+            document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
           ),
         ];
-      return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(H * 0.46, 190)];
+      return document.querySelector(".pf-hero") ? [W * 0.86, 58] : [W * 0.74, Math.min(top * 0.46 + 33, 190)];
     };
     const ground = (x, y) =>
       Math.sin(x * 0.0058 + 1.4 * Math.sin(y * 0.0041 + t * 0.11)) +
@@ -11658,8 +11712,7 @@ const stage =
       g.lineWidth = 1.7;
       g.strokeStyle = ink(0.26, 0.8);
       g.stroke(bold);
-      /* the demo's team page has a map of its own there: Sweden with the week's races */
-      if (!document.querySelector("#hero .dx-lmap")) course(ox, oy);
+      if (!sweden) course(ox, oy);
     }
     /* the course: legs already run are solid, the ones ahead dashed; the control you are at is lit */
     function course(ox, oy) {
@@ -11786,10 +11839,12 @@ const stage =
         host = on ? document.getElementById("gate") : document.body;
       if (host && box.parentElement !== host) on ? host.prepend(box) : document.querySelector(".terrain").after(box);
       gate = on;
+      const m = document.querySelector("#hero .dx-lmap");
+      sweden = !!m && m.offsetWidth > 0;
       if (!on) {
-        const b = document.querySelector(STAGE_BOX),
-          y = b ? docTop(b) : 200;
-        box.style.height = Math.round(Math.max(190, Math.min(y + (innerWidth < 700 ? 56 : 72), 1100))) + "px";
+        const b = document.querySelector(STAGE_BOX);
+        top = Math.max(134, Math.min(b ? docTop(b) : 200, 1040));
+        box.style.height = Math.round(top + STAGE_FADE - 12) + "px";
       } else box.style.height = "";
       const w = box.clientWidth,
         h = on ? box.clientHeight : parseInt(box.style.height, 10),
@@ -11811,6 +11866,10 @@ const stage =
     /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
       root.classList.toggle("on-map", !gate && scrollY < 8);
+      /* the tab bar's icons: white while the map or the bottom band is behind them */
+      const y = scrollY + innerHeight - 40,
+        band = document.querySelector(".bigpills");
+      root.classList.toggle("tb-dark", !gate && (y < top - 10 || (!!band && y > docTop(band) + 78)));
     }
     function go(k) {
       if (k === undefined || (k === goal && !first)) return;
@@ -11876,6 +11935,7 @@ const stage =
   })();
 /* after every render: the right height, and off to the page's control */
 function stageSync() {
+  stageCourse();
   stage.fit();
   if (!document.documentElement.classList.contains("gated")) stage.go(STAGE_TAB[tab]);
 }
