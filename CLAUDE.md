@@ -23,7 +23,7 @@ score on real results. Live at www.fantasyorientering.se. The site's text is Swe
 | `make format` | the JavaScript code style (Prettier, 140 columns). CSS is one rule per line and is not reformatted |
 
 Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up live week), `?demo=live&packs=1`
-(challenges and card packs), `?demo=live&reklam=1` (ads), `?data=<path>` (another data file).
+(challenges and card packs), `?demo=live&reklam=1` (ads for CourseCraft), `&reklam=2` (the game's own: add your photo), `?data=<path>` (another data file).
 
 ## Rules
 
@@ -63,7 +63,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
 | 055-races-launch | races of a week, countdown, launch and legal constants |
 | 060-home | start page (visitor and player), news |
-| 062-ads | unpaid ads for CourseCraft (demo only, `?demo=live&reklam=1`) |
+| 062-ads | ads, demo only: CourseCraft (`?demo=live&reklam=1`) and the game's own, "add your photo" (`&reklam=2`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |

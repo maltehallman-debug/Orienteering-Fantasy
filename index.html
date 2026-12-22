@@ -3811,6 +3811,18 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .ad-line{align-items:stretch;border-radius:14px;margin-top:18px;box-shadow:0 3px 0 #05070c}.ad-line img{flex:none;width:58px;height:auto;align-self:center;margin:10px 0 10px 14px}.ad-line .ad-t{padding:12px 14px;align-self:center}
 .ad-line b{font-size:15px;line-height:1.3}.ad-line .ad-t>span{font-size:13px;line-height:1.35;color:#dde2ec}
 @media (min-width:761px){.ad-box{flex-direction:row}.ad-box img{width:48%;flex:none;align-self:center}.ad-box .ad-t{align-self:center;padding:22px 28px}}
+/* the game's own: navy like the map, with the runner cards */
+.ad-us{margin:20px 0 25px;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(80% 90% at 30% 0%,#0d5990,rgba(13,89,144,0)),linear-gradient(#003c68,#002a4b);box-shadow:0 5px 0 #001c34,0 22px 44px -26px rgba(0,40,71,.6)}
+.ad-fan{position:relative;height:205px;max-width:350px;margin:0 auto}
+.ad-c{position:absolute;top:44px;width:104px;filter:drop-shadow(0 10px 10px rgba(0,12,30,.45))}.ad-c .lc{display:block;position:relative;width:100%}
+.ad-c:nth-child(1){left:7%;rotate:-9deg}.ad-c:nth-child(3){right:7%;rotate:9deg}.ad-c:nth-child(2){left:50%;top:22px;width:126px;margin-left:-63px;z-index:1}
+.map .ad-c .pc-name:not(#_){top:auto;bottom:19cqw}.map .ad-c .pc-face{left:17cqw;width:66cqw;height:72cqw;top:14cqw}.map .ad-c .pc-bust{width:66cqw;height:66cqw}
+.map .ad-c .pc-boost:not(#_){right:auto;left:50%;top:80cqw;translate:-50% 0;white-space:nowrap}.map .ad-c .pc-boost svg{fill:none;stroke:currentColor;stroke-width:2.4;width:10cqw;height:10cqw}
+.ad-us .ad-t{padding:14px 20px 22px}.ad-us .ad-t>b{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}.ad-us .ad-t>span{font-size:15px;line-height:1.45;color:#d5e4f2}
+.ad-us .ad-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ad-usl{width:100%;border:0;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(#003c68,#002a4b);box-shadow:0 3px 0 #001c34}.ad-usl i{flex:none;align-self:center;display:grid;place-items:center;width:46px;height:46px;margin:10px 0 10px 14px;border-radius:12px;background:#ffe74d;color:#002847}.ad-usl i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+@media (min-width:761px){.ad-us{display:flex;align-items:center}.ad-fan{flex:0 0 44%;margin:0;height:220px}.ad-us .ad-t{padding:24px 28px 24px 10px}}
+@media (max-width:760px){.map .ad-b .btn:not(#_){padding-inline:15px;font-size:12.5px;letter-spacing:.03em}.map .ad-c:nth-child(1){left:3%}.map .ad-c:nth-child(3){right:3%}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -7362,11 +7374,43 @@ function homeView() {
 `;
 }
 let newsAll = false;
-/* ---------- an experiment: unpaid ads for CourseCraft (coursecraft.se), only in the demo (?demo=live&reklam=1) ----------
+/* ---------- ads, only in the demo. ?demo=live&reklam=1: an experiment with unpaid ads for CourseCraft (coursecraft.se).
+   ?demo=live&reklam=2: for the game itself, in the same two places: find your own card, put your photo on it, tell a friend ----------
    The texts follow their own front page. The pictures are theirs (their share picture and app icon). */
+const ADS_US = !!window.__DEMO && /[?&]reklam=2/.test(location.search);
 const ADS_ON = !!window.__DEMO && /[?&]reklam=1/.test(location.search);
 const AD_URL = "https://coursecraft.se/";
 const adLink = (cls, inner) => `<a class="${cls}" href="${AD_URL}" target="_blank" rel="noopener">${inner}</a>`;
+/* a made-up card: the headlamp figure, and on your own the mark where the photo goes */
+const adCard = (tier, d, name, you) =>
+  `<span class="ad-c"><span class="lc pc fifa-${tier}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${pcBust(d)}</span>${you ? `<span class="pc-boost">${PH_CAM}Din bild</span>` : ""}<b class="pc-name">${name}</b></span></span>`;
+const adUs = () =>
+  `<section class="ad-us" aria-label="Lägg till din bild"><div class="ad-fan" aria-hidden="true">${adCard("silver", 1, "Kompis")}${adCard("gold", 0, "Du", 1)}${adCard("bronze", 0, "Kompis")}</div><div class="ad-t"><b>Sätt ditt ansikte på kortet</b><span>Sök upp dig själv och lägg till en bild. Bakgrunden tas bort automatiskt. Tipsa sedan kompisarna så att de också syns.</span><div class="ad-b"><button type="button" class="btn on" data-adfind="1">Hitta ditt kort</button><button type="button" class="btn" data-adtell="1">Tipsa en kompis</button></div></div></section>`;
+const adUsLine = () =>
+  `<button type="button" class="ad-line ad-usl" data-adfind="1"><i aria-hidden="true">${PH_CAM}</i><span class="ad-t"><b>Är du med i spelet?</b><span>Lägg till din bild på kortet</span></span></button>`;
+/* the runner list, ready to type a name in */
+function adFind() {
+  nav(() => {
+    tab = "team";
+  });
+  setTimeout(() => {
+    const q = document.getElementById("q");
+    if (!q) return;
+    q.focus({ preventScroll: true });
+    q.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+  }, 350);
+}
+async function adTell() {
+  const url = "https://www.fantasyorientering.se/",
+    text = "Kolla om du är med i Fantasy Orientering och lägg till din bild på kortet!";
+  try {
+    if (navigator.share) return await navigator.share({ title: "Fantasy Orientering", text, url });
+    await navigator.clipboard.writeText(text + " " + url);
+    setSay("Texten är kopierad");
+  } catch (e) {
+    if (!e || e.name !== "AbortError") setSay("Det gick inte att dela");
+  }
+}
 /* start page: a box of its own after the news */
 const adHome = () =>
   ADS_ON
@@ -7374,7 +7418,9 @@ const adHome = () =>
         "ad-box",
         `<img src="img/reklam-coursecraft.webp" width="1200" height="630" alt="CourseCraft" loading="lazy" decoding="async"><span class="ad-t"><b>Avancerad och enkel banläggning</b><span>Lägg banan, gör layouten och exportera till Livelox, direkt i webbläsaren.</span><i>coursecraft.se ↗</i></span>`,
       )
-    : "";
+    : ADS_US
+      ? adUs()
+      : "";
 /* team page: one line under the week's races */
 const adLine = () =>
   ADS_ON
@@ -7382,7 +7428,9 @@ const adLine = () =>
         "ad-line",
         `<img src="img/reklam-coursecraft-ikon.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="ad-t"><b>CourseCraft ↗</b><span>Avancerad och enkel banläggning</span></span>`,
       )
-    : "";
+    : ADS_US
+      ? adUsLine()
+      : "";
 function teamView() {
   if (done())
     return `<div class="card"><h2 style="margin-top:0">Säsongen är slut</h2><p>Du slutade på <b>${fp(state.total)}</b> poäng.</p><button class="btn on" data-tab="profile">Se din säsong</button></div>`;
@@ -14963,6 +15011,8 @@ document.addEventListener("click", (ev) => {
     }
     return;
   }
+  if (d.adfind) return adFind();
+  if (d.adtell) return void adTell();
   if (d.phopen !== undefined) {
     phForm = { i: +d.phopen, rel: "", consent: false, blob: null, url: "" };
     phMsg = "";
