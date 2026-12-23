@@ -76,7 +76,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const ind = bar.querySelector(".ind");
     if (!ind) return;
-    d = { id: e.pointerId, x0: e.clientX, moved: false, ind, r: bar.getBoundingClientRect(), w: ind.offsetWidth };
+    d = { id: e.pointerId, x0: e.clientX, moved: false, ind, w: ind.offsetWidth };
   });
   bar.addEventListener("pointermove", (e) => {
     if (!d || e.pointerId !== d.id) return;
@@ -89,9 +89,13 @@ addEventListener("resize", () => placeInd(), { passive: true });
       if (d.ind._a) d.ind._a.cancel();
       d.ind.classList.add("lift");
     }
-    const x = Math.max(4, Math.min(d.r.width - d.w - 4, e.clientX - d.r.left - d.w / 2));
+    /* the bar may be drawn smaller than it is (scrolled down), or be on its way */
+    const r = bar.getBoundingClientRect(),
+      x = Math.max(4, Math.min(bar.offsetWidth - d.w - 4, ((e.clientX - r.left) * bar.offsetWidth) / r.width - d.w / 2));
     d.x = x;
-    d.ind.style.transform = `translateX(${x.toFixed(1)}px)`;
+    /* translate, not transform: the lens is lifted with scale, which would move a transform along */
+    d.ind.style.transform = "none";
+    d.ind.style.translate = x.toFixed(1) + "px";
     const t = tabAt(e.clientX);
     mark(t);
   });
@@ -101,6 +105,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     d = null;
     if (!g.moved) return;
     g.ind.classList.remove("lift");
+    g.ind.style.translate = "";
     g.ind._x = g.x;
     const t = e.type === "pointerup" && tabAt(e.clientX);
     hold(t);
@@ -125,17 +130,13 @@ addEventListener("resize", () => placeInd(), { passive: true });
 try {
   document.fonts.ready.then(() => placeInd());
 } catch (e) {}
+/* scrolled down the bar is a little smaller, scrolled up it has its full size again (.tb-mini in 065-glass-clear.css) */
 (() => {
   const bar = document.getElementById("tabbar");
   if (!bar) return;
   let last = scrollY,
     acc = 0;
   const set = (m) => {
-    if (bar.classList.contains("tb-mini") === m) return;
-    if (m) {
-      const b = bar.querySelector('[aria-selected="true"]');
-      if (b) bar.style.setProperty("--tbx", (30 - (b.offsetLeft + b.offsetWidth / 2)).toFixed(1) + "px");
-    }
     bar.classList.toggle("tb-mini", m);
   };
   addEventListener(
@@ -151,18 +152,6 @@ try {
     },
     { passive: true },
   );
-  bar.addEventListener(
-    "click",
-    (e) => {
-      if (bar.classList.contains("tb-mini")) {
-        e.preventDefault();
-        e.stopPropagation();
-        set(false);
-      }
-    },
-    true,
-  );
-  window.tabbarOpen = () => set(false);
 })();
 /* the icons of the pages, one family: a 24 grid, one line weight, round ends. [the lines, what is filled when the page is
    open (its details are holes, so the glass shows through)]. The filled one lies on top and is let in from below, see

@@ -90,8 +90,8 @@
 .tb-rim{display:none}
 @media (max-width:760px){
   /* its shadow ends within the 10px under it: Safari cuts everything fixed off at the top of its address bar */
-  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:right .55s cubic-bezier(.32,.72,0,1)}
-  .map .tabbar.tb-mini+.tb-rim{right:calc(100% - 76px)}
+  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+  .map .tabbar.tb-mini+.tb-rim{transform:scale(.85)}
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}

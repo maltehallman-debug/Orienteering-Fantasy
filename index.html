@@ -1424,17 +1424,17 @@ html.glass .btn:not(.on):not(.go):not(.light):not(.quiet),html.glass .boost:not(
   .tabbar.dragging button{transition:color .12s}
 }
 /* Liquid Glass, as Apple's own tab bar in iOS 26: a floating capsule of frosted glass with a bright rim, dark labels,
-   the current tab sitting in a soft grey glass bubble with its icon filled and tinted. Scrolling down shrinks the bar
-   to a small bubble with just the current tab; scrolling up, or a tap on it, opens it again. */
+   the current tab sitting in a soft grey glass bubble with its icon filled and tinted. Scrolling down makes
+   the bar a little smaller; scrolling up gives it its size back. */
 @media (max-width:760px){
   html:is(.glass,.gbar) .tabbar{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:999px;
     background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px) saturate(240%) brightness(1.02);backdrop-filter:blur(6px) saturate(240%) brightness(1.02);
     box-shadow:inset 0 1px .5px rgba(255,255,255,.95),inset 0 -1px .5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.7),
       0 0 0 .5px rgba(0,0,0,.07),0 10px 32px -8px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);
-    clip-path:inset(0 0 0 0 round 999px);transition:clip-path .55s cubic-bezier(.32,.72,0,1)}
+    clip-path:inset(0 0 0 0 round 999px);transition:transform .45s cubic-bezier(.32,.72,0,1)}
   html:is(.glass,.gbar) .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 78%,rgba(255,255,255,.12))}
   html:is(.glass,.gbar) .tabbar button{gap:1px;padding:7px 2px 5px;border-radius:999px;color:#1c1c1e;font:600 10.5px/1.1 var(--font);letter-spacing:.01em;
-    transition:color .2s,opacity .25s ease,transform .55s cubic-bezier(.32,.72,0,1)}
+    transition:color .2s}
   html:is(.glass,.gbar) .tabbar button[aria-selected="true"]{color:var(--navy)!important;font-weight:700}
   html:is(.glass,.gbar) .tabbar .ind{top:5px;height:calc(100% - 10px);width:72px;border-radius:999px;background:rgba(255,255,255,.22);
     box-shadow:inset 0 1px .5px rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.6),0 2px 8px -4px rgba(0,0,0,.18)}
@@ -1445,13 +1445,10 @@ html.glass .btn:not(.on):not(.go):not(.light):not(.quiet),html.glass .boost:not(
   html:is(.glass,.gbar) .tabbar button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   html:is(.glass,.gbar) .tabbar button{padding:10.5px 2px}
   html:is(.glass,.gbar) .tabbar svg{width:28px;height:28px}
-  /* shrunk while scrolling down: only the current tab, as a round bubble at the left. Nothing changes size: the glass
-     is clipped from the right and the current icon slides into the bubble (clip-path, transform and opacity only) */
-  html:is(.glass,.gbar) .tabbar.tb-mini{clip-path:inset(0 calc(100% - 60px) 0 0 round 999px)}
-  html:is(.glass,.gbar) .tabbar.tb-mini button:not([aria-selected="true"]){opacity:0;pointer-events:none;transition:opacity .18s ease}
-  html:is(.glass,.gbar) .tabbar.tb-mini button[aria-selected="true"]{transform:translateX(var(--tbx,0px))!important}
+  /* a little smaller while scrolling down, all of it, where it is: every tab can still be seen and pressed */
   html:is(.glass,.gbar) .tabbar .ind{transition:opacity .25s ease}
-  html:is(.glass,.gbar) .tabbar.tb-mini .ind{opacity:0!important}
+  html:is(.glass,.gbar) .tabbar .ind.lift{transition:scale .22s cubic-bezier(.3,1.4,.5,1)}
+  html:is(.glass,.gbar) .tabbar.tb-mini{transform:scale(.85)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html:is(.glass,.gbar) .tabbar,html:is(.glass,.gbar) .tabbar button{transition:none}}
 
@@ -3682,8 +3679,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .tb-rim{display:none}
 @media (max-width:760px){
   /* its shadow ends within the 10px under it: Safari cuts everything fixed off at the top of its address bar */
-  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:right .55s cubic-bezier(.32,.72,0,1)}
-  .map .tabbar.tb-mini+.tb-rim{right:calc(100% - 76px)}
+  .map:is(.glass,.gbar) .tb-rim{display:block;position:fixed;z-index:45;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:999px;pointer-events:none;box-shadow:var(--glass-3d),0 3px 7px -1px rgba(0,34,62,.3);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+  .map .tabbar.tb-mini+.tb-rim{transform:scale(.85)}
 }
 @media (prefers-reduced-motion:reduce){.map .tb-rim{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.map .factsmini>div:not(#_){background:#fff!important}}
@@ -6328,7 +6325,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const ind = bar.querySelector(".ind");
     if (!ind) return;
-    d = { id: e.pointerId, x0: e.clientX, moved: false, ind, r: bar.getBoundingClientRect(), w: ind.offsetWidth };
+    d = { id: e.pointerId, x0: e.clientX, moved: false, ind, w: ind.offsetWidth };
   });
   bar.addEventListener("pointermove", (e) => {
     if (!d || e.pointerId !== d.id) return;
@@ -6341,9 +6338,13 @@ addEventListener("resize", () => placeInd(), { passive: true });
       if (d.ind._a) d.ind._a.cancel();
       d.ind.classList.add("lift");
     }
-    const x = Math.max(4, Math.min(d.r.width - d.w - 4, e.clientX - d.r.left - d.w / 2));
+    /* the bar may be drawn smaller than it is (scrolled down), or be on its way */
+    const r = bar.getBoundingClientRect(),
+      x = Math.max(4, Math.min(bar.offsetWidth - d.w - 4, ((e.clientX - r.left) * bar.offsetWidth) / r.width - d.w / 2));
     d.x = x;
-    d.ind.style.transform = `translateX(${x.toFixed(1)}px)`;
+    /* translate, not transform: the lens is lifted with scale, which would move a transform along */
+    d.ind.style.transform = "none";
+    d.ind.style.translate = x.toFixed(1) + "px";
     const t = tabAt(e.clientX);
     mark(t);
   });
@@ -6353,6 +6354,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     d = null;
     if (!g.moved) return;
     g.ind.classList.remove("lift");
+    g.ind.style.translate = "";
     g.ind._x = g.x;
     const t = e.type === "pointerup" && tabAt(e.clientX);
     hold(t);
@@ -6377,17 +6379,13 @@ addEventListener("resize", () => placeInd(), { passive: true });
 try {
   document.fonts.ready.then(() => placeInd());
 } catch (e) {}
+/* scrolled down the bar is a little smaller, scrolled up it has its full size again (.tb-mini in 065-glass-clear.css) */
 (() => {
   const bar = document.getElementById("tabbar");
   if (!bar) return;
   let last = scrollY,
     acc = 0;
   const set = (m) => {
-    if (bar.classList.contains("tb-mini") === m) return;
-    if (m) {
-      const b = bar.querySelector('[aria-selected="true"]');
-      if (b) bar.style.setProperty("--tbx", (30 - (b.offsetLeft + b.offsetWidth / 2)).toFixed(1) + "px");
-    }
     bar.classList.toggle("tb-mini", m);
   };
   addEventListener(
@@ -6403,18 +6401,6 @@ try {
     },
     { passive: true },
   );
-  bar.addEventListener(
-    "click",
-    (e) => {
-      if (bar.classList.contains("tb-mini")) {
-        e.preventDefault();
-        e.stopPropagation();
-        set(false);
-      }
-    },
-    true,
-  );
-  window.tabbarOpen = () => set(false);
 })();
 /* the icons of the pages, one family: a 24 grid, one line weight, round ends. [the lines, what is filled when the page is
    open (its details are holes, so the glass shows through)]. The filled one lies on top and is let in from below, see
