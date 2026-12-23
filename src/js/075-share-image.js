@@ -407,7 +407,6 @@ async function makeShareImage(src) {
     txt(t, x, y, 700, size, "#fff", "left", 0, BC);
     txt("p", x + w + 5, y, 700, size * 0.42, "#fff", "left", 0, BC);
   });
-  txt(rdName(b.rd), gx, gy + 128, 700, 27, YEL, "center", 210);
   /* the numbers on both sides, on glass */
   [
     ["Byten", String(b.tr)],
