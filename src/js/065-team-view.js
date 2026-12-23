@@ -32,13 +32,15 @@ function teamView() {
     return out.join("");
   };
   const fin = isFinal(r);
+  /* the player's own team name, numbered: 1 counts double */
+  const tn = `<b>${esc(myTeam || "Ditt lag")}</b>`;
 
   return `<div class="two"><div class="sq-col"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
    <div class="squadwrap">
-   <div class="teamhead"><span><b>Förstalag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
+   <div class="teamhead"><span>${tn} <span class="th-n"><b>1</b><span class="x">×2</span></span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
-   <div class="teamhead"><span><b>Andralag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
+   <div class="teamhead"><span>${tn} <span class="th-n"><b>2</b><span class="x b">×1</span></span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
    ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
