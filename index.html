@@ -1059,12 +1059,7 @@ tbody tr:not([class*="tr-"]) .glm{display:none}
   [data-theme="dark"] #mrows tr.tilt{filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
 }
 /* chips */
-.chipbanner{position:absolute;z-index:6;left:50%;top:50%;pointer-events:none;text-align:center;white-space:nowrap;font:700 clamp(34px,6vw,64px)/1 var(--font);letter-spacing:-.04em;color:var(--accent);text-shadow:0 2px 0 var(--surface),0 18px 40px rgba(0,0,0,.18);opacity:0}
-.chipbanner small{display:block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);text-shadow:none}
 @media (prefers-reduced-motion:no-preference){
-  @keyframes chipOn{0%{transform:perspective(500px) rotateY(-180deg) scale(.9)}100%{transform:none}}
-  .chipbanner.go{animation:banner 2.2s var(--ease-cine) forwards}
-  @keyframes banner{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8);filter:blur(12px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}72%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}100%{opacity:0;transform:translate(-50%,-62%) scale(.96);filter:blur(6px)}}
   .rc.hit{animation:fxHit 1.6s var(--spring) both}
   .rc.hit::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 40%,var(--accent) 0,transparent 70%);opacity:0;animation:fxFlash 1.4s var(--ease-cine)}
   @keyframes fxHit{0%{transform:scale(1)}22%{transform:scale(1.08) rotate(-1.5deg)}45%{transform:scale(.98)}100%{transform:none}}
@@ -2306,28 +2301,12 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
   box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec);color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #view .side .sd-chip>span{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-ink-2,#5b6773)}
 #view .side .sd-chip b{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
-#view .side .sd-chip .cdot{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:#ffe74d;color:#003c68}
-#view .side .sd-chip .cdot svg{width:13px;height:13px}
 #view .side .sd-chip .chev{position:absolute;right:8px;top:9px;width:14px;height:14px;fill:none;stroke:var(--ds-ink-3,#8a96a3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #view .side .sd-chip.on{background:#003c68;box-shadow:none}
 #view .side .sd-chip.on>span{color:#cfe0ef!important}
-#view .side .sd-chip b .sd-pick{font:800 18px/1 var(--font)!important;color:#003c68!important;letter-spacing:-.01em!important;text-transform:none!important}#view .side .sd-chip.on b{color:#fff!important;font-size:12.5px!important;letter-spacing:-.02em!important;gap:4px!important}@media (max-width:380px){#view .side .sd-chip.on b{font-size:12px!important}#view .side .sd-chip .cdot{display:none!important}}#view .side .sd-chip.on .chev{stroke:#cfe0ef}
+#view .side .sd-chip b .sd-pick{font:800 18px/1 var(--font)!important;color:#003c68!important;letter-spacing:-.01em!important;text-transform:none!important}#view .side .sd-chip.on b{color:#fff!important;font-size:15px!important;letter-spacing:-.03em!important}
 #view .side .sd-chip:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){#view .side .sd-chip:not(.on):hover{background:var(--ds-tint,rgba(0,60,104,.06))}}
-/* the chips menu */
-.chm{display:grid;gap:8px;margin-top:14px}
-.chm-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px 14px;
-  background:var(--ds-tint,rgba(0,60,104,.06));color:var(--ds-ink,#0b0f14);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s}
-.chm-r .disc{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#003c68;box-shadow:inset 0 0 0 1px rgba(0,60,104,.12)}
-.chm-r .disc svg{width:20px;height:20px}
-.chm-t{display:grid;gap:2px;min-width:0}.chm-t b{font:800 15px/1.2 var(--font)}.chm-t span{font:500 13px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
-.chm-s{font:800 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#003c68}
-.chm-r.on{background:#003c68;color:#fff}.chm-r.on .disc{background:#ffe74d;box-shadow:none}.chm-r.on .chm-t span{color:#cfe0ef}.chm-r.on .chm-s{color:#ffe74d}
-.chm-r.used{background:none;box-shadow:inset 0 0 0 1.5px var(--ds-line,#e3e7ec)}.chm-r.used .chm-t b{text-decoration:line-through;color:var(--ds-ink-3,#8a96a3)}.chm-r.used .chm-s{color:var(--ds-ink-3,#8a96a3)}
-.chm-r:disabled{cursor:default}.chm-r:disabled:not(.used):not(.on){opacity:.5}
-.chm-r:active:not(:disabled){transform:scale(.98)}
-@media (hover:hover) and (pointer:fine){.chm-r:not(:disabled):not(.on):hover{background:var(--ds-tint-2,rgba(0,60,104,.12))}}
-
 /* no chip chosen: the tile is a yellow button that plainly opens the menu */
 #view .side .sd-chip:not(.on){background:#ffe74d;box-shadow:0 6px 14px -10px rgba(120,95,0,.55)}
 #view .side .sd-chip:not(.on)>span{color:#5a4a00!important}
@@ -3599,7 +3578,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn:not(.on),.mk-pill:not(.on),.sw,.rm,.boost:not(.on),.bd-arr:disabled,.fbkind button,.phpick .phc,.rp-act.sell,.rp-act:disabled,.shr-ic,.dxp-r,.bigpills>*):not(#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
 .map :is(.sw,.rm,.boost,.bd-arr,.mk-pill,.shr-ic):not(#_){--h:2px}
-.map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.chm-r:not(.on),.wkbtn,.px-card):not(#_#_),.map #modal :is(.chm-r:not(.on),.card,.kv>div,.dxp-st li):not(#_#_){
+.map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.wkbtn,.px-card):not(#_#_),.map #modal :is(.card,.kv>div,.dxp-st li):not(#_#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 5px) 12px -5px var(--d-ground)!important}
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
 
@@ -3619,7 +3598,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map :is(.demobar-out,.sqh .x:not(.b),.tag.big):not(#_),.map .squad-panel .x:not(.b):not(#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 5px 9px -3px var(--d-ground)!important}
 .map .squad-panel .x.b:not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge)!important}
 
-.map :is(.bd-arr:not(:disabled),.fbkind button[aria-checked="true"],.chm-r.on,.mk-fbtn.on,.mk-pill.on,.rp-act:not(.sell):not(:disabled)):not(#_#_),.map #view .side .sd-chip.on:not(#_#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--d-navy-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
+.map :is(.bd-arr:not(:disabled),.fbkind button[aria-checked="true"],.mk-fbtn.on,.mk-pill.on,.rp-act:not(.sell):not(:disabled)):not(#_#_),.map #view .side .sd-chip.on:not(#_#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--d-navy-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
 @media (min-width:1100px){.map :is(header.nav #mgr.acct,#sbLive,#tabs button[aria-selected="true"]):not(#_#_){box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,20,40,.3),0 3px 0 rgba(0,24,46,.6),0 12px 20px -10px rgba(0,12,26,.7)!important}}
 
 /* glass on the map: a thick pane, its lower side in shade */
@@ -3638,16 +3617,14 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .t-bronze{color:#571a06}.map .t-gold{color:#5a2a05}.map .t-silver{color:#27323f}
 .map .gh-tiers span.b:not(#_){color:#3a1804}
 .map .dxp-r em:not(.neg):not(#_){color:var(--ds-good)}
-.map .chm-r.on .chm-t :is(b,span):not(#_){color:#fff!important}
-.map .chm-r.on .chm-s:not(#_){color:var(--ds-yellow)!important}
 
 /* sunk: fields, tracks and empty places */
 .map :is(input.name,textarea.name,select.name,.mk-q,.bd-tabs,.seg,.shr-code,.shr-link):not(#_):not(:focus):not(:focus-within){box-shadow:var(--d-sunk)!important}
 .map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
 
 /* pressed: down onto its own side */
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.chm-r,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.chm-r,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
   transform:translateY(var(--h))!important;transition-duration:.06s!important;box-shadow:inset 0 2px 5px rgba(0,20,40,.24),inset 0 0 0 1px rgba(0,40,71,.14),0 0 0 rgba(0,0,0,0)!important}
 @media (prefers-contrast:more){:root.map{--d-line:#0b0f14;--d-edge:#0b0f14;--d-card:#5b6773}}
 @media print{:root.map{--h:0px}}
@@ -4005,10 +3982,6 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .ih-f li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 16px;padding:14px 0;border-top:1px solid var(--line)}.ih-f li:first-child{border-top:0;padding-top:4px}
 .ih-f b{font:700 17px/1.25 var(--font)}.ih-f strong{font:700 23px/1 "Barlow Condensed",var(--font);color:#003c68;white-space:nowrap}.ih-f p{grid-column:1/3;max-width:58ch;margin:0;font:500 15px/1.5 var(--font);color:var(--ds-ink-2,#4d5a67);text-wrap:pretty}
 .ih-cr{position:relative;height:46px;margin:6px 12px 14px}.ih-cr i{position:absolute;inset:0 -12px auto;height:14px;border-radius:7px;background:linear-gradient(90deg,#cfdbe6,#4b86b5 45%,#003c68 80%,#ffe74d 97%);box-shadow:inset 0 1px 2px rgba(0,30,60,.35)}.ih-cr span{position:absolute;left:calc(var(--x)*100%);top:22px;translate:-50% 0;font:700 20px/1 "Barlow Condensed",var(--font);color:#002847}
-.ih-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.ih-c li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:2px 11px;padding:12px;border-radius:18px;color:#fff;background:var(--map-lines) center/520px,var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 var(--d-navy-edge)}
-.ih-c i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 #a98600}.ih-c svg{width:23px;height:23px}
-.ih-c b{font:700 16px/1.2 var(--font);color:#fff}.ih-c span{grid-column:1/3;margin-top:7px;font:500 14px/1.35 var(--font);color:#dcebf8}.ih-c li:last-child:nth-child(odd){grid-column:1/3}
 .ih-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px!important}
 .ih-t li{display:grid;gap:4px;padding:15px 6px 13px;border-radius:14px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(60,40,0,.14),0 4px 0 var(--e)}.ih-t b{font:800 17px/1 var(--font)}.ih-t span{font:600 14px/1.2 var(--font);color:#1d2a36}
 .ih-t .g{--e:#a98600;background:linear-gradient(135deg,#fff3ae,#f3cf3d 55%,#ffe98a)}.ih-t .s{--e:#8593a1;background:linear-gradient(135deg,#f8fafc,#c3ced8 55%,#eef2f6)}.ih-t .b{--e:#8a5228;background:linear-gradient(135deg,#f6d6bb,#d99a68 55%,#f0c6a3)}
@@ -4026,7 +3999,6 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
 @media (max-width:640px){.ih-b #rmSend{flex:1 1 100%;min-height:52px}}
 @media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:rgba(255,255,255,.24)}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
-@media (min-width:641px){.ih-c{grid-template-columns:repeat(6,minmax(0,1fr))}.ih-c li:nth-child(-n+3){grid-column:span 2}.ih-c li:nth-child(n+4):not(#_){grid-column:span 3}}
 
 @media (prefers-reduced-motion:no-preference){
   .rl-out li em{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
@@ -4181,6 +4153,48 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 /* a runner without a photo: the picture is in the colour of the level */
 #mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
 .map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}
+/* ---------- the chips (036-chips.js) ----------
+   Cards with the runner cards' outline: navy enamel in a gold frame, the emblem cut in gold. Chosen: solid gold with the
+   emblem in navy. Used: steel. .cc-w is the thing that stands on the page (its thickness follows the outline), .cc the card.
+   --cc-fr the frame, --cc-bg the stock, --cc-ink the print, --cc-side the thickness. */
+.cc-w{--cc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);
+  --cc-bg:radial-gradient(70% 42% at 50% 30%,rgba(74,166,236,.85),rgba(74,166,236,0)),linear-gradient(172deg,#0b5a97 0%,#003c68 55%,#00233f 100%);
+  --cc-ink:#fff;--cc-side:#7d560c;
+  position:relative;display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;font:inherit;text-align:center;
+  filter:drop-shadow(0 3px 0 var(--cc-side)) drop-shadow(0 7px 6px rgba(0,34,62,.32));transition:translate .16s cubic-bezier(.23,1,.32,1),filter .16s cubic-bezier(.23,1,.32,1)}
+.cc-w.on{--cc-bg:radial-gradient(78% 50% at 62% 30%,#fff3bd,transparent),linear-gradient(172deg,#ffe46b 0%,#eebf3a 58%,#cf9628 100%);--cc-ink:#002847}
+.cc-w.used{--cc-fr:linear-gradient(150deg,#fff,#c3cdd7 30%,#94a2b0 55%,#e6ecf1);--cc-bg:linear-gradient(172deg,#e3e9ee,#c8d2db);--cc-ink:#4a5a69;--cc-side:#8a98a6}
+button.cc-w{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.cc-w:disabled{cursor:default}button.cc-w:disabled:not(.used):not(.on){opacity:.55}
+button.cc-w:not(:disabled):active{translate:0 3px;filter:drop-shadow(0 0 0 var(--cc-side)) drop-shadow(0 3px 3px rgba(0,34,62,.3))}
+button.cc-w:focus-visible{outline:3px solid #003c68;outline-offset:4px;border-radius:12px}
+@media (hover:hover) and (pointer:fine){button.cc-w:not(:disabled):not(:active):hover{translate:0 -3px}}
+.cc{position:relative;display:block;aspect-ratio:.7;overflow:hidden;container-type:inline-size;clip-path:var(--pc-shape);background:var(--cc-fr);color:var(--cc-ink)}
+.cc::before,.cc-bg{content:"";position:absolute;inset:2%;clip-path:var(--pc-shape);background:#fff;opacity:.55}
+.cc-bg{inset:2.9%;opacity:1;background:var(--cc-bg)}
+/* the light that passes over the card now and then, as on the runner cards */
+.cc::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%) no-repeat 130% 0/300% 100%}
+.cc-w.used .cc::after{content:none}
+@media (prefers-reduced-motion:no-preference){.cc::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite}
+  .chm>:nth-child(2) .cc::after{animation-delay:.25s}.chm>:nth-child(3) .cc::after{animation-delay:.5s}.chm>:nth-child(4) .cc::after{animation-delay:.75s}.chm>:nth-child(5) .cc::after{animation-delay:1s}}
+.cc .chi{position:absolute;left:24cqw;top:17cqw;width:52cqw;height:52cqw;color:#ffd83d;filter:drop-shadow(0 1cqw 0 rgba(0,16,32,.55)) drop-shadow(0 3cqw 3cqw rgba(0,16,32,.35))}
+.cc-w.on .chi{color:#00477c;filter:drop-shadow(0 .8cqw 0 rgba(255,255,255,.55))}.cc-w.used .chi{color:#8595a3;filter:drop-shadow(0 .8cqw 0 rgba(255,255,255,.8))}
+.cc .chi .d{fill:#c58d12}.cc-w.on .chi .d{fill:#002847}.cc-w.used .chi .d{fill:#6d7e8d}
+.cc>b:not(#_){color:inherit;position:absolute;left:5cqw;right:5cqw;top:77cqw;font:800 14.5cqw/1.1 var(--font);letter-spacing:-.025em}
+.cc-t{position:absolute;left:9cqw;right:9cqw;top:96cqw;padding-top:3.5cqw;font:600 max(11.5px,11cqw)/1.15 var(--display);text-wrap:balance}
+.cc-t::before{content:"";position:absolute;top:0;left:14cqw;right:14cqw;height:max(1px,.6cqw);background:currentColor;opacity:.35}
+.cc-s{position:absolute;left:50%;top:-5px;translate:-50% 0;padding:4px 9px;border-radius:99px;background:#003c68;color:#ffe74d;font:800 11.5px/1 var(--font);white-space:nowrap}
+.cc-w.used .cc-s{background:#5b6b7a;color:#fff}
+/* three and two, the lower two in the middle; five in a row where there is room */
+.chm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px;margin:18px 0 6px}
+.chm>*{grid-column:span 2}.chm>:nth-child(4){grid-column:2/span 2}
+@media (min-width:641px){.chm{grid-template-columns:repeat(5,minmax(0,1fr))}.chm>:nth-child(n){grid-column:auto}}
+/* small, in a line of text: one colour in two tones */
+.chi .d{opacity:.62}.cc .chi .d{opacity:1}
+#view .side .sd-chip .chi{position:absolute;right:8px;top:6px;width:21px;height:21px;color:#ffe74d;filter:drop-shadow(0 1px 0 rgba(0,16,32,.5))}
+#view .side .sd-chip.on .chev{display:none}
+/* on its way from the menu to the team page */
+.cc-fly{position:fixed;z-index:9999;left:0;top:0;pointer-events:none;will-change:transform}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -6215,26 +6229,6 @@ const ordered = (p) => {
   const a = (p.a || []).filter((i) => p.squad.includes(i));
   return [...a, ...p.squad.filter((i) => !a.includes(i))];
 };
-const CHIPINFO = {
-  wc: ["Vägval", "Fria byten den här omgången"],
-  tc: ["Spurt", "Boostad löpare får tredubbla poäng"],
-  ax: ["Elitklass", "Förstalaget får ×2 extra"],
-  bb: ["Stafett", "Andralaget får ×2"],
-  yo: ["USM", "D/H16-löpare får dubbla poäng"],
-};
-if (DX) CHIPINFO.tc[1] = "Boosten ger ×3 i stället för ×2";
-/* orienteering marks: a route choice that forks, a sprint, the elite podium, a relay baton, a championship medal */
-/* simple line icons, one idea each: the route splits, a bolt, a star, a handover, a medal */
-const CHIPICON = {
-  wc: '<path d="M12 21v-8M12 13 6.5 4.5M12 13l5.5-8.5"/>',
-  tc: '<path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/>',
-  ax: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
-  bb: '<path d="M4 9h14M14 5l4 4-4 4M20 15H6M10 11l-4 4 4 4"/>',
-  yo: '<path d="M8.5 3 12 9.5 15.5 3"/><circle cx="12" cy="15.5" r="5"/>',
-};
-const CHIPSHORT = { wc: "Vägval", tc: "Spurt", ax: "Elitklass", bb: "Stafett", yo: "USM" };
-const chipSvg = (c) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHIPICON[c] || ""}</svg>`;
 /* the multiplier a runner gets this round: their team, the chip, and the boost */
 function multOf(i, squad, chip, cap) {
   const k = squad.indexOf(i);
@@ -6287,8 +6281,77 @@ if (isLive() && lock && !picks[lock.round] && lock.squad.length === D.squad)
   picks[lock.round] = { squad: lock.squad.slice(), captain: lock.captain, chip: lock.chip || null };
 settle();
 let swapSel = null,
-  justChip = null,
-  chipSeen = true;
+  justChip = null;
+/* ---------- the chips ----------
+   One per round, each once a season. A chip is a card of its own (look in 197-chip-cards.css): navy enamel in a gold
+   frame with the outline of the runner cards, and an emblem cut in gold. */
+/* the name, and what it does in as few words as a card has room for */
+const CHIPINFO = {
+  wc: ["Vägval", "Fria byten"],
+  tc: ["Spurt", "Boosten ger ×3"],
+  ax: ["Elitklass", "Förstalaget ×2 extra"],
+  bb: ["Stafett", "Andralaget ×2"],
+  yo: ["USM", "D16 och H16 ×2"],
+};
+/* the emblems, in two tones like cut metal (.d is the side in shade): the route that splits, the sprint, the star of the
+   elite, the baton, the youth championship's medal */
+const CHIPICON = {
+  wc: '<path d="M24 45h-4.600V30.500L11 20l-4.700 4L5 5l18 2.600-4.700 4.300L24 19z"/><path class="d" d="M24 45h4.600V30.500L37 20l4.700 4L43 5 25 7.600l4.700 4.300L24 19z"/>',
+  tc: '<path d="M30 2 9 27h13l4-8z"/><path class="d" d="M26 19h13L17 46l5-19z"/>',
+  ax: [0, 1, 2, 3, 4]
+    .map((k) => {
+      const at = (deg, r) =>
+        `${(24 + r * Math.sin((deg * Math.PI) / 180)).toFixed(1)} ${(25.5 - r * Math.cos((deg * Math.PI) / 180)).toFixed(1)}`;
+      return `<path d="M24 25.500 ${at(k * 72 - 36, 9.4)} ${at(k * 72, 22)}z"/><path class="d" d="M24 25.500 ${at(k * 72, 22)} ${at(k * 72 + 36, 9.4)}z"/>`;
+    })
+    .join(""),
+  bb: '<g transform="rotate(-45 24 24)"><path d="M3 18h30v6H0c0-4 1-6 3-6z"/><path class="d" d="M0 24h33v6H3c-2 0-3-2-3-6z"/><path d="M35.500 18H42v12h-6.500z"/><ellipse cx="42" cy="24" rx="3.600" ry="6"/><ellipse class="d" cx="42.300" cy="24" rx="2" ry="3.800"/></g><path d="M5 17 17 5l3 3L8 20z"/><path class="d" d="m28 40 12-12 3 3-12 12z"/>',
+  yo: '<path d="M11 2h9l4 9-5.500 6.500z"/><path class="d" d="M37 2h-9l-9 15.500 9.500.500z"/><path fill-rule="evenodd" d="M24 16.500a14.700 14.700 0 1 0 0 29.400 14.700 14.700 0 0 0 0-29.400zM16 26.400l4.300-2.700h2.300v15h-3.300V27.800l-3.300 1.700zM32.400 23.700h-3.600l-3.600 6.900a5 5 0 1 0 4-1.900zM28.700 31.700a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>',
+};
+const chipSvg = (c) => `<svg class="chi" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${CHIPICON[c] || ""}</svg>`;
+const chipCard = (c) =>
+  `<span class="cc"><span class="cc-bg"></span>${chipSvg(c)}<b>${CHIPINFO[c][0]}</b><span class="cc-t">${CHIPINFO[c][1]}</span></span>`;
+/* the chosen card leaves the menu, turns once in the air and lands in the team page's chip tile. `r` is its place then */
+function chipFly(c, r) {
+  if (!r || RM || !document.body.animate) return;
+  const g = document.createElement("div"),
+    w = Math.min(190, innerWidth * 0.46);
+  g.className = "cc-fly";
+  g.setAttribute("aria-hidden", "true");
+  g.style.width = w + "px";
+  g.innerHTML = `<div class="cc-w">${chipCard(c)}</div>`;
+  document.body.append(g);
+  const at = (q) => `translate(${q.left + q.width / 2 - w / 2}px,${q.top + q.height / 2 - w / 1.4}px)`,
+    mid = `translate(${innerWidth / 2 - w / 2}px,${innerHeight * 0.42 - w / 1.4}px)`,
+    turn = " perspective(900px) rotateY(";
+  g.animate(
+    [
+      { transform: at(r) + turn + `0deg) scale(${r.width / w})`, easing: "cubic-bezier(.3,.7,.2,1)" },
+      { transform: mid + turn + "360deg) scale(1)", offset: 0.55 },
+      { transform: mid + turn + "360deg) scale(1.02)" },
+    ],
+    { duration: 1050, fill: "forwards" },
+  ).onfinish = () => {
+    /* the tile is looked up now: the page may have been drawn again or scrolled meanwhile */
+    const el = document.querySelector(".sd-chip .chi"),
+      q = el && el.getBoundingClientRect(),
+      seen = q && q.bottom > 0 && q.top < innerHeight;
+    g.animate(
+      [
+        { transform: mid + turn + "360deg) scale(1.02)", opacity: 1 },
+        { opacity: 1, offset: 0.7 },
+        { transform: (seen ? at(q) : mid) + turn + `360deg) scale(${seen ? q.width / w : 0.8})`, opacity: 0 },
+      ],
+      { duration: seen ? 420 : 260, easing: "cubic-bezier(.6,0,.8,.4)", fill: "forwards" },
+    ).onfinish = () => {
+      g.remove();
+      if (seen && el.isConnected) {
+        const [x, y] = centerOf(el);
+        burst(x, y);
+      }
+    };
+  };
+}
 /* ---------- course strip ---------- */
 /* the course line over the points page is switched off */
 function renderCourse() {
@@ -7890,7 +7953,7 @@ function guestHome() {
   ${MAP ? ghHow() : ""}<section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1, "Tio löpare för " + fm(D.budget), `${DX ? DX_ILL.bank : stack + `<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`}`)}
    ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>1</b><span>×2</span></div><div class="b"><b>2</b><span>×1</span></div></div>`)}
-   ${feat(3, "Ett drag som vänder veckan", `${DX ? DX_ILL.boost : ""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX ? "" : " ×4"}</b></span>${E.CHIPS.map((c) => `<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
+   ${feat(3, "Ett drag som vänder veckan", `${DX ? DX_ILL.boost : ""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX ? "" : " ×4"}</b></span>${E.CHIPS.map((c) => `<span><i>${chipSvg(c)}</i><b>${CHIPINFO[c][0]}</b></span>`).join("")}</div>`)}
    ${feat(4, "Poäng medan loppen pågår", liveRows.length ? `<ol class="hm-top gh-live">${liveRows.map(([i, pp]) => row(i, `<b class="gh-plus">+<span data-ghn="${Math.round(pp)}" data-f="p">${fp(pp)}</span></b>`)).join("")}</ol>` : `<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
    ${feat(
      5,
@@ -8430,7 +8493,6 @@ function teamView() {
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
    <div class="teamhead">${th(2)}</div>
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
-   ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
   </div>${setsCard(locked)}</div>
   <aside class="side">${DX ? dxMap("dxm-card") : ""}
@@ -8447,7 +8509,7 @@ function teamView() {
        F = D.freeTransfers;
      return `<div class="sd-tiles sd2 sd3"><div class="${free ? "free" : ""}"><span>Byten</span><b>${free ? "Fria" : `${t.n}<small>/${F}</small>`}</b></div>
        <div class="${pen ? "dn" : ""}"><span>Avdrag</span><b>${pen ? "−" + fp(pen) : "0"}<small>p</small></b></div>
-       <button type="button" class="sd-chip ${plan.chip ? "on" : ""} ${justChip !== null ? "pop" : ""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip ? `<i class="cdot">${chipSvg(plan.chip)}</i>${CHIPSHORT[plan.chip]}` : `<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+       <button type="button" class="sd-chip ${plan.chip ? "on" : ""} ${justChip !== null ? "pop" : ""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip ? `${chipSvg(plan.chip)}${CHIPINFO[plan.chip][0]}` : `<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
    })()}
    ${(() => {
      /* the first problem shows in the save box below when there is one, so the list holds only the rest */
@@ -10540,7 +10602,7 @@ function chipSheet() {
      const used = state.chips[c],
        on = plan.chip === c,
        off = locked || used || rd.skip || (c === "wc" && !state.squad.length);
-     return `<button class="chm-r c-${c} ${on ? "on" : ""} ${used ? "used" : ""}" data-chip="${on ? "" : c}" aria-pressed="${on}" ${off ? "disabled" : ""}><span class="disc">${chipSvg(c)}</span><span class="chm-t"><b>${CHIPINFO[c][0]}</b><span>${CHIPINFO[c][1]}</span></span><span class="chm-s">${used ? "Använt" : on ? "Vald" : off ? "" : "Välj"}</span></button>`;
+     return `<button class="cc-w c-${c} ${on ? "on" : ""} ${used ? "used" : ""}" data-chip="${on ? "" : c}" aria-pressed="${on}" ${off ? "disabled" : ""}>${chipCard(c)}${used || on ? `<span class="cc-s">${used ? "Använt" : "Vald"}</span>` : ""}</button>`;
    }).join("")}</div>`,
   );
 }
@@ -11474,15 +11536,7 @@ function infoSheet(k) {
   <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
       hd("Chips, nivåer och ligor", "Regler") +
-      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
-        ["wc", "Fria byten"],
-        ["tc", "Boostad löpare ×3"],
-        ["ax", "Förstalaget ×2 extra"],
-        ["bb", "Andralaget ×2"],
-        ["yo", "D16 och H16 får dubbla poäng"],
-      ]
-        .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
-        .join("")}</ul>
+      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c chm">${E.CHIPS.map((c) => `<li class="cc-w">${chipCard(c)}</li>`).join("")}</ul>
   <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
   <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>
@@ -16480,10 +16534,7 @@ document.addEventListener("click", (ev) => {
   if (d.chip !== undefined) {
     const c = d.chip || null,
       y = scrollY;
-    /* the banner over the squad only when the squad is on screen; the chip tile itself always answers */
-    const sq = document.querySelector(".squadwrap"),
-      r = sq && sq.getBoundingClientRect();
-    chipSeen = !!(r && r.bottom > 80 && r.top < innerHeight - 80);
+    const from = t.closest(".chm") && t.getBoundingClientRect();
     if (t.closest(".chm")) $("#modal").innerHTML = "";
     if (c !== plan.chip) {
       buzz(c ? "big" : "tap");
@@ -16506,13 +16557,7 @@ document.addEventListener("click", (ev) => {
       { once: true },
     );
     setTimeout(keep, 120);
-    if (c) {
-      const dc = document.querySelector(".sd-chip .cdot");
-      if (dc) {
-        const [x, y] = centerOf(dc);
-        burst(x, y);
-      }
-    }
+    if (c) chipFly(c, from);
     return;
   }
   if (d.sort) {

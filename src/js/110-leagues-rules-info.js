@@ -129,15 +129,7 @@ function infoSheet(k) {
   <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
       hd("Chips, nivåer och ligor", "Regler") +
-      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
-        ["wc", "Fria byten"],
-        ["tc", "Boostad löpare ×3"],
-        ["ax", "Förstalaget ×2 extra"],
-        ["bb", "Andralaget ×2"],
-        ["yo", "D16 och H16 får dubbla poäng"],
-      ]
-        .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
-        .join("")}</ul>
+      `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c chm">${E.CHIPS.map((c) => `<li class="cc-w">${chipCard(c)}</li>`).join("")}</ul>
   <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
   <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>

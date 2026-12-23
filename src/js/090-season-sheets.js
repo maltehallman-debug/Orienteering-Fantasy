@@ -279,7 +279,7 @@ function chipSheet() {
      const used = state.chips[c],
        on = plan.chip === c,
        off = locked || used || rd.skip || (c === "wc" && !state.squad.length);
-     return `<button class="chm-r c-${c} ${on ? "on" : ""} ${used ? "used" : ""}" data-chip="${on ? "" : c}" aria-pressed="${on}" ${off ? "disabled" : ""}><span class="disc">${chipSvg(c)}</span><span class="chm-t"><b>${CHIPINFO[c][0]}</b><span>${CHIPINFO[c][1]}</span></span><span class="chm-s">${used ? "Använt" : on ? "Vald" : off ? "" : "Välj"}</span></button>`;
+     return `<button class="cc-w c-${c} ${on ? "on" : ""} ${used ? "used" : ""}" data-chip="${on ? "" : c}" aria-pressed="${on}" ${off ? "disabled" : ""}>${chipCard(c)}${used || on ? `<span class="cc-s">${used ? "Använt" : "Vald"}</span>` : ""}</button>`;
    }).join("")}</div>`,
   );
 }

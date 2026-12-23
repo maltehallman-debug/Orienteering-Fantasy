@@ -52,7 +52,6 @@ function teamView() {
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
    <div class="teamhead">${th(2)}</div>
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
-   ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
   </div>${setsCard(locked)}</div>
   <aside class="side">${DX ? dxMap("dxm-card") : ""}
@@ -69,7 +68,7 @@ function teamView() {
        F = D.freeTransfers;
      return `<div class="sd-tiles sd2 sd3"><div class="${free ? "free" : ""}"><span>Byten</span><b>${free ? "Fria" : `${t.n}<small>/${F}</small>`}</b></div>
        <div class="${pen ? "dn" : ""}"><span>Avdrag</span><b>${pen ? "−" + fp(pen) : "0"}<small>p</small></b></div>
-       <button type="button" class="sd-chip ${plan.chip ? "on" : ""} ${justChip !== null ? "pop" : ""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip ? `<i class="cdot">${chipSvg(plan.chip)}</i>${CHIPSHORT[plan.chip]}` : `<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+       <button type="button" class="sd-chip ${plan.chip ? "on" : ""} ${justChip !== null ? "pop" : ""}" data-chipmenu="1" aria-haspopup="dialog"><span>Chip</span><b>${plan.chip ? `${chipSvg(plan.chip)}${CHIPINFO[plan.chip][0]}` : `<span class="sd-pick">Välj</span>`}</b><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
    })()}
    ${(() => {
      /* the first problem shows in the save box below when there is one, so the list holds only the rest */

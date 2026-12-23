@@ -381,10 +381,7 @@ document.addEventListener("click", (ev) => {
   if (d.chip !== undefined) {
     const c = d.chip || null,
       y = scrollY;
-    /* the banner over the squad only when the squad is on screen; the chip tile itself always answers */
-    const sq = document.querySelector(".squadwrap"),
-      r = sq && sq.getBoundingClientRect();
-    chipSeen = !!(r && r.bottom > 80 && r.top < innerHeight - 80);
+    const from = t.closest(".chm") && t.getBoundingClientRect();
     if (t.closest(".chm")) $("#modal").innerHTML = "";
     if (c !== plan.chip) {
       buzz(c ? "big" : "tap");
@@ -407,13 +404,7 @@ document.addEventListener("click", (ev) => {
       { once: true },
     );
     setTimeout(keep, 120);
-    if (c) {
-      const dc = document.querySelector(".sd-chip .cdot");
-      if (dc) {
-        const [x, y] = centerOf(dc);
-        burst(x, y);
-      }
-    }
+    if (c) chipFly(c, from);
     return;
   }
   if (d.sort) {

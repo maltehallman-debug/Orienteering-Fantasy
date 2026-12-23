@@ -30,26 +30,6 @@ const ordered = (p) => {
   const a = (p.a || []).filter((i) => p.squad.includes(i));
   return [...a, ...p.squad.filter((i) => !a.includes(i))];
 };
-const CHIPINFO = {
-  wc: ["Vägval", "Fria byten den här omgången"],
-  tc: ["Spurt", "Boostad löpare får tredubbla poäng"],
-  ax: ["Elitklass", "Förstalaget får ×2 extra"],
-  bb: ["Stafett", "Andralaget får ×2"],
-  yo: ["USM", "D/H16-löpare får dubbla poäng"],
-};
-if (DX) CHIPINFO.tc[1] = "Boosten ger ×3 i stället för ×2";
-/* orienteering marks: a route choice that forks, a sprint, the elite podium, a relay baton, a championship medal */
-/* simple line icons, one idea each: the route splits, a bolt, a star, a handover, a medal */
-const CHIPICON = {
-  wc: '<path d="M12 21v-8M12 13 6.5 4.5M12 13l5.5-8.5"/>',
-  tc: '<path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/>',
-  ax: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
-  bb: '<path d="M4 9h14M14 5l4 4-4 4M20 15H6M10 11l-4 4 4 4"/>',
-  yo: '<path d="M8.5 3 12 9.5 15.5 3"/><circle cx="12" cy="15.5" r="5"/>',
-};
-const CHIPSHORT = { wc: "Vägval", tc: "Spurt", ax: "Elitklass", bb: "Stafett", yo: "USM" };
-const chipSvg = (c) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHIPICON[c] || ""}</svg>`;
 /* the multiplier a runner gets this round: their team, the chip, and the boost */
 function multOf(i, squad, chip, cap) {
   const k = squad.indexOf(i);
@@ -102,5 +82,4 @@ if (isLive() && lock && !picks[lock.round] && lock.squad.length === D.squad)
   picks[lock.round] = { squad: lock.squad.slice(), captain: lock.captain, chip: lock.chip || null };
 settle();
 let swapSel = null,
-  justChip = null,
-  chipSeen = true;
+  justChip = null;
