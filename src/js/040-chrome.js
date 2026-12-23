@@ -39,6 +39,42 @@ function placeInd() {
   });
 }
 addEventListener("resize", () => placeInd(), { passive: true });
+/* the icon of a tab fills like a liquid: once each time the tab is chosen, never because the menu is drawn anew */
+function tabPour(b) {
+  if (!RM && b.offsetWidth) b.classList.add("pour");
+}
+for (const t of ["animationend", "animationcancel"])
+  document.addEventListener(t, (e) => {
+    if (e.animationName === "tiFill") e.target.closest("[data-tab]")?.classList.remove("pour");
+  });
+/* fills the icon of one tab in a menu and empties the others */
+function tabMark(bar, t) {
+  const was = bar.classList.contains("dragging");
+  bar.querySelectorAll("[data-tab]").forEach((b) => {
+    if (b === t && !b.classList.contains("hov") && (was || b.getAttribute("aria-selected") !== "true")) tabPour(b);
+    if (b !== t) b.classList.remove("pour");
+    b.classList.toggle("hov", b === t);
+  });
+  bar.classList.add("dragging");
+}
+/* at once on a tap, and kept until the page is open, so the icon does not wait for its page */
+function tabHold(bar, t) {
+  const t0 = performance.now(),
+    me = (bar._hold = {}),
+    off = () => {
+      if (bar._hold !== me) return;
+      if (t && t.getAttribute("aria-selected") !== "true" && performance.now() - t0 < 1500) return requestAnimationFrame(off);
+      bar.classList.remove("dragging");
+      bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
+    };
+  if (t) tabMark(bar, t);
+  requestAnimationFrame(off);
+}
+/* the menu at the side or on top, on a computer */
+$("#tabs").addEventListener("click", (e) => {
+  const t = e.isTrusted && e.target.closest("[data-tab]");
+  if (t) tabHold($("#tabs"), t);
+});
 /* the tab bar: a finger pressed on it and slid sideways drags the glass lens (it lifts and follows); letting go over a
    tab opens it. A plain tap is an ordinary click. */
 (() => {
@@ -51,26 +87,9 @@ addEventListener("resize", () => placeInd(), { passive: true });
       const r = t.getBoundingClientRect();
       return x >= r.left && x <= r.right;
     });
-  /* fills the icon of one tab and empties the others */
-  const mark = (t) => {
-    bar.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("hov", b === t));
-    bar.classList.add("dragging");
-  };
-  /* at once on a tap, and kept until the page is open, so an icon neither waits for its page nor fills twice */
-  const hold = (t) => {
-    const t0 = performance.now(),
-      off = () => {
-        if (d && d.moved) return;
-        if (t && t.getAttribute("aria-selected") !== "true" && performance.now() - t0 < 1500) return requestAnimationFrame(off);
-        bar.classList.remove("dragging");
-        bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
-      };
-    if (t) mark(t);
-    requestAnimationFrame(off);
-  };
   bar.addEventListener("click", (e) => {
     const t = e.isTrusted && e.target.closest("[data-tab]");
-    if (t) hold(t);
+    if (t) tabHold(bar, t);
   });
   bar.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -83,6 +102,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     if (!d.moved) {
       if (Math.abs(e.clientX - d.x0) < 8) return;
       d.moved = true;
+      bar._hold = null; /* the finger has the menu now */
       try {
         bar.setPointerCapture(e.pointerId);
       } catch (_) {}
@@ -97,7 +117,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     d.ind.style.transform = "none";
     d.ind.style.translate = x.toFixed(1) + "px";
     const t = tabAt(e.clientX);
-    mark(t);
+    tabMark(bar, t);
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return;
@@ -108,7 +128,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     g.ind.style.translate = "";
     g.ind._x = g.x;
     const t = e.type === "pointerup" && tabAt(e.clientX);
-    hold(t);
+    tabHold(bar, t);
     skipUntil = Date.now() + 400;
     if (t) t.click();
     placeInd();
@@ -233,9 +253,11 @@ function renderTabs() {
   }
   ["#tabs", "#tabbar"].forEach((sel) => {
     const el = $(sel);
-    if (!el.querySelector("[data-tab]")) el.innerHTML = html + '<i class="ind" aria-hidden="true"></i>';
+    const fresh = !el.querySelector("[data-tab]");
+    if (fresh) el.innerHTML = html + '<i class="ind" aria-hidden="true"></i>';
     el.querySelectorAll("[data-tab]").forEach((b) => {
       const on = b.dataset.tab === tab;
+      if (on && !fresh && b.getAttribute("aria-selected") !== "true" && !b.classList.contains("hov")) tabPour(b);
       b.setAttribute("aria-selected", on);
       b.setAttribute("aria-current", on ? "page" : "false");
     });

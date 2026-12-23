@@ -3691,15 +3691,15 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .nav .logo .mark{filter:drop-shadow(0 2px 2px rgba(0,14,30,.5))}
 .map .nav .logo b{text-shadow:0 1px 0 #6f93b0,0 3px 4px rgba(0,14,30,.55)}
 
-/* the picture and the menu in the header: two round buttons that stand out from the blue */
+/* the picture and the menu in the header: a thin edge under the picture, and three bars with one of their own */
 @media (max-width:1099px){
-  .hdr-r:not(#_){gap:9px!important;align-items:center}
+  .hdr-r:not(#_){gap:8px!important;align-items:center}
   .map #mgr.acct:not(#_){padding:0!important;border-radius:50%!important;transform:none}
-  .map #mgr.acct .dot:not(#_){width:34px!important;height:34px!important;font-size:14px!important;background:var(--d-gold)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 var(--d-gold-edge),0 7px 10px -3px rgba(0,16,34,.75)!important;transition:translate .1s ease-out,box-shadow .1s ease-out}
-  .map #mgr.acct .dot.ph:not(#_){background:#fff!important;padding:2px!important;box-sizing:border-box;box-shadow:0 3px 0 #9db2c5,0 7px 10px -3px rgba(0,16,34,.75)!important}
-  .map #hmenu:not(#_){width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#2a7cbb,#0f5a94 55%,#0b4f86);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #002443,0 7px 10px -3px rgba(0,16,34,.75);transform:none;transition:translate .1s ease-out,box-shadow .1s ease-out}
-  .map #hmenu svg:not(#_){width:20px;height:20px}
-  .map #mgr.acct:active .dot:not(#_#_),.map #hmenu:not(#_):is(:active,[aria-expanded="true"]){translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 #002443!important}
+  .map #mgr.acct .dot:not(#_){width:32px!important;height:32px!important;font-size:13.5px!important;background:#ffe74d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1.5px 0 var(--d-gold-edge),0 3px 5px -1px rgba(0,16,34,.45)!important;transition:translate .1s ease-out}
+  .map #mgr.acct .dot.ph:not(#_){background:#fff!important;padding:1.5px!important;box-sizing:border-box;box-shadow:0 1.5px 0 #9db2c5,0 3px 5px -1px rgba(0,16,34,.45)!important}
+  .map #hmenu:not(#_){width:36px;height:36px;background:none;box-shadow:none;transform:none}
+  .map #hmenu svg:not(#_){width:25px;height:25px;stroke-width:2.6;overflow:visible;filter:drop-shadow(0 1.5px 0 #7f9ab2) drop-shadow(0 2px 2px rgba(0,16,34,.5));transition:translate .1s ease-out}
+  .map #mgr.acct:active .dot:not(#_#_),.map #hmenu:active svg:not(#_#_){translate:0 1.5px}
 }
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
@@ -4121,20 +4121,21 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
   .pf-hero:not(#_){padding-top:32px}.pf-hero h2:not(#_){font-size:27px!important}.pf-hero h2.long:not(#_){font-size:22px!important;line-height:1.12!important}}
 @media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}
 /* the icons of the pages (tabIcon() in 040-chrome.js): lines, and on top the filled icon, which rises like a liquid from below
-   when the page opens and sinks away when it is left. The surface is the upper edge of the clip */
+   when its page is chosen (.pour, once: tabPour()) and sinks away when it is left. Only the way out has a transition: on the
+   way in Safari showed it before the animation, so the icon filled twice. The surface is the upper edge of the clip */
 .ti{display:grid;font-style:normal}
 .ti>svg{grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .ti-f .f{fill:currentColor;fill-rule:evenodd;stroke:none}.ti-f .d{display:none}
 /* the lines inside an icon give way to the holes in the filled one, as the liquid passes them */
-.ti-l .d{transition:opacity .12s .1s}:is([aria-selected="true"],.hov)>.ti .ti-l .d{opacity:0;transition-delay:.3s}.tabbar.dragging button:not(.hov)>.ti .ti-l .d{opacity:1}
+.ti-l .d{transition:opacity .12s .1s}:is([aria-selected="true"],.hov)>.ti .ti-l .d{opacity:0;transition-delay:.3s}.dragging button:not(.hov)>.ti .ti-l .d{opacity:1}
 .ti-f{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%);transition:clip-path .3s cubic-bezier(.4,0,.6,1)}
-:is([aria-selected="true"],.hov)>.ti .ti-f{clip-path:polygon(0% -6.0%,12.5% -6.0%,25% -6.0%,37.5% -6.0%,50% -6.0%,62.5% -6.0%,75% -6.0%,87.5% -6.0%,100% -6.0%,100% 100%,0 100%)}
+:is([aria-selected="true"],.hov)>.ti .ti-f{clip-path:polygon(0% -6.0%,12.5% -6.0%,25% -6.0%,37.5% -6.0%,50% -6.0%,62.5% -6.0%,75% -6.0%,87.5% -6.0%,100% -6.0%,100% 100%,0 100%);transition:none}
 html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 /* a finger sliding along the bar fills the icon it is on, not the page that is still open */
-.tabbar.dragging button:not(.hov)>.ti .ti-f{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%);animation:none}
+.dragging button:not(.hov)>.ti .ti-f{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%);animation:none}
 @media (prefers-reduced-motion:no-preference){
-  :is([aria-selected="true"],.hov)>.ti .ti-f{animation:tiFill .62s linear}
-  :is([aria-selected="true"],.hov)>.ti{animation:tiPop .62s cubic-bezier(.3,.7,.3,1)}
+  .pour>.ti .ti-f{animation:tiFill .62s linear}
+  .pour>.ti{animation:tiPop .62s cubic-bezier(.3,.7,.3,1)}
 }
 @media (prefers-reduced-motion:reduce){.ti-f{transition:none}}
 @keyframes tiFill{0%{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%)}14%{clip-path:polygon(0% 84.8%,12.5% 87.0%,25% 85.4%,37.5% 81.2%,50% 77.6%,62.5% 77.4%,75% 80.7%,87.5% 85.0%,100% 87.0%,100% 100%,0 100%)}28%{clip-path:polygon(0% 69.6%,12.5% 64.7%,25% 57.7%,37.5% 54.0%,50% 56.4%,62.5% 63.1%,75% 68.9%,87.5% 69.5%,100% 64.4%,100% 100%,0 100%)}42%{clip-path:polygon(0% 41.5%,12.5% 35.0%,25% 33.9%,37.5% 38.9%,50% 46.3%,62.5% 50.4%,75% 48.1%,87.5% 41.2%,100% 34.8%,100% 100%,0 100%)}56%{clip-path:polygon(0% 18.2%,12.5% 19.6%,25% 25.2%,37.5% 30.6%,50% 31.8%,62.5% 27.8%,75% 21.7%,87.5% 18.1%,100% 19.8%,100% 100%,0 100%)}70%{clip-path:polygon(0% 9.7%,12.5% 14.0%,25% 16.8%,37.5% 16.0%,50% 12.1%,62.5% 8.1%,75% 7.1%,87.5% 9.9%,100% 14.2%,100% 100%,0 100%)}84%{clip-path:polygon(0% 4.0%,12.5% 5.0%,25% 3.7%,37.5% 1.2%,50% -0.8%,62.5% -0.6%,75% 1.6%,87.5% 4.1%,100% 5.0%,100% 100%,0 100%)}100%{clip-path:polygon(0% -6.0%,12.5% -6.0%,25% -6.0%,37.5% -6.0%,50% -6.0%,62.5% -6.0%,75% -6.0%,87.5% -6.0%,100% -6.0%,100% 100%,0 100%)}}
@@ -6288,6 +6289,42 @@ function placeInd() {
   });
 }
 addEventListener("resize", () => placeInd(), { passive: true });
+/* the icon of a tab fills like a liquid: once each time the tab is chosen, never because the menu is drawn anew */
+function tabPour(b) {
+  if (!RM && b.offsetWidth) b.classList.add("pour");
+}
+for (const t of ["animationend", "animationcancel"])
+  document.addEventListener(t, (e) => {
+    if (e.animationName === "tiFill") e.target.closest("[data-tab]")?.classList.remove("pour");
+  });
+/* fills the icon of one tab in a menu and empties the others */
+function tabMark(bar, t) {
+  const was = bar.classList.contains("dragging");
+  bar.querySelectorAll("[data-tab]").forEach((b) => {
+    if (b === t && !b.classList.contains("hov") && (was || b.getAttribute("aria-selected") !== "true")) tabPour(b);
+    if (b !== t) b.classList.remove("pour");
+    b.classList.toggle("hov", b === t);
+  });
+  bar.classList.add("dragging");
+}
+/* at once on a tap, and kept until the page is open, so the icon does not wait for its page */
+function tabHold(bar, t) {
+  const t0 = performance.now(),
+    me = (bar._hold = {}),
+    off = () => {
+      if (bar._hold !== me) return;
+      if (t && t.getAttribute("aria-selected") !== "true" && performance.now() - t0 < 1500) return requestAnimationFrame(off);
+      bar.classList.remove("dragging");
+      bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
+    };
+  if (t) tabMark(bar, t);
+  requestAnimationFrame(off);
+}
+/* the menu at the side or on top, on a computer */
+$("#tabs").addEventListener("click", (e) => {
+  const t = e.isTrusted && e.target.closest("[data-tab]");
+  if (t) tabHold($("#tabs"), t);
+});
 /* the tab bar: a finger pressed on it and slid sideways drags the glass lens (it lifts and follows); letting go over a
    tab opens it. A plain tap is an ordinary click. */
 (() => {
@@ -6300,26 +6337,9 @@ addEventListener("resize", () => placeInd(), { passive: true });
       const r = t.getBoundingClientRect();
       return x >= r.left && x <= r.right;
     });
-  /* fills the icon of one tab and empties the others */
-  const mark = (t) => {
-    bar.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("hov", b === t));
-    bar.classList.add("dragging");
-  };
-  /* at once on a tap, and kept until the page is open, so an icon neither waits for its page nor fills twice */
-  const hold = (t) => {
-    const t0 = performance.now(),
-      off = () => {
-        if (d && d.moved) return;
-        if (t && t.getAttribute("aria-selected") !== "true" && performance.now() - t0 < 1500) return requestAnimationFrame(off);
-        bar.classList.remove("dragging");
-        bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
-      };
-    if (t) mark(t);
-    requestAnimationFrame(off);
-  };
   bar.addEventListener("click", (e) => {
     const t = e.isTrusted && e.target.closest("[data-tab]");
-    if (t) hold(t);
+    if (t) tabHold(bar, t);
   });
   bar.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -6332,6 +6352,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     if (!d.moved) {
       if (Math.abs(e.clientX - d.x0) < 8) return;
       d.moved = true;
+      bar._hold = null; /* the finger has the menu now */
       try {
         bar.setPointerCapture(e.pointerId);
       } catch (_) {}
@@ -6346,7 +6367,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     d.ind.style.transform = "none";
     d.ind.style.translate = x.toFixed(1) + "px";
     const t = tabAt(e.clientX);
-    mark(t);
+    tabMark(bar, t);
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return;
@@ -6357,7 +6378,7 @@ addEventListener("resize", () => placeInd(), { passive: true });
     g.ind.style.translate = "";
     g.ind._x = g.x;
     const t = e.type === "pointerup" && tabAt(e.clientX);
-    hold(t);
+    tabHold(bar, t);
     skipUntil = Date.now() + 400;
     if (t) t.click();
     placeInd();
@@ -6482,9 +6503,11 @@ function renderTabs() {
   }
   ["#tabs", "#tabbar"].forEach((sel) => {
     const el = $(sel);
-    if (!el.querySelector("[data-tab]")) el.innerHTML = html + '<i class="ind" aria-hidden="true"></i>';
+    const fresh = !el.querySelector("[data-tab]");
+    if (fresh) el.innerHTML = html + '<i class="ind" aria-hidden="true"></i>';
     el.querySelectorAll("[data-tab]").forEach((b) => {
       const on = b.dataset.tab === tab;
+      if (on && !fresh && b.getAttribute("aria-selected") !== "true" && !b.classList.contains("hov")) tabPour(b);
       b.setAttribute("aria-selected", on);
       b.setAttribute("aria-current", on ? "page" : "false");
     });
