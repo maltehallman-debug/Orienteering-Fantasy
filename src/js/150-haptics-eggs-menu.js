@@ -249,17 +249,10 @@ const HM_ITEMS = [
   ["profile", "Profil"],
 ];
 const HM_ICON = {
-  home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
-  team: '<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/>',
-  rounds: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
-  leagues: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',
-  profile: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>',
+  ...Object.fromEntries(Object.entries(TAB_ICON).map(([k, v]) => [k, v[0]])),
   rules: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',
   contact: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
 };
-if (DX)
-  HM_ICON.team =
-    '<circle cx="12" cy="8" r="3"/><path d="M6.8 19.5v-1.2a5.2 5.2 0 0 1 10.4 0v1.2"/><path d="M6.6 10.6a2.4 2.4 0 1 1 .9-4.4M17.4 10.6a2.4 2.4 0 1 0-.9-4.4M2.5 17.5c0-2 1-3.5 2.8-4M21.5 17.5c0-2-1-3.5-2.8-4"/>';
 HM_ICON.out = '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
 HM_ICON.idea = PF_IC.idea;
 const hmSvg = (k) =>

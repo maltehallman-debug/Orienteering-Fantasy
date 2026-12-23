@@ -51,6 +51,27 @@ addEventListener("resize", () => placeInd(), { passive: true });
       const r = t.getBoundingClientRect();
       return x >= r.left && x <= r.right;
     });
+  /* fills the icon of one tab and empties the others */
+  const mark = (t) => {
+    bar.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("hov", b === t));
+    bar.classList.add("dragging");
+  };
+  /* at once on a tap, and kept until the page is open, so an icon neither waits for its page nor fills twice */
+  const hold = (t) => {
+    const t0 = performance.now(),
+      off = () => {
+        if (d && d.moved) return;
+        if (t && t.getAttribute("aria-selected") !== "true" && performance.now() - t0 < 1500) return requestAnimationFrame(off);
+        bar.classList.remove("dragging");
+        bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
+      };
+    if (t) mark(t);
+    requestAnimationFrame(off);
+  };
+  bar.addEventListener("click", (e) => {
+    const t = e.isTrusted && e.target.closest("[data-tab]");
+    if (t) hold(t);
+  });
   bar.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const ind = bar.querySelector(".ind");
@@ -67,13 +88,12 @@ addEventListener("resize", () => placeInd(), { passive: true });
       } catch (_) {}
       if (d.ind._a) d.ind._a.cancel();
       d.ind.classList.add("lift");
-      bar.classList.add("dragging");
     }
     const x = Math.max(4, Math.min(d.r.width - d.w - 4, e.clientX - d.r.left - d.w / 2));
     d.x = x;
     d.ind.style.transform = `translateX(${x.toFixed(1)}px)`;
     const t = tabAt(e.clientX);
-    bar.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("hov", b === t));
+    mark(t);
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return;
@@ -81,10 +101,9 @@ addEventListener("resize", () => placeInd(), { passive: true });
     d = null;
     if (!g.moved) return;
     g.ind.classList.remove("lift");
-    bar.classList.remove("dragging");
-    bar.querySelectorAll(".hov").forEach((b) => b.classList.remove("hov"));
     g.ind._x = g.x;
     const t = e.type === "pointerup" && tabAt(e.clientX);
+    hold(t);
     skipUntil = Date.now() + 400;
     if (t) t.click();
     placeInd();
@@ -145,30 +164,52 @@ try {
   );
   window.tabbarOpen = () => set(false);
 })();
+/* the icons of the pages, one family: a 24 grid, one line weight, round ends. [the lines, what is filled when the page is
+   open (its details are holes, so the glass shows through)]. The filled one lies on top and is let in from below, see
+   190-tab-icons.css */
+const TAB_ICON = {
+  home: [
+    '<path d="M9.25 20.25H5.75A2.75 2.75 0 0 1 3 17.5v-6.6c0-.85.39-1.65 1.05-2.18l6.2-4.95a2.8 2.8 0 0 1 3.5 0l6.2 4.95c.66.53 1.05 1.33 1.05 2.18v6.6a2.75 2.75 0 0 1-2.75 2.75h-3.5v-4a2.75 2.75 0 0 0-5.5 0z"/>',
+    "M9.25 20.25H5.75A2.75 2.75 0 0 1 3 17.5v-6.6c0-.85.39-1.65 1.05-2.18l6.2-4.95a2.8 2.8 0 0 1 3.5 0l6.2 4.95c.66.53 1.05 1.33 1.05 2.18v6.6a2.75 2.75 0 0 1-2.75 2.75h-3.5v-4a2.75 2.75 0 0 0-5.5 0z",
+  ],
+  team: [
+    '<circle cx="9" cy="7.75" r="3.75"/><path d="M2.25 19c0-3.15 2.95-5.25 6.75-5.25s6.75 2.1 6.75 5.25c0 .69-.56 1.25-1.25 1.25h-11c-.69 0-1.25-.56-1.25-1.25z"/><path d="M15.5 4.25a3.75 3.75 0 0 1 0 7M18.3 14.3c2.12.8 3.45 2.5 3.45 4.7 0 .69-.56 1.25-1.25 1.25h-1.25"/>',
+    "M5.25 7.75a3.75 3.75 0 1 0 7.5 0 3.75 3.75 0 1 0-7.5 0zM2.25 19c0-3.15 2.95-5.25 6.75-5.25s6.75 2.1 6.75 5.25c0 .69-.56 1.25-1.25 1.25h-11c-.69 0-1.25-.56-1.25-1.25zM15.5 4.25a3.75 3.75 0 0 1 0 7c.5-1.05.8-2.25.8-3.5s-.3-2.45-.8-3.5zM18.3 14.3c2.12.8 3.45 2.5 3.45 4.7 0 .69-.56 1.25-1.25 1.25h-1.25c.2-2.3 0-4.3-.95-5.95z",
+  ],
+  rounds: [
+    '<rect x="2.75" y="11.75" width="4.5" height="8.5" rx="1.5"/><rect x="9.75" y="3.75" width="4.5" height="16.5" rx="1.5"/><rect x="16.75" y="8" width="4.5" height="12.25" rx="1.5"/>',
+    "M2.75 13.25a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-1.5a1.5 1.5 0 0 1-1.5-1.5zM9.75 5.25a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-1.5 1.5h-1.5a1.5 1.5 0 0 1-1.5-1.5zM16.75 9.5a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v9.25a1.5 1.5 0 0 1-1.5 1.5h-1.5a1.5 1.5 0 0 1-1.5-1.5z",
+  ],
+  leagues: [
+    '<path d="M7 5c0-.69.56-1.25 1.25-1.25h7.5c.69 0 1.25.56 1.25 1.25v4.5a5 5 0 0 1-10 0z"/><path d="M7 5.75H4.25c-.55 0-1 .45-1 1 0 2.5 1.5 4.25 4.1 4.6M17 5.75h2.75c.55 0 1 .45 1 1 0 2.5-1.5 4.25-4.1 4.6M12 14.5v2.75"/><path d="M8 20.25a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/>',
+    "M7 5c0-.69.56-1.25 1.25-1.25h7.5c.69 0 1.25.56 1.25 1.25v4.5a5 5 0 0 1-10 0zM8 20.25a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3zM12.00 6.2L12.63 7.68L14.23 7.82L13.03 8.88L13.38 10.45L12.00 9.63L10.62 10.45L10.97 8.88L9.77 7.82L11.37 7.68z",
+  ],
+  profile: [
+    '<circle cx="12" cy="12" r="8.75"/><circle class="d" cx="12" cy="9.9" r="2.9"/><path class="d" d="M6.3 18.3c1.05-2 3.15-3.2 5.7-3.2s4.65 1.2 5.7 3.2"/>',
+    "M3.25 12a8.75 8.75 0 1 0 17.5 0 8.75 8.75 0 1 0-17.5 0zM8.9 9.7a3.1 3.1 0 1 1 6.2 0 3.1 3.1 0 1 1-6.2 0zM6.6 17.7c1.1-2 3.1-3.1 5.4-3.1s4.3 1.1 5.4 3.1a7.85 7.85 0 0 1-10.8 0z",
+  ],
+  ch: [
+    '<path d="M5.25 21V4"/><path d="M5.25 4.25h11.9c.85 0 1.33.97.82 1.65l-2.22 2.95 2.22 2.95c.51.68.03 1.65-.82 1.65H5.25z"/>',
+    "M5.25 4.25h11.9c.85 0 1.33.97.82 1.65l-2.22 2.95 2.22 2.95c.51.68.03 1.65-.82 1.65H5.25z",
+  ],
+};
+const tabIcon = (k) =>
+  `<i class="ti" aria-hidden="true"><svg class="ti-l" viewBox="0 0 24 24">${TAB_ICON[k][0]}</svg><svg class="ti-f" viewBox="0 0 24 24"><path class="f" d="${TAB_ICON[k][1]}"/>${TAB_ICON[k][0]}</svg></i>`;
 function renderTabs() {
   const t = [
-      ["home", "Hem"],
-      ["team", "Lag"],
-      ["rounds", "Poäng"],
-      ["leagues", "Ligor"],
-      ["profile", "Profil"],
-    ],
-    I = {
-      home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
-      team: '<circle cx="12" cy="8.8" r="3.3"/><path d="M5.6 20.5c0-3.6 2.9-5.9 6.4-5.9s6.4 2.3 6.4 5.9"/><circle cx="5.4" cy="7" r="2.4"/><path d="M1.6 16.4c0-2.6 1.7-4.3 3.9-4.3 1 0 1.9.3 2.6.9"/><circle cx="18.6" cy="7" r="2.4"/><path d="M22.4 16.4c0-2.6-1.7-4.3-3.9-4.3-1 0-1.9.3-2.6.9"/>',
-      rounds: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
-      leagues: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>',
-      rules: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-      profile: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/>',
-    };
+    ["home", "Hem"],
+    ["team", "Lag"],
+    ["rounds", "Poäng"],
+    ["leagues", "Ligor"],
+    ["profile", "Profil"],
+  ];
   if (PACKS_ON) {
     t[4] = ["ch", "Utmaningar"];
-    I.ch = '<path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/>';
   }
   const html = t
     .map(
       ([k, l]) =>
-        `<button aria-current="${tab === k ? "page" : "false"}" aria-selected="${tab === k}" data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg><span>${l}</span></button>`,
+        `<button aria-current="${tab === k ? "page" : "false"}" aria-selected="${tab === k}" data-tab="${k}">${tabIcon(k)}<span>${l}</span></button>`,
     )
     .join("");
   /* the sidebar's live points during a round (desktop) */
