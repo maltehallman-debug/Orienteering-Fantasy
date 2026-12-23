@@ -3400,11 +3400,11 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
    address bar too, where nothing fixed is drawn, and the grain ended in a line there */
 .map .terrain{display:none}
 /* the white is painted as a picture; the colour under it is what a phone shows above the page when it is pulled down (and
-   behind the clock): the header's blue. Further down the page it is white, as the page (edge() in 142-map-stage.js) */
-html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(#fff,#fff) #003c68}html.map:is(.low,.hd-light){background-color:#fff}
-/* Safari takes the colour behind the clock from what is fixed at the top edge, and the header is clear. Scrolled, there is no strip: the page is seen there too */
+   behind the clock): the header's blue. Further down the page it is white, for the other end (edge() in 142-map-stage.js) */
+html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(#fff,#fff) #003c68}html.map.low{background-color:#fff}
+/* Safari takes the colour behind the clock from what is fixed at the top edge, and the header is clear at the top of the page */
 #inktop{display:none}
-@media (max-width:1099px) and (pointer:coarse){.map:not(.gated,.hd-off) body:not(:has(.demobar)) #inktop{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:61;background:#003c68;pointer-events:none}}
+@media (max-width:1099px) and (pointer:coarse){.map:not(.gated) body:not(:has(.demobar)) #inktop{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:61;background:#003c68;pointer-events:none}}
 .map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .map.gated #paper{display:none}
 .map #paper canvas{position:absolute;left:0;top:0}
@@ -3413,24 +3413,11 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map #stage canvas{position:absolute;top:0;left:0;display:block}
 @media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
-/* ---------- the header has no surface of its own on phones and tablets: the page is seen behind it. Scrolled (.hd-off), the
-   game's name leaves and the cup, the picture and the menu stay; on the white page (.hd-light) the menu turns navy ---------- */
+/* ---------- the header: one blue all the time. At the top the map shows through it, and there the map has that same blue ---------- */
 @media (max-width:1099px){
-  .map header.nav:not(#_){background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .map.hd-off header.nav:not(#_)::before{content:none}
-  .map .nav .logo b{transition:opacity .25s ease,translate .35s cubic-bezier(.22,1,.36,1)}
-  .map.hd-off .nav .logo b{opacity:0;translate:-10px 0}
-  /* what is under the header can be pressed between its buttons */
-  .map.hd-off :is(header.nav,.nav .logo){pointer-events:none}
-  .map.hd-off header.nav :is(.mark,.tabs,.hdr-r>*){pointer-events:auto}
-  .map #hmenu:not(#_#_),.map nav.tabs button:not(#_){transition:color .25s ease}
-  .map.hd-light #hmenu:not(#_#_),.map.hd-off nav.tabs button:not(#_){color:#003c68!important}
-  .map.hd-light #hmenu svg:not(#_#_){filter:drop-shadow(0 1.5px 0 #a9bccd) drop-shadow(0 0 2px #fff)}
-  /* a tablet's tabs are words among words: they get a glass of their own */
-  .map nav.tabs{border-radius:99px;transition:background-color .25s ease,box-shadow .25s ease}
-  .map.hd-off nav.tabs{background:rgba(248,251,254,.86);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 0 0 6px rgba(248,251,254,.86),0 10px 22px 2px rgba(0,34,62,.28)}
+  .map header.nav:not(#_){background:#003c68!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .2s ease,box-shadow .3s ease}
+  .map.on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
-@media (prefers-reduced-motion:reduce){.map.hd-off .nav .logo b{translate:none}}
 @media (min-width:1100px){.map header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
 
 /* ---------- what stands on the map ---------- */
@@ -14013,7 +14000,6 @@ const stage =
     let W = 0,
       H = 0,
       top = 0 /* where the first box starts */,
-      wasLight = false /* the white page is behind the header */,
       p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2, -1 where the maps are */,
       v = 0,
       goal = 0,
@@ -14822,14 +14808,9 @@ const stage =
       edge();
       wake();
     }
-    /* the phone header: scrolled, the name goes; when the white page is behind it, the menu turns navy, and so does the clock's colour */
+    /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
-      root.classList.toggle("hd-off", !gate && scrollY >= 8);
-      const light = !gate && innerWidth < 1100 && scrollY + 40 > top + STAGE_FADE * 0.45;
-      if (root.classList.toggle("hd-light", light) !== wasLight) {
-        wasLight = light;
-        document.getElementById("themeColor").content = light ? "#ffffff" : "#003c68";
-      }
+      root.classList.toggle("on-map", !gate && scrollY < 8);
       root.classList.toggle("low", scrollY > (root.scrollHeight - innerHeight) / 2 && scrollY > 8);
       /* the tab bar's icons: white while the map is behind them */
       root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);

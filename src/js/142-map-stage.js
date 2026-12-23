@@ -67,7 +67,6 @@ const stage =
     let W = 0,
       H = 0,
       top = 0 /* where the first box starts */,
-      wasLight = false /* the white page is behind the header */,
       p = 0 /* where the runner is on the course: 1.5 is halfway between control 1 and 2, -1 where the maps are */,
       v = 0,
       goal = 0,
@@ -876,14 +875,9 @@ const stage =
       edge();
       wake();
     }
-    /* the phone header: scrolled, the name goes; when the white page is behind it, the menu turns navy, and so does the clock's colour */
+    /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
-      root.classList.toggle("hd-off", !gate && scrollY >= 8);
-      const light = !gate && innerWidth < 1100 && scrollY + 40 > top + STAGE_FADE * 0.45;
-      if (root.classList.toggle("hd-light", light) !== wasLight) {
-        wasLight = light;
-        document.getElementById("themeColor").content = light ? "#ffffff" : "#003c68";
-      }
+      root.classList.toggle("on-map", !gate && scrollY < 8);
       root.classList.toggle("low", scrollY > (root.scrollHeight - innerHeight) / 2 && scrollY > 8);
       /* the tab bar's icons: white while the map is behind them */
       root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);
