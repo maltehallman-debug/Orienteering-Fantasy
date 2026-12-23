@@ -29,10 +29,8 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
 /* ---------- the header: one blue all the time. At the top the map shows through it, and there the map has that same blue ---------- */
-.map .nav .topbar{background:#002a4a!important}
 @media (max-width:1099px){
   .map header.nav:not(#_){background:#003c68!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .2s ease,box-shadow .3s ease}
-  .map header.nav .topbar:not(#_){background:#003c68!important}
   .map.on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 @media (min-width:1100px){.map header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
@@ -156,9 +154,12 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln):not(.lg-new *),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
     .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
     .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    /* the cards in a tip are dealt out as its box comes up */
+    .map #view .ad-us{view-timeline:--tip block}
+    .map #view .ad-us .ad-fan>*{animation:mapFan linear both;animation-timeline:--tip;animation-range:entry 20px entry 210px}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
     .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
@@ -180,6 +181,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
 @keyframes mapRow{from{opacity:0;translate:0 22px}}
 @keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
+@keyframes mapFan{from{opacity:0;translate:0 90px;rotate:0deg;scale:.8}}
 @keyframes mapGrow{from{scale:.2 1;opacity:.3}}
 @keyframes mapPop{from{opacity:0;scale:.5}}
 /* glass shows nothing while a box around it fades or blurs in, so what holds glass only slides, and the glass is there at once */

@@ -9,7 +9,7 @@
 .rp-idle.y{background:rgba(255,231,77,.18);color:#ffe74d}.rp-idle.r{background:rgba(255,120,110,.2);color:#ffb3ab}
 .rp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
   background:rgba(255,255,255,.14);color:#fff;transition:background .15s ease,transform .12s ease}
-.rp-x svg{width:18px;height:18px}.rp-x:active{transform:scale(.94)}
+.rp-x:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.rp-x:hover{background:rgba(255,255,255,.26)}}
 .rp-sec{display:grid;gap:10px}
 .rp-sec>h3{margin:4px 2px 0!important;font:800 var(--ds-fs-h3,17px)/1.2 var(--font)!important}

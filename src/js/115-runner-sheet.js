@@ -112,7 +112,7 @@ function profile(i) {
   const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
     ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
     ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
-  const X = `<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+  const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
       ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`

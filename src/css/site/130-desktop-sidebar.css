@@ -23,12 +23,6 @@
   header.nav #mgr.acct .who{display:grid!important;justify-items:start;text-align:left}
   header.nav #mgr.acct .who b{max-width:15ch}header.nav #mgr.acct .who small{max-width:17ch}
   header.nav #mgr.out{width:100%;justify-content:center;padding:12px 16px!important}
-  header.nav .topbar{display:none!important}
-  header.nav .topbar .container{display:grid!important;gap:8px;padding:14px!important;min-height:0!important;border-radius:16px;background:rgba(0,0,0,.28)}
-  header.nav .topbar .sect{background:none!important;color:#ffe74d!important;padding:0!important;font-size:11px!important;letter-spacing:.1em}
-  header.nav .topbar .tb-r{display:grid!important;gap:4px}
-  header.nav .topbar .tb-season{display:block!important;font-size:11px;opacity:.7;order:2}
-  header.nav .topbar .hclock{font-size:20px!important;letter-spacing:.02em}
   #tabbar{display:none!important}
   .factsmini{left:var(--sbw)!important;padding-top:10px!important;padding-bottom:12px!important}
 

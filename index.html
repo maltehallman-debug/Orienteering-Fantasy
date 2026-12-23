@@ -1514,16 +1514,13 @@ body{letter-spacing:0}
 h1,h2,.intro h1,.modal h2,.teamhead b,.welcome h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 h2::after{display:none!important}
 .eyebrow,.next-k,.facts span,th,.stats span,.kv span,.hl>span:first-child{font-family:var(--font);font-weight:600;letter-spacing:.08em;color:var(--text-2)}
-/* header: a black utility bar, then white with the logo and plain navigation */
+/* header: the logo and plain navigation */
 .nav{background:#fff!important;box-shadow:0 1px 0 #ededed!important;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* the menu row (logo, tabs, account) stays at the top while you scroll; the yellow and black strip above it scrolls away.
+/* the menu row (logo, tabs, account) stays at the top while you scroll.
    The page clips sideways with overflow-x:clip: "hidden" made the body a scroll box of its own, and nothing could stick. */
 body{overflow-x:clip}
-.nav{top:calc(-1 * var(--tbh,28px))}
-.topbar{height:var(--tbh,28px)}.topbar .container{min-height:var(--tbh,28px)}
 /* test: the menu row that follows you down in the site's navy */
 .nav{background:#003c68!important;box-shadow:0 8px 24px -14px rgba(0,30,60,.55)!important}
-.nav .topbar{background:#000}
 .nav .logo,.nav .logo b,.nav .logo b span,.nav .logo .w1,.nav .logo .w2{color:#fff!important}
 /* the O in "Orientering" is a compass: a ring as thick as the letters with the needle inside, a little larger than
    the letter O; the real O stays for screen readers and copying */
@@ -1556,15 +1553,7 @@ nav.tabs .ind{background:var(--gul)!important}
 .nav .logo .mark{box-shadow:none;border-radius:0;width:44px;height:35px}
 @media (max-width:420px){.nav .logo .mark{width:38px;height:30px}}
 #mgr:not(.out){background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)!important}
-.topbar{background:#000;color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
-.topbar .container{display:flex;align-items:stretch;justify-content:space-between;min-height:28px}
-.topbar .sect{display:flex;align-items:center;background:var(--gul);color:#000;font-weight:700;padding:0 18px}
-.topbar .tb-r{display:flex;align-items:center;gap:14px;font-weight:500}
-.topbar .tb-season{opacity:.85}
 /* the countdown to the launch: just the time, small, in the black top bar */
-.launchbar[hidden],.hclock[hidden]{display:none!important}
-.hclock{text-transform:none;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--font);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--gul)}
-.hclock svg{width:12px;height:12px;flex:none;margin-top:-1px}
 
 .logo{gap:10px}.logo .mark{flex:none;border-radius:9px}
 .logo b{font-family:var(--font);font-weight:800;font-size:18px;letter-spacing:-.01em;color:#000;text-transform:none}
@@ -1640,7 +1629,6 @@ td,th{border-color:#ededed!important}
 @media (max-width:760px){
   .tabbar button{font-family:var(--font);font-weight:500}
   .tabbar button[aria-selected="true"]{font-weight:700;color:var(--navy)!important}
-  .topbar .tb-season{display:none}
   .facts span{font-size:8.5px;letter-spacing:.04em}
 }
 /* the rounds board, chips and modal sheets */
@@ -1774,8 +1762,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   .lgt .who-wrap{gap:7px}
 }
 /* the countdown to the official launch, on every page until it comes */
-.launchbar{margin:14px 0 4px;background:#003c68!important;color:#fff;border-radius:24px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-shadow:0 10px 30px -18px rgba(0,30,60,.6)}
-@media (max-width:520px){.launchbar{padding:12px 14px;gap:10px}}
 .logo .beta{font:800 13px/1 var(--font);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#d6261c;padding:6px 9px 5px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 2px 6px rgba(214,38,28,.35);flex:none}
 @media (max-width:420px){.logo{gap:7px}.logo b{font-size:15px!important}.logo .mark{width:28px;height:28px}.logo .beta{font-size:11px;padding:5px 7px 4px}}
 /* the narrowest phones: the beta tag goes so the log-in button fits */
@@ -1807,7 +1793,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 }
 @media (min-width:700px) and (max-width:820px){
   .nav .logo b{font-size:19px}
-  .nav .tb-season{display:none}
 }
 
 /* tablets (touch screens up to 1439px): the A and B teams lie in a row of five, as on a wide desktop,
@@ -2471,7 +2456,7 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-idle.y{background:rgba(255,231,77,.18);color:#ffe74d}.rp-idle.r{background:rgba(255,120,110,.2);color:#ffb3ab}
 .rp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
   background:rgba(255,255,255,.14);color:#fff;transition:background .15s ease,transform .12s ease}
-.rp-x svg{width:18px;height:18px}.rp-x:active{transform:scale(.94)}
+.rp-x:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.rp-x:hover{background:rgba(255,255,255,.26)}}
 .rp-sec{display:grid;gap:10px}
 .rp-sec>h3{margin:4px 2px 0!important;font:800 var(--ds-fs-h3,17px)/1.2 var(--font)!important}
@@ -2848,7 +2833,6 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
-  .topbar{font-size:10px!important;letter-spacing:.03em!important}.topbar .sect{padding:0 10px!important;white-space:nowrap}.topbar .tb-r{white-space:nowrap;gap:8px!important}
   .lag-hero .hm-txt h2{font-size:30px!important;overflow-wrap:anywhere}
   .facts{gap:5px!important}.facts>div{padding-left:6px!important;padding-right:6px!important}
   #view .grid2{grid-template-columns:minmax(0,1fr)!important}#view .grid2>*{min-width:0}
@@ -2980,12 +2964,6 @@ body:has(#hmenu[aria-expanded="true"]) :is(.tabbar,.tb-rim):not(#_){opacity:0;vi
   header.nav #mgr.acct .who{display:grid!important;justify-items:start;text-align:left}
   header.nav #mgr.acct .who b{max-width:15ch}header.nav #mgr.acct .who small{max-width:17ch}
   header.nav #mgr.out{width:100%;justify-content:center;padding:12px 16px!important}
-  header.nav .topbar{display:none!important}
-  header.nav .topbar .container{display:grid!important;gap:8px;padding:14px!important;min-height:0!important;border-radius:16px;background:rgba(0,0,0,.28)}
-  header.nav .topbar .sect{background:none!important;color:#ffe74d!important;padding:0!important;font-size:11px!important;letter-spacing:.1em}
-  header.nav .topbar .tb-r{display:grid!important;gap:4px}
-  header.nav .topbar .tb-season{display:block!important;font-size:11px;opacity:.7;order:2}
-  header.nav .topbar .hclock{font-size:20px!important;letter-spacing:.02em}
   #tabbar{display:none!important}
   .factsmini{left:var(--sbw)!important;padding-top:10px!important;padding-bottom:12px!important}
 
@@ -3434,10 +3412,8 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
 /* ---------- the header: one blue all the time. At the top the map shows through it, and there the map has that same blue ---------- */
-.map .nav .topbar{background:#002a4a!important}
 @media (max-width:1099px){
   .map header.nav:not(#_){background:#003c68!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:background-color .2s ease,box-shadow .3s ease}
-  .map header.nav .topbar:not(#_){background:#003c68!important}
   .map.on-map header.nav:not(#_){background:rgba(0,60,104,0)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
 @media (min-width:1100px){.map header.nav:not(#_){box-shadow:1px 0 0 rgba(255,255,255,.1)!important}}
@@ -3561,9 +3537,12 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln):not(.lg-new *),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
     .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
     .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
+    /* the cards in a tip are dealt out as its box comes up */
+    .map #view .ad-us{view-timeline:--tip block}
+    .map #view .ad-us .ad-fan>*{animation:mapFan linear both;animation-timeline:--tip;animation-range:entry 20px entry 210px}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
     .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
@@ -3585,6 +3564,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
 @keyframes mapRow{from{opacity:0;translate:0 22px}}
 @keyframes mapDeal{from{opacity:0;translate:-60px 0;rotate:-50deg}}
+@keyframes mapFan{from{opacity:0;translate:0 90px;rotate:0deg;scale:.8}}
 @keyframes mapGrow{from{scale:.2 1;opacity:.3}}
 @keyframes mapPop{from{opacity:0;scale:.5}}
 /* glass shows nothing while a box around it fades or blurs in, so what holds glass only slides, and the glass is there at once */
@@ -3892,41 +3872,47 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 :is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
 .wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
 .map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)!important}
-.wkc-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:8px 0 20px;text-align:center}
-.wkc-nav h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-nav div>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
-.wkc-a{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:700 19px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,20,40,.55);transition:translate .1s ease-out,box-shadow .1s ease-out}
-.wkc-a:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,20,40,.55)}.wkc-a:disabled{opacity:.32;cursor:default}
-.wkc-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 24px;border:0;background:none;color:var(--map-ink-2);font:inherit;text-decoration:none}
+.wkc-top .hd:not(#_){display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px}.wkc-top .hd>.btn{grid-column:3;grid-row:1}.wkc-t{grid-column:2;grid-row:1;text-align:center}
+.wkc-t h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-t>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
+/* the wheel has no face of its own: the days lie on the map and fade away at the sides */
+.wkc-w{margin:16px calc(-1*var(--pad)) 0}
+.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+.wkc-c::-webkit-scrollbar{display:none}.wkc-c.held{scroll-snap-type:none;cursor:grabbing}
+.wkc-wk{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 0 0}
+.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:var(--map-ink-2);-webkit-tap-highlight-color:transparent}
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
-.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}button.wkc-d{cursor:pointer}button.wkc-d:active b{scale:.94}
+.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}
 .wkc-d.leg::before{content:"";position:absolute;top:40px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:#ffe74d;transform-origin:0 50%}
 .wkc-d.leg:not(.race)::before{right:calc(50% + 15px);width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg::before{width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg:not(.race)::before{width:calc(100% - 30px)}
 .wkc-d.now i{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .wkc-d.lock b{background:#fff;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#fff}.wkc svg{width:15px;height:15px;display:block}
-.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
-.wkc-day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin:20px}
-.wkc-date{align-self:start;display:grid;justify-items:center;gap:3px;padding:9px 0 8px;border-radius:14px;background:#003c68;color:#fff;box-shadow:0 3px 0 #00233f}.wkc-date i{font:600 12px/1.1 var(--font)}.wkc-date b{font:800 27px/1 "Barlow Condensed",var(--font);color:#ffe74d}
-.wkc-day ul,.wkc-l{list-style:none;margin:0;padding:0}.wkc-r+.wkc-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.wkc-r>b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-r a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00}
-.wkc-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-big{padding:4px 9px;border-radius:99px;background:#003c68;color:#fff;font:600 12.5px/1.2 var(--font)}
-.wkc-me{display:flex;align-items:center;margin-top:11px;font:600 14px/1.35 var(--font);color:#00603a}.wkc-me .av{--s:28px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-8px}.wkc-me>span:last-child{margin-left:10px}
+/* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
+.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;opacity:0}.wkc-dots i:first-child{background:#ffe74d;opacity:1}
+.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:21px;margin:16px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
+/* below: white slabs, as thick as the boxes on the pages */
+.wkc-b{padding:14px 18px;border-radius:20px;background:linear-gradient(180deg,#fff 60%,#f1f5f9);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--d-card),0 14px 20px -8px rgba(0,34,62,.26)}
+.wkc-day{margin-bottom:20px;scroll-margin:20px}.wkc-day h3:not(#_){margin:0 0 4px;font:700 14px/1.3 var(--font);letter-spacing:0;color:#003c68}.wkc-day h3 span{font-weight:500;color:var(--ds-ink-2,#5b6773)}
+.wkc-day ul{list-style:none;margin:0;padding:0}.wkc-day li{display:flex;align-items:center;gap:14px;padding:8px 0}.wkc-day li+li{border-top:1px solid var(--line)}.wkc-day li>div{flex:1;min-width:0}
+.wkc-day li b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
+.wkc-me{flex:none;display:flex;align-items:center}.wkc-me .av{--s:30px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-10px}.wkc-me i{margin-left:6px;font:700 13px/1 var(--font);color:#003c68}
 .wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc .ad-ln{margin:22px 0 4px}
 .wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
-.wkc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:1px 12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
-.wkc-l b{grid-column:1;font:700 16px/1.3 var(--font);color:#002847}.wkc-l button>span{grid-column:1;grid-row:2}.wkc-l em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600}.wkc-l .go-ar{grid-column:3;grid-row:1/3;animation:none!important;color:#003c68}
-.wkc-l .on{background:#eaf1f7}.wkc-l .on .go-ar{visibility:hidden}
+.wkc-l{padding-block:4px}.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:14px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-l button+button{border-top:1px solid var(--line)}.wkc-l b{font:700 16px/1.3 var(--font);color:#002847}.wkc-l span{white-space:nowrap}.wkc-l button:active{opacity:.6}
 .wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
-@media (hover:hover) and (pointer:fine){.wkc-l button:not(.on):hover{background:#f3f6f9}.wkc-a:not(:disabled):hover{background:rgba(255,255,255,.24)}.wkc-r a:hover{text-decoration:underline}}
-@media (max-width:640px){:is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle is seen on the map and on the white */
-  #modal .sheet:has(.wkc){height:88dvh}#modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
-/* the course is drawn from the first control to the last when the sheet opens or the week changes */
-@media (prefers-reduced-motion:no-preference){.wkc-d.race b{animation:wkcPop .45s cubic-bezier(.2,1.3,.4,1) calc(.12s + var(--i)*.07s) backwards}.wkc-d.leg::before{animation:wkcLeg .3s ease-out calc(.1s + var(--i)*.07s) backwards}.wkc-day.hit .wkc-date{animation:wkcHit .6s ease-out}}
-@keyframes wkcPop{from{scale:.4;opacity:0}}
-@keyframes wkcLeg{from{transform:scaleX(0)}}
-@keyframes wkcHit{35%{scale:1.13;background:#0d6fb5}}
+@media (hover:hover) and (pointer:fine){.wkc-l button:hover b,.wkc-day a:hover{text-decoration:underline;text-underline-offset:3px}}
+/* as tall whichever week it shows, so the wheel stays under the thumb */
+#modal .sheet:has(.wkc){height:min(760px,88vh);height:min(760px,88dvh)}
+@media (max-width:640px){#modal .sheet:has(.wkc){height:88dvh}
+  :is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
+  /* the handle is seen on the map and on the white */
+  #modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
+@media (prefers-reduced-motion:no-preference){.wkc-day.hit{animation:wkcHit .5s ease-out}}
+@keyframes wkcHit{40%{translate:0 3px;box-shadow:inset 0 0 0 2px #0d6fb5,0 2px 0 var(--d-card),0 8px 12px -8px rgba(0,34,62,.26)}}
+/* the same round button closes the runner's profile */
+.map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
+.map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
 /* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight to and from a profile (117-card-flight.js) ---- */
 .lean{--g:var(--lf,0);transition:none!important}
 .sqc.lean .lc:not(#_),.lineup .lc.lean:not(#_){transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-6px)) scale(calc(1 + var(--lf,0)*.06))!important;transition:none!important}
@@ -4367,7 +4353,7 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
  <p class="g-foot g-links"><a href="/om/">Om spelet</a> · <a href="/integritet/">Integritetspolicy</a> · <a href="/villkor/">Villkor</a></p>
 </div></div>
 <div class="terrain" aria-hidden="true"><div class="par" id="par"><svg id="terrain" preserveAspectRatio="xMidYMid slice"></svg></div></div>
-<header class="nav"><div class="topbar"><div class="container"><span class="sect" id="tbLabel">Laget låses om</span><span class="tb-r"><span class="tb-season">Säsong 2027 · D/H 16–21</span><span class="hclock" id="hclock" role="timer" aria-live="off" title="Tid kvar tills lagen låses" hidden></span></span></div></div><div class="container nav-inner">
+<header class="nav"><div class="container nav-inner">
   <button class="logo" type="button" data-tab="home" aria-label="Fantasy Orientering, beta, till startsidan">
     <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="580"><stop stop-color="#fff6b0"/><stop offset=".3" stop-color="#ffe74d"/><stop offset="1" stop-color="#f3c81a"/></linearGradient><linearGradient id="lgW" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="700"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d5e0ea"/></linearGradient></defs><g transform="translate(-.4 -.9) scale(.0322)"><g transform="translate(0 30)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#7f9ab2"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#a27a00"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#a27a00" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="#a27a00"/></g></g><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="url(#lgG)"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="url(#lgG)" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="url(#lgG)"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><g transform="translate(0 32)"><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#6f8aa3"/></g><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#dfe7ee"/><g transform="translate(0 32)"><rect x="190" y="530" width="700" height="150" rx="8" fill="#7f9ab2"/></g><rect x="190" y="530" width="700" height="150" rx="8" fill="url(#lgW)"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
     <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse class="ocd" cx="44" cy="48.5" rx="39.2" ry="37.2" fill="none" stroke="#6f93b0" stroke-width="9.6"/><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
@@ -4378,7 +4364,6 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
   <div class="hdr-r"><button id="mgr" type="button"></button><button id="hmenu" type="button" aria-label="Meny" aria-expanded="false" aria-controls="hmenuPop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button><div id="hmenuPop" role="menu" hidden></div></div>
 </div></header>
 <div class="container">
-<div class="launchbar" id="launchbar" role="timer" aria-live="off" hidden></div>
 <div class="factsmini" id="factsMini" aria-hidden="true"></div>
 <section id="hero"></section>
 <div class="ticker" id="ticker" hidden></div>
@@ -7171,7 +7156,7 @@ const dayName = (s) => DAYS[new Date(s + "T12:00:00Z").getUTCDay()];
 /* the legal pages: who is responsible for the data, and the date the terms and policy apply from */
 const LEGAL_DATE = "3 december 2026";
 const CONTROLLER = "Fantasy Orientering drivs av Malte Hallman som privatperson, och han är personuppgiftsansvarig.";
-/* the official launch: the round of Sverigepremiären. The countdown runs to its start (Monday, when squads lock) */
+/* the official launch: the round of Sverigepremiären */
 const launchDates = () => {
   const ds = (D.launch && D.launch.dates) || [];
   if (!ds.length) return "";
@@ -7182,73 +7167,7 @@ const launchDates = () => {
   return a === b ? dshort(a) : ma === mb ? +a.split("-")[2] + "–" + dshort(b) : dshort(a) + " – " + dshort(b);
 };
 /* the day the game opens to everyone (until then: the closed beta) */
-const PUBLIC_AT = "2027-03-01",
-  PUBLIC_MS = Date.parse(PUBLIC_AT + "T00:00:00+01:00");
-function launchTick() {
-  /* the time left until the squads lock for the next round that is played, as a small clock with a lock in the top
-     bar (6d 02:37:37); the hours only when there is less than a day left */
-  const el = document.getElementById("hclock");
-  if (!el) return;
-  const now = Date.now();
-  let ms = 0;
-  let nr = -1;
-  for (let i = 0; i < D.rounds.length; i++) {
-    const rd = D.rounds[i];
-    if (rd.skip || rd.wait) continue;
-    const at = lockAt(i);
-    if (at > now) {
-      ms = at - now;
-      nr = i;
-      break;
-    }
-  }
-  const lb = document.getElementById("tbLabel");
-  /* before the public opening the clock counts to it */
-  if (now < PUBLIC_MS && !/[?&]demo=live/.test(location.search) && !(nr >= 0 && D.rounds[nr].beta)) {
-    ms = PUBLIC_MS - now;
-    if (lb && lb.textContent !== "Spelet öppnar om") lb.textContent = "Spelet öppnar om";
-    const d = Math.floor(ms / 864e5),
-      p = (n) => String(n).padStart(2, "0"),
-      txt = d
-        ? `${d}d ${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`
-        : `${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`;
-    if (!el.firstChild)
-      el.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
-    const s = el.querySelector("span");
-    if (s.textContent !== txt) s.textContent = txt;
-    el.setAttribute("aria-label", `${d} dagar tills spelet öppnar för alla den 1 mars`);
-    el.title = "Tid kvar tills spelet öppnar för alla";
-    el.hidden = false;
-    return;
-  }
-  if (ms <= 0) {
-    el.hidden = true;
-    if (lb) lb.textContent = "Fantasy Orientering";
-    return;
-  }
-  /* the label says what the clock counts to: the season's first round, or the next round's lock */
-  if (lb) {
-    const played = nr > LIVE && D.rounds.slice(LIVE, nr).some((x) => !x.skip && !x.wait && !x.beta);
-    const t = nr >= 0 && D.rounds[nr].beta ? "Betarundan låses om" : nr >= LIVE && !played ? "Säsongen startar om" : "Laget låses om";
-    if (lb.textContent !== t) lb.textContent = t;
-  }
-  const d = Math.floor(ms / 864e5),
-    p = (n) => String(n).padStart(2, "0"),
-    hms = `${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`,
-    txt = d ? `${d}d ${hms}` : hms;
-  if (!el.firstChild)
-    el.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
-  const s = el.querySelector("span");
-  if (s.textContent !== txt) s.textContent = txt;
-  el.setAttribute("aria-label", `${d} dagar och ${Math.floor(ms / 36e5) % 24} timmar tills lagen låses`);
-  el.title = "Tid kvar tills lagen låses";
-  el.hidden = false;
-}
-setInterval(() => {
-  if (!document.hidden) launchTick();
-}, 1000);
+const PUBLIC_MS = Date.parse("2027-03-01T00:00:00+01:00");
 
 /* entries (Eventor): which runners in the game have entered a race, and which races a runner has entered this week */
 const ENT = D.entered || {};
@@ -7334,7 +7253,8 @@ function raceTags(r) {
   );
 }
 /* ---------- the week calendar (a sheet; look in 170-week-calendar.css) ----------
-   On top, on the map: the round, when it locks, and its seven days as a course, where each day with races is a control.
+   On top, on the map: the round, its seven days on a wheel, and when it locks. The wheel holds every day from this week to the
+   end of the season; it turns with a finger and stops on whole weeks. A day with races is a control on a course.
    Below: the races day by day, with the own runners who have entered, and the rounds that come next. */
 const WK_LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
@@ -7367,12 +7287,12 @@ function wkRace(x, r) {
     name = x.lr
       ? `<a href="https://liveresultat.orientering.se/followfull.php?comp=${x.lr}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`
       : esc(x.n);
-  return `<li class="wkc-r"><b>${name}${x.tier > 1 ? `<i class="wkc-x">×${x.tier}</i>` : ""}</b>${sub || x.big ? `<span class="wkc-s">${x.big ? `<i class="wkc-big">Stor tävling</i>` : ""}${sub}</span>` : ""}${
+  return `<li><div><b>${name}${x.tier > 1 ? `<i class="wkc-x">×${x.tier}</i>` : ""}</b>${sub ? `<span>${sub}</span>` : ""}</div>${
     me.length
-      ? `<span class="wkc-me">${me
-          .slice(0, 5)
+      ? `<span class="wkc-me" role="img" aria-label="${me.length} av dina löpare är anmälda">${me
+          .slice(0, 3)
           .map((i) => avatar(i, "sm"))
-          .join("")}<span>${me.length === 1 ? esc(nameOf(me[0])) + " är anmäld" : me.length + " av dina är anmälda"}</span></span>`
+          .join("")}${me.length > 3 ? `<i>+${me.length - 3}</i>` : ""}</span>`
       : ""
   }</li>`;
 }
@@ -7388,63 +7308,235 @@ function wkEmpty(r) {
   }
   return `<div class="wkc-no"><b>${rd.launch ? "Säsongen börjar här" : "Inga lopp än"}</b><span>${rd.launch ? "Loppen visas så fort de är inlagda." : "Loppen dyker upp här några dagar innan."}</span></div>`;
 }
-/* the next rounds that are played, whichever week is shown */
+/* the rounds that are played after the one shown */
 function wkNext(r) {
   const L = [];
-  for (let q = R(); q < E.R && L.length < 5; q++) if (!D.rounds[q].skip) L.push(q);
-  if (L.length < 2) return "";
-  return `<h3 class="wkc-h">Kommande omgångar</h3><ol class="wkc-l">${L.map((q) => {
-    const rd = D.rounds[q],
-      n = comps(q).length;
-    return `<li><button type="button" data-week="${q}" class="${q === r ? "on" : ""}" ${q === r ? 'aria-current="true"' : ""}><b>${rd.launch ? "Sverigepremiären" : rdName(rd)}</b><span>${rd.launch && D.launch ? launchDates() : dspan(rd.start, rd.end)}</span><em>${n ? n + " lopp" : ""}</em>${goAr()}</button></li>`;
-  }).join("")}</ol>`;
+  for (let q = r + 1; q < E.R && L.length < 4; q++) if (!D.rounds[q].skip) L.push(q);
+  if (!L.length) return "";
+  return `<h3 class="wkc-h">Kommande omgångar</h3><div class="wkc-b wkc-l">${L.map((q) => {
+    const rd = D.rounds[q];
+    return `<button type="button" data-week="${q}"><b>${rd.launch ? "Sverigepremiären" : rdName(rd)}</b><span>${rd.launch && D.launch ? launchDates() : dspan(rd.start, rd.end)}</span></button>`;
+  }).join("")}</div>`;
 }
+/* the races of the week, one slab for each day */
+function wkBody(r) {
+  const c = comps(r);
+  return `${
+    c.length
+      ? [...new Set(c.map((x) => x.date))]
+          .map(
+            (d) =>
+              `<section class="wkc-b wkc-day" id="wkd-${d}"><h3>${wkCap(dayName(d))} <span>${dshort(d)}</span></h3><ul>${c
+                .filter((x) => x.date === d)
+                .map((x) => wkRace(x, r))
+                .join("")}</ul></section>`,
+          )
+          .join("")
+      : wkEmpty(r)
+  }${wkNext(r)}`;
+}
+const wkTitle = (r) => {
+  const rd = D.rounds[r];
+  return `<h2>${rd.launch ? "Sverigepremiären" : rdName(rd)}</h2><span>${dspan(rd.start, rd.end)}</span>`;
+};
+const wkLock = (r) =>
+  D.rounds[r].skip
+    ? ""
+    : `${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Laget låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span>`;
+/* the seven days of a week on the wheel */
+function wkStrip(r) {
+  const rd = D.rounds[r],
+    on = wkDays(r),
+    lockD = rd.skip ? "" : stoDay(lockAt(r)),
+    today = stoDay(Date.now());
+  let h = "";
+  for (let t = Date.parse(rd.start + "T12:00:00Z"); t <= Date.parse(rd.end + "T12:00:00Z"); t += 864e5) {
+    const d = new Date(t).toISOString().slice(0, 10),
+      lk = d === lockD,
+      /* the line runs from the first control to the last one */
+      leg = on.length && d > on[0] && d <= on[on.length - 1];
+    h += `<div class="wkc-d ${on.includes(d) ? "race" : ""} ${lk ? "lock" : ""} ${d === today ? "now" : ""} ${leg ? "leg" : ""}" data-d="${d}"><i>${wkCap(dayName(d)).slice(0, 3)}</i><b>${+d.slice(8)}</b>${lk ? `<em>${WK_LOCK}</em>` : ""}</div>`;
+  }
+  return `<div class="wkc-wk" data-r="${r}">${h}</div>`;
+}
+const WK_DOTS = 8; /* the most that are seen at once; one more, yellow, stands still in the middle */
+let wkTo = null; /* turns the wheel of the open calendar to a round */
 function weekSheet(r) {
   /* only this week and the ones ahead: weeks that are over are not shown */
   const lo = Math.min(R(), E.R - 1);
   if (r === undefined || r === null) r = R();
   r = Math.max(lo, Math.min(E.R - 1, r));
-  const rd = D.rounds[r],
-    c = comps(r),
-    on = wkDays(r),
-    play = !rd.skip,
-    lockD = play ? stoDay(lockAt(r)) : "",
-    today = stoDay(Date.now()),
-    days = [];
-  for (let t = Date.parse(rd.start + "T12:00:00Z"); t <= Date.parse(rd.end + "T12:00:00Z"); t += 864e5)
-    days.push(new Date(t).toISOString().slice(0, 10));
-  const strip = days
-      .map((d, k) => {
-        const race = on.includes(d),
-          n = c.filter((x) => x.date === d).length,
-          lk = d === lockD,
-          say = `${wkCap(dayName(d))} ${dshort(d)}${race ? ": " + (n ? n + " lopp" : "tävlingsdag") : ""}${lk ? ", laget låses" : ""}`,
-          /* the line runs from the first control to the last one */
-          leg = on.length && d > on[0] && d <= on[on.length - 1];
-        return `<${n ? `button type="button" data-wkday="${d}"` : "div"} class="wkc-d ${race ? "race" : ""} ${lk ? "lock" : ""} ${d === today ? "now" : ""} ${leg ? "leg" : ""}" style="--i:${k}" aria-label="${say}"><i>${wkCap(dayName(d)).slice(0, 3)}</i><b>${+d.slice(8)}</b>${lk ? `<em>${WK_LOCK}</em>` : ""}</${n ? "button" : "div"}>`;
-      })
-      .join(""),
-    list = [...new Set(c.map((x) => x.date))]
-      .map(
-        (d) =>
-          `<section class="wkc-day" id="wkd-${d}"><div class="wkc-date"><i>${wkCap(dayName(d)).slice(0, 3)}</i><b>${+d.slice(8)}</b><i>${dshort(d).replace(/^\d+\s*/, "")}</i></div><ul>${c
-            .filter((x) => x.date === d)
-            .map((x) => wkRace(x, r))
-            .join("")}</ul></section>`,
-      )
-      .join("");
+  if (document.querySelector('#modal .sheet[data-key="week"]') && wkTo) return wkTo(r);
+  let weeks = "";
+  for (let q = lo; q < E.R; q++) weeks += wkStrip(q);
   showSheet(
     "week",
-    "Veckokalender, " + rdThe(rd),
-    `<div class="wkc"><header class="wkc-top"><div class="hd"><span class="wkc-k">${r === R() ? "Den här omgången" : "Veckokalender"}</span><button class="btn" data-close="1">Stäng</button></div>
-   <div class="wkc-nav"><button type="button" class="wkc-a" data-week="${r - 1}" aria-label="Förra veckan" ${r <= lo ? "disabled" : ""}>←</button><div><h2>${rd.launch ? "Sverigepremiären" : rdName(rd)}</h2><span>${dspan(rd.start, rd.end)}</span></div><button type="button" class="wkc-a" data-week="${r + 1}" aria-label="Nästa vecka" ${r >= E.R - 1 ? "disabled" : ""}>→</button></div>
-   <div class="wkc-c">${strip}</div>
-   ${play ? `<p class="wkc-lk">${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Laget låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span></p>` : ""}</header>
-   ${c.length ? list : wkEmpty(r)}
-   ${wkNext(r)}</div>`,
+    "Veckokalender",
+    `<div class="wkc"><header class="wkc-top"><div class="hd"><div class="wkc-t" aria-live="polite">${wkTitle(r)}</div><button class="btn" data-close="1">Stäng</button></div>
+   <div class="wkc-w"><div class="wkc-c" tabindex="0" role="group" aria-label="Veckor, bläddra med pilarna">${weeks}</div><div class="wkc-dots" aria-hidden="true">${"<i></i>".repeat(WK_DOTS + 1)}</div></div>
+   <p class="wkc-lk">${wkLock(r)}</p></header>
+   <div class="wkc-body">${wkBody(r)}</div></div>`,
   );
+  wkWheel(lo, r);
 }
-/* a day pressed in the course: its races come into view and light up */
+/* the wheel: the browser scrolls and stops on a week, this bends the row of days around a drum. A day lies as far along the
+   drum's edge as it would on a flat row, so seven of them face you and the next ones are on their way round */
+const WK_R = 5.6; /* the drum's radius, in days */
+function wkWheel(lo, r) {
+  const el = document.querySelector("#modal .wkc-c");
+  if (!el) return;
+  const days = [...el.querySelectorAll(".wkc-d")],
+    dots = [...document.querySelectorAll("#modal .wkc-dots i")].slice(1),
+    $w = (q) => document.querySelector("#modal " + q);
+  let W = el.clientWidth,
+    at = r,
+    spin = 0 /* how many days the drum is turned beyond the scroll, when it rolls in */,
+    seen = [0, -1],
+    raf = 0,
+    late = 0;
+  const draw = () => {
+    raf = 0;
+    if (!W) return;
+    const pos = el.scrollLeft / W,
+      first = Math.ceil(pos - WK_DOTS / 2 + 0.001);
+    dots.forEach((e, k) => {
+      const q = first + k,
+        x = q - pos,
+        n = Math.abs(x);
+      e.style.transform = `translateX(${(x * 15).toFixed(1)}px) scale(${Math.max(0, 1 - n * 0.17).toFixed(2)})`;
+      e.style.opacity = q < 0 || q > E.R - 1 - lo ? 0 : (0.5 * Math.min(1, n * 1.6) * Math.min(1, Math.max(0, WK_DOTS / 2 - n))).toFixed(2);
+    });
+    if (RM) return;
+    const u = W / 7,
+      mid = el.scrollLeft / u + 3.5 + spin,
+      a = Math.max(0, Math.floor(mid - 8)),
+      b = Math.min(days.length - 1, Math.ceil(mid + 7));
+    for (let k = seen[0]; k <= seen[1]; k++) if (k < a || k > b) days[k].style.cssText = "";
+    for (let k = a; k <= b; k++) {
+      const x = k + 0.5 - mid,
+        t = x / WK_R,
+        flat = k + 0.5 - el.scrollLeft / u - 3.5,
+        st = days[k].style;
+      if (Math.abs(t) > 1.3) {
+        st.opacity = 0;
+        continue;
+      }
+      st.transform = `translateX(${((Math.sin(t) * WK_R - flat) * u).toFixed(2)}px) perspective(700px) translateZ(${((Math.cos(t) - 1) * WK_R * u).toFixed(1)}px) rotateY(${t.toFixed(3)}rad)`;
+      st.opacity = Math.max(0, Math.min(1, 2 - 1.6 * Math.abs(t))).toFixed(2);
+    }
+    seen = [a, b];
+  };
+  const body = () => {
+    const b = $w(".wkc-body");
+    if (!b) return;
+    b.innerHTML = wkBody(at);
+    if (!RM) b.animate([{ opacity: 0, transform: "translateY(10px)" }, {}], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+  };
+  const week = () => {
+    const q = Math.max(lo, Math.min(E.R - 1, lo + Math.round(el.scrollLeft / W)));
+    if (q === at || !$w(".wkc-t")) return;
+    const dir = q > at ? 1 : -1;
+    at = q;
+    const t = $w(".wkc-t"),
+      l = $w(".wkc-lk");
+    t.innerHTML = wkTitle(q);
+    l.innerHTML = wkLock(q);
+    if (!RM)
+      for (const e of [t, l])
+        e.animate([{ opacity: 0, transform: `translateX(${dir * 22}px)` }, {}], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+    buzz("tick");
+    /* the races wait until the wheel is about to stop */
+    clearTimeout(late);
+    late = setTimeout(body, 140);
+  };
+  el.addEventListener(
+    "scroll",
+    () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+      week();
+    },
+    { passive: true },
+  );
+  wkTo = (q, now) => el.scrollTo({ left: (q - lo) * W, behavior: now || RM ? "instant" : "smooth" });
+  new ResizeObserver(() => {
+    if (!el.clientWidth || el.clientWidth === W) return;
+    W = el.clientWidth;
+    wkTo(at, 1);
+    draw();
+  }).observe(el);
+  /* the mouse takes hold of the wheel as a finger does */
+  let g = null,
+    held = 0;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button) return;
+    g = { x: e.clientX, l: el.scrollLeft, v: 0, px: e.clientX, t: e.timeStamp, on: false };
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (!g) return;
+    if (!g.on) {
+      if (Math.abs(e.clientX - g.x) < 5) return;
+      g.on = true;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("held");
+    }
+    const dt = Math.max(1, e.timeStamp - g.t);
+    g.v = 0.7 * ((g.px - e.clientX) / dt) + 0.3 * g.v;
+    g.px = e.clientX;
+    g.t = e.timeStamp;
+    el.scrollLeft = g.l + g.x - e.clientX;
+  });
+  const drop = (e) => {
+    const h = g;
+    g = null;
+    if (!h || !h.on) return;
+    held = performance.now();
+    const v = e.timeStamp - h.t > 90 ? 0 : h.v,
+      q = Math.max(0, Math.min(E.R - 1 - lo, Math.round((el.scrollLeft + v * 260) / W)));
+    wkTo(lo + q);
+    const free = () => {
+      if (g) return;
+      if (Math.abs(el.scrollLeft - q * W) < 1 || performance.now() - held > 1200) el.classList.remove("held");
+      else requestAnimationFrame(free);
+    };
+    requestAnimationFrame(free);
+  };
+  el.addEventListener("pointerup", drop);
+  el.addEventListener("pointercancel", drop);
+  el.addEventListener("keydown", (e) => {
+    const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    wkTo(Math.max(lo, Math.min(E.R - 1, at + k)));
+  });
+  /* a day in the week shown brings its races into view, a day further round turns the wheel to its week */
+  el.addEventListener("click", (e) => {
+    const d = e.target.closest(".wkc-d");
+    if (!d || performance.now() - held < 300) return;
+    const q = +d.parentNode.dataset.r;
+    if (q === at) wkShow(d.dataset.d);
+    else wkTo(q);
+  });
+  wkTo(r, 1);
+  if (!RM) {
+    /* it rolls in from the week after and settles */
+    spin = r < E.R - 1 ? 5 : -5;
+    spring(
+      [spin],
+      8,
+      0.82,
+      ([x]) => {
+        spin = x;
+        if (el.isConnected) draw();
+      },
+      () => {
+        spin = 0;
+        draw();
+      },
+    ).to([0]);
+  }
+  draw();
+}
+/* a day pressed on the wheel: its races come into view and light up */
 function wkShow(d) {
   const e = document.getElementById("wkd-" + d);
   if (!e) return;
@@ -11613,7 +11705,7 @@ function profile(i) {
   const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
     ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
     ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
-  const X = `<button class="rp-x" data-close="1" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+  const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
       ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
@@ -14864,7 +14956,6 @@ const CFG_FLAGS = {
   "lag.foton": ".phbox",
   "ligor.topplistor": 'body[data-tab="leagues"] .rail:first-of-type',
   "sidfot.knappar": ".bigpills",
-  "topp.nedrakning": ".topbar",
 };
 let siteCfg = (() => {
   if (CFG_EDIT || CFG_SANDBOX) return {};
@@ -15913,7 +16004,6 @@ document.addEventListener("click", (ev) => {
     document.querySelector("#modal .sheet")?.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
     return;
   }
-  if (d.wkday) return wkShow(d.wkday);
   if (d.info) {
     infoSheet(d.info);
     return;
@@ -18435,10 +18525,8 @@ document.addEventListener("click", (e) => {
   if (t.id === "authOut") signOutAll();
 });
 render();
-launchTick();
 if (window.__DEMO) {
   demoLive();
-  launchTick(); /* the demo's own week, at once */
 } else initCloud();
 /* the deadline reminders are gone: drop the service worker they used */
 try {

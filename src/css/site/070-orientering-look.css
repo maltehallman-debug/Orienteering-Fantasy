@@ -27,16 +27,13 @@ body{letter-spacing:0}
 h1,h2,.intro h1,.modal h2,.teamhead b,.welcome h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 h2::after{display:none!important}
 .eyebrow,.next-k,.facts span,th,.stats span,.kv span,.hl>span:first-child{font-family:var(--font);font-weight:600;letter-spacing:.08em;color:var(--text-2)}
-/* header: a black utility bar, then white with the logo and plain navigation */
+/* header: the logo and plain navigation */
 .nav{background:#fff!important;box-shadow:0 1px 0 #ededed!important;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* the menu row (logo, tabs, account) stays at the top while you scroll; the yellow and black strip above it scrolls away.
+/* the menu row (logo, tabs, account) stays at the top while you scroll.
    The page clips sideways with overflow-x:clip: "hidden" made the body a scroll box of its own, and nothing could stick. */
 body{overflow-x:clip}
-.nav{top:calc(-1 * var(--tbh,28px))}
-.topbar{height:var(--tbh,28px)}.topbar .container{min-height:var(--tbh,28px)}
 /* test: the menu row that follows you down in the site's navy */
 .nav{background:#003c68!important;box-shadow:0 8px 24px -14px rgba(0,30,60,.55)!important}
-.nav .topbar{background:#000}
 .nav .logo,.nav .logo b,.nav .logo b span,.nav .logo .w1,.nav .logo .w2{color:#fff!important}
 /* the O in "Orientering" is a compass: a ring as thick as the letters with the needle inside, a little larger than
    the letter O; the real O stays for screen readers and copying */
@@ -69,15 +66,7 @@ nav.tabs .ind{background:var(--gul)!important}
 .nav .logo .mark{box-shadow:none;border-radius:0;width:44px;height:35px}
 @media (max-width:420px){.nav .logo .mark{width:38px;height:30px}}
 #mgr:not(.out){background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)!important}
-.topbar{background:#000;color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
-.topbar .container{display:flex;align-items:stretch;justify-content:space-between;min-height:28px}
-.topbar .sect{display:flex;align-items:center;background:var(--gul);color:#000;font-weight:700;padding:0 18px}
-.topbar .tb-r{display:flex;align-items:center;gap:14px;font-weight:500}
-.topbar .tb-season{opacity:.85}
 /* the countdown to the launch: just the time, small, in the black top bar */
-.launchbar[hidden],.hclock[hidden]{display:none!important}
-.hclock{text-transform:none;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--font);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--gul)}
-.hclock svg{width:12px;height:12px;flex:none;margin-top:-1px}
 
 .logo{gap:10px}.logo .mark{flex:none;border-radius:9px}
 .logo b{font-family:var(--font);font-weight:800;font-size:18px;letter-spacing:-.01em;color:#000;text-transform:none}
@@ -153,7 +142,6 @@ td,th{border-color:#ededed!important}
 @media (max-width:760px){
   .tabbar button{font-family:var(--font);font-weight:500}
   .tabbar button[aria-selected="true"]{font-weight:700;color:var(--navy)!important}
-  .topbar .tb-season{display:none}
   .facts span{font-size:8.5px;letter-spacing:.04em}
 }
 /* the rounds board, chips and modal sheets */

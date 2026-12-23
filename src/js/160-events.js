@@ -44,7 +44,6 @@ document.addEventListener("click", (ev) => {
     document.querySelector("#modal .sheet")?.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
     return;
   }
-  if (d.wkday) return wkShow(d.wkday);
   if (d.info) {
     infoSheet(d.info);
     return;

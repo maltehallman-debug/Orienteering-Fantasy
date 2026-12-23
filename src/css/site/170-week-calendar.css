@@ -3,38 +3,44 @@
 :is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
 .wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
 .map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)!important}
-.wkc-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:8px 0 20px;text-align:center}
-.wkc-nav h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-nav div>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
-.wkc-a{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;font:700 19px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,20,40,.55);transition:translate .1s ease-out,box-shadow .1s ease-out}
-.wkc-a:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,20,40,.55)}.wkc-a:disabled{opacity:.32;cursor:default}
-.wkc-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 24px;border:0;background:none;color:var(--map-ink-2);font:inherit;text-decoration:none}
+.wkc-top .hd:not(#_){display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px}.wkc-top .hd>.btn{grid-column:3;grid-row:1}.wkc-t{grid-column:2;grid-row:1;text-align:center}
+.wkc-t h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-t>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
+/* the wheel has no face of its own: the days lie on the map and fade away at the sides */
+.wkc-w{margin:16px calc(-1*var(--pad)) 0}
+.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+.wkc-c::-webkit-scrollbar{display:none}.wkc-c.held{scroll-snap-type:none;cursor:grabbing}
+.wkc-wk{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 0 0}
+.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:var(--map-ink-2);-webkit-tap-highlight-color:transparent}
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
-.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}button.wkc-d{cursor:pointer}button.wkc-d:active b{scale:.94}
+.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}
 .wkc-d.leg::before{content:"";position:absolute;top:40px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:#ffe74d;transform-origin:0 50%}
 .wkc-d.leg:not(.race)::before{right:calc(50% + 15px);width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg::before{width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg:not(.race)::before{width:calc(100% - 30px)}
 .wkc-d.now i{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .wkc-d.lock b{background:#fff;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#fff}.wkc svg{width:15px;height:15px;display:block}
-.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
-.wkc-day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin:20px}
-.wkc-date{align-self:start;display:grid;justify-items:center;gap:3px;padding:9px 0 8px;border-radius:14px;background:#003c68;color:#fff;box-shadow:0 3px 0 #00233f}.wkc-date i{font:600 12px/1.1 var(--font)}.wkc-date b{font:800 27px/1 "Barlow Condensed",var(--font);color:#ffe74d}
-.wkc-day ul,.wkc-l{list-style:none;margin:0;padding:0}.wkc-r+.wkc-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.wkc-r>b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-r a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00}
-.wkc-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-big{padding:4px 9px;border-radius:99px;background:#003c68;color:#fff;font:600 12.5px/1.2 var(--font)}
-.wkc-me{display:flex;align-items:center;margin-top:11px;font:600 14px/1.35 var(--font);color:#00603a}.wkc-me .av{--s:28px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-8px}.wkc-me>span:last-child{margin-left:10px}
+/* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
+.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;opacity:0}.wkc-dots i:first-child{background:#ffe74d;opacity:1}
+.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:21px;margin:16px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
+/* below: white slabs, as thick as the boxes on the pages */
+.wkc-b{padding:14px 18px;border-radius:20px;background:linear-gradient(180deg,#fff 60%,#f1f5f9);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--d-card),0 14px 20px -8px rgba(0,34,62,.26)}
+.wkc-day{margin-bottom:20px;scroll-margin:20px}.wkc-day h3:not(#_){margin:0 0 4px;font:700 14px/1.3 var(--font);letter-spacing:0;color:#003c68}.wkc-day h3 span{font-weight:500;color:var(--ds-ink-2,#5b6773)}
+.wkc-day ul{list-style:none;margin:0;padding:0}.wkc-day li{display:flex;align-items:center;gap:14px;padding:8px 0}.wkc-day li+li{border-top:1px solid var(--line)}.wkc-day li>div{flex:1;min-width:0}
+.wkc-day li b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
+.wkc-me{flex:none;display:flex;align-items:center}.wkc-me .av{--s:30px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-10px}.wkc-me i{margin-left:6px;font:700 13px/1 var(--font);color:#003c68}
 .wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc .ad-ln{margin:22px 0 4px}
 .wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
-.wkc-l button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:1px 12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}
-.wkc-l b{grid-column:1;font:700 16px/1.3 var(--font);color:#002847}.wkc-l button>span{grid-column:1;grid-row:2}.wkc-l em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600}.wkc-l .go-ar{grid-column:3;grid-row:1/3;animation:none!important;color:#003c68}
-.wkc-l .on{background:#eaf1f7}.wkc-l .on .go-ar{visibility:hidden}
+.wkc-l{padding-block:4px}.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:14px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-l button+button{border-top:1px solid var(--line)}.wkc-l b{font:700 16px/1.3 var(--font);color:#002847}.wkc-l span{white-space:nowrap}.wkc-l button:active{opacity:.6}
 .wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
-@media (hover:hover) and (pointer:fine){.wkc-l button:not(.on):hover{background:#f3f6f9}.wkc-a:not(:disabled):hover{background:rgba(255,255,255,.24)}.wkc-r a:hover{text-decoration:underline}}
-@media (max-width:640px){:is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* as tall whichever week it shows, so the arrows stay under the thumb; the handle is seen on the map and on the white */
-  #modal .sheet:has(.wkc){height:88dvh}#modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
-/* the course is drawn from the first control to the last when the sheet opens or the week changes */
-@media (prefers-reduced-motion:no-preference){.wkc-d.race b{animation:wkcPop .45s cubic-bezier(.2,1.3,.4,1) calc(.12s + var(--i)*.07s) backwards}.wkc-d.leg::before{animation:wkcLeg .3s ease-out calc(.1s + var(--i)*.07s) backwards}.wkc-day.hit .wkc-date{animation:wkcHit .6s ease-out}}
-@keyframes wkcPop{from{scale:.4;opacity:0}}
-@keyframes wkcLeg{from{transform:scaleX(0)}}
-@keyframes wkcHit{35%{scale:1.13;background:#0d6fb5}}
+@media (hover:hover) and (pointer:fine){.wkc-l button:hover b,.wkc-day a:hover{text-decoration:underline;text-underline-offset:3px}}
+/* as tall whichever week it shows, so the wheel stays under the thumb */
+#modal .sheet:has(.wkc){height:min(760px,88vh);height:min(760px,88dvh)}
+@media (max-width:640px){#modal .sheet:has(.wkc){height:88dvh}
+  :is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
+  /* the handle is seen on the map and on the white */
+  #modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
+@media (prefers-reduced-motion:no-preference){.wkc-day.hit{animation:wkcHit .5s ease-out}}
+@keyframes wkcHit{40%{translate:0 3px;box-shadow:inset 0 0 0 2px #0d6fb5,0 2px 0 var(--d-card),0 8px 12px -8px rgba(0,34,62,.26)}}
+/* the same round button closes the runner's profile */
+.map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
+.map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}

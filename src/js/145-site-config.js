@@ -33,7 +33,6 @@ const CFG_FLAGS = {
   "lag.foton": ".phbox",
   "ligor.topplistor": 'body[data-tab="leagues"] .rail:first-of-type',
   "sidfot.knappar": ".bigpills",
-  "topp.nedrakning": ".topbar",
 };
 let siteCfg = (() => {
   if (CFG_EDIT || CFG_SANDBOX) return {};

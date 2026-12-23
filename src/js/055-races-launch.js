@@ -36,7 +36,7 @@ const dayName = (s) => DAYS[new Date(s + "T12:00:00Z").getUTCDay()];
 /* the legal pages: who is responsible for the data, and the date the terms and policy apply from */
 const LEGAL_DATE = "3 december 2026";
 const CONTROLLER = "Fantasy Orientering drivs av Malte Hallman som privatperson, och han är personuppgiftsansvarig.";
-/* the official launch: the round of Sverigepremiären. The countdown runs to its start (Monday, when squads lock) */
+/* the official launch: the round of Sverigepremiären */
 const launchDates = () => {
   const ds = (D.launch && D.launch.dates) || [];
   if (!ds.length) return "";
@@ -47,73 +47,7 @@ const launchDates = () => {
   return a === b ? dshort(a) : ma === mb ? +a.split("-")[2] + "–" + dshort(b) : dshort(a) + " – " + dshort(b);
 };
 /* the day the game opens to everyone (until then: the closed beta) */
-const PUBLIC_AT = "2027-03-01",
-  PUBLIC_MS = Date.parse(PUBLIC_AT + "T00:00:00+01:00");
-function launchTick() {
-  /* the time left until the squads lock for the next round that is played, as a small clock with a lock in the top
-     bar (6d 02:37:37); the hours only when there is less than a day left */
-  const el = document.getElementById("hclock");
-  if (!el) return;
-  const now = Date.now();
-  let ms = 0;
-  let nr = -1;
-  for (let i = 0; i < D.rounds.length; i++) {
-    const rd = D.rounds[i];
-    if (rd.skip || rd.wait) continue;
-    const at = lockAt(i);
-    if (at > now) {
-      ms = at - now;
-      nr = i;
-      break;
-    }
-  }
-  const lb = document.getElementById("tbLabel");
-  /* before the public opening the clock counts to it */
-  if (now < PUBLIC_MS && !/[?&]demo=live/.test(location.search) && !(nr >= 0 && D.rounds[nr].beta)) {
-    ms = PUBLIC_MS - now;
-    if (lb && lb.textContent !== "Spelet öppnar om") lb.textContent = "Spelet öppnar om";
-    const d = Math.floor(ms / 864e5),
-      p = (n) => String(n).padStart(2, "0"),
-      txt = d
-        ? `${d}d ${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`
-        : `${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`;
-    if (!el.firstChild)
-      el.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
-    const s = el.querySelector("span");
-    if (s.textContent !== txt) s.textContent = txt;
-    el.setAttribute("aria-label", `${d} dagar tills spelet öppnar för alla den 1 mars`);
-    el.title = "Tid kvar tills spelet öppnar för alla";
-    el.hidden = false;
-    return;
-  }
-  if (ms <= 0) {
-    el.hidden = true;
-    if (lb) lb.textContent = "Fantasy Orientering";
-    return;
-  }
-  /* the label says what the clock counts to: the season's first round, or the next round's lock */
-  if (lb) {
-    const played = nr > LIVE && D.rounds.slice(LIVE, nr).some((x) => !x.skip && !x.wait && !x.beta);
-    const t = nr >= 0 && D.rounds[nr].beta ? "Betarundan låses om" : nr >= LIVE && !played ? "Säsongen startar om" : "Laget låses om";
-    if (lb.textContent !== t) lb.textContent = t;
-  }
-  const d = Math.floor(ms / 864e5),
-    p = (n) => String(n).padStart(2, "0"),
-    hms = `${p(Math.floor(ms / 36e5) % 24)}:${p(Math.floor(ms / 6e4) % 60)}:${p(Math.floor(ms / 1e3) % 60)}`,
-    txt = d ? `${d}d ${hms}` : hms;
-  if (!el.firstChild)
-    el.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span></span>';
-  const s = el.querySelector("span");
-  if (s.textContent !== txt) s.textContent = txt;
-  el.setAttribute("aria-label", `${d} dagar och ${Math.floor(ms / 36e5) % 24} timmar tills lagen låses`);
-  el.title = "Tid kvar tills lagen låses";
-  el.hidden = false;
-}
-setInterval(() => {
-  if (!document.hidden) launchTick();
-}, 1000);
+const PUBLIC_MS = Date.parse("2027-03-01T00:00:00+01:00");
 
 /* entries (Eventor): which runners in the game have entered a race, and which races a runner has entered this week */
 const ENT = D.entered || {};

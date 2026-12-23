@@ -51,7 +51,6 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
 /* ---------- small phones (320–380 px): nothing wider than the screen ---------- */
 @media (max-width:380px){
   #mgr:not(.acct){padding:5px!important;gap:0!important}#mgr .nm{display:none!important}
-  .topbar{font-size:10px!important;letter-spacing:.03em!important}.topbar .sect{padding:0 10px!important;white-space:nowrap}.topbar .tb-r{white-space:nowrap;gap:8px!important}
   .lag-hero .hm-txt h2{font-size:30px!important;overflow-wrap:anywhere}
   .facts{gap:5px!important}.facts>div{padding-left:6px!important;padding-right:6px!important}
   #view .grid2{grid-template-columns:minmax(0,1fr)!important}#view .grid2>*{min-width:0}

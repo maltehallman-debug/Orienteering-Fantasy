@@ -62,8 +62,8 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 035-plan | A/B order, chips, boost, auto-save |
 | 040-chrome | tabs and their icons (`TAB_ICON`: lines and filled, look in `190-tab-icons.css`), number tiles, glass effect |
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
-| 055-races-launch | races of a week, countdown, launch and legal constants |
-| 058-week-calendar | the week calendar: the days as a course, races, coming rounds (look in `170-week-calendar.css`) |
+| 055-races-launch | races of a week, launch and legal constants |
+| 058-week-calendar | the week calendar: the days on a wheel that stops on whole weeks (`wkWheel()`), races, coming rounds (look in `170-week-calendar.css`) |
 | 060-home | start page (visitor and player), news |
 | 062-ads, 063-ad-boxes, 064-app-rival | the tips that take turns in the boxes (`tips(place, "box"/"line")`: photo, rival, app); installing the game, choosing a rival; the demo can show CourseCraft instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |

@@ -22,7 +22,7 @@ export const FLAGS = [
   ["hem.nyheter", "Nyheter på startsidan"], ["hem.arets_manager", "Årets manager på startsidan"], ["hem.topplistor", "Topplistor på startsidan"],
   ["hem.live", "Omgångens kort (live och senaste)"], ["hem.rival", "Rivalkortet"],
   ["lag.autofyll", "Fyll laget automatiskt"], ["lag.lopp", "Veckans lopp på Lag"], ["lag.foton", "Egna foton på löparkort"],
-  ["ligor.topplistor", "Topplistor på Ligor"], ["sidfot.knappar", "Knapparna längst ner"], ["topp.nedrakning", "Nedräkningen överst"]];
+  ["ligor.topplistor", "Topplistor på Ligor"], ["sidfot.knappar", "Knapparna längst ner"]];
 
 /* the site's design tokens that the theme editor offers */
 export const TOKENS = [

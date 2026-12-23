@@ -122,8 +122,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   .lgt .who-wrap{gap:7px}
 }
 /* the countdown to the official launch, on every page until it comes */
-.launchbar{margin:14px 0 4px;background:#003c68!important;color:#fff;border-radius:24px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-shadow:0 10px 30px -18px rgba(0,30,60,.6)}
-@media (max-width:520px){.launchbar{padding:12px 14px;gap:10px}}
 .logo .beta{font:800 13px/1 var(--font);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#d6261c;padding:6px 9px 5px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 2px 6px rgba(214,38,28,.35);flex:none}
 @media (max-width:420px){.logo{gap:7px}.logo b{font-size:15px!important}.logo .mark{width:28px;height:28px}.logo .beta{font-size:11px;padding:5px 7px 4px}}
 /* the narrowest phones: the beta tag goes so the log-in button fits */
@@ -155,7 +153,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 }
 @media (min-width:700px) and (max-width:820px){
   .nav .logo b{font-size:19px}
-  .nav .tb-season{display:none}
 }
 
 /* tablets (touch screens up to 1439px): the A and B teams lie in a row of five, as on a wide desktop,
