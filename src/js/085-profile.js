@@ -67,7 +67,7 @@ function profileView() {
     best = L.slice().sort((a, b) => b.total - a.total)[0];
 
   return `<section class="pf-hero" aria-labelledby="pfT">
-   <div class="pf-txt"><div class="pf-id"><label class="pf-av" for="avFile" title="${myAv ? "Byt bild" : "Lägg till en bild"}">${mgrDot(me, 1)}${pfIc("cam")}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}><div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+   <div class="pf-txt"><div class="pf-id"><label class="pf-av" for="avFile" title="${myAv ? "Byt bild" : "Lägg till en bild"}">${mgrDot(me, 1)}${pfIc("cam")}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}><div><h2 id="pfT"${(myTeam || me.name).length > 16 ? ' class="long"' : ""}>${esc(myTeam || me.name)}</h2>${myTeam ? `<div class="sub">${esc(me.name)}</div>` : ""}${cloud.email ? `<small class="pf-mail">${esc(cloud.email)}</small>` : ""}</div></div></div></section>
   <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${pfMedals()}
   ${badgeAdmin(cloud.uid)}

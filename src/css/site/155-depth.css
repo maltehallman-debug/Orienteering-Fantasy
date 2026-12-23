@@ -101,3 +101,14 @@
 /* the logo: the cup and the ribbon have their own sides in the drawing (page.html), the name gets the same edge and shade */
 .map .nav .logo .mark{filter:drop-shadow(0 2px 2px rgba(0,14,30,.5))}
 .map .nav .logo b{text-shadow:0 1px 0 #6f93b0,0 3px 4px rgba(0,14,30,.55)}
+
+/* the picture and the menu in the header: two round buttons that stand out from the blue */
+@media (max-width:1099px){
+  .hdr-r:not(#_){gap:9px!important;align-items:center}
+  .map #mgr.acct:not(#_){padding:0!important;border-radius:50%!important;transform:none}
+  .map #mgr.acct .dot:not(#_){width:34px!important;height:34px!important;font-size:14px!important;background:var(--d-gold)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 var(--d-gold-edge),0 7px 10px -3px rgba(0,16,34,.75)!important;transition:translate .1s ease-out,box-shadow .1s ease-out}
+  .map #mgr.acct .dot.ph:not(#_){background:#fff!important;padding:2px!important;box-sizing:border-box;box-shadow:0 3px 0 #9db2c5,0 7px 10px -3px rgba(0,16,34,.75)!important}
+  .map #hmenu:not(#_){width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#2a7cbb,#0f5a94 55%,#0b4f86);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #002443,0 7px 10px -3px rgba(0,16,34,.75);transform:none;transition:translate .1s ease-out,box-shadow .1s ease-out}
+  .map #hmenu svg:not(#_){width:20px;height:20px}
+  .map #mgr.acct:active .dot:not(#_#_),.map #hmenu:not(#_):is(:active,[aria-expanded="true"]){translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 #002443!important}
+}

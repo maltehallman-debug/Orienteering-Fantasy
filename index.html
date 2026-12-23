@@ -3402,7 +3402,12 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 /* the paper grain lies on the page itself, not on a layer fixed to the screen: Safari on a phone shows the page behind its
    address bar too, where nothing fixed is drawn, and the grain ended in a line there */
 .map .terrain{display:none}
-html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px}
+/* the white is painted as a picture; the colour under it is what a phone shows above the page when it is pulled down (and
+   behind the clock): the header's blue. Further down the page it is white, for the other end (edge() in 142-map-stage.js) */
+html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(#fff,#fff) #003c68}html.map.low{background-color:#fff}
+/* Safari takes the colour behind the clock from what is fixed at the top edge, and the header is clear at the top of the page */
+#inktop{display:none}
+@media (max-width:1099px) and (pointer:coarse){.map:not(.gated) body:not(:has(.demobar)) #inktop{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:61;background:#003c68;pointer-events:none}}
 .map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .map.gated #paper{display:none}
 .map #paper canvas{position:absolute;left:0;top:0}
@@ -3688,6 +3693,17 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* the logo: the cup and the ribbon have their own sides in the drawing (page.html), the name gets the same edge and shade */
 .map .nav .logo .mark{filter:drop-shadow(0 2px 2px rgba(0,14,30,.5))}
 .map .nav .logo b{text-shadow:0 1px 0 #6f93b0,0 3px 4px rgba(0,14,30,.55)}
+
+/* the picture and the menu in the header: two round buttons that stand out from the blue */
+@media (max-width:1099px){
+  .hdr-r:not(#_){gap:9px!important;align-items:center}
+  .map #mgr.acct:not(#_){padding:0!important;border-radius:50%!important;transform:none}
+  .map #mgr.acct .dot:not(#_){width:34px!important;height:34px!important;font-size:14px!important;background:var(--d-gold)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 var(--d-gold-edge),0 7px 10px -3px rgba(0,16,34,.75)!important;transition:translate .1s ease-out,box-shadow .1s ease-out}
+  .map #mgr.acct .dot.ph:not(#_){background:#fff!important;padding:2px!important;box-sizing:border-box;box-shadow:0 3px 0 #9db2c5,0 7px 10px -3px rgba(0,16,34,.75)!important}
+  .map #hmenu:not(#_){width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#2a7cbb,#0f5a94 55%,#0b4f86);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #002443,0 7px 10px -3px rgba(0,16,34,.75);transform:none;transition:translate .1s ease-out,box-shadow .1s ease-out}
+  .map #hmenu svg:not(#_){width:20px;height:20px}
+  .map #mgr.acct:active .dot:not(#_#_),.map #hmenu:not(#_):is(:active,[aria-expanded="true"]){translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 #002443!important}
+}
 /* ---- the runner's card on the map theme: a player card (067-runner-card.js) ----
    --pc-shape the outline, --pc-fr the metal frame, --pc-bgc the stock, --pc-ink the print, --pc-s1/2/3 the bust, --pc-side the thickness.
    A boosted card keeps its metal and says so with the yellow mark. */
@@ -4056,6 +4072,9 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 /* ---------- the profile page (085-profile.js): the picture, the numbers, the medal shelf and the lists ---------- */
 .pf-av{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hero .pf-id .pf-av .mdot.big{width:76px!important;height:76px!important;font-size:30px!important}
+.pf-hero h2:not(#_){text-wrap:balance}
+.pf-mail{display:block;margin-top:3px;font:500 12px/1.35 var(--font);color:var(--map-ink-2);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map .pf-av .mdot.big:not(#_){box-shadow:inset 0 2px 1px rgba(255,255,255,.75),0 0 0 3px #fff,0 7px 0 1px #a9bccd,0 16px 22px -6px rgba(0,16,34,.7)!important}
 .pf-av .pf-ic{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--d-gold-edge),0 5px 8px -2px rgba(0,16,34,.6);transition:translate .12s}
 .pf-av .pf-ic svg{width:18px;height:18px}.pf-av:active .pf-ic{translate:0 2px}
 .pf-av:has(+input:focus-visible) .mdot{outline:3px solid #ffe74d;outline-offset:3px}
@@ -4101,7 +4120,8 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
 .map .sbars i{width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#1f78bb,#003c68 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #00213c}
 .map .sbars .v{font:700 17px/1 "Barlow Condensed",var(--font);color:#003c68}
 .dx .sbars .nx i:not(#_){height:30px;background:linear-gradient(180deg,#d9e2ea,#eef3f7);box-shadow:inset 0 2px 3px rgba(0,40,71,.2),0 1px 0 #fff}
-@media (max-width:640px){.pf-hero .pf-id>div:not(#_){padding-right:52px}.pf-hero h2:not(#_){font-size:25px!important}}
+@media (max-width:640px){/* the name has the whole width: it stands below the control */
+  .pf-hero:not(#_){padding-top:32px}.pf-hero h2:not(#_){font-size:27px!important}.pf-hero h2.long:not(#_){font-size:22px!important;line-height:1.12!important}}
 @media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}
 /* the icons of the pages (tabIcon() in 040-chrome.js): lines, and on top the filled icon, which rises like a liquid from below
    when the page opens and sinks away when it is left. The surface is the upper edge of the clip */
@@ -4353,6 +4373,7 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
  <p class="g-foot g-links"><a href="/om/">Om spelet</a> · <a href="/integritet/">Integritetspolicy</a> · <a href="/villkor/">Villkor</a></p>
 </div></div>
 <div class="terrain" aria-hidden="true"><div class="par" id="par"><svg id="terrain" preserveAspectRatio="xMidYMid slice"></svg></div></div>
+<div id="inktop" aria-hidden="true"></div>
 <header class="nav"><div class="container nav-inner">
   <button class="logo" type="button" data-tab="home" aria-label="Fantasy Orientering, beta, till startsidan">
     <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="580"><stop stop-color="#fff6b0"/><stop offset=".3" stop-color="#ffe74d"/><stop offset="1" stop-color="#f3c81a"/></linearGradient><linearGradient id="lgW" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="700"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d5e0ea"/></linearGradient></defs><g transform="translate(-.4 -.9) scale(.0322)"><g transform="translate(0 30)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#7f9ab2"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#a27a00"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#a27a00" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="#a27a00"/></g></g><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="url(#lgG)"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="url(#lgG)" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="url(#lgG)"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><g transform="translate(0 32)"><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#6f8aa3"/></g><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#dfe7ee"/><g transform="translate(0 32)"><rect x="190" y="530" width="700" height="150" rx="8" fill="#7f9ab2"/></g><rect x="190" y="530" width="700" height="150" rx="8" fill="url(#lgW)"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
@@ -10070,7 +10091,7 @@ function profileView() {
     best = L.slice().sort((a, b) => b.total - a.total)[0];
 
   return `<section class="pf-hero" aria-labelledby="pfT">
-   <div class="pf-txt"><div class="pf-id"><label class="pf-av" for="avFile" title="${myAv ? "Byt bild" : "Lägg till en bild"}">${mgrDot(me, 1)}${pfIc("cam")}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}><div><h2 id="pfT">${esc(myTeam || me.name)}</h2><div class="sub">${[myTeam ? esc(me.name) : "", esc(cloud.email || "")].filter(Boolean).join(" · ")}</div></div></div></div></section>
+   <div class="pf-txt"><div class="pf-id"><label class="pf-av" for="avFile" title="${myAv ? "Byt bild" : "Lägg till en bild"}">${mgrDot(me, 1)}${pfIc("cam")}</label><input type="file" id="avFile" accept="image/*" hidden ${avBusy ? "disabled" : ""}><div><h2 id="pfT"${(myTeam || me.name).length > 16 ? ' class="long"' : ""}>${esc(myTeam || me.name)}</h2>${myTeam ? `<div class="sub">${esc(me.name)}</div>` : ""}${cloud.email ? `<small class="pf-mail">${esc(cloud.email)}</small>` : ""}</div></div></div></section>
   <div class="kv"><div><span>Poäng</span><b>${fp(state.total)}</b></div><div><span>Omgångar</span><b>${L.length}</b></div><div><span>Bästa</span><b>${best ? fp(best.total) : "–"}</b></div><div><span>Chips</span><b>${E.CHIPS.filter((c) => !state.chips[c]).length}${DX ? "/" + E.CHIPS.length : ""}</b></div></div>
   ${pfMedals()}
   ${badgeAdmin(cloud.uid)}
@@ -14032,7 +14053,11 @@ const stage =
           W * 0.83,
           Math.max(
             document.querySelector("body>.container").offsetTop + 26,
-            document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
+            document.querySelector(".intro")
+              ? 128
+              : /* a long name on the profile runs under it */ document.querySelector(".pf-hero")
+                ? 0
+                : Math.min(top * 0.42 + 24, 190),
           ),
         ];
       /* the visitor's page has cards beside its title: the start is above them */
@@ -14743,6 +14768,7 @@ const stage =
     /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
       root.classList.toggle("on-map", !gate && scrollY < 8);
+      root.classList.toggle("low", scrollY > (root.scrollHeight - innerHeight) / 2 && scrollY > 8);
       /* the tab bar's icons: white while the map is behind them */
       root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);
       if (!gate && lay()) draw();

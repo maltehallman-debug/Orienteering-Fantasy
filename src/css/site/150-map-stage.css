@@ -19,7 +19,12 @@
 /* the paper grain lies on the page itself, not on a layer fixed to the screen: Safari on a phone shows the page behind its
    address bar too, where nothing fixed is drawn, and the grain ended in a line there */
 .map .terrain{display:none}
-html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px}
+/* the white is painted as a picture; the colour under it is what a phone shows above the page when it is pulled down (and
+   behind the clock): the header's blue. Further down the page it is white, for the other end (edge() in 142-map-stage.js) */
+html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(#fff,#fff) #003c68}html.map.low{background-color:#fff}
+/* Safari takes the colour behind the clock from what is fixed at the top edge, and the header is clear at the top of the page */
+#inktop{display:none}
+@media (max-width:1099px) and (pointer:coarse){.map:not(.gated) body:not(:has(.demobar)) #inktop{display:block;position:fixed;top:0;left:0;right:0;height:5px;z-index:61;background:#003c68;pointer-events:none}}
 .map #paper{position:absolute;inset:0;z-index:-1;overflow:clip;pointer-events:none}
 .map.gated #paper{display:none}
 .map #paper canvas{position:absolute;left:0;top:0}

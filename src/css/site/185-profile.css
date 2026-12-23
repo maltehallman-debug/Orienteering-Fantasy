@@ -1,6 +1,9 @@
 /* ---------- the profile page (085-profile.js): the picture, the numbers, the medal shelf and the lists ---------- */
 .pf-av{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hero .pf-id .pf-av .mdot.big{width:76px!important;height:76px!important;font-size:30px!important}
+.pf-hero h2:not(#_){text-wrap:balance}
+.pf-mail{display:block;margin-top:3px;font:500 12px/1.35 var(--font);color:var(--map-ink-2);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map .pf-av .mdot.big:not(#_){box-shadow:inset 0 2px 1px rgba(255,255,255,.75),0 0 0 3px #fff,0 7px 0 1px #a9bccd,0 16px 22px -6px rgba(0,16,34,.7)!important}
 .pf-av .pf-ic{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--d-gold-edge),0 5px 8px -2px rgba(0,16,34,.6);transition:translate .12s}
 .pf-av .pf-ic svg{width:18px;height:18px}.pf-av:active .pf-ic{translate:0 2px}
 .pf-av:has(+input:focus-visible) .mdot{outline:3px solid #ffe74d;outline-offset:3px}
@@ -46,5 +49,6 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
 .map .sbars i{width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#1f78bb,#003c68 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #00213c}
 .map .sbars .v{font:700 17px/1 "Barlow Condensed",var(--font);color:#003c68}
 .dx .sbars .nx i:not(#_){height:30px;background:linear-gradient(180deg,#d9e2ea,#eef3f7);box-shadow:inset 0 2px 3px rgba(0,40,71,.2),0 1px 0 #fff}
-@media (max-width:640px){.pf-hero .pf-id>div:not(#_){padding-right:52px}.pf-hero h2:not(#_){font-size:25px!important}}
+@media (max-width:640px){/* the name has the whole width: it stands below the control */
+  .pf-hero:not(#_){padding-top:32px}.pf-hero h2:not(#_){font-size:27px!important}.pf-hero h2.long:not(#_){font-size:22px!important;line-height:1.12!important}}
 @media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}

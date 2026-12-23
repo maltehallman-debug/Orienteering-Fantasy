@@ -163,7 +163,11 @@ const stage =
           W * 0.83,
           Math.max(
             document.querySelector("body>.container").offsetTop + 26,
-            document.querySelector(".intro") ? 128 : Math.min(top * 0.42 + 24, 190),
+            document.querySelector(".intro")
+              ? 128
+              : /* a long name on the profile runs under it */ document.querySelector(".pf-hero")
+                ? 0
+                : Math.min(top * 0.42 + 24, 190),
           ),
         ];
       /* the visitor's page has cards beside its title: the start is above them */
@@ -874,6 +878,7 @@ const stage =
     /* the phone header is part of the map at the top of the page and turns to glass as soon as anything slides under it */
     function edge() {
       root.classList.toggle("on-map", !gate && scrollY < 8);
+      root.classList.toggle("low", scrollY > (root.scrollHeight - innerHeight) / 2 && scrollY > 8);
       /* the tab bar's icons: white while the map is behind them */
       root.classList.toggle("tb-dark", !gate && scrollY + innerHeight - 40 < top - 10);
       if (!gate && lay()) draw();
