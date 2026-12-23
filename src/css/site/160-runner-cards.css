@@ -30,7 +30,7 @@
 .map .pc-top b{font:700 25cqw/.86 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .map .pc-top b.l{font-size:19cqw;line-height:1.13}
 .map .pc-top small{font:600 max(9px,10cqw)/1 var(--display);margin-top:1.8cqw}
-.map .pc-top small:nth-child(2):not(:last-child){font-size:max(8px,7.4cqw);margin-top:.6cqw}
+.map .pc-top b i{margin-left:.04em;font-size:.56em;font-style:normal;letter-spacing:0}
 .map .pc-tags{right:9cqw;top:13cqw;display:flex;gap:1cqw}
 .map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}

@@ -45,27 +45,44 @@ function liveNow() {
   const rows = p.squad
     .map((i, k) => {
       const mu = multOf(i, p.squad, p.chip, cap),
-        runs = E.hist[i].filter((h) => evs.has(h.ev)),
-        wait = entOf(i, r).filter((u) => u.date >= TODAY && !runs.some((h) => D.events[h.ev].date === u.date));
-      return { i, k, mu, runs, wait, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
+        runs = E.hist[i].filter((h) => evs.has(h.ev));
+      return { i, k, mu, ran: runs.length > 0, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
     })
     .sort((a, b) => b.pts - a.pts || a.k - b.k);
   return { r, p, rows, tot: rows.reduce((a, x) => a + x.pts, 0) };
 }
+/* the same for the latest finished round, shown until the next one starts; with where you placed among everyone */
+function lastPlayed() {
+  if (!isLive()) return null;
+  const l = state.log.filter((x) => isFinal(x.round) && !D.rounds[x.round].skip).pop();
+  if (!l) return null;
+  const r = l.round,
+    rows = l.squad
+      .map((i, k) => {
+        const mu = multOf(i, l.squad, l.chip, l.capLive);
+        return { i, k, mu, ran: E.starts[r][i] > 0, pts: E.pts[r][i] * mu };
+      })
+      .sort((a, b) => b.pts - a.pts || a.k - b.k),
+    all = (leagueRows.GLOBAL || []).filter((m) => m.by[r]),
+    me = all.find((m) => m.id === cloud.uid),
+    rank = me ? all.filter((m) => m.by[r].total > me.by[r].total).length + 1 : 0;
+  return { r, p: l, rows, tot: l.total, done: true, cost: l.penalty, place: rank ? `Plats ${rank} av ${all.length}` : "" };
+}
 function liveCard() {
-  const l = liveNow();
+  const l = liveNow() || lastPlayed();
   if (!l) return "";
-  const { r, p, rows, tot } = l;
+  const { r, p, rows, tot, done } = l;
   const BOLT =
     '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show = liveAll ? rows : rows.slice(0, 5);
-  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
+  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b>${done ? `<span class="lv-pl">${l.place}</span>` : `<span class="livedot lv-live">Live</span>`}<span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
    <div class="lv-list">${show
      .map((x) => {
-       return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i === p.captain ? BOLT : ""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts < 0 ? "neg" : x.runs.length ? "pos" : "sub"}">${x.runs.length ? sg(x.pts) : "–"}</b></div>`;
+       return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i === p.captain ? BOLT : ""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts < 0 ? "neg" : x.ran ? "pos" : "sub"}">${x.ran ? sg(x.pts) : "–"}</b></div>`;
      })
      .join("")}</div>
-   ${rows.length > 5 ? `<button type="button" class="lv-more" data-liveall="1">${liveAll ? "Visa färre" : "Visa hela laget"}</button>` : ""}</div>`;
+   ${l.cost ? `<div class="lv-cost"><span>Byten</span><b class="num neg">${sg(-l.cost)}</b></div>` : ""}
+   <div class="lv-ft">${rows.length > 5 ? `<button type="button" class="lv-more" data-liveall="1">${liveAll ? "Visa färre" : "Visa hela laget"}</button>` : ""}${done ? `<button type="button" class="lv-more" data-recapshare="${r}">${shareBusy ? "Skapar bild…" : "Dela"}</button>` : ""}</div>${done && shareMsg ? `<p class="note" style="margin:8px 0 6px">${esc(shareMsg)}</p>` : ""}</div>`;
 }
 let liveAll = false,
   liveCounted = false;
@@ -102,38 +119,6 @@ document.addEventListener("click", (e) => {
     render();
   }
 });
-/* the week in short, for a week after a round has finished: your points, your best and worst pick, where you placed
-   among everyone that round, and a picture to share */
-function recapCard() {
-  if (!isLive() || !state.log.length) return "";
-  const l = state.log[state.log.length - 1],
-    r = l.round,
-    rd = D.rounds[r];
-  if (!isFinal(r) || !rd.end || (Date.parse(TODAY) - Date.parse(rd.end)) / 864e5 > 7) return "";
-  const rows = l.squad.map((i, k) => {
-    const mu = E.teamMult(i, k, l.chip) * (i === l.capLive ? (l.chip === "tc" ? 3 : 2) : 1);
-    return { i, ran: E.starts[r][i] > 0, p: E.pts[r][i] * mu };
-  });
-  const ran = rows.filter((x) => x.ran).sort((a, b) => b.p - a.p),
-    best = ran[0],
-    worst = ran.length > 1 ? ran[ran.length - 1] : null,
-    idle = rows.filter((x) => !x.ran).length;
-  let rank = null,
-    of = null;
-  const G = leagueRows.GLOBAL;
-  if (G && G.length) {
-    const w = G.filter((m) => m.by[r])
-      .map((m) => ({ id: m.id, t: m.by[r].total }))
-      .sort((a, b) => b.t - a.t);
-    of = w.length;
-    const k = w.findIndex((x) => x.id === cloud.uid);
-    if (k >= 0) rank = w.filter((x) => x.t > w[k].t).length + 1;
-  }
-  return `<div class="card recap"><span class="eyebrow">Din vecka · ${esc(rdName(rd))}</span>
-   <div class="rc-top"><div><b class="num rc-big">${fp(l.total)}</b><span class="sub">poäng${rank ? ` · plats ${rank} av ${of}` : ""}</span></div><button class="btn on" data-recapshare="${r}">${shareBusy ? "Skapar bild…" : "Dela din vecka"}</button></div>
-   <div class="rc-grid">${best ? `<div><span class="sub">Bästa val</span><b>${esc(nameOf(best.i))}</b><span class="pos">${sg(best.p)}</span></div>` : ""}${worst ? `<div><span class="sub">Sämsta val</span><b>${esc(nameOf(worst.i))}</b><span class="${worst.p < 0 ? "neg" : ""}">${sg(worst.p)}</span></div>` : ""}<div><span class="sub">Sprang inte</span><b>${idle} av ${rows.length}</b><span class="sub">${l.penalty ? "avdrag " + fp(l.penalty) : "inget avdrag"}</span></div></div>
-   ${shareMsg ? `<p class="note" style="margin:10px 0 0">${esc(shareMsg)}</p>` : ""}</div>`;
-}
 let rivAsked = "";
 function rivalCard() {
   const id = rivalId();

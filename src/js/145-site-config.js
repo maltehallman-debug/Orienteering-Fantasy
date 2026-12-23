@@ -27,7 +27,6 @@ const CFG_FLAGS = {
   "hem.arets_manager": ".hm-lg",
   "hem.topplistor": ".hm-rail",
   "hem.live": ".livecard",
-  "hem.sammanfattning": ".recap",
   "hem.rival": "#view .card.rival",
   "lag.autofyll": ".autofill",
   "lag.lopp": ".side .fixtures",

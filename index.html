@@ -269,10 +269,7 @@ html,body{color-scheme:only light}
 .h2h-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.h2h-r.same{opacity:.55}.h2h-n{min-width:0;font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere}.h2h-n small{display:block;font-weight:500;font-size:11.5px;color:var(--text-2)}.h2h-b{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#c4007f;padding:1px 6px;border-radius:999px}
 .card.rival{cursor:pointer;margin-bottom:16px}
 .livecard{margin-bottom:16px}
-.recap{margin-bottom:16px}
-.rc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.rc-top>div{display:flex;align-items:baseline;gap:10px}.rc-big{font-size:48px;font-weight:900;line-height:1}
-.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rc-grid>div{display:grid;gap:2px;padding:12px;border-radius:14px;background:rgba(0,60,104,.06);min-width:0}.rc-grid b{overflow-wrap:anywhere;line-height:1.2}.rc-grid .pos,.rc-grid .neg{font-weight:800}
-@media (max-width:560px){.rc-grid{grid-template-columns:1fr 1fr}}.lc-tot{font-size:30px;font-weight:900}.lc-tot small{font-size:14px;color:var(--text-2)}.lv-p{font-size:20px;font-weight:900;min-width:44px;text-align:right}
+.lc-tot{font-size:30px;font-weight:900}.lc-tot small{font-size:14px;color:var(--text-2)}.lv-p{font-size:20px;font-weight:900;min-width:44px;text-align:right}
 .autofill{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.autofill .sub{font-size:13px}
 .rmline{margin:18px 0 0;text-align:center}
 /* Fantasy Orientering. Classic colours: white and slate with one emerald, and a dark mode to match.
@@ -2160,7 +2157,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 @media (max-width:699px){:root,:root[data-theme]{--ds-fs-h2:24px;--ds-pad:16px}}
 
 /* ---------- boxes ---------- */
-#view .card:not(#_),#view .panel:not(#_),#view .side:not(#_),#view .board:not(#_),#view .hm-card:not(#_),#view .mk-panel:not(#_),#view .livecard:not(#_),#view .recap:not(#_),#view .rival:not(#_),#modal .card:not(#_),.sheet .card:not(#_){border-radius:var(--ds-r-box)!important;background-color:var(--ds-surface)!important;background-image:none!important;
+#view .card:not(#_),#view .panel:not(#_),#view .side:not(#_),#view .board:not(#_),#view .hm-card:not(#_),#view .mk-panel:not(#_),#view .livecard:not(#_),#view .rival:not(#_),#modal .card:not(#_),.sheet .card:not(#_){border-radius:var(--ds-r-box)!important;background-color:var(--ds-surface)!important;background-image:none!important;
   box-shadow:inset 0 0 0 1px var(--ds-line)!important;padding:var(--ds-pad)!important}
 #view .card::before,#view .panel::before,#view .side::before,#view .hm-lg::before{display:none!important}
 #view .card.admin:not(#_){box-shadow:inset 0 0 0 1px var(--ds-line),inset 4px 0 0 var(--ds-yellow)!important}
@@ -3097,6 +3094,10 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
 .lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
 .lv2 .lv-more{display:block;width:100%;margin-top:2px;padding:10px 0 4px;border:0;border-top:1px solid var(--ds-line,#e3e7ec);background:none;font:700 13px/1 var(--font);color:var(--ds-navy,#003c68);cursor:pointer}
+/* a finished round: the place instead of "Live", what the transfers cost, and a button to share it */
+.lv2 .lv-pl{font:600 13px/1.2 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap}
+.lv2 .lv-cost{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec);font:600 14px/1.2 var(--font)}.lv2 .lv-cost b{font-weight:800;font-size:16px}
+.lv2 .lv-ft{display:flex}.lv2 .lv-ft .lv-more{flex:1}
 
 /* the number tiles: all four with the same outline */
 #facts>div,#facts>div+div{box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec)!important}
@@ -3620,9 +3621,9 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   --ds-ink-3:#616e7b;--ds-good:#117a38}
 
 /* boxes: slabs lying on the map, as thick as the buttons and of the same white */
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
   box-shadow:inset 0 2px 0 var(--d-hi),inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--e),0 6px 0 rgba(0,40,71,.1),0 14px 20px -6px rgba(0,34,62,.26),0 30px 46px -20px var(--d-ground)!important}
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival):not(.tbl):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.rival):not(.tbl):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
 
 /* white: buttons, tiles, round controls */
@@ -3743,7 +3744,7 @@ html.map{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .map .pc-top b{font:700 25cqw/.86 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .map .pc-top b.l{font-size:19cqw;line-height:1.13}
 .map .pc-top small{font:600 max(9px,10cqw)/1 var(--display);margin-top:1.8cqw}
-.map .pc-top small:nth-child(2):not(:last-child){font-size:max(8px,7.4cqw);margin-top:.6cqw}
+.map .pc-top b i{margin-left:.04em;font-size:.56em;font-style:normal;letter-spacing:0}
 .map .pc-tags{right:9cqw;top:13cqw;display:flex;gap:1cqw}
 .map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
@@ -7707,7 +7708,7 @@ function homeView() {
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
    <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT" style="--hn:${(first || "").length + 1}">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
-  ${liveCard()}${recapCard()}
+  ${liveCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()
     .slice(0, newsAll ? 8 : 3)
     .map(([d, t, x]) => `<div class="hm-ni"><span class="hm-d">${dshort(d)}</span><div><b>${esc(t)}</b>${newsBody(x)}</div></div>`)
@@ -8418,7 +8419,7 @@ document.addEventListener("submit", (ev) => {
 /* ---- the runner's card on the map theme (MAP): a player card with a metal frame, the rating big up in the corner and the
    runner large and free of any circle. One card everywhere: the team, the points page, the start page, the profile and the big card.
    It says six things: the points (or the class rating), the class, the name, the price, points per week and the club.
-   Sizes come from the card's own width (cqw). o: top (the big figure, else the class rating), sub (small lines under it),
+   Sizes come from the card's own width (cqw). o: top (the points, else the class rating), sub (small lines under it),
    boost, tags, pv (show the photo being chosen) ---- */
 /* no photo yet: an orienteer with a headlamp, its cable and a harness, in the card's own colours */
 /* D classes: a ponytail with a split end behind the head, and on the head the hair combed back from a parting to its tie */
@@ -8440,7 +8441,7 @@ function mapCard(i, o) {
   const top = String(o.top || classRating(i));
   return `<span class="pc-bg">${PC_ART}</span>
     ${ph ? `<span class="pc-face ${/^data:image\/(webp|png)|\.(webp|png)$/.test(ph) ? "pc-cut" : "pc-photo"}"><img src="${esc(ph)}" alt=""></span>` : `<span class="pc-face">${pcBust(ru.k[0] === "D")}</span>`}
-    <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
+    <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}${o.top ? "<i>p</i>" : ""}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
     <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><b>0p</b></span>"}</span>
@@ -8585,8 +8586,8 @@ const kSuf = (v) => {
 };
 function fifaCard(c, k) {
   if (MAP) {
-    const x = c.pts[0] === "×" || c.pts === "–"; /* no points yet: the class rating */
-    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x ? "" : c.pts, sub: x ? [c.cls] : ["poäng", c.cls], boost: c.boost })}</button></span>`;
+    const x = c.pts[0] === "×"; /* the start page before any points: the class rating */
+    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x ? "" : c.pts === "–" ? "0" : c.pts, sub: [c.cls], boost: c.boost })}</button></span>`;
   }
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small>${DX && c.pts[0] === "×" ? "" : `<small>×${c.m}</small>`}</span>
@@ -10880,27 +10881,44 @@ function liveNow() {
   const rows = p.squad
     .map((i, k) => {
       const mu = multOf(i, p.squad, p.chip, cap),
-        runs = E.hist[i].filter((h) => evs.has(h.ev)),
-        wait = entOf(i, r).filter((u) => u.date >= TODAY && !runs.some((h) => D.events[h.ev].date === u.date));
-      return { i, k, mu, runs, wait, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
+        runs = E.hist[i].filter((h) => evs.has(h.ev));
+      return { i, k, mu, ran: runs.length > 0, pts: runs.reduce((a, h) => a + h.pts, 0) * mu };
     })
     .sort((a, b) => b.pts - a.pts || a.k - b.k);
   return { r, p, rows, tot: rows.reduce((a, x) => a + x.pts, 0) };
 }
+/* the same for the latest finished round, shown until the next one starts; with where you placed among everyone */
+function lastPlayed() {
+  if (!isLive()) return null;
+  const l = state.log.filter((x) => isFinal(x.round) && !D.rounds[x.round].skip).pop();
+  if (!l) return null;
+  const r = l.round,
+    rows = l.squad
+      .map((i, k) => {
+        const mu = multOf(i, l.squad, l.chip, l.capLive);
+        return { i, k, mu, ran: E.starts[r][i] > 0, pts: E.pts[r][i] * mu };
+      })
+      .sort((a, b) => b.pts - a.pts || a.k - b.k),
+    all = (leagueRows.GLOBAL || []).filter((m) => m.by[r]),
+    me = all.find((m) => m.id === cloud.uid),
+    rank = me ? all.filter((m) => m.by[r].total > me.by[r].total).length + 1 : 0;
+  return { r, p: l, rows, tot: l.total, done: true, cost: l.penalty, place: rank ? `Plats ${rank} av ${all.length}` : "" };
+}
 function liveCard() {
-  const l = liveNow();
+  const l = liveNow() || lastPlayed();
   if (!l) return "";
-  const { r, p, rows, tot } = l;
+  const { r, p, rows, tot, done } = l;
   const BOLT =
     '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show = liveAll ? rows : rows.slice(0, 5);
-  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b><span class="livedot lv-live">Live</span><span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
+  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b>${done ? `<span class="lv-pl">${l.place}</span>` : `<span class="livedot lv-live">Live</span>`}<span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
    <div class="lv-list">${show
      .map((x) => {
-       return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i === p.captain ? BOLT : ""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts < 0 ? "neg" : x.runs.length ? "pos" : "sub"}">${x.runs.length ? sg(x.pts) : "–"}</b></div>`;
+       return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i === p.captain ? BOLT : ""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts < 0 ? "neg" : x.ran ? "pos" : "sub"}">${x.ran ? sg(x.pts) : "–"}</b></div>`;
      })
      .join("")}</div>
-   ${rows.length > 5 ? `<button type="button" class="lv-more" data-liveall="1">${liveAll ? "Visa färre" : "Visa hela laget"}</button>` : ""}</div>`;
+   ${l.cost ? `<div class="lv-cost"><span>Byten</span><b class="num neg">${sg(-l.cost)}</b></div>` : ""}
+   <div class="lv-ft">${rows.length > 5 ? `<button type="button" class="lv-more" data-liveall="1">${liveAll ? "Visa färre" : "Visa hela laget"}</button>` : ""}${done ? `<button type="button" class="lv-more" data-recapshare="${r}">${shareBusy ? "Skapar bild…" : "Dela"}</button>` : ""}</div>${done && shareMsg ? `<p class="note" style="margin:8px 0 6px">${esc(shareMsg)}</p>` : ""}</div>`;
 }
 let liveAll = false,
   liveCounted = false;
@@ -10937,38 +10955,6 @@ document.addEventListener("click", (e) => {
     render();
   }
 });
-/* the week in short, for a week after a round has finished: your points, your best and worst pick, where you placed
-   among everyone that round, and a picture to share */
-function recapCard() {
-  if (!isLive() || !state.log.length) return "";
-  const l = state.log[state.log.length - 1],
-    r = l.round,
-    rd = D.rounds[r];
-  if (!isFinal(r) || !rd.end || (Date.parse(TODAY) - Date.parse(rd.end)) / 864e5 > 7) return "";
-  const rows = l.squad.map((i, k) => {
-    const mu = E.teamMult(i, k, l.chip) * (i === l.capLive ? (l.chip === "tc" ? 3 : 2) : 1);
-    return { i, ran: E.starts[r][i] > 0, p: E.pts[r][i] * mu };
-  });
-  const ran = rows.filter((x) => x.ran).sort((a, b) => b.p - a.p),
-    best = ran[0],
-    worst = ran.length > 1 ? ran[ran.length - 1] : null,
-    idle = rows.filter((x) => !x.ran).length;
-  let rank = null,
-    of = null;
-  const G = leagueRows.GLOBAL;
-  if (G && G.length) {
-    const w = G.filter((m) => m.by[r])
-      .map((m) => ({ id: m.id, t: m.by[r].total }))
-      .sort((a, b) => b.t - a.t);
-    of = w.length;
-    const k = w.findIndex((x) => x.id === cloud.uid);
-    if (k >= 0) rank = w.filter((x) => x.t > w[k].t).length + 1;
-  }
-  return `<div class="card recap"><span class="eyebrow">Din vecka · ${esc(rdName(rd))}</span>
-   <div class="rc-top"><div><b class="num rc-big">${fp(l.total)}</b><span class="sub">poäng${rank ? ` · plats ${rank} av ${of}` : ""}</span></div><button class="btn on" data-recapshare="${r}">${shareBusy ? "Skapar bild…" : "Dela din vecka"}</button></div>
-   <div class="rc-grid">${best ? `<div><span class="sub">Bästa val</span><b>${esc(nameOf(best.i))}</b><span class="pos">${sg(best.p)}</span></div>` : ""}${worst ? `<div><span class="sub">Sämsta val</span><b>${esc(nameOf(worst.i))}</b><span class="${worst.p < 0 ? "neg" : ""}">${sg(worst.p)}</span></div>` : ""}<div><span class="sub">Sprang inte</span><b>${idle} av ${rows.length}</b><span class="sub">${l.penalty ? "avdrag " + fp(l.penalty) : "inget avdrag"}</span></div></div>
-   ${shareMsg ? `<p class="note" style="margin:10px 0 0">${esc(shareMsg)}</p>` : ""}</div>`;
-}
 let rivAsked = "";
 function rivalCard() {
   const id = rivalId();
@@ -14819,7 +14805,6 @@ const CFG_FLAGS = {
   "hem.arets_manager": ".hm-lg",
   "hem.topplistor": ".hm-rail",
   "hem.live": ".livecard",
-  "hem.sammanfattning": ".recap",
   "hem.rival": "#view .card.rival",
   "lag.autofyll": ".autofill",
   "lag.lopp": ".side .fixtures",

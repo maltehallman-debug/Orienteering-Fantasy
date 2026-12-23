@@ -118,8 +118,8 @@ const kSuf = (v) => {
 };
 function fifaCard(c, k) {
   if (MAP) {
-    const x = c.pts[0] === "×" || c.pts === "–"; /* no points yet: the class rating */
-    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x ? "" : c.pts, sub: x ? [c.cls] : ["poäng", c.cls], boost: c.boost })}</button></span>`;
+    const x = c.pts[0] === "×"; /* the start page before any points: the class rating */
+    return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc pc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">${mapCard(c.i, { top: x ? "" : c.pts === "–" ? "0" : c.pts, sub: [c.cls], boost: c.boost })}</button></span>`;
   }
   return `<span class="lc-w"><span class="lc-shd" aria-hidden="true"></span><button class="lc fifa-${c.tier} ${c.boost ? "cap" : ""}" style="--k:${k}" data-prof="${c.i}" aria-label="${esc(c.full)}">
     <span class="lc-rate"><b>${c.pts}</b><small>${c.cls}</small>${DX && c.pts[0] === "×" ? "" : `<small>×${c.m}</small>`}</span>

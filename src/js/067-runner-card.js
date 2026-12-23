@@ -1,7 +1,7 @@
 /* ---- the runner's card on the map theme (MAP): a player card with a metal frame, the rating big up in the corner and the
    runner large and free of any circle. One card everywhere: the team, the points page, the start page, the profile and the big card.
    It says six things: the points (or the class rating), the class, the name, the price, points per week and the club.
-   Sizes come from the card's own width (cqw). o: top (the big figure, else the class rating), sub (small lines under it),
+   Sizes come from the card's own width (cqw). o: top (the points, else the class rating), sub (small lines under it),
    boost, tags, pv (show the photo being chosen) ---- */
 /* no photo yet: an orienteer with a headlamp, its cable and a harness, in the card's own colours */
 /* D classes: a ponytail with a split end behind the head, and on the head the hair combed back from a parting to its tie */
@@ -23,7 +23,7 @@ function mapCard(i, o) {
   const top = String(o.top || classRating(i));
   return `<span class="pc-bg">${PC_ART}</span>
     ${ph ? `<span class="pc-face ${/^data:image\/(webp|png)|\.(webp|png)$/.test(ph) ? "pc-cut" : "pc-photo"}"><img src="${esc(ph)}" alt=""></span>` : `<span class="pc-face">${pcBust(ru.k[0] === "D")}</span>`}
-    <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
+    <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}${o.top ? "<i>p</i>" : ""}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
     <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><b>0p</b></span>"}</span>

@@ -20,7 +20,7 @@ export const DEVICES = [["mobile", "Mobil", 390, 844], ["tablet", "Surfplatta", 
 /* sections that can be switched on and off as a whole (the site holds the matching selectors) */
 export const FLAGS = [
   ["hem.nyheter", "Nyheter på startsidan"], ["hem.arets_manager", "Årets manager på startsidan"], ["hem.topplistor", "Topplistor på startsidan"],
-  ["hem.live", "Livekortet"], ["hem.sammanfattning", "Veckans sammanfattning"], ["hem.rival", "Rivalkortet"],
+  ["hem.live", "Omgångens kort (live och senaste)"], ["hem.rival", "Rivalkortet"],
   ["lag.autofyll", "Fyll laget automatiskt"], ["lag.lopp", "Veckans lopp på Lag"], ["lag.foton", "Egna foton på löparkort"],
   ["ligor.topplistor", "Topplistor på Ligor"], ["sidfot.knappar", "Knapparna längst ner"], ["topp.nedrakning", "Nedräkningen överst"]];
 

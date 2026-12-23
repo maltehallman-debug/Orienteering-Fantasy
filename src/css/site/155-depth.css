@@ -10,9 +10,9 @@
   --ds-ink-3:#616e7b;--ds-good:#117a38}
 
 /* boxes: slabs lying on the map, as thick as the buttons and of the same white */
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.rival,.gh-how,.gh-f,.gh-end):not(.tbl):not(#_#_),.map #view .side:not(#_#_){--e:var(--d-card);
   box-shadow:inset 0 2px 0 var(--d-hi),inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--e),0 6px 0 rgba(0,40,71,.1),0 14px 20px -6px rgba(0,34,62,.26),0 30px 46px -20px var(--d-ground)!important}
-.map #view :is(.card,.panel,.board,.hm-card,.livecard,.recap,.rival):not(.tbl):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
+.map #view :is(.card,.panel,.board,.hm-card,.livecard,.rival):not(.tbl):not(#_),.map #view .side:not(#_#_){background-color:#fff;background-image:linear-gradient(180deg,#fff 0,#fff 60%,#f1f5f9 100%)}
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
 
 /* white: buttons, tiles, round controls */

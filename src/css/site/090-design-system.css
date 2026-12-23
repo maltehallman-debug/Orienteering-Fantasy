@@ -26,7 +26,7 @@
 @media (max-width:699px){:root,:root[data-theme]{--ds-fs-h2:24px;--ds-pad:16px}}
 
 /* ---------- boxes ---------- */
-#view .card:not(#_),#view .panel:not(#_),#view .side:not(#_),#view .board:not(#_),#view .hm-card:not(#_),#view .mk-panel:not(#_),#view .livecard:not(#_),#view .recap:not(#_),#view .rival:not(#_),#modal .card:not(#_),.sheet .card:not(#_){border-radius:var(--ds-r-box)!important;background-color:var(--ds-surface)!important;background-image:none!important;
+#view .card:not(#_),#view .panel:not(#_),#view .side:not(#_),#view .board:not(#_),#view .hm-card:not(#_),#view .mk-panel:not(#_),#view .livecard:not(#_),#view .rival:not(#_),#modal .card:not(#_),.sheet .card:not(#_){border-radius:var(--ds-r-box)!important;background-color:var(--ds-surface)!important;background-image:none!important;
   box-shadow:inset 0 0 0 1px var(--ds-line)!important;padding:var(--ds-pad)!important}
 #view .card::before,#view .panel::before,#view .side::before,#view .hm-lg::before{display:none!important}
 #view .card.admin:not(#_){box-shadow:inset 0 0 0 1px var(--ds-line),inset 4px 0 0 var(--ds-yellow)!important}
