@@ -33,8 +33,8 @@
 .mk-panel[hidden]{display:none}
 .mk-l{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 @media (hover:hover) and (pointer:fine){.mk-fbtn:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}}.mk-panel{min-width:0;overflow:hidden}
-/* the runner filters: a filter button beside the search opens a panel of labelled menus (native selects, so the
-   phone opens its own picker); with the panel closed, small pills under the search show the sort and each filter */
+/* the runner list's sorting is a row of pills under the search; the filter button beside the search opens a panel, and with
+   it closed every filter in use is a pill that takes it away (the look is finished in 195-runner-list.css) */
 .mk-search{margin-bottom:8px!important}
 .mk-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0}
 .mk-bar::-webkit-scrollbar{display:none}
@@ -42,23 +42,17 @@
   background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
 .mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:5px}
 .mk-pill i{font-style:normal;font-size:11px;line-height:1;opacity:.75}
-.mk-srt::before{content:"";width:9px;height:9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 #view .mk-panel:not(#_){display:grid;gap:14px;padding:16px;border-radius:20px;margin:0 0 12px;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--line,#e5e9ee),0 10px 28px -18px rgba(0,60,104,.35);transform-origin:top right}
 #view .mk-panel[hidden]:not(#_){display:none}
 .mk-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .mk-ph b{font:800 15px/1.2 var(--font);color:var(--text,#0b0f14)}
 .mk-clr{border:0;background:none;cursor:pointer;font:700 13px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:4px 0;touch-action:manipulation}
-.mk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
-.mk-grid .mk-f:first-child{grid-column:1/-1}
-@media (min-width:760px){.mk-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.mk-grid .mk-f:first-child{grid-column:auto}}
 .mk-f{display:grid;gap:6px;min-width:0;cursor:pointer}
 .mk-l{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 .mk-fs{position:relative;display:flex;align-items:center;min-width:0}
 .mk-fs::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--navy,#003c68);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-.mk-fs .mk-dot{position:absolute;left:12px;top:50%;margin-top:-5px;pointer-events:none}
 #view .mk-fs select:not(#_){width:100%;min-width:0;height:44px;min-height:44px;padding:0 34px 0 12px!important;border:0!important;border-radius:12px!important;-webkit-appearance:none;appearance:none;cursor:pointer;
   font:600 16px/1 var(--font)!important;color:var(--text,#0b0f14)!important;background:color-mix(in srgb,var(--navy,#003c68) 5%,var(--surface,#fff))!important;box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5)!important;text-overflow:ellipsis;transition:box-shadow .15s ease,background-color .15s ease}
-#view .mk-fs .mk-dot~select:not(#_){padding-left:30px!important}
 #view .mk-f.on .mk-fs select:not(#_){box-shadow:inset 0 0 0 2px var(--navy,#003c68)!important;background:var(--surface,#fff)!important}
 #view .mk-fs select:not(#_):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--navy,#003c68),0 0 0 4px color-mix(in srgb,var(--navy,#003c68) 18%,transparent)!important}
 .mk-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -68,16 +62,6 @@
 @media (max-width:560px){.mk-done{justify-self:stretch}#view .mk-panel:not(#_){padding:14px}}
 @media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}#view .mk-f:not(.on) .mk-fs select:not(#_):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)!important}}
 #mrows td.mk-none span{position:sticky;left:12px;display:block;max-width:calc(100vw - 88px);white-space:normal;line-height:1.45}
-.mk-tgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.mk-tgs.one{grid-template-columns:minmax(0,1fr)}
-.mk-tg{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 6px;border:0;border-radius:12px;cursor:pointer;font:700 12px/1 var(--font);color:var(--text,#0b0f14);white-space:nowrap;
-  background:color-mix(in srgb,var(--navy,#003c68) 5%,var(--surface,#fff));box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease-out}
-.mk-tg i{flex:none;width:16px;height:16px;border-radius:5px;display:grid;place-items:center;background:var(--surface,#fff);box-shadow:inset 0 0 0 1.5px var(--line-2,#c5ced8);transition:background-color .15s ease,box-shadow .15s ease}
-.mk-tg svg{width:10px;height:10px;fill:none;stroke:var(--navy,#003c68);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.mk-tg.on{background:var(--navy,#003c68);color:#fff;box-shadow:none}
-.mk-tg i{display:none}.mk-tg{padding:0 4px;letter-spacing:-.01em}
-.mk-tg.on i{background:var(--gul,#ffe74d);box-shadow:none}.mk-tg.on svg{opacity:1}
-.mk-tg:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.mk-tg:not(.on):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)}}
 @media (prefers-reduced-motion:no-preference){#view .mk-panel.mk-in{animation:mkIn .24s cubic-bezier(.23,1,.32,1)}@keyframes mkIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}}
 
 /* ===== The box under the team, in the style of the runner list ===== */

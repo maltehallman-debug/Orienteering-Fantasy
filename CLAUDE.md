@@ -61,7 +61,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 030-demo-design | the `DX` look, the week's course and its places |
 | 035-plan | A/B order, chips, boost, auto-save |
 | 040-chrome | tabs and their icons (`TAB_ICON`: lines and filled, look in `190-tab-icons.css`), number tiles, glass effect |
-| 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list, the team page |
+| 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list with its sorting and filters (look in `195-runner-list.css`), the team page |
 | 055-races-launch | races of a week, launch and legal constants |
 | 058-week-calendar | the week calendar: the days on a wheel that stops on whole weeks (`wkWheel()`), races, coming rounds (look in `170-week-calendar.css`) |
 | 060-home | start page (visitor and player), news |
