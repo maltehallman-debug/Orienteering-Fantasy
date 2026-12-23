@@ -51,7 +51,7 @@ function liveNow() {
     .sort((a, b) => b.pts - a.pts || a.k - b.k);
   return { r, p, rows, tot: rows.reduce((a, x) => a + x.pts, 0) };
 }
-/* the same for the latest finished round, shown until the next one starts; with where you placed among everyone */
+/* the same for the latest finished round, shown until the next one starts */
 function lastPlayed() {
   if (!isLive()) return null;
   const l = state.log.filter((x) => isFinal(x.round) && !D.rounds[x.round].skip).pop();
@@ -62,11 +62,8 @@ function lastPlayed() {
         const mu = multOf(i, l.squad, l.chip, l.capLive);
         return { i, k, mu, ran: E.starts[r][i] > 0, pts: E.pts[r][i] * mu };
       })
-      .sort((a, b) => b.pts - a.pts || a.k - b.k),
-    all = (leagueRows.GLOBAL || []).filter((m) => m.by[r]),
-    me = all.find((m) => m.id === cloud.uid),
-    rank = me ? all.filter((m) => m.by[r].total > me.by[r].total).length + 1 : 0;
-  return { r, p: l, rows, tot: l.total, done: true, cost: l.penalty, place: rank ? `Plats ${rank} av ${all.length}` : "" };
+      .sort((a, b) => b.pts - a.pts || a.k - b.k);
+  return { r, p: l, rows, tot: l.total, done: true, cost: l.penalty };
 }
 function liveCard() {
   const l = liveNow() || lastPlayed();
@@ -75,7 +72,7 @@ function liveCard() {
   const BOLT =
     '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>';
   const show = liveAll ? rows : rows.slice(0, 5);
-  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b>${done ? `<span class="lv-pl">${l.place}</span>` : `<span class="livedot lv-live">Live</span>`}<span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
+  return `<div class="card livecard lv2"><div class="lv-hd"><b class="lv-t">${esc(rdName(D.rounds[r]))}</b>${done ? "<span></span>" : `<span class="livedot lv-live">Live</span>`}<span class="lc-tot num" data-livetot="${Math.round(tot / 10)}"><span class="lc-n">${liveCounted ? fp(tot) : 0}</span><small>p</small></span></div>
    <div class="lv-list">${show
      .map((x) => {
        return `<div class="lv-row"><div class="lv-m"><span class="lv-n"><button class="who" data-prof="${x.i}">${esc(nameOf(x.i))}</button>${x.i === p.captain ? BOLT : ""}</span><span class="lv-d">${D.runners[x.i].k} · ×${x.mu}</span></div><b class="lv-p num ${x.pts < 0 ? "neg" : x.ran ? "pos" : "sub"}">${x.ran ? sg(x.pts) : "–"}</b></div>`;

@@ -78,8 +78,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 .lv2 .lv-d .neg{color:var(--ds-bad,#d23b3b)}.lv2 .lv-d .wait{color:var(--ds-ink-3,#8a96a3);font-style:italic}
 .lv2 .lv-p{font:800 16px/1 var(--font)!important;flex:none}
 .lv2 .lv-more{display:block;width:100%;margin-top:2px;padding:10px 0 4px;border:0;border-top:1px solid var(--ds-line,#e3e7ec);background:none;font:700 13px/1 var(--font);color:var(--ds-navy,#003c68);cursor:pointer}
-/* a finished round: the place instead of "Live", what the transfers cost, and a button to share it */
-.lv2 .lv-pl{font:600 13px/1.2 var(--font);color:var(--ds-ink-2,#5b6773);white-space:nowrap}
+/* a finished round: no "Live", what the transfers cost, and a button to share it */
 .lv2 .lv-cost{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec);font:600 14px/1.2 var(--font)}.lv2 .lv-cost b{font-weight:800;font-size:16px}
 .lv2 .lv-ft{display:flex}.lv2 .lv-ft .lv-more{flex:1}
 
