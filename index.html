@@ -8821,8 +8821,7 @@ function roundsView() {
   return `${board}${L.carried ? `<p class="note" style="margin:12px 0 0">Förra omgångens trupp spelade.</p>` : ""}
   `;
 }
-/* ---------- the share picture: drawn on a canvas (1080x1350, 4:5) in the look of the page: the night map, the score
-   and the same cards as on screen ---------- */
+/* ---------- the share picture: drawn on a canvas in the look of the page, with the same cards ---------- */
 let shareBusy = false,
   shareMsg = "";
 const SHAREIC = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
@@ -8896,7 +8895,7 @@ async function drawCard(c, card, x, y, w) {
     even = (a, at) => a.map((col, k) => [at[k], col]);
   /* its side and shadow */
   c.save();
-  c.shadowColor = "rgba(0,14,30,.6)";
+  c.shadowColor = "rgba(0,20,42,.5)";
   c.shadowBlur = 12 * q;
   c.shadowOffsetY = 7 * q;
   cardPath(c, x, y + 2.6 * q, w, h);
@@ -9081,56 +9080,76 @@ function linesImg(size) {
   const m = /^url\("data:image\/svg\+xml,(.*)"\)$/s.exec(getComputedStyle(document.documentElement).getPropertyValue("--map-lines").trim());
   return m ? loadImg("data:image/svg+xml," + m[1].replace("%3Csvg ", `%3Csvg width='${size}' height='${size}' `)) : null;
 }
-/* the share picture: the team, the week's points large, the five cards and the season's numbers on the night map */
+/* the share picture (1080 wide): the page itself, the blue map that fades into white. The points in a ring in the middle with
+   the numbers of the season on both sides, the team's name, and the cards in the same three staggered columns as on the page */
 async function makeShareImage(src) {
   const b = boardData(src);
   if (!b || !b.cards.length) throw new Error("inget lag");
+  const F = "Montserrat,sans-serif",
+    BC = '"Barlow Condensed",sans-serif',
+    YEL = "#ffe74d",
+    SOFT = "#c3d8ea";
   try {
-    await Promise.all(
-      [
-        "800 40px Montserrat",
-        "700 40px Montserrat",
-        "600 40px Montserrat",
-        "500 40px Montserrat",
-        '700 40px "Barlow Condensed"',
-        '600 40px "Barlow Condensed"',
-      ].map((f) => document.fonts.load(f, "Aå0€")),
-    );
+    await Promise.all([800, 700, 600, 500].flatMap((w) => [F, BC].map((f) => document.fonts.load(`${w} 40px ${f}`, "Aå0€"))));
   } catch (e) {}
   const W = 1080,
-    H = 1350,
-    P = 64,
-    cv = document.createElement("canvas"),
-    c = cv.getContext("2d"),
-    F = "Montserrat,sans-serif",
-    YEL = "#ffe74d";
-  cv.width = W;
-  cv.height = H;
-  /* the night map, lit behind the cards */
-  c.fillStyle = cssGrad(c, 0, 0, W, H, 180, [
-    [0, "#003c68"],
-    [0.55, "#00335a"],
-    [1, "#00233f"],
-  ]);
+    CW = 296,
+    CH = CW / 0.7,
+    GX = 20,
+    GY = 24,
+    TOP = 662,
+    H = Math.round(TOP + 2 * CH + GY + 124),
+    canvas = () => {
+      const e = document.createElement("canvas");
+      e.width = W;
+      e.height = H;
+      return [e, e.getContext("2d")];
+    },
+    [cv, c] = canvas();
+  /* the white page, and on it the map with its fade; the contour lines go on from one to the other */
+  c.fillStyle = "#fff";
   c.fillRect(0, 0, W, H);
-  for (const [gx, gy, gr, a] of [
-    [W * 0.86, 0, 780, 1],
-    [W / 2, 720, 640, 0.75],
-  ]) {
-    const g = c.createRadialGradient(gx, gy, 0, gx, gy, gr);
-    g.addColorStop(0, `rgba(20,110,175,${a})`);
-    g.addColorStop(1, "rgba(20,110,175,0)");
-    c.fillStyle = g;
-    c.fillRect(0, 0, W, H);
+  const li = await linesImg(1900),
+    lines = (g) => li && g.drawImage(li, (W - 1900) / 2, 330 - 950, 1900, 1900);
+  {
+    const [e, g] = canvas();
+    lines(g);
+    lines(g);
+    g.globalCompositeOperation = "source-in";
+    g.fillStyle = "#003c68";
+    g.fillRect(0, 0, W, H);
+    c.globalAlpha = 0.4;
+    c.drawImage(e, 0, 0);
+    c.globalAlpha = 1;
   }
-  const li = await linesImg(1700);
-  if (li) c.drawImage(li, (W - 1700) / 2, 720 - 850, 1700, 1700);
-  /* t: the text, smaller until it is at most max wide */
-  const txt = (t, x, y, weight, size, col, al = "left", max = 0, fam = F) => {
+  {
+    const [e, g] = canvas(),
+      end = 1060;
+    g.fillStyle = cssGrad(g, 0, 0, W, end, 180, [
+      [0, "#003c68"],
+      [0.5, "#003c68"],
+      [1, "#0b5590"],
+    ]);
+    g.fillRect(0, 0, W, end);
+    const l = g.createRadialGradient(W / 2, 330, 0, W / 2, 330, 640);
+    l.addColorStop(0, "rgba(28,122,190,.8)");
+    l.addColorStop(1, "rgba(28,122,190,0)");
+    g.fillStyle = l;
+    g.fillRect(0, 0, W, end);
+    lines(g);
+    g.globalCompositeOperation = "destination-in";
+    const m = g.createLinearGradient(0, 640, 0, end);
+    [1, 0.86, 0.5, 0.16, 0].forEach((a, k) => m.addColorStop([0, 0.18, 0.44, 0.72, 1][k], `rgba(0,0,0,${a})`));
+    g.fillStyle = m;
+    g.fillRect(0, 0, W, H);
+    c.drawImage(e, 0, 0);
+  }
+  /* a line of text, smaller until it is at most max wide; its width */
+  const txt = (t, x, y, weight, size, col, al = "center", max = 0, fam = F) => {
     c.fillStyle = col;
     c.textAlign = al;
     c.textBaseline = "alphabetic";
-    if ("letterSpacing" in c) c.letterSpacing = (fam === F && size > 40 ? -0.03 * size : 0) + "px";
+    if ("letterSpacing" in c) c.letterSpacing = (fam === F && size > 40 ? -0.025 * size : 0) + "px";
     c.font = `${weight} ${size}px ${fam}`;
     while (max && c.measureText(t).width > max && size > 20) c.font = `${weight} ${(size -= 2)}px ${fam}`;
     c.fillText(t, x, y);
@@ -9138,89 +9157,128 @@ async function makeShareImage(src) {
     if ("letterSpacing" in c) c.letterSpacing = "0px";
     return w;
   };
-  /* the logo and the game's name */
-  const mk = document.querySelector(".logo .mark");
-  let lx = P;
-  if (mk) {
-    const cl = mk.cloneNode(true);
-    cl.removeAttribute("width");
-    cl.removeAttribute("height");
-    cl.removeAttribute("class");
-    const im = await svgImg(cl.outerHTML.replace(/ xmlns="[^"]*"/, ""), 352, 280);
-    if (im) {
-      c.drawImage(im, P - 4, 50, 88, 70);
-      lx = P + 100;
-    }
-  }
-  lx += txt("Fantasy ", lx, 98, 500, 32, "#fff");
-  txt("Orientering", lx, 98, 800, 32, "#fff");
-  /* the round and the team on the left, the points on the right */
-  const sc = b.x ? fp(b.score) : "";
-  let sw = 0;
-  if (sc) {
-    const BC = '"Barlow Condensed",sans-serif';
+  const shade = (a, blur, dy, draw) => {
     c.save();
-    c.shadowColor = "rgba(0,14,30,.5)";
-    c.shadowBlur = 18;
-    c.shadowOffsetY = 8;
-    const pw = txt("p", W - P, 268, 700, 84, YEL, "right", 0, BC);
-    sw = pw + 6 + txt(sc, W - P - pw - 6, 268, 700, 190, YEL, "right", 0, BC);
+    c.shadowColor = `rgba(0,14,30,${a})`;
+    c.shadowBlur = blur;
+    c.shadowOffsetY = dy;
+    draw();
+    c.restore();
+  };
+  /* the logo and the game's name, in the middle */
+  {
+    const mk = document.querySelector(".logo .mark"),
+      cl = mk && mk.cloneNode(true);
+    if (cl) ["width", "height", "class"].forEach((a) => cl.removeAttribute(a));
+    const im = cl && (await svgImg(cl.outerHTML.replace(/ xmlns="[^"]*"/, ""), 440, 350)),
+      lw = im ? 110 : 0,
+      gap = im ? 20 : 0;
+    c.font = `500 40px ${F}`;
+    const w1 = c.measureText("Fantasy ").width;
+    c.font = `800 40px ${F}`;
+    const x = (W - lw - gap - w1 - c.measureText("Orientering").width) / 2;
+    if (im) c.drawImage(im, x, 46, 110, 87.5);
+    shade(0.4, 6, 3, () => {
+      txt("Fantasy", x + lw + gap, 106, 500, 40, "#fff", "left");
+      txt("Orientering", x + lw + gap + w1, 106, 800, 40, "#fff", "left");
+    });
+  }
+  /* the ring: a groove in the map, and in it how the points stand against the best of the week */
+  const gx = W / 2,
+    gy = 352,
+    gr = 158,
+    ring = (to, w, col) => {
+      c.beginPath();
+      c.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * to));
+      c.lineWidth = w;
+      c.strokeStyle = col;
+      c.stroke();
+    };
+  c.lineCap = "round";
+  ring(1, 30, "rgba(255,255,255,.3)");
+  ring(1, 27, "#00294a");
+  if (b.frac > 0) {
+    shade(0.6, 10, 5, () => ring(b.frac, 19, "#c79f00"));
+    c.save();
+    c.translate(0, -2.5);
+    ring(
+      b.frac,
+      17,
+      cssGrad(c, gx - gr, gy - gr, 2 * gr, 2 * gr, 180, [
+        [0, "#fff4a6"],
+        [0.5, "#ffe74d"],
+        [1, "#ffd81c"],
+      ]),
+    );
     c.restore();
   }
-  const room = W - 2 * P - (sw ? sw + 40 : 0);
-  txt(`${rdName(b.rd)} · ${b.team === "B" ? "B-laget" : "A-laget"}`, P, 170, 700, 28, YEL, "left", room);
-  txt(b.me, P, b.mgr ? 232 : 240, 800, 58, "#fff", "left", room);
-  if (b.mgr) txt(b.mgr, P, 274, 500, 28, "#c3d8ea", "left", room);
-  /* the cards: three and two */
-  const CW = 268,
-    CH = CW / 0.7,
-    gx = 30,
-    gy = 24,
-    top = 318,
-    rows = b.cards.length > 3 ? [b.cards.slice(0, 3), b.cards.slice(3)] : [b.cards];
-  let y = top + (rows.length < 2 ? (CH + gy) / 2 : 0);
-  for (const row of rows) {
-    let x = (W - row.length * CW - (row.length - 1) * gx) / 2;
-    for (const k of row) {
-      await drawCard(c, { ...k, price: fm(E.price(k.i, pr())) }, x, y, CW); /* the price as on screen: today's */
-      x += CW + gx;
-    }
-    y += CH + gy;
-  }
-  /* the season's numbers beside each other on glass */
-  const S = [
-      ["Totalt", fp(b.total) + "p"],
-      ["Veckans högsta", b.best !== null ? fp(b.best) + "p" : "–"],
-      ["Byten", String(b.tr)],
-    ],
-    ty = 1150,
-    th = 112,
-    tw = (W - 2 * P - 2 * 20) / 3;
-  S.forEach(([l, v], k) => {
-    const x = P + k * (tw + 20);
-    c.save();
-    c.shadowColor = "rgba(0,14,30,.4)";
-    c.shadowBlur = 24;
-    c.shadowOffsetY = 10;
-    roundRect(c, x, ty, tw, th, 28);
-    c.fillStyle = cssGrad(c, x, ty, tw, th, 180, [
-      [0, "#1b70af"],
-      [1, "#0f5790"],
-    ]);
-    c.fill();
-    c.restore();
-    c.lineWidth = 2;
-    c.strokeStyle = cssGrad(c, x, ty, tw, th, 180, [
-      [0, "rgba(255,255,255,.65)"],
-      [0.5, "rgba(255,255,255,.15)"],
-      [1, "rgba(255,255,255,.3)"],
-    ]);
-    roundRect(c, x + 1, ty + 1, tw - 2, th - 2, 27);
-    c.stroke();
-    txt(l, x + tw / 2, ty + 38, 600, 22, "#d5e6f4", "center");
-    txt(v, x + tw / 2, ty + 91, 700, 54, YEL, "center", 0, '"Barlow Condensed",sans-serif');
+  /* the points and their p, together in the middle of the ring */
+  shade(0.5, 14, 6, () => {
+    const t = fp(b.score);
+    let size = 166,
+      w,
+      u;
+    do {
+      size -= 4;
+      c.font = `700 ${size}px ${BC}`;
+      w = c.measureText(t).width;
+      c.font = `700 ${size * 0.42}px ${BC}`;
+      u = c.measureText("p").width + 5;
+    } while (w + u > 236);
+    const x = gx - (w + u) / 2,
+      y = gy + size * 0.33;
+    txt(t, x, y, 700, size, "#fff", "left", 0, BC);
+    txt("p", x + w + 5, y, 700, size * 0.42, "#fff", "left", 0, BC);
   });
-  txt("fantasyorientering.se", W / 2, H - 36, 600, 26, "#c3d8ea", "center");
+  txt(rdName(b.rd), gx, gy + 128, 700, 27, YEL, "center", 210);
+  /* the numbers on both sides, on glass */
+  [
+    ["Byten", String(b.tr)],
+    ["Spelare", b.players ? String(b.players) : "–"],
+    ["Totalt", fp(b.total) + "p"],
+    ["Högsta", b.best !== null ? fp(b.best) + "p" : "–"],
+  ].forEach(([l, v], k) => {
+    const w = 224,
+      h = 134,
+      x = k < 2 ? 76 : W - 76 - w,
+      y = 208 + (k % 2) * (h + 20);
+    shade(0.45, 24, 12, () => {
+      roundRect(c, x, y, w, h, 30);
+      c.fillStyle = cssGrad(c, x, y, w, h, 180, [
+        [0, "#2a7fbe"],
+        [0.4, "#13629f"],
+        [1, "#0f5790"],
+      ]);
+      c.fill();
+    });
+    roundRect(c, x + 1, y + 1, w - 2, h - 2, 29);
+    c.lineWidth = 2;
+    c.strokeStyle = cssGrad(c, x, y, w, h, 180, [
+      [0, "rgba(255,255,255,.75)"],
+      [0.5, "rgba(255,255,255,.15)"],
+      [1, "rgba(255,255,255,.35)"],
+    ]);
+    c.stroke();
+    txt(l, x + w / 2, y + 45, 600, 24, "#d5e6f4");
+    txt(v, x + w / 2, y + 109, 700, 66, YEL, "center", w - 30, BC);
+  });
+  /* the team */
+  shade(0.4, 8, 4, () => txt(b.me, W / 2, 586, 800, 54, "#fff", "center", W - 150));
+  txt([b.mgr, b.team === "B" ? "B-laget" : "A-laget"].filter(Boolean).join(" · "), W / 2, 628, 500, 28, SOFT, "center", W - 150);
+  /* the cards: 0 and 3 to the left, 2 in the middle half a card lower, 1 and 4 to the right */
+  const x0 = (W - 3 * CW - 2 * GX) / 2;
+  for (const [k, card] of b.cards.entries()) {
+    const [col, row] = [
+      [0, 0],
+      [2, 0],
+      [1, 0.5],
+      [0, 1],
+      [2, 1],
+    ][k];
+    /* the price as on screen: today's */
+    await drawCard(c, { ...card, price: fm(E.price(card.i, pr())) }, x0 + col * (CW + GX), TOP + row * (CH + GY), CW);
+  }
+  txt("fantasyorientering.se", W / 2, H - 44, 700, 28, "#003c68");
   return await new Promise((res, rej) => cv.toBlob((bl) => (bl ? res(bl) : rej(new Error("picture"))), "image/png"));
 }
 /* the share picture, of your own team or (src) a league-mate's, drawn the same way */
