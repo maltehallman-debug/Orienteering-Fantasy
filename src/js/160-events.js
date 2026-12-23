@@ -243,30 +243,16 @@ document.addEventListener("click", (ev) => {
     render();
     return;
   }
-  if (t.id === "mkClear") {
-    tierF = "";
-    clsF = "";
-    clubF = "";
-    afford = false;
-    entF = false;
-    shown = 12;
-    render();
-    return;
-  }
   if (d.ftier !== undefined) {
-    tierF = d.ftier;
+    tierF = tierF === d.ftier ? "" : d.ftier;
     shown = 12;
     render();
     return;
   }
   if (d.fcls !== undefined) {
-    const c = d.fcls;
-    if (!c) clsF = "";
-    else {
-      /* all women or some of their classes, never both */
-      const sel = (clsF ? clsF.split(",") : []).filter((x) => x === c || x[0] !== c[0] || (x.length > 1 && c.length > 1));
-      clsF = (sel.includes(c) ? sel.filter((x) => x !== c) : sel.concat([c])).join(",");
-    }
+    const c = d.fcls,
+      sel = clsF ? clsF.split(",") : [];
+    clsF = (sel.includes(c) ? sel.filter((x) => x !== c) : sel.concat([c])).join(",");
     shown = 12;
     render();
     return;
@@ -428,19 +414,6 @@ document.addEventListener("click", (ev) => {
         burst(x, y);
       }
     }
-    return;
-  }
-  if (d.srt) {
-    const [k, dr] = d.srt.split(":");
-    sortDir = curSort() === k && k !== "price" ? -sortDir : +dr;
-    sortKey = k;
-    sortChosen = true;
-    render();
-    /* the chosen one to the middle of its row */
-    const bar = document.querySelector(".mk-sorts"),
-      el = bar && bar.querySelector(".on");
-    if (el)
-      bar.scrollTo({ left: el.offsetLeft - bar.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" });
     return;
   }
   if (d.sort) {
@@ -926,6 +899,13 @@ document.addEventListener("change", (ev) => {
   if (phForm && t.id === "phConsent") {
     phForm.consent = t.checked;
     profile(phForm.i);
+  }
+  if (t.id === "mkSort") {
+    const [k, dr] = t.value.split(":");
+    sortChosen = true;
+    sortKey = k;
+    sortDir = +dr;
+    render();
   }
   if (t.id === "clubF") {
     clubF = t.value;

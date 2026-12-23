@@ -21,7 +21,7 @@ function marketRows() {
     if (terms.length && !terms.every((t) => HAY[i].includes(t))) continue;
     if (tierF && TIERS[tierOf(i, r)][0] !== tierF) continue;
     if (clubF && clubOf(i) !== clubF) continue;
-    if (clsF && !clsF.split(",").some((c) => (c.length === 1 ? D.runners[i].k[0] === c : D.runners[i].k === c))) continue;
+    if (clsF && !clsF.split(",").includes(D.runners[i].k)) continue;
     const s = E.stats(i, r, LIVE),
       p = E.price(i, r);
     if (afford && !plan.squad.includes(i) && E.bankAfter(state, [...plan.squad, i]) < 0) continue;
@@ -51,10 +51,14 @@ function marketBody(rows) {
   }
   return `<tr><td colspan="10" class="note mk-none"><span>${entF && !(R() < E.R && D.runners.some((x, i) => entOf(i, R()).length)) ? "Ingen är anmäld den här spelveckan än." : "Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`;
 }
-/* the columns after the level. On a phone the one you sort by comes first, then the change of price: they are seen without scrolling sideways
+/* the columns after the level. On a phone the one you sort by comes first: it is seen without scrolling sideways
+   The price stands under the name, and has a column of its own only when it is what you sort by
    (mkCols is set with the head of the table, and the rows follow it) */
 const MK_COL = {
+  price: { td: (x) => `<td class="c-price">${fm(x.p)}</td>`, l: "Pris" },
   total: { td: (x) => `<td class="c-total">${fp(x.s.total)}</td>`, l: "Poäng" },
+  starts: { td: (x) => `<td class="c-starts">${x.s.starts}</td>`, l: "Starter" },
+  avg: { td: (x) => `<td class="c-avg">${x.s.weeks ? fp(x.avg) : "–"}</td>`, l: "Per vecka", t: "Snitt de senaste 5 tävlingsveckorna" },
   change: {
     td: (x) => `<td class="${x.d > 0 ? "up" : x.d < 0 ? "dn" : ""}">${x.d ? `<span class="mk-d">${fmd(x.d)}</span>` : "–"}</td>`,
     h: "<th>Ändring</th>",
@@ -64,12 +68,10 @@ const MK_COL = {
     td: (x) => `<td>${spark(x.i, pr())}</td>`,
     h: '<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>',
   },
-  avg: { td: (x) => `<td class="c-avg">${x.s.weeks ? fp(x.avg) : "–"}</td>`, l: "Per vecka", t: "Snitt de senaste 5 tävlingsveckorna" },
-  starts: { td: (x) => `<td class="c-starts">${x.s.starts}</td>`, l: "Starter" },
 };
-const MK_ORDER = Object.keys(MK_COL);
+const MK_ORDER = Object.keys(MK_COL).filter((c) => c !== "price");
 let mkCols = MK_ORDER;
-/* how the list can be sorted; a tap on the one in use turns it round (the two prices are each other's reverse) */
+/* how the list can be sorted, in the menu of the small pill under the search; a tap on a heading turns the order round */
 const MK_SORTS = [
   ["total:-1", "Poäng"],
   ["price:-1", "Dyrast"],
@@ -82,7 +84,7 @@ const MK_SORTS = [
 function rowHtml(x) {
   const inS = plan.squad.includes(x.i),
     why = inS ? "" : canAddReason(x.i);
-  return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS ? "in" : ""} ${justAdded === x.i ? "pop" : ""}${revealIO ? (vSeen.has(x.i) ? " rv rv-in settled" : " rv") : ""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap"><span class="avw">${avatar(x.i, "sm")}${idleTag(x.i)}</span><div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><b class="mk-p">${fm(x.p)}</b> · ${D.runners[x.i].k}${(() => {
+  return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS ? "in" : ""} ${justAdded === x.i ? "pop" : ""}${revealIO ? (vSeen.has(x.i) ? " rv rv-in settled" : " rv") : ""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap"><span class="avw">${avatar(x.i, "sm")}${idleTag(x.i)}</span><div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><span class="mk-ps"><b class="mk-p">${fm(x.p)}</b> · </span>${D.runners[x.i].k}${(() => {
     const o = ownPct(x.i);
     return o ? ` · ägs av ${o}%` : "";
   })()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td>${mkCols.map((c) => MK_COL[c].td(x)).join("")}
@@ -237,10 +239,8 @@ function refreshMarket0() {
 function marketHtml() {
   const rows = marketRows(),
     by = curSort();
-  mkCols =
-    matchMedia("(max-width:760px)").matches && MK_COL[by]
-      ? [by, "change", ...MK_ORDER.filter((c) => c !== by && c !== "change")]
-      : MK_ORDER;
+  mkCols = by === "price" ? ["price", ...MK_ORDER] : MK_ORDER;
+  if (matchMedia("(max-width:760px)").matches && MK_COL[by]) mkCols = [by, ...MK_ORDER.filter((c) => c !== by)];
   const clubs = [...new Set(D.runners.filter((x) => x.p && x.c && !/^\d/.test(x.c)).map((x) => x.c))].sort((a, b) =>
     a.localeCompare(b, "sv"),
   );
@@ -249,36 +249,31 @@ function marketHtml() {
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
   ${(() => {
     const CLS = [
-        ["", "D", "H"],
-        ["D16", "D18", "D20", "D21"],
-        ["H16", "H18", "H20", "H21"],
-      ],
-      clsName = (c) => ({ "": "Alla", D: "Damer", H: "Herrar" })[c] || c;
+      ["D16", "D18", "D20", "D21"],
+      ["H16", "H18", "H20", "H21"],
+    ];
     const nF = (tierF ? 1 : 0) + (clsF ? 1 : 0) + (clubF ? 1 : 0) + (afford ? 1 : 0) + (entF ? 1 : 0);
     const chip = (on, attr, l) => `<button type="button" class="mk-pill mk-c ${on ? "on" : ""}" ${attr} aria-pressed="${on}">${l}</button>`;
-    const sort = MK_SORTS.map(([v, l]) => {
-      const [k, dr] = v.split(":"),
-        on = k === by && (k !== "price" || +dr === sortDir);
-      return chip(on, `data-srt="${v}"`, l + (on && k !== "price" ? `<i aria-hidden="true">${sortDir < 0 ? "↓" : "↑"}</i>` : ""));
-    }).join("");
+    const now = by + ":" + sortDir,
+      sorts = MK_SORTS.some(([v]) => v === now) ? MK_SORTS : [[now, MK_SORTS.find(([v]) => v.startsWith(by))[1]], ...MK_SORTS],
+      sortL = sorts.find(([v]) => v === now)[1] + (by === "price" ? "" : sortDir < 0 ? " ↓" : " ↑");
     const group = (l, h) => `<div class="mk-f" role="group" aria-label="${l}"><span class="mk-l">${l}</span>${h}</div>`;
-    const inCls = clsF ? clsF.split(",") : [""];
+    const inCls = clsF.split(",");
     const pills = [
       ...(tierF ? [["tier", TIERS.find((t) => t[0] === tierF)[1]]] : []),
-      ...(clsF ? [["cls", clsF.split(",").map(clsName).join(", ")]] : []),
+      ...(clsF ? [["cls", clsF.split(",").join(", ")]] : []),
       ...(clubF ? [["club", clubF]] : []),
       ...(afford ? [["afford", "Har råd"]] : []),
       ...(entF ? [["ent", "Anmälda"]] : []),
     ];
     return `<div class="mk-search"><label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Sök löpare eller klubb" value="${esc(qRaw)}" aria-label="Sök löpare" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
     <button type="button" class="mk-fbtn ${mkOpen || nF ? "on" : ""}" id="mkFilter" aria-expanded="${mkOpen}" aria-controls="mkPanel" aria-label="Filtrera${nF ? ", " + nF + " filter aktiva" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>${nF ? `<b>${nF}</b>` : ""}</button></div>
-    <div class="mk-bar mk-sorts" role="group" aria-label="Sortera">${sort}</div>
-    ${mkOpen || !pills.length ? "" : `<div class="mk-bar mk-fx">${pills.map(([k, l]) => `<button type="button" class="mk-pill on" data-fx="${esc(k)}" aria-label="Ta bort filtret ${esc(l)}">${esc(l)}<i aria-hidden="true">×</i></button>`).join("")}</div>`}
+    <div class="mk-bar"><label class="mk-pill mk-srt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M4.5 15.5 8 19l3.5-3.5M16 19V5M12.5 8.5 16 5l3.5 3.5"/></svg><span aria-hidden="true">${sortL}</span><select id="mkSort" aria-label="Sortera">${sorts.map(([v, l], i) => `<option value="${v}" ${v === now ? "selected" : ""} ${sorts.length > MK_SORTS.length && !i ? "hidden" : ""}>${l}</option>`).join("")}</select></label>${mkOpen ? "" : pills.map(([k, l]) => `<button type="button" class="mk-pill on" data-fx="${esc(k)}" aria-label="Ta bort filtret ${esc(l)}">${esc(l)}<i aria-hidden="true">×</i></button>`).join("")}</div>
     <div class="mk-panel ${mkJust ? "mk-in" : ""}" id="mkPanel" ${mkOpen ? "" : "hidden"}>
-     <div class="mk-ph"><b>Filtrera</b>${nF ? `<button type="button" class="mk-clr" id="mkClear">Rensa alla</button>` : ""}</div>
+     <div class="mk-ph"><b>Filtrera</b></div>
      <div class="mk-grid">
-      ${group("Nivå", `<div class="mk-cs">${[["", "Alla"], ...TIERS].map(([k, l]) => chip(tierF === k, `data-ftier="${k}"`, (k ? `<i class="mk-dot ${k}" aria-hidden="true"></i>` : "") + l)).join("")}</div>`)}
-      ${group("Klass", CLS.map((r) => `<div class="mk-cs">${r.map((c) => chip(inCls.includes(c), `data-fcls="${c}"`, clsName(c))).join("")}</div>`).join(""))}
+      ${group("Nivå", `<div class="mk-cs">${TIERS.map(([k, l]) => chip(tierF === k, `data-ftier="${k}"`, `<i class="mk-dot ${k}" aria-hidden="true"></i>` + l)).join("")}</div>`)}
+      ${group("Klass", CLS.map((r) => `<div class="mk-cs">${r.map((c) => chip(inCls.includes(c), `data-fcls="${c}"`, c)).join("")}</div>`).join(""))}
       <label class="mk-f ${clubF ? "on" : ""}"><span class="mk-l">Klubb</span><span class="mk-fs"><select id="clubF">${[["", "Alla klubbar"], ...clubs.map((c) => [c, c])].map(([v, l]) => `<option value="${esc(v)}" ${v === clubF ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></span></label>
       ${group("Visa bara", `<div class="mk-cs">${chip(afford, 'data-ftog="afford"', "Jag har råd med")}${chip(entF, 'data-ftog="ent"', "Anmälda")}</div>`)}
      </div>
@@ -286,7 +281,7 @@ function marketHtml() {
     </div>`;
   })()}
 
-  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button><span aria-hidden="true"> · </span><button data-sort="price">Pris${curSort() === "price" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button></th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th></th></tr></thead><tbody id="mrows">
+  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
   <p id="mmore">${moreBtn(rows)}</p></section>

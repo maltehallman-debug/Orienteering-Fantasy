@@ -46,7 +46,6 @@
 #view .mk-panel[hidden]:not(#_){display:none}
 .mk-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .mk-ph b{font:800 15px/1.2 var(--font);color:var(--text,#0b0f14)}
-.mk-clr{border:0;background:none;cursor:pointer;font:700 13px/1 var(--font);color:var(--navy,#003c68);text-decoration:underline;text-underline-offset:3px;padding:4px 0;touch-action:manipulation}
 .mk-f{display:grid;gap:6px;min-width:0;cursor:pointer}
 .mk-l{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
 .mk-fs{position:relative;display:flex;align-items:center;min-width:0}

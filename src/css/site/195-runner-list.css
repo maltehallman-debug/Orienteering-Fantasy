@@ -1,10 +1,12 @@
-/* ---- the runner list on the team page (050-market.js): the sorting is a row of its own, the filters are chips, and the rows
-   are calm: the level is a ring round the picture, and only the column you sort by stands out ---- */
-/* sorting */
-.map .mk-sorts:not(#_){gap:8px;margin:0 calc(var(--ds-pad)*-1);padding:3px var(--ds-pad) 14px;scroll-padding:var(--ds-pad);overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ds-pad),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ds-pad),#000 calc(100% - 28px),transparent)}
-.map .mk-fx:not(#_){gap:8px;padding:3px 2px 14px;margin:-4px -2px 0}
-.map .mk-pill:not(#_){height:36px;padding:0 14px;gap:6px;font-size:13px}
-.map .mk-pill i:not(.mk-dot){font-size:13px;opacity:.9}
+/* ---- the runner list on the team page (050-market.js): one small pill says what it is sorted by and opens the choices, the
+   filters are chips, the level is the row's coloured edge and the ring round the picture, and the sorted column is marked ---- */
+/* sorting, and the filters in use */
+.map .mk-bar:not(#_){gap:6px;padding:2px 2px 12px;margin:-2px -2px 0}
+.map .mk-bar .mk-pill:not(#_){height:28px;padding:0 11px;gap:5px;font-size:12px}
+.map .mk-srt:not(#_){position:relative}
+.mk-srt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.map .mk-srt select:not(#_#_){position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:16px;cursor:pointer;appearance:none}
+.map .mk-srt:not(#_):focus-within{outline:2px solid var(--ds-navy);outline-offset:2px}
 /* filters */
 .map #view .mk-panel:not(#_){gap:18px;padding:18px 16px 20px;background:#f3f7fa!important;box-shadow:inset 0 2px 4px rgba(0,40,71,.09),inset 0 0 0 1px rgba(0,60,104,.07)!important}
 .mk-ph b{font-size:17px}
@@ -12,7 +14,7 @@
 .map .mk-f:not(#_){gap:8px;cursor:default}
 .map .mk-panel .mk-l:not(#_){display:block;text-align:left}
 .mk-cs{display:flex;gap:8px}.mk-cs+.mk-cs{margin-top:2px}
-.map .mk-cs .mk-pill:not(#_){flex:1 1 0;min-width:0;height:40px;padding:0 6px;justify-content:center}
+.map .mk-cs .mk-pill:not(#_){flex:1 1 0;min-width:0;height:36px;padding:0 6px;gap:6px;font-size:13px;justify-content:center}
 .map #view .mk-fs select:not(#_#_){background-color:#fff!important}
 .map .mk-done:not(#_){justify-self:stretch;height:48px;background:linear-gradient(180deg,#fff08a,#ffe74d);color:#002847;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 var(--d-gold-edge),0 8px 14px -6px rgba(0,34,62,.35)}
 @media (min-width:760px){
@@ -24,16 +26,18 @@
 .map #view .tbl.mkt:not(#_){box-shadow:none!important;border-radius:0!important}
 .map .mkt thead th:not(#_){background:none!important;border-bottom:1px solid var(--ds-line)!important;color:var(--ds-ink-2)}
 @media (max-width:760px){.map .mkt thead th:is(:first-child,:last-child):not(#_){background:#fff!important}}
-.map .mkt th[class^="c-"] button:not(#_){color:inherit!important}
-.map .mkt .mk-by:not(#_) button:not(#_){color:var(--ds-navy)!important;font-weight:800}
-.map .mkt td[class^="c-"]:not(#_){background:none!important}
-.map :is(.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts):is(td):not(#_){color:var(--ds-navy);font:800 19px/1.2 var(--font)!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mk-s-price .mk-ps{display:none}
+/* the column you sort by */
+.map .mkt thead th.mk-by:not(#_#_){background:var(--ds-navy)!important;border-radius:8px 8px 0 0;border-bottom-color:var(--ds-navy)!important}
+.map .mkt th.mk-by:not(#_) button:not(#_){color:#fff!important}
+.map :is(.mk-s-price .c-price,.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts):is(td):not(#_#_){background:#e3ecf3!important;color:var(--ds-navy);font:800 16px/1.2 var(--font)!important;font-variant-numeric:tabular-nums}
 /* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
 .map #mrows tr[data-v] td:not(#_#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
 /* the level */
-.map #mrows .av:not(#_){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--lv)!important}
-#mrows .tr-gold{--lv:#e2b32c}#mrows .tr-silver{--lv:#a3b1bf}#mrows .tr-bronze{--lv:#c27a45}
+#mrows .tr-gold{--lv:#e8b010;--lvt:#fff3c9}#mrows .tr-silver{--lv:#93a3b4;--lvt:#e4eaf0}#mrows .tr-bronze{--lv:#c06a2c;--lvt:#fbe3d1}
+.map #mrows .av:not(#_){box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--lv)!important}
+.map #mrows tr[data-v] td:first-child:not(#_#_#_){box-shadow:inset 6px 0 0 var(--lv),inset 0 -1px 0 #e4eaf0!important;background-image:linear-gradient(90deg,var(--lvt),transparent 62%)!important}
 /* the change of price */
 .mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
 .up .mk-d{background:#e2f4e8;color:#0b6b31}.dn .mk-d{background:#fce8e6;color:#b3261e}
@@ -41,3 +45,5 @@
 .map #mrows .mk-act .btn:disabled:not(#_#_#_){background:#eef2f6!important;box-shadow:none!important;color:#64748b!important;opacity:1}
 /* the one long heading, on two lines on a phone */
 @media (max-width:760px){.map .mkt th.c-avg button:not(#_){width:min-content;white-space:normal!important;text-align:center;line-height:1.1;margin-inline:auto}}
+/* the price's own column takes its room from the names on a computer */
+@media (min-width:900px){.map .mk-s-price :is(th,td):first-child:not(#_){width:250px!important;min-width:250px!important;max-width:250px}.map .mk-s-price .who-wrap>div:not(#_){max-width:200px}}

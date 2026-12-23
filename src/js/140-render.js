@@ -181,7 +181,10 @@ function morphNode(a, b) {
   }
   if ((a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a !== document.activeElement && a.value !== b.value) a.value = b.value;
   if (a.tagName === "INPUT" && a.checked !== b.checked) a.checked = b.checked;
+  /* read before its options are moved over */
+  const sel = a.tagName === "SELECT" ? b.value : null;
   morphKids(a, b);
+  if (sel !== null && a.value !== sel) a.value = sel;
 }
 /* the runner list: rows are matched by runner, not by place, and a row that stays is never moved or replaced (Safari
    repaints a moved photo a frame late, so the list would blink). New rows are put in where they belong. */
