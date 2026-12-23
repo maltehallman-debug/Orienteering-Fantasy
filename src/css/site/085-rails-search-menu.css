@@ -93,5 +93,5 @@
 
 /* ===== Bottom menu: rules and terms in one list ===== */
 /* the third bottom button (Ligor) only where three fit in a row */
-@media (max-width:640px){.bigpills .bp-wide{display:none!important}.bigpills:not(#_){grid-template-columns:1.25fr 1fr}.bigpills>*{padding:0 10px}}
+@media (max-width:640px){.bigpills .bp-wide{display:none!important}}
 
