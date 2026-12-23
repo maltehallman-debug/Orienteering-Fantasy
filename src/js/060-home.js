@@ -157,6 +157,9 @@ function ghHow() {
    ${li(2, "Utmana dina vänner", "Starta en liga och se vem som leder när helgen är slut.")}
   </ol></section>`;
 }
+/* our Instagram, under the buttons at the top of the start page */
+const IG_LINK =
+  '<a class="ig-l" href="https://www.instagram.com/fantasyorientering/" target="_blank" rel="noopener" aria-label="@fantasyorientering på Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg>@fantasyorientering</a>';
 function guestHome() {
   const r = pr(),
     q = R(),
@@ -252,7 +255,7 @@ function guestHome() {
   );
   return `<div class="intro gh-intro"><div class="gh-ht">${pre ? `<span class="gh-eb">Premiär ${esc(launchDates())}</span>` : ""}${MAP ? `<p class="gh-hi">Välkommen till Fantasy Orientering</p>` : ""}
    <h1>${w("Ditt lag.", 0)}<br>${w("Riktiga lopp.", 2)}<br><em>${w("Varje helg.", 4)}</em></h1>
-   <div class="row gh-cta">${up("Skapa konto", 1)}${inB}</div></div>
+   <div class="row gh-cta">${up("Skapa konto", 1)}${inB}</div>${IG_LINK}</div>
    ${cards.length ? `<div class="gh-hc"><div class="lineup gh-lineup">${cards.map((c, k) => `<div class="lu-col" style="--c:${k};--d:${[10, 18, 13][k]}">${fifaCard(c, k)}</div>`).join("")}</div></div>` : ""}</div>
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
   ${MAP ? ghHow() : ""}<section class="gh-grid" aria-label="Allt i spelet">
@@ -308,7 +311,7 @@ function homeView() {
 
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
    <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT" style="--hn:${(first || "").length + 1}">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
-    <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
+    <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div>${IG_LINK}</div></section>
   ${liveCard()}
   <div class="card hm-news"><h3>Nyheter</h3>${newsList()
     .slice(0, newsAll ? 8 : 3)

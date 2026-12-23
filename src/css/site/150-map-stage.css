@@ -62,6 +62,11 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 /* buttons and links on the map */
 .map .hm-hero .btn:not(.on):not(.more):not(#_),.map #hero .intro .btn:not(.go):not(#_){--lens:1;background:var(--map-glass)!important;-webkit-backdrop-filter:var(--map-lens);backdrop-filter:var(--map-lens);color:#fff!important;box-shadow:var(--map-rim)!important}
 .map .hm-hero .btn.more:not(#_),.map .gh-intro .gh-cta .btn:not(.go):not(#_){color:#fff!important}
+/* our Instagram under the buttons on the start page */
+.map .ig-l{display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;margin:12px 0 -12px;font:600 15px/1 var(--font);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.map .ig-l svg{width:22px;height:22px;flex:none}
+.map .ig-l:active{opacity:.7}
+@media (hover:hover) and (pointer:fine){.map .ig-l:hover{color:var(--ds-yellow)}}
 .map .lag-cd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .map .go-ar{display:inline-block;font-style:normal}
 .map .lag-cd .lk{width:15px;height:15px;align-self:center;margin-top:-2px}
