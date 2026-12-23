@@ -4,11 +4,11 @@
   transition:opacity .25s ease,transform .3s cubic-bezier(.23,1,.32,1)}
 .egg-toast.on{opacity:1;transform:translate(-50%,0)}.egg-toast small{display:block;font-weight:500;font-size:12.5px;color:#cfe0ef;margin-top:2px}
 @media (min-width:900px){.egg-toast{bottom:28px}}
-/* the needle normally drifts (ocSpin); oriented, it swings round once and settles on north, straight up */
+/* the needle normally drifts (ocSpin); oriented, it swings round once and settles on north (the needle is drawn at 35°) */
 .logo.live .ocn{animation:none!important}
 .logo.north .ocn{animation:ocNorth 1.6s cubic-bezier(.34,1.56,.64,1) forwards!important}
-@keyframes ocNorth{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
-@media (prefers-reduced-motion:reduce){.logo.north .ocn{animation:none!important}}
+@keyframes ocNorth{from{transform:rotate(0)}to{transform:rotate(-395deg)}}
+@media (prefers-reduced-motion:reduce){.logo.north .ocn{animation:none!important;transform:rotate(-35deg)}}
 .egg-night{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
 .egg-night.on{opacity:1}
 .egg-night i{position:absolute;left:50%;top:50%;width:320vmax;height:320vmax;margin:-160vmax 0 0 -160vmax;

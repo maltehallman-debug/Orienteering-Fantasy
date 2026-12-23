@@ -86,7 +86,7 @@ const egg = (() => {
   );
   /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
      own; iOS asks for permission on a tap on the logo; a page loaded later in the same visit gets the answer without a
-     tap, but only if it asks for it (ask()). Without a sensor the needle keeps its idle spin and rests pointing up. */
+     tap, but only if it asks for it (ask()). Without a sensor the needle keeps its idle spin and rests leaning north-east, as it is drawn (35°), so it turns by -heading-35 to point north. */
   (() => {
     const ocn = () => document.querySelector(".logo .ocn");
     let target = null,
@@ -132,7 +132,7 @@ const egg = (() => {
       if (cur === null) cur = target;
       const d = turnTo(cur, target);
       cur += Math.abs(d) < 0.3 ? d : d * 0.18;
-      g.style.transform = `rotate(${(-cur + spinOff()).toFixed(1)}deg)`;
+      g.style.transform = `rotate(${(-cur - 35 + spinOff()).toFixed(1)}deg)`;
       if (Math.abs(d) >= 0.3 || spin0) raf = requestAnimationFrame(step);
     };
     let wait = 0;

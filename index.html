@@ -2868,11 +2868,11 @@ x-eu>small{position:absolute;right:100%;margin-right:.08em;font-size:.62em;botto
   transition:opacity .25s ease,transform .3s cubic-bezier(.23,1,.32,1)}
 .egg-toast.on{opacity:1;transform:translate(-50%,0)}.egg-toast small{display:block;font-weight:500;font-size:12.5px;color:#cfe0ef;margin-top:2px}
 @media (min-width:900px){.egg-toast{bottom:28px}}
-/* the needle normally drifts (ocSpin); oriented, it swings round once and settles on north, straight up */
+/* the needle normally drifts (ocSpin); oriented, it swings round once and settles on north (the needle is drawn at 35°) */
 .logo.live .ocn{animation:none!important}
 .logo.north .ocn{animation:ocNorth 1.6s cubic-bezier(.34,1.56,.64,1) forwards!important}
-@keyframes ocNorth{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
-@media (prefers-reduced-motion:reduce){.logo.north .ocn{animation:none!important}}
+@keyframes ocNorth{from{transform:rotate(0)}to{transform:rotate(-395deg)}}
+@media (prefers-reduced-motion:reduce){.logo.north .ocn{animation:none!important;transform:rotate(-35deg)}}
 .egg-night{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s ease}
 .egg-night.on{opacity:1}
 .egg-night i{position:absolute;left:50%;top:50%;width:320vmax;height:320vmax;margin:-160vmax 0 0 -160vmax;
@@ -4354,7 +4354,7 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
 <header class="nav"><div class="topbar"><div class="container"><span class="sect" id="tbLabel">Laget låses om</span><span class="tb-r"><span class="tb-season">Säsong 2027 · D/H 16–21</span><span class="hclock" id="hclock" role="timer" aria-live="off" title="Tid kvar tills lagen låses" hidden></span></span></div></div><div class="container nav-inner">
   <button class="logo" type="button" data-tab="home" aria-label="Fantasy Orientering, beta, till startsidan">
     <svg class="mark" width="44" height="35" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><defs><linearGradient id="lgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="580"><stop stop-color="#fff6b0"/><stop offset=".3" stop-color="#ffe74d"/><stop offset="1" stop-color="#f3c81a"/></linearGradient><linearGradient id="lgW" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="700"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d5e0ea"/></linearGradient></defs><g transform="translate(-.4 -.9) scale(.0322)"><g transform="translate(0 30)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#7f9ab2"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#a27a00"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#a27a00" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="#a27a00"/></g></g><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="url(#lgG)"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="url(#lgG)" stroke-width="40" stroke-linecap="round"/><path d="M-30 360H30V470H112L140 580H-140L-112 470H-30Z" fill="url(#lgG)"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><g transform="translate(0 32)"><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#6f8aa3"/></g><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#dfe7ee"/><g transform="translate(0 32)"><rect x="190" y="530" width="700" height="150" rx="8" fill="#7f9ab2"/></g><rect x="190" y="530" width="700" height="150" rx="8" fill="url(#lgW)"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
-    <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse class="ocd" cx="44" cy="48.5" rx="39.2" ry="37.2" fill="none" stroke="#6f93b0" stroke-width="9.6"/><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
+    <b><span class="w1">Fantasy</span> <span class="w2"><span class="ocw" aria-hidden="true"><svg class="oc" viewBox="0 0 88 84"><ellipse class="ocd" cx="44" cy="48.5" rx="39.2" ry="37.2" fill="none" stroke="#6f93b0" stroke-width="9.6"/><ellipse cx="44.0" cy="42.0" rx="39.2" ry="37.2" fill="none" stroke="currentColor" stroke-width="9.6"/><g class="ocn"><g transform="rotate(35 44.0 42.0)"><path d="M44.0 14.6L52.2 42.0L44.0 42.0Z" fill="#e5484d"/><path d="M44.0 14.6L35.8 42.0L44.0 42.0Z" fill="#e5484d" opacity=".75"/><path d="M44.0 69.4L52.2 42.0L44.0 42.0Z" fill="#fff"/><path d="M44.0 69.4L35.8 42.0L44.0 42.0Z" fill="#fff" opacity=".75"/></g></g></svg></span><span class="ocr">O</span>rientering</span></b><i class="beta" title="Spelet är under utveckling">Beta</i></button>
   <nav class="tabs" id="tabs" aria-label="Sektioner"></nav>
   <nav class="sb-lg" id="sbLeagues" aria-label="Dina ligor" hidden></nav>
   <button type="button" class="sb-live" id="sbLive" data-tab="rounds" hidden></button>
@@ -15438,7 +15438,7 @@ const egg = (() => {
   );
   /* the compass O is a real compass where the phone has one: the needle points north. Android sends the heading on its
      own; iOS asks for permission on a tap on the logo; a page loaded later in the same visit gets the answer without a
-     tap, but only if it asks for it (ask()). Without a sensor the needle keeps its idle spin and rests pointing up. */
+     tap, but only if it asks for it (ask()). Without a sensor the needle keeps its idle spin and rests leaning north-east, as it is drawn (35°), so it turns by -heading-35 to point north. */
   (() => {
     const ocn = () => document.querySelector(".logo .ocn");
     let target = null,
@@ -15484,7 +15484,7 @@ const egg = (() => {
       if (cur === null) cur = target;
       const d = turnTo(cur, target);
       cur += Math.abs(d) < 0.3 ? d : d * 0.18;
-      g.style.transform = `rotate(${(-cur + spinOff()).toFixed(1)}deg)`;
+      g.style.transform = `rotate(${(-cur - 35 + spinOff()).toFixed(1)}deg)`;
       if (Math.abs(d) >= 0.3 || spin0) raf = requestAnimationFrame(step);
     };
     let wait = 0;
