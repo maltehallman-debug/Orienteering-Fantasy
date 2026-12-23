@@ -1,45 +1,8 @@
-/* ---------- the share picture: drawn on a canvas (1080x1350, 4:5) from the same data, so it is sharp and exact ---------- */
+/* ---------- the share picture: drawn on a canvas (1080x1350, 4:5) in the look of the page: the night map, the score
+   and the same cards as on screen ---------- */
 let shareBusy = false,
   shareMsg = "";
 const SHAREIC = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
-const FIFA = {
-  gold: { stops: ["#fff6cf", "#f3d36b", "#c99a2e", "#f7e09a", "#a8781f"], rim: "#fff3c4", ink: "#3d2a00", soft: "rgba(61,42,0,.62)" },
-  silver: { stops: ["#ffffff", "#e3e8ef", "#a7b2c1", "#f1f4f8", "#7f8a9b"], rim: "#ffffff", ink: "#111827", soft: "rgba(17,24,39,.6)" },
-  bronze: { stops: ["#ffe4cc", "#e9a26a", "#b4642f", "#f2b98a", "#8a4520"], rim: "#ffe9d6", ink: "#2f1405", soft: "rgba(47,20,5,.62)" },
-};
-function shieldPath(c, x, y, w, h) {
-  const P = [
-    [0, 0.07],
-    [0.13, 0.015],
-    [0.33, 0.03],
-    [0.5, 0],
-    [0.67, 0.03],
-    [0.87, 0.015],
-    [1, 0.07],
-    [1, 0.84],
-    [0.5, 1],
-    [0, 0.84],
-  ];
-  c.beginPath();
-  P.forEach(([u, v], k) => {
-    const X = x + u * w,
-      Y = y + v * h;
-    k ? c.lineTo(X, Y) : c.moveTo(X, Y);
-  });
-  c.closePath();
-}
-/* the no-photo silhouette as a picture for the share image (the torch off, as it shows by default) */
-let _silImg = null;
-const silImg = () =>
-  _silImg ||
-  (_silImg = loadImg(
-    "data:image/svg+xml;charset=utf-8," +
-      encodeURIComponent(
-        SIL.replace('<svg class="silh"', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"')
-          .replace(/<path class="sb"[^>]*\/>/, "")
-          .replace('class="sl"', 'fill="#c9d1d9"'),
-      ),
-  ));
 function loadImg(src) {
   return new Promise((res) => {
     if (!src) return res(null);
@@ -50,143 +13,236 @@ function loadImg(src) {
     im.src = src;
   });
 }
-async function drawFifa(c, card, x, y, w, h, font) {
-  const T = FIFA[card.tier] || FIFA.bronze;
-  c.save();
-  c.shadowColor = "rgba(0,0,0,.28)";
-  c.shadowBlur = 26;
-  c.shadowOffsetY = 12;
-  shieldPath(c, x, y, w, h);
-  c.fillStyle = T.rim;
-  c.fill();
-  c.restore();
-  const g = c.createLinearGradient(x, y, x + w, y + h);
-  T.stops.forEach((col, k) => g.addColorStop(k / (T.stops.length - 1), col));
-  c.save();
-  shieldPath(c, x + w * 0.035, y + h * 0.03, w * 0.93, h * 0.94);
-  c.fillStyle = g;
-  c.fill();
-  c.clip();
-  const sh = c.createLinearGradient(x, y, x + w, y + h * 0.6);
-  sh.addColorStop(0.25, "rgba(255,255,255,0)");
-  sh.addColorStop(0.42, "rgba(255,255,255,.55)");
-  sh.addColorStop(0.55, "rgba(255,255,255,0)");
-  c.fillStyle = sh;
-  c.fillRect(x, y, w, h);
-  c.restore();
-  if (card.boost) {
-    c.save();
-    shieldPath(c, x, y, w, h);
-    c.lineWidth = 7;
-    c.strokeStyle = css("--accent");
-    c.stroke();
-    c.restore();
-  }
-  c.fillStyle = T.ink;
-  c.textAlign = "center";
-  c.textBaseline = "alphabetic";
-  const L = x + w * 0.2;
-  c.font = `600 ${Math.round(h * 0.13)}px ${font}`;
-  c.fillText(card.pts, L, y + h * 0.225);
-  c.strokeStyle = T.soft;
-  c.lineWidth = 2;
+/* the card's metals on a canvas, the same colours as in 160-runner-cards.css: frame, light spot, stock, the three of the bust, side */
+const PC_METAL = {
+  gold: {
+    fr: ["#fff8d8", "#e9c04c", "#9c6b10", "#ffe99a", "#b9851d", "#fff0b4"],
+    spot: "255,239,176",
+    bg: ["#f0cd64", "#d9aa3c", "#c59029"],
+    s: ["#8d6516", "#6b4a0b", "#4b3305"],
+    side: "#7d560c",
+  },
+  silver: {
+    fr: ["#ffffff", "#c9d2dc", "#6d7b8b", "#ffffff", "#94a2b2", "#f4f7fa"],
+    spot: "253,254,255",
+    bg: ["#dfe5ec", "#c0cad5", "#a9b5c2"],
+    s: ["#6c7c8e", "#516173", "#364556"],
+    side: "#5d6b7a",
+  },
+  bronze: {
+    fr: ["#ffe6d0", "#d58b57", "#7a3d17", "#ffcfa8", "#a05a2c", "#ffdcc0"],
+    spot: "255,217,186",
+    bg: ["#e8aa7c", "#d18d5e", "#bf7b4c"],
+    s: ["#8a4c26", "#6b3716", "#4a230a"],
+    side: "#65310f",
+  },
+};
+const PC_EDGE = [50, 0, 63, 3.4, 87, 1.4, 100, 8.5, 100, 81, 89, 87.5, 50, 100, 11, 87.5, 0, 81, 0, 8.5, 13, 1.4, 37, 3.4];
+function cardPath(c, x, y, w, h) {
   c.beginPath();
-  c.moveTo(L - w * 0.07, y + h * 0.262);
-  c.lineTo(L + w * 0.07, y + h * 0.262);
-  c.stroke();
-  c.font = `500 ${Math.round(h * 0.058)}px ${font}`;
-  c.fillText(card.cls, L, y + h * 0.33);
-  c.fillStyle = T.soft;
-  c.font = `500 ${Math.round(h * 0.05)}px ${font}`;
-  c.fillText("×" + card.m, L, y + h * 0.38);
-  const cx = x + w * 0.62,
-    cy = y + h * 0.25,
-    R = w * 0.24,
-    im = await loadImg(card.ph);
-  c.save();
-  c.beginPath();
-  c.arc(cx, cy, R, 0, Math.PI * 2);
+  for (let k = 0; k < PC_EDGE.length; k += 2) c.lineTo(x + (PC_EDGE[k] / 100) * w, y + (PC_EDGE[k + 1] / 100) * h);
   c.closePath();
-  if (im) {
-    c.clip();
-    const s = Math.max((2 * R) / im.width, (2 * R) / im.height);
-    c.drawImage(im, cx - (im.width * s) / 2, cy - (im.height * s) / 2, im.width * s, im.height * s);
-  } else {
-    c.fillStyle = "#e3e8ee";
+}
+/* a linear gradient with CSS's angle and length; stops: [place, colour] */
+function cssGrad(c, x, y, w, h, deg, stops) {
+  const a = (deg * Math.PI) / 180,
+    dx = Math.sin(a),
+    dy = -Math.cos(a),
+    l = (Math.abs(w * dx) + Math.abs(h * dy)) / 2,
+    g = c.createLinearGradient(x + w / 2 - dx * l, y + h / 2 - dy * l, x + w / 2 + dx * l, y + h / 2 + dy * l);
+  stops.forEach(([p, col]) => g.addColorStop(p, col));
+  return g;
+}
+const svgImg = (svg, w, h) =>
+  loadImg(
+    "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(svg.replace("<svg", `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`)),
+  );
+/* the runner without a photo, in the card's metal (pcBust in 067-runner-card.js) */
+function bustImg(d, s, w) {
+  const st = `<style>.a{fill:${s[0]}}.b{fill:${s[1]}}.c{fill:${s[2]}}.l{fill:none;stroke:${s[2]};stroke-width:2}.s,.w{fill:none;stroke:${s[2]};stroke-width:4.4;stroke-linecap:round}.w{stroke-width:2}.h2{fill:none;stroke:${s[0]};stroke-width:1.1;stroke-linecap:round;opacity:.85}.t{fill:${s[0]}}.h{fill:${s[2]};stroke:rgba(255,255,255,.35);stroke-width:.8}.i{fill:#fffbe0}.g{fill:#fff6c2;opacity:.2}</style>`;
+  return svgImg(pcBust(d).replace(/(<svg[^>]*>)/, "$1" + st), w, w);
+}
+/* the runner's card (mapCard) w wide with its corner at x,y; it is w / .7 high. q is one of its cqw */
+async function drawCard(c, card, x, y, w) {
+  const T = PC_METAL[card.tier] || PC_METAL.bronze,
+    h = w / 0.7,
+    q = w / 100,
+    INK = "#002847",
+    BC = '"Barlow Condensed",sans-serif',
+    even = (a, at) => a.map((col, k) => [at[k], col]);
+  /* its side and shadow */
+  c.save();
+  c.shadowColor = "rgba(0,14,30,.6)";
+  c.shadowBlur = 12 * q;
+  c.shadowOffsetY = 7 * q;
+  cardPath(c, x, y + 2.6 * q, w, h);
+  c.fillStyle = T.side;
+  c.fill();
+  c.restore();
+  /* the frame, its light edge, the stock */
+  cardPath(c, x, y, w, h);
+  c.fillStyle = cssGrad(c, x, y, w, h, 150, even(T.fr, [0, 0.18, 0.38, 0.54, 0.74, 1]));
+  c.fill();
+  cardPath(c, x + 0.02 * w, y + 0.02 * h, 0.96 * w, 0.96 * h);
+  c.fillStyle = "rgba(255,255,255,.6)";
+  c.fill();
+  const bx = x + 0.027 * w,
+    by = y + 0.027 * h,
+    bw = 0.946 * w,
+    bh = 0.946 * h;
+  c.save();
+  cardPath(c, bx, by, bw, bh);
+  c.clip();
+  c.fillStyle = cssGrad(c, bx, by, bw, bh, 172, even(T.bg, [0, 0.58, 1]));
+  c.fillRect(bx, by, bw, bh);
+  c.save();
+  c.translate(bx + 0.62 * bw, by + 0.3 * bh);
+  c.scale(0.78 * bw, 0.5 * bh);
+  const sp = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+  sp.addColorStop(0, `rgba(${T.spot},1)`);
+  sp.addColorStop(1, `rgba(${T.spot},0)`);
+  c.fillStyle = sp;
+  c.fillRect(-2, -2, 4, 4);
+  c.restore();
+  /* the two cuts across the metal */
+  c.fillStyle = "rgba(255,255,255,.13)";
+  for (const P of [
+    [-2, 88, 102, 6, 102, 40, -2, 122],
+    [-2, 130, 102, 48, 102, 55, -2, 137],
+  ]) {
+    c.beginPath();
+    for (let k = 0; k < 8; k += 2) c.lineTo(bx + (P[k] / 100) * bw, by + (P[k + 1] / 143) * bh);
     c.fill();
-    c.clip();
-    const si = await silImg();
-    if (si) c.drawImage(si, cx - R, cy - R, 2 * R, 2 * R);
+  }
+  /* the runner, on a sheet of its own so it can fade out at the bottom */
+  const ph = runnerPhoto(card.i),
+    im =
+      ph &&
+      ((await loadImg(ph)) ||
+        (/^https?:/.test(ph) &&
+          (await loadImg(
+            ph + (ph.includes("?") ? "&" : "?") + "bild=1",
+          )))) /* the browser may have kept a copy it won't let a canvas use */,
+    cut = im && /^data:image\/(webp|png)|\.(webp|png)$/.test(ph),
+    [fx, fy, fw, fh, solid, gone] = im
+      ? cut
+        ? [26, 7, 70, 70, 0.8, 0.99]
+        : [20, 2.6, 77.5, 77.5, 0.66, 0.97]
+      : [32, 12, 61, 64, 0.76, 0.99],
+    pic = im || (await bustImg(D.runners[card.i].k[0] === "D", T.s, 600));
+  if (pic) {
+    const sh = document.createElement("canvas"),
+      p = sh.getContext("2d");
+    sh.width = Math.ceil(fw * q);
+    sh.height = Math.ceil(fh * q);
+    if (im) {
+      const k = Math.max(sh.width / im.width, sh.height / im.height);
+      if (cut) {
+        p.shadowColor = "rgba(0,0,0,.35)";
+        p.shadowBlur = 4 * q;
+        p.shadowOffsetY = q;
+      }
+      p.drawImage(im, (sh.width - im.width * k) / 2, (sh.height - im.height * k) / 2, im.width * k, im.height * k);
+      p.shadowColor = "transparent";
+    } else p.drawImage(pic, 0, sh.height - sh.width, sh.width, sh.width);
+    p.globalCompositeOperation = "destination-in";
+    /* seen from the first place, gone at the second */
+    const fade = (g, seen, none) => {
+      g.addColorStop(seen, "#000");
+      g.addColorStop(none, "rgba(0,0,0,0)");
+      p.fillStyle = g;
+      p.fillRect(0, 0, sh.width, sh.height);
+    };
+    fade(p.createLinearGradient(0, 0, 0, sh.height), solid, gone);
+    if (im && !cut) fade(p.createLinearGradient(0, 0, sh.width, 0), 0.46, 0.14);
+    c.drawImage(sh, x + fx * q, y + fy * q);
   }
   c.restore();
-  c.beginPath();
-  c.arc(cx, cy, R, 0, Math.PI * 2);
-  c.lineWidth = 5;
-  c.strokeStyle = T.rim;
-  c.stroke();
+  /* the print. mid(): text whose middle lies at a height, as in a line box */
+  const ls = (v) => {
+    if ("letterSpacing" in c) c.letterSpacing = v + "px";
+  };
+  const mid = (t, tx, ty, font, al = "center") => {
+    c.font = font;
+    c.textAlign = al;
+    const m = c.measureText("0");
+    c.fillText(t, tx, ty + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+  };
+  c.fillStyle = INK;
+  c.textBaseline = "alphabetic";
+  const pts = card.pts === "–" ? "0" : String(card.pts),
+    big = (pts.length > 2 ? 19 : 25) * q,
+    small = big * 0.56;
+  c.font = `700 ${big}px ${BC}`;
+  const pw = c.measureText(pts).width;
+  c.font = `700 ${small}px ${BC}`;
+  const uw = c.measureText("p").width + 0.04 * big,
+    px = x + 23.5 * q - (pw + uw) / 2,
+    pm = y + 25.6 * q;
+  mid(pts, px, pm, `700 ${big}px ${BC}`, "left");
+  c.font = `700 ${big}px ${BC}`;
+  const base = pm + c.measureText("0").actualBoundingBoxAscent / 2;
+  c.font = `700 ${small}px ${BC}`;
+  c.fillText("p", px + pw + 0.04 * big, base);
+  mid(card.cls, x + 23.5 * q, y + 43.4 * q, `600 ${10 * q}px ${BC}`);
   if (card.boost) {
-    const t = "BOOST ×" + card.boostX;
-    c.font = `700 ${Math.round(h * 0.04)}px ${font}`;
-    const tw = c.measureText(t).width + 28;
-    c.fillStyle = css("--accent");
-    roundRect(c, cx - tw / 2, cy + R - h * 0.03, tw, h * 0.06, h * 0.03);
+    const f = `700 ${8 * q}px ${BC}`;
+    c.font = f;
+    const tw = c.measureText("Boost").width,
+      bW = tw + 15 * q,
+      bX = x + 91 * q - bW,
+      bY = y + 63 * q,
+      z = (7 * q) / 24;
+    c.save();
+    c.shadowColor = "rgba(0,0,0,.4)";
+    c.shadowBlur = 3 * q;
+    c.shadowOffsetY = q;
+    c.fillStyle = "#ffe74d";
+    roundRect(c, bX, bY, bW, 11.6 * q, 5.8 * q);
     c.fill();
-    c.fillStyle = css("--accent-ink");
-    c.fillText(t, cx, cy + R + h * 0.012);
+    c.restore();
+    c.save();
+    c.translate(bX + 3 * q, bY + 2.3 * q);
+    c.scale(z, z);
+    c.fill(new Path2D("M13.5 2 4 14h7l-1.5 8L19 10h-7z"));
+    c.restore();
+    mid("Boost", bX + 11 * q, bY + 5.8 * q, f, "left");
   }
-  c.fillStyle = T.ink;
-  let fs = Math.round(h * 0.085);
-  c.font = `800 ${fs}px ${font}`;
-  const nm = card.name.toUpperCase();
-  while (c.measureText(nm).width > w * 0.82 && fs > 14) {
-    fs--;
-    c.font = `800 ${fs}px ${font}`;
+  /* smaller until it fits */
+  const fit = (t, weight, size, fam, max) => {
+    for (c.font = `${weight} ${size}px ${fam}`; c.measureText(t).width > max && size > 6; ) c.font = `${weight} ${--size}px ${fam}`;
+    return c.font;
+  };
+  ls(-0.3 * q);
+  mid(card.name, x + w / 2, y + 84 * q, fit(card.name, 800, 12.6 * q, "Montserrat,sans-serif", 84 * q));
+  ls(0);
+  c.fillStyle = "rgba(0,40,71,.3)";
+  c.fillRect(x + 19 * q, y + 95 * q, 62 * q, Math.max(1, 0.6 * q));
+  c.fillStyle = INK;
+  const nf = `700 ${12.6 * q}px ${BC}`,
+    uf = `600 ${7.2 * q}px ${BC}`,
+    unit = card.avg === "0" ? "" : "p/vecka",
+    avg = unit ? card.avg : "0p";
+  c.font = nf;
+  const w1 = c.measureText(card.price).width,
+    w2 = c.measureText(avg).width;
+  c.font = uf;
+  const w3 = unit ? c.measureText(unit).width + 1.4 * q : 0,
+    lx = x + w / 2 - (w1 + 6.4 * q + w2 + w3) / 2,
+    ly = y + 105 * q;
+  mid(card.price, lx, ly, nf, "left");
+  mid(avg, lx + w1 + 6.4 * q, ly, nf, "left");
+  if (unit) {
+    c.font = nf;
+    const b2 = ly + c.measureText("0").actualBoundingBoxAscent / 2;
+    c.font = uf;
+    c.fillText(unit, lx + w1 + 7.8 * q + w2, b2);
   }
-  c.fillText(nm, x + w / 2, y + h * 0.58);
-  c.strokeStyle = T.soft;
-  c.lineWidth = 2;
-  c.beginPath();
-  c.moveTo(x + w * 0.14, y + h * 0.61);
-  c.lineTo(x + w * 0.86, y + h * 0.61);
-  c.stroke();
-  c.strokeStyle = T.soft;
-  c.lineWidth = 2;
-  c.beginPath();
-  c.moveTo(x + w / 2, y + h * 0.625);
-  c.lineTo(x + w / 2, y + h * 0.755);
-  c.stroke();
-  [
-    [card.price, "PRIS"],
-    [card.avg, "P / V"],
-  ].forEach(([v, l], k) => {
-    const sx = x + w * (0.31 + k * 0.38),
-      big = Math.round(h * 0.08);
-    c.fillStyle = T.ink;
-    c.font = `600 ${big}px ${font}`;
-    /* the number is centred on its own; a € hangs to its left */
-    const eu = /^€/.test(v),
-      num = eu ? v.slice(1) : v;
-    c.textAlign = "center";
-    c.fillText(num, sx, y + h * 0.695);
-    if (eu) {
-      const nw = c.measureText(num).width;
-      c.textAlign = "right";
-      c.font = `600 ${Math.round(big * 0.62)}px ${font}`;
-      c.fillText("€", sx - nw / 2 - 2, y + h * 0.695);
-    }
-    c.textAlign = "center";
-    c.fillStyle = T.soft;
-    c.font = `500 ${Math.round(h * 0.04)}px ${font}`;
-    c.fillText(l, sx, y + h * 0.735);
-  });
-  {
-    c.textAlign = "center";
-    c.fillStyle = T.soft;
-    c.font = `500 ${Math.round(h * 0.045)}px ${font}`;
-    let cl = card.club;
-    while (c.measureText(cl).width > w * 0.6 && cl.length > 4) cl = cl.slice(0, -2) + "…";
-    c.fillText(cl, x + w / 2, y + h * 0.825);
-  }
+  c.fillStyle = "rgba(0,40,71,.3)";
+  c.fillRect(lx + w1 + 3 * q, y + 100.5 * q, Math.max(1, 0.6 * q), 9 * q);
+  c.fillStyle = INK;
+  mid(card.club, x + w / 2, y + 120 * q, fit(card.club, 600, 7.4 * q, BC, 74 * q));
 }
 function roundRect(c, x, y, w, h, r) {
   c.beginPath();
@@ -197,229 +253,151 @@ function roundRect(c, x, y, w, h, r) {
   c.arcTo(x, y, x + w, y, r);
   c.closePath();
 }
-const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#059669";
-/* the map behind the page, as a picture: the live contour SVG with its colours written in */
-async function terrainImg(w, h) {
-  try {
-    const sv = document.getElementById("terrain");
-    if (!sv || !sv.firstChild) return null;
-    const cl = sv.cloneNode(true),
-      vb = sv.getAttribute("viewBox");
-    cl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    cl.setAttribute("width", w);
-    cl.setAttribute("height", h);
-    cl.setAttribute("preserveAspectRatio", "xMidYMid slice");
-    if (!vb) return null;
-    const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
-    st.textContent = `path{fill:none;stroke:${css("--contour")};stroke-width:1.6}path.ix{stroke-width:3}`;
-    cl.insertBefore(st, cl.firstChild);
-    return await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl)));
-  } catch (e) {
-    return null;
-  }
+/* the page's contour lines (--map-lines), as a picture */
+function linesImg(size) {
+  const m = /^url\("data:image\/svg\+xml,(.*)"\)$/s.exec(getComputedStyle(document.documentElement).getPropertyValue("--map-lines").trim());
+  return m ? loadImg("data:image/svg+xml," + m[1].replace("%3Csvg ", `%3Csvg width='${size}' height='${size}' `)) : null;
 }
-/* the share picture (1080 wide, as tall as it needs): the board as it looks on screen, its header, round, team switch and the cards in the
-   same three staggered columns, on the same contour map */
+/* the share picture: the team, the week's points large, the five cards and the season's numbers on the night map */
 async function makeShareImage(src) {
   const b = boardData(src);
   if (!b || !b.cards.length) throw new Error("inget lag");
   try {
-    await Promise.all(["800 40px", "700 40px", "600 40px", "500 40px"].map((f) => document.fonts.load(f + ' "Barlow Condensed"')));
-    await document.fonts.ready;
+    await Promise.all(
+      [
+        "800 40px Montserrat",
+        "700 40px Montserrat",
+        "600 40px Montserrat",
+        "500 40px Montserrat",
+        '700 40px "Barlow Condensed"',
+        '600 40px "Barlow Condensed"',
+      ].map((f) => document.fonts.load(f, "Aå0€")),
+    );
   } catch (e) {}
-  /* as tall as the board needs: the cards right under the team switch, the address under them */
   const W = 1080,
-    CW = Math.round(W * 0.253),
-    CH = Math.round(CW / 0.72),
-    H = 690 + 2 * CH + 18 + 130,
-    cv = document.createElement("canvas");
+    H = 1350,
+    P = 64,
+    cv = document.createElement("canvas"),
+    c = cv.getContext("2d"),
+    F = "Montserrat,sans-serif",
+    YEL = "#ffe74d";
   cv.width = W;
   cv.height = H;
-  const c = cv.getContext("2d");
-  const font = getComputedStyle(document.body).fontFamily || "sans-serif",
-    dfont = css("--display") || font,
-    acc = css("--accent"),
-    bg = css("--bg"),
-    text = css("--text"),
-    t2 = css("--text-2"),
-    t3 = css("--text-3"),
-    line = css("--line-2");
-  c.fillStyle = bg;
+  /* the night map, lit behind the cards */
+  c.fillStyle = cssGrad(c, 0, 0, W, H, 180, [
+    [0, "#003c68"],
+    [0.55, "#00335a"],
+    [1, "#00233f"],
+  ]);
   c.fillRect(0, 0, W, H);
-  /* soft colour light, then the map, as behind the glass on the page */
-  [
-    [0.15, 0.1, "rgba(16,185,129,.16)"],
-    [0.9, 0.35, "rgba(56,189,248,.14)"],
-    [0.2, 0.85, "rgba(250,204,21,.12)"],
-  ].forEach(([u, v, col]) => {
-    const g = c.createRadialGradient(W * u, H * v, 0, W * u, H * v, W * 0.75);
-    g.addColorStop(0, col);
-    g.addColorStop(1, "rgba(255,255,255,0)");
+  for (const [gx, gy, gr, a] of [
+    [W * 0.86, 0, 780, 1],
+    [W / 2, 720, 640, 0.75],
+  ]) {
+    const g = c.createRadialGradient(gx, gy, 0, gx, gy, gr);
+    g.addColorStop(0, `rgba(20,110,175,${a})`);
+    g.addColorStop(1, "rgba(20,110,175,0)");
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
-  });
-  const ti = await terrainImg(W, H);
-  if (ti) {
-    c.save();
-    c.globalAlpha = 0.55;
-    c.drawImage(ti, 0, 0, W, H);
-    c.restore();
   }
-  /* the glass board */
-  const PX = 36,
-    PY = 36,
-    PW = W - 72,
-    PH = H - 72;
-  c.save();
-  c.shadowColor = "rgba(15,23,42,.22)";
-  c.shadowBlur = 60;
-  c.shadowOffsetY = 24;
-  roundRect(c, PX, PY, PW, PH, 56);
-  c.fillStyle = "rgba(255,255,255,.72)";
-  c.fill();
-  c.restore();
-  {
-    const g = c.createLinearGradient(0, PY, 0, PY + PH);
-    g.addColorStop(0, "rgba(255,255,255,.55)");
-    g.addColorStop(0.3, "rgba(255,255,255,0)");
-    c.save();
-    roundRect(c, PX, PY, PW, PH, 56);
-    c.clip();
-    c.fillStyle = g;
-    c.fillRect(PX, PY, PW, PH);
-    c.restore();
-  }
-  c.save();
-  roundRect(c, PX + 1, PY + 1, PW - 2, PH - 2, 55);
-  c.lineWidth = 2;
-  c.strokeStyle = "rgba(255,255,255,.95)";
-  c.stroke();
-  c.restore();
-  /* header: the logo and the game's name centred; the score in the middle with swaps and players on its left and
-     the total and the best on its right; the team's name and the manager under it, in the sizes the round had */
+  const li = await linesImg(1700);
+  if (li) c.drawImage(li, (W - 1700) / 2, 720 - 850, 1700, 1700);
+  /* t: the text, smaller until it is at most max wide */
+  const txt = (t, x, y, weight, size, col, al = "left", max = 0, fam = F) => {
+    c.fillStyle = col;
+    c.textAlign = al;
+    c.textBaseline = "alphabetic";
+    if ("letterSpacing" in c) c.letterSpacing = (fam === F && size > 40 ? -0.03 * size : 0) + "px";
+    c.font = `${weight} ${size}px ${fam}`;
+    while (max && c.measureText(t).width > max && size > 20) c.font = `${weight} ${(size -= 2)}px ${fam}`;
+    c.fillText(t, x, y);
+    const w = c.measureText(t).width;
+    if ("letterSpacing" in c) c.letterSpacing = "0px";
+    return w;
+  };
+  /* the logo and the game's name */
   const mk = document.querySelector(".logo .mark");
-  let logoIm = null;
+  let lx = P;
   if (mk) {
     const cl = mk.cloneNode(true);
-    cl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    cl.setAttribute("width", "176");
-    cl.setAttribute("height", "140");
-    logoIm = await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl)));
-  }
-  c.textBaseline = "alphabetic";
-  {
-    const LW = logoIm ? 66 : 0,
-      LG = logoIm ? 18 : 0;
-    c.font = `800 46px ${dfont}`;
-    const fw = c.measureText("Fantasy ").width,
-      tw = c.measureText("Fantasy Orientering").width,
-      x0 = W / 2 - (tw + LW + LG) / 2;
-    if (logoIm) {
-      c.save();
-      roundRect(c, x0, 136 - 50, LW, LW, 18);
-      c.fillStyle = "#003c68";
-      c.fill();
-      c.restore();
-      const iw = LW * 0.86,
-        ih = (iw * 140) / 176;
-      c.drawImage(logoIm, x0 + (LW - iw) / 2, 136 - 50 + (LW - ih) / 2, iw, ih);
+    cl.removeAttribute("width");
+    cl.removeAttribute("height");
+    cl.removeAttribute("class");
+    const im = await svgImg(cl.outerHTML.replace(/ xmlns="[^"]*"/, ""), 352, 280);
+    if (im) {
+      c.drawImage(im, P - 4, 50, 88, 70);
+      lx = P + 100;
     }
-    c.textAlign = "left";
-    c.fillStyle = text;
-    c.fillText("Fantasy", x0 + LW + LG, 136);
-    c.fillStyle = acc;
-    c.fillText("Orientering", x0 + LW + LG + fw, 136);
   }
-  /* gauge and score: the board's own ring and number, scaled up (ring 150 px wide on the page, here 350) */
-  const gx = W / 2,
-    gy = 350,
-    gr = 140,
-    k = 350 / 150;
-  c.lineCap = "round";
-  c.lineWidth = (9 / 200) * 350;
-  c.strokeStyle = line;
-  c.beginPath();
-  c.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * 2.25);
-  c.stroke();
-  if (b.frac > 0) {
+  lx += txt("Fantasy ", lx, 98, 500, 32, "#fff");
+  txt("Orientering", lx, 98, 800, 32, "#fff");
+  /* the round and the team on the left, the points on the right */
+  const sc = b.x ? fp(b.score) : "";
+  let sw = 0;
+  if (sc) {
+    const BC = '"Barlow Condensed",sans-serif';
     c.save();
-    c.shadowColor = css("--accent-line");
-    c.shadowBlur = 6 * k;
-    c.strokeStyle = acc;
-    c.beginPath();
-    c.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * b.frac));
-    c.stroke();
+    c.shadowColor = "rgba(0,14,30,.5)";
+    c.shadowBlur = 18;
+    c.shadowOffsetY = 8;
+    const pw = txt("p", W - P, 268, 700, 84, YEL, "right", 0, BC);
+    sw = pw + 6 + txt(sc, W - P - pw - 6, 268, 700, 190, YEL, "right", 0, BC);
     c.restore();
   }
-  const sc = fp(b.score);
-  c.textAlign = "center";
-  c.fillStyle = acc;
-  c.font = `800 ${Math.round(60 * k)}px "Barlow Condensed",${font}`;
-  try {
-    c.letterSpacing = (-0.01 * 60 * k).toFixed(1) + "px";
-  } catch (e) {}
-  c.fillText(sc, gx, gy + Math.round(60 * k * 0.3));
-  try {
-    c.letterSpacing = "0px";
-  } catch (e) {}
-  c.fillStyle = t2;
-  c.font = `500 ${Math.round(11 * k)}px ${font}`;
-  c.fillText(b.x ? "poäng" : "", gx, gy + Math.round(60 * k * 0.3 + 11 * k * 1.5));
-  const S = [
-    ["BYTEN", String(b.tr), 0, 0],
-    ["SPELARE", b.players ? String(b.players) : "–", 0, 1],
-    ["TOTALT", fp(b.total), 1, 0],
-    ["HÖGSTA", b.best !== null ? fp(b.best) : "–", 1, 1],
-  ];
-  S.forEach(([l, v, side, row]) => {
-    const sx = side ? W - 100 : 100,
-      sy = 262 + row * 150;
-    c.textAlign = side ? "right" : "left";
-    c.fillStyle = t3;
-    c.font = `600 24px ${font}`;
-    c.fillText(l, sx, sy);
-    c.fillStyle = text;
-    c.font = `800 72px ${dfont}`;
-    c.fillText(v, sx, sy + 72);
-  });
-  /* the team's name and the manager, where the round and its date were */
-  {
-    c.textAlign = "center";
-    c.fillStyle = text;
-    let nm = b.me,
-      f = 46;
-    c.font = `800 ${f}px ${dfont}`;
-    while (c.measureText(nm).width > PW - 120 && f > 30) {
-      f -= 2;
-      c.font = `800 ${f}px ${dfont}`;
+  const room = W - 2 * P - (sw ? sw + 40 : 0);
+  txt(`${rdName(b.rd)} · ${b.team === "B" ? "B-laget" : "A-laget"}`, P, 170, 700, 28, YEL, "left", room);
+  txt(b.me, P, b.mgr ? 232 : 240, 800, 58, "#fff", "left", room);
+  if (b.mgr) txt(b.mgr, P, 274, 500, 28, "#c3d8ea", "left", room);
+  /* the cards: three and two */
+  const CW = 268,
+    CH = CW / 0.7,
+    gx = 30,
+    gy = 24,
+    top = 318,
+    rows = b.cards.length > 3 ? [b.cards.slice(0, 3), b.cards.slice(3)] : [b.cards];
+  let y = top + (rows.length < 2 ? (CH + gy) / 2 : 0);
+  for (const row of rows) {
+    let x = (W - row.length * CW - (row.length - 1) * gx) / 2;
+    for (const k of row) {
+      await drawCard(c, { ...k, price: fm(E.price(k.i, pr())) }, x, y, CW); /* the price as on screen: today's */
+      x += CW + gx;
     }
-    c.fillText(nm, W / 2, 598);
-    if (b.mgr) {
-      c.fillStyle = t2;
-      c.font = `500 32px ${font}`;
-      c.fillText(b.mgr, W / 2, 644);
-    }
+    y += CH + gy;
   }
-  /* the cards: three columns, the middle one sits half a card lower (cards 0 and 3 left, 2 middle, 1 and 4 right) */
-  /* the same proportions as the board on screen: each card a quarter of the width, the same gaps and side margins */
-  const gap = 18,
-    cw = CW,
-    ch = CH,
-    y0 = 690,
-    x0 = (W - (3 * cw + 2 * gap)) / 2,
-    col = (k) => x0 + k * (cw + gap);
-  const pos = [
-    [col(0), y0],
-    [col(2), y0],
-    [col(1), y0 + (ch + gap) / 2],
-    [col(0), y0 + ch + gap],
-    [col(2), y0 + ch + gap],
-  ];
-  for (let k = 0; k < b.cards.length; k++) await drawFifa(c, b.cards[k], pos[k][0], pos[k][1], cw, ch, '"Barlow Condensed",sans-serif');
-  c.textAlign = "center";
-  c.fillStyle = t3;
-  c.font = `500 26px ${font}`;
-  c.fillText("fantasyorientering.se", W / 2, H - 70);
+  /* the season's numbers beside each other on glass */
+  const S = [
+      ["Totalt", fp(b.total) + "p"],
+      ["Veckans högsta", b.best !== null ? fp(b.best) + "p" : "–"],
+      ["Byten", String(b.tr)],
+    ],
+    ty = 1150,
+    th = 112,
+    tw = (W - 2 * P - 2 * 20) / 3;
+  S.forEach(([l, v], k) => {
+    const x = P + k * (tw + 20);
+    c.save();
+    c.shadowColor = "rgba(0,14,30,.4)";
+    c.shadowBlur = 24;
+    c.shadowOffsetY = 10;
+    roundRect(c, x, ty, tw, th, 28);
+    c.fillStyle = cssGrad(c, x, ty, tw, th, 180, [
+      [0, "#1b70af"],
+      [1, "#0f5790"],
+    ]);
+    c.fill();
+    c.restore();
+    c.lineWidth = 2;
+    c.strokeStyle = cssGrad(c, x, ty, tw, th, 180, [
+      [0, "rgba(255,255,255,.65)"],
+      [0.5, "rgba(255,255,255,.15)"],
+      [1, "rgba(255,255,255,.3)"],
+    ]);
+    roundRect(c, x + 1, ty + 1, tw - 2, th - 2, 27);
+    c.stroke();
+    txt(l, x + tw / 2, ty + 38, 600, 22, "#d5e6f4", "center");
+    txt(v, x + tw / 2, ty + 91, 700, 54, YEL, "center", 0, '"Barlow Condensed",sans-serif');
+  });
+  txt("fantasyorientering.se", W / 2, H - 36, 600, 26, "#c3d8ea", "center");
   return await new Promise((res, rej) => cv.toBlob((bl) => (bl ? res(bl) : rej(new Error("picture"))), "image/png"));
 }
 /* the share picture, of your own team or (src) a league-mate's, drawn the same way */

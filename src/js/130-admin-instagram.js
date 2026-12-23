@@ -237,12 +237,11 @@ async function igCards(r, story) {
   cv.width = W;
   cv.height = H;
   const c = cv.getContext("2d");
-  const F = '"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif',
-    CF = '"Barlow Condensed",sans-serif';
+  const F = '"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
   try {
     await Promise.all([
       ...["800 40px", "700 40px", "600 40px", "500 40px"].map((f) => document.fonts.load(`${f} Montserrat`)),
-      ...["800 40px", "600 40px", "500 40px"].map((f) => document.fonts.load(`${f} "Barlow Condensed"`)),
+      ...["700 40px", "600 40px"].map((f) => document.fonts.load(`${f} "Barlow Condensed"`)),
     ]);
   } catch (e) {}
   const NAVY = "#003c68",
@@ -328,7 +327,7 @@ async function igCards(r, story) {
   });
   const gap = story ? 16 : 16,
     cw = story ? 300 : 292,
-    ch = Math.round(cw / 0.72),
+    ch = Math.round(cw / 0.7),
     y0 = oy + (story ? 316 : 300),
     x0 = (W - (3 * cw + 2 * gap)) / 2,
     col = (k) => x0 + k * (cw + gap);
@@ -341,7 +340,7 @@ async function igCards(r, story) {
   ];
   /* rank badges sit on each card's top edge */
   for (let k = 0; k < cards.length; k++) {
-    await drawFifa(c, cards[k], pos[k][0], pos[k][1], cw, ch, CF);
+    await drawCard(c, cards[k], pos[k][0], pos[k][1], cw);
     const bx = pos[k][0] + cw / 2,
       by = pos[k][1] - 4;
     c.fillStyle = YEL;
