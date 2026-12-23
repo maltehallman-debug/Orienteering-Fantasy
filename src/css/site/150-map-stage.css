@@ -159,7 +159,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
     .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln):not(.lg-new *),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln):not(.lg-new *),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card,.map #view .sets,.map #view .side{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
     .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
     .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     /* the cards in a tip are dealt out as its box comes up */
@@ -175,6 +175,12 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
     .map #view .hm-rail li,.map #view .rail .lgl-r{animation:mapRow linear both,mapSwipe linear both!important;animation-timeline:--rail,--card!important;animation-range:entry calc(30px + var(--i,0)*36px) entry calc(130px + var(--i,0)*36px),entry 8% entry calc(66% + var(--i,0)*7%)!important}
     .map #view :is(.hm-rail,.rail)>*>h3{animation:mapSwipe linear both;animation-timeline:--card;animation-range:entry 8% entry 60%}
     .map #view :is(.hm-rail li,.rail .lgl-r):nth-child(2){--i:1}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(3){--i:2}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(4){--i:3}.map #view :is(.hm-rail li,.rail .lgl-r):nth-child(n+5){--i:4}
+    /* the team page: the saved teams and the week's numbers come up one after another, the week's races as rows. --tb: on
+       phones they wait until they are above the tab bar */
+    @media (max-width:760px){.map #view :is(.sets,.side){--tb:70px;animation-range:entry 40px entry 190px!important}}
+    .map #view .side>.sd-blk{animation:mapRow linear both;animation-timeline:view();animation-range:entry calc(10px + var(--tb,0px)) entry calc(120px + var(--tb,0px))}
+    .map #view :is(.st-l>li,.sd-tiles>*){animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--tb,0px) + var(--i,0)*22px) entry calc(90px + var(--tb,0px) + var(--i,0)*22px)}
+    .map #view :is(.st-l>li,.sd-tiles>*):nth-child(2){--i:1}.map #view :is(.st-l>li,.sd-tiles>*):nth-child(3){--i:2}.map #view :is(.st-l>li,.sd-tiles>*):nth-child(n+4){--i:3}
     .map .bigpills>*{animation:mapRow linear both;animation-timeline:view();animation-range:entry 0px entry 48px}
   }
 }
