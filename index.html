@@ -4160,8 +4160,8 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 .map .mkt .mk-by:not(#_) button:not(#_){color:var(--ds-navy)!important;font-weight:800}
 .map .mkt td[class^="c-"]:not(#_){background:none!important}
 .map :is(.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts):is(td):not(#_){color:var(--ds-navy);font:800 19px/1.2 var(--font)!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.map #mrows tr[data-v] td:not(#_){border-bottom:1px solid #e9eef3!important}
-.map #mrows tr[data-v] td:first-child:not(#_),.map #mrows tr[data-v] td:last-child:not(#_){box-shadow:none!important}
+/* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
+.map #mrows tr[data-v] td:not(#_#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
 /* the level */
 .map #mrows .av:not(#_){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--lv)!important}
@@ -7153,7 +7153,7 @@ function marketHtml() {
     a.localeCompare(b, "sv"),
   );
   const th = (k, l, t) =>
-    `<th class="c-${k}${by === k ? " mk-by" : ""}"${t ? ` title="${t}"` : ""}><button data-sort="${k}">${l}${curSort() === k ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
+    `<th class="c-${k}${by === k ? " mk-by" : ""}"${t ? ` title="${t}"` : ""}><button data-sort="${k}">${l}${curSort() === k ? (sortDir < 0 ? "\u00a0↓" : "\u00a0↑") : ""}</button></th>`;
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
   ${(() => {
     const CLS = [

@@ -245,7 +245,7 @@ function marketHtml() {
     a.localeCompare(b, "sv"),
   );
   const th = (k, l, t) =>
-    `<th class="c-${k}${by === k ? " mk-by" : ""}"${t ? ` title="${t}"` : ""}><button data-sort="${k}">${l}${curSort() === k ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button></th>`;
+    `<th class="c-${k}${by === k ? " mk-by" : ""}"${t ? ` title="${t}"` : ""}><button data-sort="${k}">${l}${curSort() === k ? (sortDir < 0 ? "\u00a0↓" : "\u00a0↑") : ""}</button></th>`;
   return `<section class="panel mkt-panel"><h2 id="market">Löpare</h2>
   ${(() => {
     const CLS = [
