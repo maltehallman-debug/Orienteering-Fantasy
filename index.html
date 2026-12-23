@@ -4130,7 +4130,7 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 @keyframes tiFill{0%{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%)}14%{clip-path:polygon(0% 84.8%,12.5% 87.0%,25% 85.4%,37.5% 81.2%,50% 77.6%,62.5% 77.4%,75% 80.7%,87.5% 85.0%,100% 87.0%,100% 100%,0 100%)}28%{clip-path:polygon(0% 69.6%,12.5% 64.7%,25% 57.7%,37.5% 54.0%,50% 56.4%,62.5% 63.1%,75% 68.9%,87.5% 69.5%,100% 64.4%,100% 100%,0 100%)}42%{clip-path:polygon(0% 41.5%,12.5% 35.0%,25% 33.9%,37.5% 38.9%,50% 46.3%,62.5% 50.4%,75% 48.1%,87.5% 41.2%,100% 34.8%,100% 100%,0 100%)}56%{clip-path:polygon(0% 18.2%,12.5% 19.6%,25% 25.2%,37.5% 30.6%,50% 31.8%,62.5% 27.8%,75% 21.7%,87.5% 18.1%,100% 19.8%,100% 100%,0 100%)}70%{clip-path:polygon(0% 9.7%,12.5% 14.0%,25% 16.8%,37.5% 16.0%,50% 12.1%,62.5% 8.1%,75% 7.1%,87.5% 9.9%,100% 14.2%,100% 100%,0 100%)}84%{clip-path:polygon(0% 4.0%,12.5% 5.0%,25% 3.7%,37.5% 1.2%,50% -0.8%,62.5% -0.6%,75% 1.6%,87.5% 4.1%,100% 5.0%,100% 100%,0 100%)}100%{clip-path:polygon(0% -6.0%,12.5% -6.0%,25% -6.0%,37.5% -6.0%,50% -6.0%,62.5% -6.0%,75% -6.0%,87.5% -6.0%,100% -6.0%,100% 100%,0 100%)}}
 @keyframes tiPop{0%{transform:scale(1)}22%{transform:scale(.88)}62%{transform:scale(1.09)}100%{transform:scale(1)}}
 /* ---- the runner list on the team page (050-market.js): one small pill says what it is sorted by and opens the choices, the
-   filters are chips, the level is the row's coloured edge and the ring round the picture, and the sorted column is marked ---- */
+   filters are chips, the level has a column on a computer only, and the sorted column is marked ---- */
 /* sorting, and the filters in use */
 .map .mk-bar:not(#_){gap:6px;padding:2px 2px 12px;margin:-2px -2px 0}
 .map .mk-bar .mk-pill:not(#_){height:28px;padding:0 11px;gap:5px;font-size:12px}
@@ -4165,10 +4165,6 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 /* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
 .map #mrows tr[data-v] td:not(#_#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
-/* the level */
-#mrows .tr-gold{--lv:#e8b010;--lvt:#fff3c9}#mrows .tr-silver{--lv:#93a3b4;--lvt:#e4eaf0}#mrows .tr-bronze{--lv:#c06a2c;--lvt:#fbe3d1}
-.map #mrows .av:not(#_){box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--lv)!important}
-.map #mrows tr[data-v] td:first-child:not(#_#_#_){box-shadow:inset 6px 0 0 var(--lv),inset 0 -1px 0 #e4eaf0!important;background-image:linear-gradient(90deg,var(--lvt),transparent 62%)!important}
 /* the change of price */
 .mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
 .up .mk-d{background:#e2f4e8;color:#0b6b31}.dn .mk-d{background:#fce8e6;color:#b3261e}

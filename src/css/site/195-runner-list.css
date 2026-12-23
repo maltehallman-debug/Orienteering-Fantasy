@@ -1,5 +1,5 @@
 /* ---- the runner list on the team page (050-market.js): one small pill says what it is sorted by and opens the choices, the
-   filters are chips, the level is the row's coloured edge and the ring round the picture, and the sorted column is marked ---- */
+   filters are chips, the level has a column on a computer only, and the sorted column is marked ---- */
 /* sorting, and the filters in use */
 .map .mk-bar:not(#_){gap:6px;padding:2px 2px 12px;margin:-2px -2px 0}
 .map .mk-bar .mk-pill:not(#_){height:28px;padding:0 11px;gap:5px;font-size:12px}
@@ -34,10 +34,6 @@
 /* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
 .map #mrows tr[data-v] td:not(#_#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
-/* the level */
-#mrows .tr-gold{--lv:#e8b010;--lvt:#fff3c9}#mrows .tr-silver{--lv:#93a3b4;--lvt:#e4eaf0}#mrows .tr-bronze{--lv:#c06a2c;--lvt:#fbe3d1}
-.map #mrows .av:not(#_){box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--lv)!important}
-.map #mrows tr[data-v] td:first-child:not(#_#_#_){box-shadow:inset 6px 0 0 var(--lv),inset 0 -1px 0 #e4eaf0!important;background-image:linear-gradient(90deg,var(--lvt),transparent 62%)!important}
 /* the change of price */
 .mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
 .up .mk-d{background:#e2f4e8;color:#0b6b31}.dn .mk-d{background:#fce8e6;color:#b3261e}
