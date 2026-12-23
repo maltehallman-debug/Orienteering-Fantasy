@@ -4161,7 +4161,9 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 @media (max-width:760px){.map .mkt thead th:is(:first-child,:last-child):not(#_){background:#fff!important}}
 .mk-s-price .mk-ps{display:none}
 /* the column you sort by */
-.map .mkt thead th.mk-by:not(#_#_){background:var(--ds-navy)!important;border-radius:0;box-shadow:none!important}
+/* a pixel short above and below: iPhones round the edge of a still column differently, and the blue would show as a hairline */
+.map .mkt thead th.mk-by:not(#_#_){background:linear-gradient(var(--ds-navy),var(--ds-navy)) 0 1px/100% calc(100% - 2px) no-repeat!important;border-radius:0}
+.map .mkt thead th:is(:first-child,:last-child):not(#_#_){z-index:4}
 .map .mkt th.mk-by:not(#_) button:not(#_){color:#fff!important}
 .map :is(.mk-s-price .c-price,.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts):is(td):not(#_#_){background:#e3ecf3!important;color:var(--ds-navy);font:800 16px/1.2 var(--font)!important;font-variant-numeric:tabular-nums}
 /* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
