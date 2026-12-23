@@ -132,8 +132,8 @@ function infoSheet(k) {
       `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
         ["wc", "Fria byten"],
         ["tc", "Boostad löpare ×3"],
-        ["ax", "A-laget ×2 extra"],
-        ["bb", "B-laget ×2"],
+        ["ax", "Förstalaget ×2 extra"],
+        ["bb", "Andralaget ×2"],
         ["yo", "D16 och H16 får dubbla poäng"],
       ]
         .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
@@ -142,8 +142,8 @@ function infoSheet(k) {
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
   <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>
   <h3>Bra att veta</h3>
-  ${dl("Boost", "En boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.")}
-  ${dl("Flytta mellan A och B", "Flytta löpare mellan A- och B-laget när som helst innan omgången startar.")}
+  ${dl("Boost", "En boostad löpare i förstalaget räknas ×4. Inget lopp, ingen boost.")}
+  ${dl("Flytta mellan lagen", "Flytta löpare mellan förstalaget och andralaget när som helst innan omgången startar.")}
   ${dl("Veckor som hoppas över", "En spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.")}
   ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
   ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,

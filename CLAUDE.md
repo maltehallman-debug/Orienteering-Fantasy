@@ -1,6 +1,6 @@
 # Fantasy Orientering
 
-Fantasy game for Swedish orienteering: pick ten runners for €10,000 (A team of five counts double, B team of five) and
+Fantasy game for Swedish orienteering: pick ten runners for €10,000 (the first team of five counts double, the second team of five; `A` and `B` in the code, "förstalag" and "andralag" on the site) and
 score on real results. Live at www.fantasyorientering.se. The site's text is Swedish; code and comments are English.
 
 ## How it fits together

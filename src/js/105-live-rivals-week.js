@@ -21,7 +21,7 @@ function h2h(me, m, r) {
         const mu = multOf(i, x.squad, x.chip, x.capLive),
           ran = E.starts[r][i] > 0,
           p = E.pts[r][i] * mu;
-        return `${k === AS ? '<div class="h2h-sep">B-lag</div>' : ""}<div class="h2h-r ${both.has(i) ? "same" : ""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i === x.captain ? '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>' : ""}</span><small>${esc(clubOf(i))}</small></span><b class="${ran ? (p < 0 ? "neg" : "pos") : "sub"}">${ran ? sg(p) : "–"}</b></div>`;
+        return `${k === AS ? '<div class="h2h-sep">Andralag</div>' : ""}<div class="h2h-r ${both.has(i) ? "same" : ""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i === x.captain ? '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>' : ""}</span><small>${esc(clubOf(i))}</small></span><b class="${ran ? (p < 0 ? "neg" : "pos") : "sub"}">${ran ? sg(p) : "–"}</b></div>`;
       })
       .join("");
   const ta = a.total,
@@ -29,7 +29,7 @@ function h2h(me, m, r) {
   const riv = rivalId() === m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
    <div class="h2h-score"><div class="${ta >= tb ? "win" : ""}"><span>Du</span><b class="num">${fp(ta)}</b></div><i>–</i><div class="${tb > ta ? "win" : ""}"><span>${esc(m.name)}</span><b class="num">${fp(tb)}</b></div></div>
-   <div class="h2h-cols"><div><div class="h2h-sep">A-lag</div>${side(a)}</div><div><div class="h2h-sep">A-lag</div>${side(b)}</div></div>
+   <div class="h2h-cols"><div><div class="h2h-sep">Förstalag</div>${side(a)}</div><div><div class="h2h-sep">Förstalag</div>${side(b)}</div></div>
    <button class="btn ${riv ? "" : "on"}" data-rival="${riv ? "" : esc(m.id)}" style="margin-top:12px">${riv ? "Sluta följa som rival" : "Följ som rival på Hem"}</button></div>`;
 }
 /* your team in the week being run: every runner's races and points so far, and the total. null when none is on */

@@ -56,7 +56,7 @@ function squadCard(i, k, show, locked, team) {
     <span class="lc-club">${esc(clubOf(i))}</span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
    }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}${MAP ? "" : "Byt hit"}</span></button>` : ""}</div>
-   <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
+   <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt lag" aria-label="Flytta ${esc(nameOf(i))} till ${team === "A" ? "andralaget" : "förstalaget"}">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
 </div>`;
 }
 /* auto-pick: fills the empty places with a whole team that uses the budget. Each runner is valued on recent form (points

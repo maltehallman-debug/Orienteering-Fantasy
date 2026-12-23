@@ -33,8 +33,8 @@ const ordered = (p) => {
 const CHIPINFO = {
   wc: ["Vägval", "Fria byten den här omgången"],
   tc: ["Spurt", "Boostad löpare får tredubbla poäng"],
-  ax: ["Elitklass", "A-laget får ×2 extra"],
-  bb: ["Stafett", "B-laget får ×2"],
+  ax: ["Elitklass", "Förstalaget får ×2 extra"],
+  bb: ["Stafett", "Andralaget får ×2"],
   yo: ["USM", "D/H16-löpare får dubbla poäng"],
 };
 if (DX) CHIPINFO.tc[1] = "Boosten ger ×3 i stället för ×2";

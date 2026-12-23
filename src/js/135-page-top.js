@@ -65,7 +65,7 @@ function renderHero() {
   setHTML(
     $("#hero"),
     show
-      ? `<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.", 0)}<br>${w("Dubbla ditt A-lag.", 2)}<br><em>${w("Slå alla.", 6)}</em></h1>
+      ? `<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.", 0)}<br>${w("Dubbla ditt förstalag.", 2)}<br><em>${w("Slå alla.", 6)}</em></h1>
    <div class="row"><button class="btn go" style="width:auto" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>`
       : "",
   );

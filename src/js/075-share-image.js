@@ -440,7 +440,7 @@ async function makeShareImage(src) {
   });
   /* the team */
   shade(0.4, 8, 4, () => txt(b.me, W / 2, 586, 800, 54, "#fff", "center", W - 150));
-  txt([b.mgr, b.team === "B" ? "B-laget" : "A-laget"].filter(Boolean).join(" · "), W / 2, 628, 500, 28, SOFT, "center", W - 150);
+  txt([b.mgr, b.team === "B" ? "Andralaget" : "Förstalaget"].filter(Boolean).join(" · "), W / 2, 628, 500, 28, SOFT, "center", W - 150);
   /* the cards: 0 and 3 to the left, 2 in the middle half a card lower, 1 and 4 to the right */
   const x0 = (W - 3 * CW - 2 * GX) / 2;
   for (const [k, card] of b.cards.entries()) {

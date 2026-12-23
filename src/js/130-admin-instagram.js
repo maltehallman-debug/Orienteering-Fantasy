@@ -1,5 +1,5 @@
-/* admin: "Veckans lag" as a ready Instagram picture. The round's ten best runners, the five best as the A-lag
-   (counted twice, as in the game) with the best of them boosted (×4): the best team within the budget (bestTeam). Two looks: a list of all ten, or the A-lag
+/* admin: "Veckans lag" as a ready Instagram picture. The round's ten best runners, the five best as the first team
+   (counted twice, as in the game) with the best of them boosted (×4): the best team within the budget (bestTeam). Two looks: a list of all ten, or the first team
    as full runner cards */
 let igR = null,
   igBusy = false,
@@ -10,7 +10,7 @@ const igRounds = () => {
   return o;
 };
 /* the week's best possible team, as a manager could have picked it: ten runners within the budget at that round's
-   prices, at most clubMax from one club, the five best as the A-lag (x2) and the very best boosted (x4).
+   prices, at most clubMax from one club, the five best as the first team (x2) and the very best boosted (x4).
    The ten are taken in points order, so slot k's weight is fixed (4,2,2,2,2,1,1,1,1,1) and a small search does it:
    runners another ten cheaper-and-better runners beat can never be needed and are dropped first, then a DP over
    (players taken, money spent) keeps a few best partial teams per cell so the club limit can be honoured. */
@@ -90,7 +90,7 @@ function igCard() {
   const rs = igRounds();
   if (!rs.length) return "";
   if (igR === null || !rs.includes(igR)) igR = rs[rs.length - 1];
-  return `<div class="card admin"><h3>Instagram · Veckans lag</h3><p class="note" style="margin:0 0 10px">En färdig bild med omgångens tio bästa löpare och drömlagets poäng, som lista eller med A-laget som hela löparkort.</p>
+  return `<div class="card admin"><h3>Instagram · Veckans lag</h3><p class="note" style="margin:0 0 10px">En färdig bild med omgångens tio bästa löpare och drömlagets poäng, som lista eller med förstalaget som hela löparkort.</p>
    <div class="field"><label for="igRound">Omgång</label><select class="name" id="igRound">${rs
      .slice()
      .reverse()
@@ -169,7 +169,7 @@ async function igImage(r, kind) {
   txt("FANTASY ORIENTERING", W - 56, oy + 56, 700, 24, "#fff", "right", 4);
   txt("Veckans lag", 56, oy + 222, 800, 104, "#fff", "left", -2);
   txt(`${rdName(rd)} · ${dshort(rd.start)} – ${dshort(rd.end)}`.toUpperCase(), 60, oy + 280, 700, 28, YEL, "left", 3);
-  /* the ten rows: the five best are the A-lag */
+  /* the ten rows: the five best are the first team */
   const y0 = oy + (story ? 360 : 350),
     rh = story ? 100 : 76,
     PX = 40,
@@ -217,8 +217,8 @@ async function igImage(r, kind) {
   /* section labels and the team's total */
   const yA = y0 - 16,
     yE = y0 + 10 * rh + 18 + 18;
-  txt("A-LAG", PX, yA, 800, 20, YEL, "left", 3);
-  txt("B-LAG", PX, y0 + 5 * rh + 12, 800, 20, "rgba(255,255,255,.6)", "left", 3);
+  txt("FÖRSTALAG", PX, yA, 800, 20, YEL, "left", 3);
+  txt("ANDRALAG", PX, y0 + 5 * rh + 12, 800, 20, "rgba(255,255,255,.6)", "left", 3);
   const team = bt ? bt.total : 0;
   c.fillStyle = YEL;
   roundRect(c, PX, yE, PW, story ? 120 : 96, 24);
@@ -229,7 +229,7 @@ async function igImage(r, kind) {
   txt("@fantasyorientering", W / 2, H - (story ? 110 : 34), 700, 26, "rgba(255,255,255,.75)", "center", 1);
   return await new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("bild"))), "image/png"));
 }
-/* the card look: the A-lag as full runner cards, three staggered columns as on the share picture */
+/* the card look: the first team as full runner cards, three staggered columns as on the share picture */
 async function igCards(r, story) {
   const W = 1080,
     H = story ? 1920 : 1350,
@@ -296,7 +296,7 @@ async function igCards(r, story) {
   txt("FANTASY ORIENTERING", W - 56, oy + 56, 700, 24, "#fff", "right", 4);
   txt("Veckans lag", 56, oy + 212, 800, 100, "#fff", "left", -2);
   txt(`${rdName(rd)} · ${dshort(rd.start)} – ${dshort(rd.end)}`.toUpperCase(), 60, oy + 266, 700, 28, YEL, "left", 3);
-  /* the five cards, each worth twice its week (the A-lag) */
+  /* the five cards, each worth twice its week (the first team) */
   const cards = A.map((x, k) => {
     const i = x.i,
       st = E.stats(i, Math.min(r + 1, E.R), LIVE),
@@ -352,12 +352,12 @@ async function igCards(r, story) {
     c.stroke();
     txt(String(k + 1), bx, by + 10, 800, 28, NAVY, "center");
   }
-  /* the A-lag's points: below the cards */
+  /* the first team's points: below the cards */
 
   let y = y0 + 2 * ch + gap + (story ? 40 : 34);
   if (story) {
-    /* the B-lag as a short list */
-    txt("B-LAG", 56, y + 18, 800, 22, "rgba(255,255,255,.65)", "left", 3);
+    /* the second team as a short list */
+    txt("ANDRALAG", 56, y + 18, 800, 22, "rgba(255,255,255,.65)", "left", 3);
     y += 34;
     B.forEach((x, k) => {
       const yy = y + k * 62;

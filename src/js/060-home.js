@@ -9,7 +9,7 @@ const NEWS = [
   [
     "2026-11-02",
     "Betan är igång",
-    "Den slutna betan har börjat. Välj tio löpare, dubbla ditt A-lag och se hur de står sig när helgens resultat kommer in.",
+    "Den slutna betan har börjat. Välj tio löpare, dubbla ditt förstalag och se hur de står sig när helgens resultat kommer in.",
     "img/hem-kontroll",
   ],
   [
@@ -257,7 +257,7 @@ function guestHome() {
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
   ${MAP ? ghHow() : ""}<section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1, "Tio löpare för " + fm(D.budget), `${DX ? DX_ILL.bank : stack + `<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`}`)}
-   ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
+   ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>1</b><span>×2</span></div><div class="b"><b>2</b><span>×1</span></div></div>`)}
    ${feat(3, "Ett drag som vänder veckan", `${DX ? DX_ILL.boost : ""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX ? "" : " ×4"}</b></span>${E.CHIPS.map((c) => `<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
    ${feat(4, "Poäng medan loppen pågår", liveRows.length ? `<ol class="hm-top gh-live">${liveRows.map(([i, pp]) => row(i, `<b class="gh-plus">+<span data-ghn="${Math.round(pp)}" data-f="p">${fp(pp)}</span></b>`)).join("")}</ol>` : `<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
    ${feat(

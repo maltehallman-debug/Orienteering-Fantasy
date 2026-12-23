@@ -492,7 +492,7 @@ function dxSum(L) {
     B = rows.slice(AS),
     off = L.total - sum(rows);
   const grp = (t, l) => `<div class="dxr-g"><span>${t}</span><b>${fp(sum(l))}p</b></div>${l.map(li).join("")}`;
-  return `<section class="card dx-sum"><h3>Löpare för löpare</h3>${grp("A-lag", A)}${grp("B-lag", B)}${Math.round(off / 10) ? `<div class="dxr-g"><span>Avdrag för byten</span><b>${fp(off).replace("-", "−")}p</b></div>` : ""}<div class="dxr-t"><span>Totalt</span><b>${fp(L.total)}<small>p</small></b></div></section>`;
+  return `<section class="card dx-sum"><h3>Löpare för löpare</h3>${grp("Förstalag", A)}${grp("Andralag", B)}${Math.round(off / 10) ? `<div class="dxr-g"><span>Avdrag för byten</span><b>${fp(off).replace("-", "−")}p</b></div>` : ""}<div class="dxr-t"><span>Totalt</span><b>${fp(L.total)}<small>p</small></b></div></section>`;
 }
 /* the coming rounds stand as empty places after the played ones, so one bar does not float alone */
 function dxNextBars(L) {

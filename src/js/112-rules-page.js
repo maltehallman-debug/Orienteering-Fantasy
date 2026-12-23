@@ -4,8 +4,8 @@
 const RL_ILL = {
   teams: () =>
     [
-      [34, 1, "A", "×2"],
-      [84, 0, "B", "×1"],
+      [34, 1, "1", "×2"],
+      [84, 0, "2", "×1"],
     ]
       .map(
         ([y, a, t, x]) =>
@@ -38,7 +38,7 @@ function rulesPage() {
       `Från D och H 16 till 21, för ${fm(D.budget)}. Högst ${D.clubMax} från samma klubb.`,
       `<span class="rl-fan">${adCard("silver", 1, "Silver")}${adCard("gold", 0, "Guld")}${adCard("bronze", 0, "Brons")}</span>`,
     ],
-    ["Dela upp laget", "A-laget är fem löpare och får dubbla poäng. B-laget får vanliga poäng.", rlIll("teams")],
+    ["Dela upp laget", "Förstalaget är fem löpare och får dubbla poäng. Andralaget får vanliga poäng.", rlIll("teams")],
     ["Boosta en löpare", "En per omgång. Då dubblas löparens poäng en gång till.", rlIll("boost")],
     ["Laget låses", "Kl 20:00 kvällen före veckans första stora tävling. En omgång är en vecka.", rlIll("lock")],
     ["Löparna tävlar", "Riktiga resultat ger poäng. En bra vecka för ett helt lag är runt 100.", rlIll("podium")],
@@ -89,7 +89,7 @@ function rlCount() {
 }
 const RL_PART = ["Målgång", "Slagna löpare", "Fart", "Pallplats"];
 const rlDec = (x) => x.toFixed(1).replace(".", ",");
-const rlSum = (c) => `Loppet ${c.race}${rlS.a ? " × 2 i A-laget" : ""}${rlS.b ? " × 2 med boost" : ""}`;
+const rlSum = (c) => `Loppet ${c.race}${rlS.a ? " × 2 i förstalaget" : ""}${rlS.b ? " × 2 med boost" : ""}`;
 const rlFill = (k) => (k === "p" ? (rlS.p - 1) / (rlS.n - 1) : (rlS.n - 3) / 97).toFixed(3);
 function rlCalc() {
   const c = rlCount(),
@@ -103,7 +103,7 @@ function rlCalc() {
    <output for="rl-p rl-n"><b id="rlAll">${c.all}</b><span>poäng</span></output><p id="rlSum">${rlSum(c)}</p>
    <ul>${RL_PART.map((l, k) => `<li><span>${l}</span><i><em id="rlb-${k}" style="--w:${(c.part[k] / top).toFixed(3)}"></em></i><b id="rlp-${k}">${rlDec(c.part[k])}</b></li>`).join("")}</ul></div>
    <div class="rl-in">${range("p", "Placering", 1, rlS.n)}${range("n", "Löpare i mål", 3, 100)}${seg("t", "Startfält", RL_T)}${seg("w", "Lopp", RL_W)}
-   <div class="rl-xs">${sw("a", "A-laget")}${sw("b", "Boost")}</div><p class="rl-n">Ungefär. Tiden efter vinnaren och startfältet är typiska värden.</p></div></section>`;
+   <div class="rl-xs">${sw("a", "Förstalaget")}${sw("b", "Boost")}</div><p class="rl-n">Ungefär. Tiden efter vinnaren och startfältet är typiska värden.</p></div></section>`;
 }
 /* only what changed is written, so the finger keeps its hold of the slider; the big number runs to its new value */
 let rlSpr = null;

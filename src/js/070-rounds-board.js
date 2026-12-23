@@ -139,7 +139,7 @@ function weekBoard(src) {
     <div class="bd-score"><b class="score" ${x ? `data-count="${b.score / 10}" data-key="board${r}"` : ""}>${x ? fp(b.score) : "–"}</b>${x ? `<span>poäng</span>` : ""}</div></div>
    <div class="bd-stats"><div><span>Byten</span><b>${b.tr}</b></div><div><span>Totalt</span><b>${fp(b.total)}</b></div><div><span>Spelare</span><b>${b.players || "–"}</b></div><div><span>Högsta</span><b>${b.best !== null ? fp(b.best) : "–"}</b></div></div></div>
    <div class="bd-week"><button class="bd-arr" ${arr}="${prevW ? prevW.k : ""}" ${prevW ? "" : "disabled"} aria-label="Föregående omgång">‹</button><div><b>${rdName(rd)}</b><span>${[b.when, x && x.chip ? esc(CHIPINFO[x.chip][0]) : "", x && x.carried ? "förra truppen spelade" : ""].filter(Boolean).join(" · ")}</span></div><button class="bd-arr" ${arr}="${nextW ? nextW.k : ""}" ${nextW ? "" : "disabled"} aria-label="Nästa omgång">›</button></div>
-   <div class="bd-tabs"><button data-lteam="A" class="${lpTeam !== "B" ? "on" : ""}">A-lag <small>×2</small></button><button data-lteam="B" class="${lpTeam === "B" ? "on" : ""}">B-lag <small>×1</small></button></div>
+   <div class="bd-tabs"><button data-lteam="A" class="${lpTeam !== "B" ? "on" : ""}">Förstalag <small>×2</small></button><button data-lteam="B" class="${lpTeam === "B" ? "on" : ""}">Andralag <small>×1</small></button></div>
    ${
      b.cards.length
        ? `<div class="lineup">${[[0, 3], [2], [1, 4]]
@@ -154,7 +154,7 @@ function weekBoard(src) {
        : `<p class="bd-empty">${x ? "" : "Välj alla " + D.squad + " löpare under Lag så syns de här."}</p>${DX && !x && b.own ? `<div class="dx-bdgo"><button class="btn on" data-tab="team">Välj dina löpare</button></div>` : ""}`
    }
   </section>
-  ${b.cards.length ? `<div class="bd-share"><button class="btn on" ${b.own ? 'id="shareBoard"' : 'data-sharemgr="1"'} ${shareBusy ? "disabled" : ""}>${SHAREIC}${shareBusy ? "Skapar bilden…" : "Dela " + (b.team === "B" ? "B-laget" : "A-laget") + " och poäng"}</button>${shareMsg ? `<span class="note">${esc(shareMsg)}</span>` : ""}</div>` : ""}`;
+  ${b.cards.length ? `<div class="bd-share"><button class="btn on" ${b.own ? 'id="shareBoard"' : 'data-sharemgr="1"'} ${shareBusy ? "disabled" : ""}>${SHAREIC}${shareBusy ? "Skapar bilden…" : "Dela " + (b.team === "B" ? "andralaget" : "förstalaget") + " och poäng"}</button>${shareMsg ? `<span class="note">${esc(shareMsg)}</span>` : ""}</div>` : ""}`;
 }
 /* the greeting follows the clock: good morning 05–10, good evening 18–23, otherwise a plain hello */
 function hiWord() {

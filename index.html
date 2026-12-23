@@ -6149,7 +6149,7 @@ function dxSum(L) {
     B = rows.slice(AS),
     off = L.total - sum(rows);
   const grp = (t, l) => `<div class="dxr-g"><span>${t}</span><b>${fp(sum(l))}p</b></div>${l.map(li).join("")}`;
-  return `<section class="card dx-sum"><h3>Löpare för löpare</h3>${grp("A-lag", A)}${grp("B-lag", B)}${Math.round(off / 10) ? `<div class="dxr-g"><span>Avdrag för byten</span><b>${fp(off).replace("-", "−")}p</b></div>` : ""}<div class="dxr-t"><span>Totalt</span><b>${fp(L.total)}<small>p</small></b></div></section>`;
+  return `<section class="card dx-sum"><h3>Löpare för löpare</h3>${grp("Förstalag", A)}${grp("Andralag", B)}${Math.round(off / 10) ? `<div class="dxr-g"><span>Avdrag för byten</span><b>${fp(off).replace("-", "−")}p</b></div>` : ""}<div class="dxr-t"><span>Totalt</span><b>${fp(L.total)}<small>p</small></b></div></section>`;
 }
 /* the coming rounds stand as empty places after the played ones, so one bar does not float alone */
 function dxNextBars(L) {
@@ -6216,8 +6216,8 @@ const ordered = (p) => {
 const CHIPINFO = {
   wc: ["Vägval", "Fria byten den här omgången"],
   tc: ["Spurt", "Boostad löpare får tredubbla poäng"],
-  ax: ["Elitklass", "A-laget får ×2 extra"],
-  bb: ["Stafett", "B-laget får ×2"],
+  ax: ["Elitklass", "Förstalaget får ×2 extra"],
+  bb: ["Stafett", "Andralaget får ×2"],
   yo: ["USM", "D/H16-löpare får dubbla poäng"],
 };
 if (DX) CHIPINFO.tc[1] = "Boosten ger ×3 i stället för ×2";
@@ -6828,7 +6828,7 @@ function squadCard(i, k, show, locked, team) {
     <span class="lc-club">${esc(clubOf(i))}</span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
    }</button>${other ? `<button class="swapto sw-tgt" data-swapwith="${i}" aria-label="Byt plats mellan ${esc(nameOf(swapSel))} och ${esc(nameOf(i))}"><span>${SWAP}${MAP ? "" : "Byt hit"}</span></button>` : ""}</div>
-   <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt mellan A och B" aria-label="Flytta ${esc(nameOf(i))} till det andra laget">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
+   <div class="sqc-ctl"><button class="boost ${on ? "on" : ""}" data-boost="${i}" ${locked ? "disabled" : ""} aria-pressed="${on}" aria-label="${on ? esc(nameOf(i)) + " är boostad" : "Boosta " + esc(nameOf(i))}" title="${on ? "Boostad " + m + "x" : "Boosta"}">${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" data-swap="${i}" title="Byt lag" aria-label="Flytta ${esc(nameOf(i))} till ${team === "A" ? "andralaget" : "förstalaget"}">${SWAP}</button><button class="rm" data-sell="${i}" title="Ta bort ur truppen" aria-label="Ta bort ${esc(nameOf(i))}">&times;</button>`}</div>
 </div>`;
 }
 /* auto-pick: fills the empty places with a whole team that uses the budget. Each runner is valued on recent form (points
@@ -7639,7 +7639,7 @@ const NEWS = [
   [
     "2026-11-02",
     "Betan är igång",
-    "Den slutna betan har börjat. Välj tio löpare, dubbla ditt A-lag och se hur de står sig när helgens resultat kommer in.",
+    "Den slutna betan har börjat. Välj tio löpare, dubbla ditt förstalag och se hur de står sig när helgens resultat kommer in.",
     "img/hem-kontroll",
   ],
   [
@@ -7887,7 +7887,7 @@ function guestHome() {
   <section class="gh-stats" aria-label="Spelet i siffror"><div style="--c:0"><b data-ghn="${E.N}">${E.N.toLocaleString("sv-SE")}</b><span>löpare</span></div><div style="--c:1"><b data-ghn="${D.budget}" data-f="m">${fm(D.budget)}</b><span>budget</span></div><div style="--c:2"><b data-ghn="${D.squad}">${D.squad}</b><span>i truppen</span></div><div style="--c:3"><b>0 kr</b><span>helt gratis</span></div></section>
   ${MAP ? ghHow() : ""}<section class="gh-grid" aria-label="Allt i spelet">
    ${feat(1, "Tio löpare för " + fm(D.budget), `${DX ? DX_ILL.bank : stack + `<div class="gh-pills"><span>max ${D.clubMax} per klubb</span><span>D och H 16–21</span></div>`}`)}
-   ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>A</b><span>×2</span></div><div class="b"><b>B</b><span>×1</span></div></div>`)}
+   ${feat(2, "Dina fem bästa får dubbla poäng", `${DX ? DX_ILL.teams : ""}<div class="gh-ab"><div class="a"><b>1</b><span>×2</span></div><div class="b"><b>2</b><span>×1</span></div></div>`)}
    ${feat(3, "Ett drag som vänder veckan", `${DX ? DX_ILL.boost : ""}<div class="gh-mv"><span class="y"><i>${BOLT}</i><b>Boost${DX ? "" : " ×4"}</b></span>${E.CHIPS.map((c) => `<span><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b></span>`).join("")}</div>`)}
    ${feat(4, "Poäng medan loppen pågår", liveRows.length ? `<ol class="hm-top gh-live">${liveRows.map(([i, pp]) => row(i, `<b class="gh-plus">+<span data-ghn="${Math.round(pp)}" data-f="p">${fp(pp)}</span></b>`)).join("")}</ol>` : `<div class="gh-ent">Poängen kommer in lopp för lopp</div>`)}
    ${feat(
@@ -8412,9 +8412,9 @@ function teamView() {
   return `<div class="two"><div class="sq-col"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
    <div class="squadwrap">
-   <div class="teamhead"><span><b>A-lag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
+   <div class="teamhead"><span><b>Förstalag</b><span class="x">×2</span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
-   <div class="teamhead"><span><b>B-lag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
+   <div class="teamhead"><span><b>Andralag</b><span class="x b">×1</span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
    ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
@@ -8838,7 +8838,7 @@ function weekBoard(src) {
     <div class="bd-score"><b class="score" ${x ? `data-count="${b.score / 10}" data-key="board${r}"` : ""}>${x ? fp(b.score) : "–"}</b>${x ? `<span>poäng</span>` : ""}</div></div>
    <div class="bd-stats"><div><span>Byten</span><b>${b.tr}</b></div><div><span>Totalt</span><b>${fp(b.total)}</b></div><div><span>Spelare</span><b>${b.players || "–"}</b></div><div><span>Högsta</span><b>${b.best !== null ? fp(b.best) : "–"}</b></div></div></div>
    <div class="bd-week"><button class="bd-arr" ${arr}="${prevW ? prevW.k : ""}" ${prevW ? "" : "disabled"} aria-label="Föregående omgång">‹</button><div><b>${rdName(rd)}</b><span>${[b.when, x && x.chip ? esc(CHIPINFO[x.chip][0]) : "", x && x.carried ? "förra truppen spelade" : ""].filter(Boolean).join(" · ")}</span></div><button class="bd-arr" ${arr}="${nextW ? nextW.k : ""}" ${nextW ? "" : "disabled"} aria-label="Nästa omgång">›</button></div>
-   <div class="bd-tabs"><button data-lteam="A" class="${lpTeam !== "B" ? "on" : ""}">A-lag <small>×2</small></button><button data-lteam="B" class="${lpTeam === "B" ? "on" : ""}">B-lag <small>×1</small></button></div>
+   <div class="bd-tabs"><button data-lteam="A" class="${lpTeam !== "B" ? "on" : ""}">Förstalag <small>×2</small></button><button data-lteam="B" class="${lpTeam === "B" ? "on" : ""}">Andralag <small>×1</small></button></div>
    ${
      b.cards.length
        ? `<div class="lineup">${[[0, 3], [2], [1, 4]]
@@ -8853,7 +8853,7 @@ function weekBoard(src) {
        : `<p class="bd-empty">${x ? "" : "Välj alla " + D.squad + " löpare under Lag så syns de här."}</p>${DX && !x && b.own ? `<div class="dx-bdgo"><button class="btn on" data-tab="team">Välj dina löpare</button></div>` : ""}`
    }
   </section>
-  ${b.cards.length ? `<div class="bd-share"><button class="btn on" ${b.own ? 'id="shareBoard"' : 'data-sharemgr="1"'} ${shareBusy ? "disabled" : ""}>${SHAREIC}${shareBusy ? "Skapar bilden…" : "Dela " + (b.team === "B" ? "B-laget" : "A-laget") + " och poäng"}</button>${shareMsg ? `<span class="note">${esc(shareMsg)}</span>` : ""}</div>` : ""}`;
+  ${b.cards.length ? `<div class="bd-share"><button class="btn on" ${b.own ? 'id="shareBoard"' : 'data-sharemgr="1"'} ${shareBusy ? "disabled" : ""}>${SHAREIC}${shareBusy ? "Skapar bilden…" : "Dela " + (b.team === "B" ? "andralaget" : "förstalaget") + " och poäng"}</button>${shareMsg ? `<span class="note">${esc(shareMsg)}</span>` : ""}</div>` : ""}`;
 }
 /* the greeting follows the clock: good morning 05–10, good evening 18–23, otherwise a plain hello */
 function hiWord() {
@@ -9316,7 +9316,7 @@ async function makeShareImage(src) {
   });
   /* the team */
   shade(0.4, 8, 4, () => txt(b.me, W / 2, 586, 800, 54, "#fff", "center", W - 150));
-  txt([b.mgr, b.team === "B" ? "B-laget" : "A-laget"].filter(Boolean).join(" · "), W / 2, 628, 500, 28, SOFT, "center", W - 150);
+  txt([b.mgr, b.team === "B" ? "Andralaget" : "Förstalaget"].filter(Boolean).join(" · "), W / 2, 628, 500, 28, SOFT, "center", W - 150);
   /* the cards: 0 and 3 to the left, 2 in the middle half a card lower, 1 and 4 to the right */
   const x0 = (W - 3 * CW - 2 * GX) / 2;
   for (const [k, card] of b.cards.entries()) {
@@ -11123,7 +11123,7 @@ function h2h(me, m, r) {
         const mu = multOf(i, x.squad, x.chip, x.capLive),
           ran = E.starts[r][i] > 0,
           p = E.pts[r][i] * mu;
-        return `${k === AS ? '<div class="h2h-sep">B-lag</div>' : ""}<div class="h2h-r ${both.has(i) ? "same" : ""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i === x.captain ? '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>' : ""}</span><small>${esc(clubOf(i))}</small></span><b class="${ran ? (p < 0 ? "neg" : "pos") : "sub"}">${ran ? sg(p) : "–"}</b></div>`;
+        return `${k === AS ? '<div class="h2h-sep">Andralag</div>' : ""}<div class="h2h-r ${both.has(i) ? "same" : ""}"><span class="h2h-n"><span class="h2h-nm"><span>${esc(nameOf(i))}</span>${i === x.captain ? '<i class="h2h-b" title="Boostad" aria-label="boostad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5z"/></svg></i>' : ""}</span><small>${esc(clubOf(i))}</small></span><b class="${ran ? (p < 0 ? "neg" : "pos") : "sub"}">${ran ? sg(p) : "–"}</b></div>`;
       })
       .join("");
   const ta = a.total,
@@ -11131,7 +11131,7 @@ function h2h(me, m, r) {
   const riv = rivalId() === m.id;
   return `<div class="card h2h" style="margin-top:14px"><div class="h2h-hd"><h3>Du mot ${esc(m.name)}</h3><span class="sub">${esc(rdName(D.rounds[r]))}</span></div>
    <div class="h2h-score"><div class="${ta >= tb ? "win" : ""}"><span>Du</span><b class="num">${fp(ta)}</b></div><i>–</i><div class="${tb > ta ? "win" : ""}"><span>${esc(m.name)}</span><b class="num">${fp(tb)}</b></div></div>
-   <div class="h2h-cols"><div><div class="h2h-sep">A-lag</div>${side(a)}</div><div><div class="h2h-sep">A-lag</div>${side(b)}</div></div>
+   <div class="h2h-cols"><div><div class="h2h-sep">Förstalag</div>${side(a)}</div><div><div class="h2h-sep">Förstalag</div>${side(b)}</div></div>
    <button class="btn ${riv ? "" : "on"}" data-rival="${riv ? "" : esc(m.id)}" style="margin-top:12px">${riv ? "Sluta följa som rival" : "Följ som rival på Hem"}</button></div>`;
 }
 /* your team in the week being run: every runner's races and points so far, and the total. null when none is on */
@@ -11463,8 +11463,8 @@ function infoSheet(k) {
       `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c">${[
         ["wc", "Fria byten"],
         ["tc", "Boostad löpare ×3"],
-        ["ax", "A-laget ×2 extra"],
-        ["bb", "B-laget ×2"],
+        ["ax", "Förstalaget ×2 extra"],
+        ["bb", "Andralaget ×2"],
         ["yo", "D16 och H16 får dubbla poäng"],
       ]
         .map(([c, p]) => `<li><i>${chipSvg(c)}</i><b>${CHIPSHORT[c]}</b><span>${p}</span></li>`)
@@ -11473,8 +11473,8 @@ function infoSheet(k) {
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
   <h3>Märken</h3><ul class="ih-w"><li><span class="idle y">!</span>Löparen har inte tävlat de senaste 2 spelveckorna</li><li><span class="idle r">!</span>Löparen har inte tävlat de senaste 10 spelveckorna</li><li><span class="entered">✓</span>Löparen är anmäld till ett lopp den här veckan</li></ul>
   <h3>Bra att veta</h3>
-  ${dl("Boost", "En boostad löpare i A-laget räknas ×4. Inget lopp, ingen boost.")}
-  ${dl("Flytta mellan A och B", "Flytta löpare mellan A- och B-laget när som helst innan omgången startar.")}
+  ${dl("Boost", "En boostad löpare i förstalaget räknas ×4. Inget lopp, ingen boost.")}
+  ${dl("Flytta mellan lagen", "Flytta löpare mellan förstalaget och andralaget när som helst innan omgången startar.")}
   ${dl("Veckor som hoppas över", "En spelvecka behöver minst två stora tävlingar (minst 100 anmälda och minst 5 av spelets topplöpare). En vecka som hoppas över ger inga poäng, byten är fria och chips kan inte spelas.")}
   ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
   ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,
@@ -11561,8 +11561,8 @@ function infoSheet(k) {
 const RL_ILL = {
   teams: () =>
     [
-      [34, 1, "A", "×2"],
-      [84, 0, "B", "×1"],
+      [34, 1, "1", "×2"],
+      [84, 0, "2", "×1"],
     ]
       .map(
         ([y, a, t, x]) =>
@@ -11595,7 +11595,7 @@ function rulesPage() {
       `Från D och H 16 till 21, för ${fm(D.budget)}. Högst ${D.clubMax} från samma klubb.`,
       `<span class="rl-fan">${adCard("silver", 1, "Silver")}${adCard("gold", 0, "Guld")}${adCard("bronze", 0, "Brons")}</span>`,
     ],
-    ["Dela upp laget", "A-laget är fem löpare och får dubbla poäng. B-laget får vanliga poäng.", rlIll("teams")],
+    ["Dela upp laget", "Förstalaget är fem löpare och får dubbla poäng. Andralaget får vanliga poäng.", rlIll("teams")],
     ["Boosta en löpare", "En per omgång. Då dubblas löparens poäng en gång till.", rlIll("boost")],
     ["Laget låses", "Kl 20:00 kvällen före veckans första stora tävling. En omgång är en vecka.", rlIll("lock")],
     ["Löparna tävlar", "Riktiga resultat ger poäng. En bra vecka för ett helt lag är runt 100.", rlIll("podium")],
@@ -11646,7 +11646,7 @@ function rlCount() {
 }
 const RL_PART = ["Målgång", "Slagna löpare", "Fart", "Pallplats"];
 const rlDec = (x) => x.toFixed(1).replace(".", ",");
-const rlSum = (c) => `Loppet ${c.race}${rlS.a ? " × 2 i A-laget" : ""}${rlS.b ? " × 2 med boost" : ""}`;
+const rlSum = (c) => `Loppet ${c.race}${rlS.a ? " × 2 i förstalaget" : ""}${rlS.b ? " × 2 med boost" : ""}`;
 const rlFill = (k) => (k === "p" ? (rlS.p - 1) / (rlS.n - 1) : (rlS.n - 3) / 97).toFixed(3);
 function rlCalc() {
   const c = rlCount(),
@@ -11660,7 +11660,7 @@ function rlCalc() {
    <output for="rl-p rl-n"><b id="rlAll">${c.all}</b><span>poäng</span></output><p id="rlSum">${rlSum(c)}</p>
    <ul>${RL_PART.map((l, k) => `<li><span>${l}</span><i><em id="rlb-${k}" style="--w:${(c.part[k] / top).toFixed(3)}"></em></i><b id="rlp-${k}">${rlDec(c.part[k])}</b></li>`).join("")}</ul></div>
    <div class="rl-in">${range("p", "Placering", 1, rlS.n)}${range("n", "Löpare i mål", 3, 100)}${seg("t", "Startfält", RL_T)}${seg("w", "Lopp", RL_W)}
-   <div class="rl-xs">${sw("a", "A-laget")}${sw("b", "Boost")}</div><p class="rl-n">Ungefär. Tiden efter vinnaren och startfältet är typiska värden.</p></div></section>`;
+   <div class="rl-xs">${sw("a", "Förstalaget")}${sw("b", "Boost")}</div><p class="rl-n">Ungefär. Tiden efter vinnaren och startfältet är typiska värden.</p></div></section>`;
 }
 /* only what changed is written, so the finger keeps its hold of the slider; the big number runs to its new value */
 let rlSpr = null;
@@ -13062,8 +13062,8 @@ function adminModCard() {
    <details style="margin-top:10px"><summary>Alla managers (${allPf.length})</summary><div class="adm-list">${allPf.map(pf).join("")}</div></details>
    ${modMsg ? `<p class="note" style="margin:10px 0 0">${esc(modMsg)}</p>` : ""}</div>`;
 }
-/* admin: "Veckans lag" as a ready Instagram picture. The round's ten best runners, the five best as the A-lag
-   (counted twice, as in the game) with the best of them boosted (×4): the best team within the budget (bestTeam). Two looks: a list of all ten, or the A-lag
+/* admin: "Veckans lag" as a ready Instagram picture. The round's ten best runners, the five best as the first team
+   (counted twice, as in the game) with the best of them boosted (×4): the best team within the budget (bestTeam). Two looks: a list of all ten, or the first team
    as full runner cards */
 let igR = null,
   igBusy = false,
@@ -13074,7 +13074,7 @@ const igRounds = () => {
   return o;
 };
 /* the week's best possible team, as a manager could have picked it: ten runners within the budget at that round's
-   prices, at most clubMax from one club, the five best as the A-lag (x2) and the very best boosted (x4).
+   prices, at most clubMax from one club, the five best as the first team (x2) and the very best boosted (x4).
    The ten are taken in points order, so slot k's weight is fixed (4,2,2,2,2,1,1,1,1,1) and a small search does it:
    runners another ten cheaper-and-better runners beat can never be needed and are dropped first, then a DP over
    (players taken, money spent) keeps a few best partial teams per cell so the club limit can be honoured. */
@@ -13154,7 +13154,7 @@ function igCard() {
   const rs = igRounds();
   if (!rs.length) return "";
   if (igR === null || !rs.includes(igR)) igR = rs[rs.length - 1];
-  return `<div class="card admin"><h3>Instagram · Veckans lag</h3><p class="note" style="margin:0 0 10px">En färdig bild med omgångens tio bästa löpare och drömlagets poäng, som lista eller med A-laget som hela löparkort.</p>
+  return `<div class="card admin"><h3>Instagram · Veckans lag</h3><p class="note" style="margin:0 0 10px">En färdig bild med omgångens tio bästa löpare och drömlagets poäng, som lista eller med förstalaget som hela löparkort.</p>
    <div class="field"><label for="igRound">Omgång</label><select class="name" id="igRound">${rs
      .slice()
      .reverse()
@@ -13233,7 +13233,7 @@ async function igImage(r, kind) {
   txt("FANTASY ORIENTERING", W - 56, oy + 56, 700, 24, "#fff", "right", 4);
   txt("Veckans lag", 56, oy + 222, 800, 104, "#fff", "left", -2);
   txt(`${rdName(rd)} · ${dshort(rd.start)} – ${dshort(rd.end)}`.toUpperCase(), 60, oy + 280, 700, 28, YEL, "left", 3);
-  /* the ten rows: the five best are the A-lag */
+  /* the ten rows: the five best are the first team */
   const y0 = oy + (story ? 360 : 350),
     rh = story ? 100 : 76,
     PX = 40,
@@ -13281,8 +13281,8 @@ async function igImage(r, kind) {
   /* section labels and the team's total */
   const yA = y0 - 16,
     yE = y0 + 10 * rh + 18 + 18;
-  txt("A-LAG", PX, yA, 800, 20, YEL, "left", 3);
-  txt("B-LAG", PX, y0 + 5 * rh + 12, 800, 20, "rgba(255,255,255,.6)", "left", 3);
+  txt("FÖRSTALAG", PX, yA, 800, 20, YEL, "left", 3);
+  txt("ANDRALAG", PX, y0 + 5 * rh + 12, 800, 20, "rgba(255,255,255,.6)", "left", 3);
   const team = bt ? bt.total : 0;
   c.fillStyle = YEL;
   roundRect(c, PX, yE, PW, story ? 120 : 96, 24);
@@ -13293,7 +13293,7 @@ async function igImage(r, kind) {
   txt("@fantasyorientering", W / 2, H - (story ? 110 : 34), 700, 26, "rgba(255,255,255,.75)", "center", 1);
   return await new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("bild"))), "image/png"));
 }
-/* the card look: the A-lag as full runner cards, three staggered columns as on the share picture */
+/* the card look: the first team as full runner cards, three staggered columns as on the share picture */
 async function igCards(r, story) {
   const W = 1080,
     H = story ? 1920 : 1350,
@@ -13360,7 +13360,7 @@ async function igCards(r, story) {
   txt("FANTASY ORIENTERING", W - 56, oy + 56, 700, 24, "#fff", "right", 4);
   txt("Veckans lag", 56, oy + 212, 800, 100, "#fff", "left", -2);
   txt(`${rdName(rd)} · ${dshort(rd.start)} – ${dshort(rd.end)}`.toUpperCase(), 60, oy + 266, 700, 28, YEL, "left", 3);
-  /* the five cards, each worth twice its week (the A-lag) */
+  /* the five cards, each worth twice its week (the first team) */
   const cards = A.map((x, k) => {
     const i = x.i,
       st = E.stats(i, Math.min(r + 1, E.R), LIVE),
@@ -13416,12 +13416,12 @@ async function igCards(r, story) {
     c.stroke();
     txt(String(k + 1), bx, by + 10, 800, 28, NAVY, "center");
   }
-  /* the A-lag's points: below the cards */
+  /* the first team's points: below the cards */
 
   let y = y0 + 2 * ch + gap + (story ? 40 : 34);
   if (story) {
-    /* the B-lag as a short list */
-    txt("B-LAG", 56, y + 18, 800, 22, "rgba(255,255,255,.65)", "left", 3);
+    /* the second team as a short list */
+    txt("ANDRALAG", 56, y + 18, 800, 22, "rgba(255,255,255,.65)", "left", 3);
     y += 34;
     B.forEach((x, k) => {
       const yy = y + k * 62;
@@ -13545,7 +13545,7 @@ function renderHero() {
   setHTML(
     $("#hero"),
     show
-      ? `<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.", 0)}<br>${w("Dubbla ditt A-lag.", 2)}<br><em>${w("Slå alla.", 6)}</em></h1>
+      ? `<div class="intro"><div><h1 style="margin-top:4px">${w("Välj tio.", 0)}<br>${w("Dubbla ditt förstalag.", 2)}<br><em>${w("Slå alla.", 6)}</em></h1>
    <div class="row"><button class="btn go" style="width:auto" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa ett konto</button></div></div></div>`
       : "",
   );
