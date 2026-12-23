@@ -1,3 +1,11 @@
+/* how wide a team name is in the headings' font, in em */
+const nameCtx = document.createElement("canvas").getContext("2d");
+function nameEm(t) {
+  nameCtx.font = "700 100px Montserrat, Arial";
+  return (nameCtx.measureText(t).width / 100).toFixed(2);
+}
+/* measured with the wrong font if it was drawn before Montserrat came */
+document.fonts.load("700 22px Montserrat", "Aå").then(() => tab === "team" && render());
 function teamView() {
   if (done())
     return `<div class="card"><h2 style="margin-top:0">Säsongen är slut</h2><p>Du slutade på <b>${fp(state.total)}</b> poäng.</p><button class="btn on" data-tab="profile">Se din säsong</button></div>`;
@@ -32,15 +40,17 @@ function teamView() {
     return out.join("");
   };
   const fin = isFinal(r);
-  /* the player's own team name, numbered: 1 counts double */
-  const tn = `<b>${esc(myTeam || "Ditt lag")}</b>`;
+  /* the player's own team name, numbered: 1 counts double. A long name gets smaller so the heading stays on one row */
+  const tn = myTeam || "Ditt lag";
+  const th = (n) =>
+    `<span class="th-t" style="--w:${nameEm(tn + " 2")}"><b>${esc(tn)} ${n}</b><span class="x${n > 1 ? " b" : ""}">×${n > 1 ? 1 : 2}</span></span>`;
 
   return `<div class="two"><div class="sq-col"><div class="panel squad-panel">
    <h2 style="margin-top:0">Din trupp</h2>
    <div class="squadwrap">
-   <div class="teamhead"><span>${tn} <span class="th-n"><b>1</b><span class="x">×2</span></span></span>${A.length < AS ? `<span class="sub">${A.length} av ${AS}</span>` : ""}</div>
+   <div class="teamhead">${th(1)}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>
-   <div class="teamhead"><span>${tn} <span class="th-n"><b>2</b><span class="x b">×1</span></span></span>${B.length < D.squad - AS ? `<span class="sub">${B.length} av ${D.squad - AS}</span>` : ""}</div>
+   <div class="teamhead">${th(2)}</div>
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
    ${justChip && plan.chip && chipSeen ? `<div class="chipbanner go" aria-hidden="true">${esc(CHIPINFO[plan.chip][0])}<small>${esc(CHIPINFO[plan.chip][1])}</small></div>` : ""}
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>

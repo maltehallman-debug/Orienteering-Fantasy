@@ -1,10 +1,9 @@
 /* ================= A/B teams, tiers, chips ================= */
 .teamhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 10px}
 .teamhead:first-of-type{margin-top:4px}
-.teamhead b{font-size:22px;letter-spacing:-.03em}
-.teamhead>span:first-child{min-width:0;overflow-wrap:anywhere}
-.teamhead .th-n,.teamhead .sub{white-space:nowrap}
-.teamhead .th-n{margin-left:3px}
+.teamhead{container-type:inline-size}
+.teamhead .th-t{display:flex;align-items:center;font-size:min(22px,(100cqw - 38px)/var(--w));white-space:nowrap;min-width:0}
+.teamhead b{font-size:1em;letter-spacing:0}
 .teamhead .x{font:600 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);margin-left:8px;vertical-align:3px}
 .teamhead .x.b{background:var(--surface-3);color:var(--text-2)}
 .squadwrap{position:relative}
