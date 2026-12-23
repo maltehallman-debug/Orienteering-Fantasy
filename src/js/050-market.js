@@ -58,7 +58,7 @@ const MK_COL = {
   price: { td: (x) => `<td class="c-price">${fm(x.p)}</td>`, l: "Pris" },
   total: { td: (x) => `<td class="c-total">${fp(x.s.total)}</td>`, l: "Poäng" },
   starts: { td: (x) => `<td class="c-starts">${x.s.starts}</td>`, l: "Starter" },
-  avg: { td: (x) => `<td class="c-avg">${x.s.weeks ? fp(x.avg) : "–"}</td>`, l: "Per vecka", t: "Snitt de senaste 5 tävlingsveckorna" },
+  avg: { td: (x) => `<td class="c-avg">${x.s.weeks ? fp(x.avg) : "–"}</td>`, l: "P/vecka", t: "Snitt de senaste 5 tävlingsveckorna" },
   change: {
     td: (x) => `<td class="${x.d > 0 ? "up" : x.d < 0 ? "dn" : ""}">${x.d ? `<span class="mk-d">${fmd(x.d)}</span>` : "–"}</td>`,
     h: "<th>Ändring</th>",
@@ -77,7 +77,7 @@ const MK_SORTS = [
   ["price:-1", "Dyrast"],
   ["price:1", "Billigast"],
   ["form:-1", "Form"],
-  ["avg:-1", "Per vecka"],
+  ["avg:-1", "P/vecka"],
   ["starts:-1", "Starter"],
   ["name:1", "Namn"],
 ];

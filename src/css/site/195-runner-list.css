@@ -6,7 +6,7 @@
 .map .mk-srt:not(#_){position:relative}
 .mk-srt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .map .mk-srt select:not(#_#_){position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:16px;cursor:pointer;appearance:none}
-.map .mk-srt:not(#_):focus-within{outline:2px solid var(--ds-navy);outline-offset:2px}
+@media (hover:hover){.map .mk-srt:not(#_):has(select:focus-visible){outline:2px solid var(--ds-navy);outline-offset:-2px}}
 /* filters */
 .map #view .mk-panel:not(#_){gap:18px;padding:18px 16px 20px;background:#f3f7fa!important;box-shadow:inset 0 2px 4px rgba(0,40,71,.09),inset 0 0 0 1px rgba(0,60,104,.07)!important}
 .mk-ph b{font-size:17px}
@@ -24,22 +24,25 @@
 }
 /* the table */
 .map #view .tbl.mkt:not(#_){box-shadow:none!important;border-radius:0!important}
-.map .mkt thead th:not(#_){background:none!important;border-bottom:1px solid var(--ds-line)!important;color:var(--ds-ink-2)}
+/* no borders in the table: the browser draws them on top of the columns that stand still when the others go sideways */
+.map .mkt table:not(#_){border-collapse:separate!important;border-spacing:0}
+.map .mkt thead th:not(#_){background:none!important;border:0!important;box-shadow:inset 0 -1px 0 var(--ds-line)!important;color:var(--ds-ink-2)}
 @media (max-width:760px){.map .mkt thead th:is(:first-child,:last-child):not(#_){background:#fff!important}}
 .mk-s-price .mk-ps{display:none}
 /* the column you sort by */
-.map .mkt thead th.mk-by:not(#_#_){background:var(--ds-navy)!important;border-radius:8px 8px 0 0;border-bottom-color:var(--ds-navy)!important}
+.map .mkt thead th.mk-by:not(#_#_){background:var(--ds-navy)!important;border-radius:0;box-shadow:none!important}
 .map .mkt th.mk-by:not(#_) button:not(#_){color:#fff!important}
 .map :is(.mk-s-price .c-price,.mk-s-total .c-total,.mk-s-form .c-form,.mk-s-avg .c-avg,.mk-s-starts .c-starts):is(td):not(#_#_){background:#e3ecf3!important;color:var(--ds-navy);font:800 16px/1.2 var(--font)!important;font-variant-numeric:tabular-nums}
 /* the line is a shadow: a border under a cell that stands still sideways is not always drawn */
-.map #mrows tr[data-v] td:not(#_#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
+.map #mrows tr[data-v] td:not(#_#_){border:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
 /* the change of price */
 .mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
 .up .mk-d{background:#e2f4e8;color:#0b6b31}.dn .mk-d{background:#fce8e6;color:#b3261e}
 /* what can't be bought lies flat */
 .map #mrows .mk-act .btn:disabled:not(#_#_#_){background:#eef2f6!important;box-shadow:none!important;color:#64748b!important;opacity:1}
-/* the one long heading, on two lines on a phone */
-@media (max-width:760px){.map .mkt th.c-avg button:not(#_){width:min-content;white-space:normal!important;text-align:center;line-height:1.1;margin-inline:auto}}
 /* the price's own column takes its room from the names on a computer */
 @media (min-width:900px){.map .mk-s-price :is(th,td):first-child:not(#_){width:250px!important;min-width:250px!important;max-width:250px}.map .mk-s-price .who-wrap>div:not(#_){max-width:200px}}
+/* a runner without a photo: the picture is in the colour of the level */
+#mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
+.map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}

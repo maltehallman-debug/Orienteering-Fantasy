@@ -905,6 +905,7 @@ document.addEventListener("change", (ev) => {
     sortChosen = true;
     sortKey = k;
     sortDir = +dr;
+    t.blur();
     render();
   }
   if (t.id === "clubF") {
