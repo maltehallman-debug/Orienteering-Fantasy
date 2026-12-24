@@ -60,7 +60,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 | 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
 | 030-demo-design | the `DX` look, the week's course and its places |
 | 035-plan | A/B order, boost, auto-save |
-| 036-chips | the chips: names, emblems (`chipSvg()`), their cards (`chipCard()`, look in `197-chip-cards.css`) and the flight from the menu to the team page |
+| 036-chips | the chips: names, emblems (`chipSvg()`) and cards (`chipCard()`, look in `197-chip-cards.css`) |
 | 040-chrome | tabs and their icons (`TAB_ICON`: lines and filled, look in `190-tab-icons.css`), number tiles, glass effect |
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list with its sorting and filters (look in `195-runner-list.css`), the team page |
 | 055-races-launch | races of a week, launch and legal constants |

@@ -1,42 +1,24 @@
 /* ---------- the chips (036-chips.js) ----------
-   Cards with the runner cards' outline: navy enamel in a gold frame, the emblem cut in gold. Chosen: solid gold with the
-   emblem in navy. Used: steel. .cc-w is the thing that stands on the page (its thickness follows the outline), .cc the card.
-   --cc-fr the frame, --cc-bg the stock, --cc-ink the print, --cc-side the thickness. */
-.cc-w{--cc-fr:linear-gradient(150deg,#fff8d8 0%,#e9c04c 18%,#9c6b10 38%,#ffe99a 54%,#b9851d 74%,#fff0b4 100%);
-  --cc-bg:radial-gradient(70% 42% at 50% 30%,rgba(74,166,236,.85),rgba(74,166,236,0)),linear-gradient(172deg,#0b5a97 0%,#003c68 55%,#00233f 100%);
-  --cc-ink:#fff;--cc-side:#7d560c;
-  position:relative;display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;font:inherit;text-align:center;
-  filter:drop-shadow(0 3px 0 var(--cc-side)) drop-shadow(0 7px 6px rgba(0,34,62,.32));transition:translate .16s cubic-bezier(.23,1,.32,1),filter .16s cubic-bezier(.23,1,.32,1)}
-.cc-w.on{--cc-bg:radial-gradient(78% 50% at 62% 30%,#fff3bd,transparent),linear-gradient(172deg,#ffe46b 0%,#eebf3a 58%,#cf9628 100%);--cc-ink:#002847}
-.cc-w.used{--cc-fr:linear-gradient(150deg,#fff,#c3cdd7 30%,#94a2b0 55%,#e6ecf1);--cc-bg:linear-gradient(172deg,#e3e9ee,#c8d2db);--cc-ink:#4a5a69;--cc-side:#8a98a6}
-button.cc-w{cursor:pointer;-webkit-tap-highlight-color:transparent}
-button.cc-w:disabled{cursor:default}button.cc-w:disabled:not(.used):not(.on){opacity:.55}
-button.cc-w:not(:disabled):active{translate:0 3px;filter:drop-shadow(0 0 0 var(--cc-side)) drop-shadow(0 3px 3px rgba(0,34,62,.3))}
-button.cc-w:focus-visible{outline:3px solid #003c68;outline-offset:4px;border-radius:12px}
-@media (hover:hover) and (pointer:fine){button.cc-w:not(:disabled):not(:active):hover{translate:0 -3px}}
-.cc{position:relative;display:block;aspect-ratio:.7;overflow:hidden;container-type:inline-size;clip-path:var(--pc-shape);background:var(--cc-fr);color:var(--cc-ink)}
-.cc::before,.cc-bg{content:"";position:absolute;inset:2%;clip-path:var(--pc-shape);background:#fff;opacity:.55}
-.cc-bg{inset:2.9%;opacity:1;background:var(--cc-bg)}
-/* the light that passes over the card now and then, as on the runner cards */
-.cc::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%) no-repeat 130% 0/300% 100%}
-.cc-w.used .cc::after{content:none}
-@media (prefers-reduced-motion:no-preference){.cc::after{animation:pcSheen 8s cubic-bezier(.4,0,.2,1) infinite}
-  .chm>:nth-child(2) .cc::after{animation-delay:.25s}.chm>:nth-child(3) .cc::after{animation-delay:.5s}.chm>:nth-child(4) .cc::after{animation-delay:.75s}.chm>:nth-child(5) .cc::after{animation-delay:1s}}
-.cc .chi{position:absolute;left:24cqw;top:17cqw;width:52cqw;height:52cqw;color:#ffd83d;filter:drop-shadow(0 1cqw 0 rgba(0,16,32,.55)) drop-shadow(0 3cqw 3cqw rgba(0,16,32,.35))}
-.cc-w.on .chi{color:#00477c;filter:drop-shadow(0 .8cqw 0 rgba(255,255,255,.55))}.cc-w.used .chi{color:#8595a3;filter:drop-shadow(0 .8cqw 0 rgba(255,255,255,.8))}
-.cc .chi .d{fill:#c58d12}.cc-w.on .chi .d{fill:#002847}.cc-w.used .chi .d{fill:#6d7e8d}
-.cc>b:not(#_){color:inherit;position:absolute;left:5cqw;right:5cqw;top:77cqw;font:800 14.5cqw/1.1 var(--font);letter-spacing:-.025em}
-.cc-t{position:absolute;left:9cqw;right:9cqw;top:96cqw;padding-top:3.5cqw;font:600 max(11.5px,11cqw)/1.15 var(--display);text-wrap:balance}
-.cc-t::before{content:"";position:absolute;top:0;left:14cqw;right:14cqw;height:max(1px,.6cqw);background:currentColor;opacity:.35}
-.cc-s{position:absolute;left:50%;top:-5px;translate:-50% 0;padding:4px 9px;border-radius:99px;background:#003c68;color:#ffe74d;font:800 11.5px/1 var(--font);white-space:nowrap}
-.cc-w.used .cc-s{background:#5b6b7a;color:#fff}
-/* three and two, the lower two in the middle; five in a row where there is room */
-.chm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px;margin:18px 0 6px}
+   Small cards of the site's own white, with the emblem in navy. Chosen: navy with a yellow emblem. Used: sunk and grey. */
+.chm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;margin:16px 0 6px}
 .chm>*{grid-column:span 2}.chm>:nth-child(4){grid-column:2/span 2}
 @media (min-width:641px){.chm{grid-template-columns:repeat(5,minmax(0,1fr))}.chm>:nth-child(n){grid-column:auto}}
-/* small, in a line of text: one colour in two tones */
-.chi .d{opacity:.62}.cc .chi .d{opacity:1}
-#view .side .sd-chip .chi{position:absolute;right:8px;top:6px;width:21px;height:21px;color:#ffe74d;filter:drop-shadow(0 1px 0 rgba(0,16,32,.5))}
+.cc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:122px;margin:0;padding:16px 6px 13px;border:0;border-radius:16px;text-align:center;font:inherit;color:#003c68;
+  background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 6px 10px -5px var(--d-ground);transition:translate .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1)}
+button.cc{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.cc:disabled{cursor:default}button.cc:disabled:not(.used):not(.on){opacity:.55}
+button.cc:not(:disabled):active{translate:0 2px;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 0 0 var(--d-edge)}
+button.cc:focus-visible{outline:3px solid #003c68;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){button.cc:not(:disabled):not(.on):hover{filter:brightness(.97)}}
+.cc .chi{flex:none;width:34px;height:34px;margin-bottom:10px}
+.cc>b:not(#_){font:700 15px/1.2 var(--font);letter-spacing:-.01em;color:inherit}
+.cc>.cc-t:not(#_){margin-top:4px;font:500 12.5px/1.25 var(--font);color:var(--ds-ink-2,#5b6773);text-wrap:balance}
+.cc.on{background:var(--d-navy);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--d-navy-edge),0 6px 10px -5px var(--d-ground)}
+.cc.on .chi{color:#ffe74d}.cc.on>.cc-t:not(#_){color:#d9e7f3}
+.cc.used{background:#eef2f6;color:#5b6b7a;box-shadow:inset 0 0 0 1px var(--d-line)}.cc.used .chi{opacity:.55}
+.cc-s{position:absolute;left:50%;top:-8px;translate:-50% 0;padding:4px 8px;border-radius:99px;background:#ffe74d;color:#002847;font:700 11.5px/1 var(--font);white-space:nowrap}
+.cc.used .cc-s{background:#5b6b7a;color:#fff}
+/* the emblem: one colour in two tones */
+.chi .d{opacity:.62}
+#view .side .sd-chip .chi{position:absolute;right:9px;top:8px;width:18px;height:18px;color:#ffe74d}
 #view .side .sd-chip.on .chev{display:none}
-/* on its way from the menu to the team page */
-.cc-fly{position:fixed;z-index:9999;left:0;top:0;pointer-events:none;will-change:transform}

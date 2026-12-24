@@ -381,7 +381,6 @@ document.addEventListener("click", (ev) => {
   if (d.chip !== undefined) {
     const c = d.chip || null,
       y = scrollY;
-    const from = t.closest(".chm") && t.getBoundingClientRect();
     if (t.closest(".chm")) $("#modal").innerHTML = "";
     if (c !== plan.chip) {
       buzz(c ? "big" : "tap");
@@ -404,7 +403,11 @@ document.addEventListener("click", (ev) => {
       { once: true },
     );
     setTimeout(keep, 120);
-    if (c) chipFly(c, from);
+    const em = c && document.querySelector(".sd-chip .chi");
+    if (em) {
+      const [x, y] = centerOf(em);
+      burst(x, y);
+    }
     return;
   }
   if (d.sort) {
