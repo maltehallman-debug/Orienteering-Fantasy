@@ -10232,7 +10232,7 @@ function profileView() {
 /* privacy, leaving a runner out, and deleting your account */
 function privacyCard() {
   return `<div class="card pf-list" style="margin-top:12px"><h3>${dbOk ? "Hjälp och integritet" : "Integritet"}</h3>
-   ${dbOk ? pfRow("idea", "Tipsa oss", "Hittat en bugg eller har en idé?", 'id="fbOpen"') : ""}
+   ${dbOk ? pfRow("idea", "Tipsa oss", "", 'id="fbOpen"') : ""}
    ${pfRow("lock", "Integritetspolicy", "", 'data-info="privacy"')}
    ${dbOk && !delAsk ? pfRow("bin", "Radera mitt konto", "", 'id="delAcc" data-bad="1"') : ""}
    ${
