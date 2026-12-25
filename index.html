@@ -4225,7 +4225,6 @@ button.cc:focus-visible{outline:3px solid #003c68;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.dx .dxp-r:hover{background:#eaf0f6}}
 .dx .dxp-r span{flex:1;min-width:0;display:grid;gap:2px}.dx .dxp-r small{color:var(--text-2,#5b6773);font-size:12px}
 .dx .dxp-r em{font-style:normal;font:800 18px/1 var(--font);color:#1f9d55}.dx .dxp-r em small{font-size:11px;margin-left:1px}.dx .dxp-r em.neg{color:#c0392b}
-.dx .dxp-wk{margin-top:18px;width:100%}
 @media (prefers-reduced-motion:no-preference){.dx .dxp-st li,.dx .dxp-r{animation:dxMUp .42s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.08s + var(--k)*.05s)}}
 @keyframes dxMUp{from{opacity:0;transform:translateY(8px)}}
 /* drawings */
@@ -5857,8 +5856,7 @@ function dxPlaceSheet(name) {
     base,
     `<div class="dxp-hd"><span class="eyebrow">${p.at && !many ? esc(name) + " · " : ""}${hasStarted(x) ? "helgens lopp" : "veckans lopp"}</span><h2>${esc(base)}</h2><div class="sub">${esc(dshort(st[0].date))}${st.length > 1 ? " – " + esc(dshort(st[st.length - 1].date)) : ""} · ${st.length} ${st.length > 1 && !many ? "etapper" : "lopp"}</div></div>
    <ol class="dxp-st">${st.map((c, k) => `<li style="--k:${k}" class="${c.date < TODAY ? "done" : c.date === TODAY ? "now" : ""}"><i aria-hidden="true">${k + 1}</i><span><b>${esc(part(c.n))}</b><small>${esc(day(c.date))} ${esc(dshort(c.date))}${c.tier > 1 ? " · ×" + c.tier : ""}</small></span>${when(c.date) ? `<em>${when(c.date)}</em>` : ""}</li>`).join("")}</ol>
-   ${sq.length ? `<h3 class="dxp-h">Dina löpare här</h3>${mine.length ? `<div class="dxp-my">${mine.map((m, k) => `<button class="dxp-r" style="--k:${k + st.length}" data-prof="${m.i}">${avatar(m.i, "sm")}<span><b>${esc(nameOf(m.i))}</b><small>${m.runs.length ? m.runs.length + (m.runs.length > 1 ? " lopp" : " lopp") + " klara" : ""}${m.runs.length && m.ent.length ? " · " : ""}${m.ent.length ? m.ent.length + " kvar" : ""}</small></span><em class="${m.pts < 0 ? "neg" : ""}">${m.runs.length ? sg(m.pts) + "<small>p</small>" : "Anmäld"}</em></button>`).join("")}</div>` : `<p class="note">Inga av dina löpare springer här.</p>`}` : ""}
-   <button class="btn quiet dxp-wk" data-week="${x}">Hela veckokalendern →</button>`,
+   ${sq.length ? `<h3 class="dxp-h">Dina löpare här</h3>${mine.length ? `<div class="dxp-my">${mine.map((m, k) => `<button class="dxp-r" style="--k:${k + st.length}" data-prof="${m.i}">${avatar(m.i, "sm")}<span><b>${esc(nameOf(m.i))}</b><small>${m.runs.length ? m.runs.length + (m.runs.length > 1 ? " lopp" : " lopp") + " klara" : ""}${m.runs.length && m.ent.length ? " · " : ""}${m.ent.length ? m.ent.length + " kvar" : ""}</small></span><em class="${m.pts < 0 ? "neg" : ""}">${m.runs.length ? sg(m.pts) + "<small>p</small>" : "Anmäld"}</em></button>`).join("")}</div>` : `<p class="note">Inga av dina löpare springer här.</p>`}` : ""}`,
   );
 }
 if (DX) {

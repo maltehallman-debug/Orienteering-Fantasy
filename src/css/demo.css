@@ -44,7 +44,6 @@
 @media (hover:hover) and (pointer:fine){.dx .dxp-r:hover{background:#eaf0f6}}
 .dx .dxp-r span{flex:1;min-width:0;display:grid;gap:2px}.dx .dxp-r small{color:var(--text-2,#5b6773);font-size:12px}
 .dx .dxp-r em{font-style:normal;font:800 18px/1 var(--font);color:#1f9d55}.dx .dxp-r em small{font-size:11px;margin-left:1px}.dx .dxp-r em.neg{color:#c0392b}
-.dx .dxp-wk{margin-top:18px;width:100%}
 @media (prefers-reduced-motion:no-preference){.dx .dxp-st li,.dx .dxp-r{animation:dxMUp .42s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(.08s + var(--k)*.05s)}}
 @keyframes dxMUp{from{opacity:0;transform:translateY(8px)}}
 /* drawings */
