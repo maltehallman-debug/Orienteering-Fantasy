@@ -99,11 +99,12 @@
 .factsmini b{font:800 15px/1 var(--font)!important;color:var(--ds-navy)!important}
 .factsmini b.dn{color:var(--ds-bad)!important}
 /* the runner list sits inside the Löpare box under the search field, the whole list scaled down a little so it keeps its
-   own proportions (same margins, same columns, the name and the button still stay put while the stats scroll) */
+   own proportions (same columns, the name and the button still stay put while the stats scroll). The rows go from edge to
+   edge of the box, and --mk-in puts the pictures and the buttons in line with the search field */
 @media all{
-  .tbl.mkt{width:auto!important;max-width:none!important;margin:0!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1px var(--ds-line)!important;zoom:.86}
-  .mkt td:first-child,.mkt th:first-child{padding-left:12px!important}
-  .mkt td:last-child,.mkt th:last-child{padding-right:10px!important}
+  .tbl.mkt{width:auto!important;max-width:none!important;--mk-in:calc(var(--ds-pad) / .86);margin:0 calc(var(--mk-in) * -1)!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1px var(--ds-line)!important;zoom:.86}
+  .mkt td:first-child,.mkt th:first-child{padding-left:var(--mk-in)!important}
+  .mkt td:last-child,.mkt th:last-child{padding-right:var(--mk-in)!important}
 }
 /* your own row in the league tables: the navy mark sits a little to the left of the row, clear of the placing */
 .lgl-r.in{position:relative;box-shadow:none!important;overflow:visible}

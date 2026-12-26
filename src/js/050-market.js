@@ -220,6 +220,64 @@ function vInit() {
   vSeen.clear();
   vFresh = true;
   vDraw(true);
+  mkEdge();
+  mkPeek();
+}
+/* the stats go on to the right of the screen: a fade and an arrow over the buttons say so (195-runner-list.css). The arrow takes
+   you to the next columns and turns round at the end */
+function mkEdge() {
+  const t = document.querySelector(".tbl.mkt");
+  if (!t) return;
+  const left = t.scrollWidth - t.clientWidth - t.scrollLeft,
+    more = left > 4,
+    any = t.scrollWidth - t.clientWidth > 4;
+  t.classList.toggle("mk-more", more);
+  t.classList.toggle("mk-last", any && !more);
+  t.querySelector(".mk-go")?.setAttribute("aria-label", more ? "Visa mer statistik" : "Tillbaka till första kolumnen");
+}
+document.addEventListener("scroll", (e) => e.target.classList?.contains("mkt") && mkEdge(), { passive: true, capture: true });
+addEventListener("resize", mkEdge, { passive: true });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.(".mk-go");
+  if (!b) return;
+  const t = b.closest(".mkt"),
+    x = (e) => e.getBoundingClientRect(),
+    [who, ...cols] = [...t.querySelectorAll("thead th")].filter((e) => e.offsetWidth),
+    end = x(cols.pop()).left;
+  /* the first column that is cut off comes to stand next to the names */
+  const next = cols.find((e) => x(e).right > end + 2),
+    k = x(t).width / t.clientWidth,
+    to = next ? t.scrollLeft + (x(next).left - x(who).right) / k : 1e4;
+  mkSeen = true;
+  t.scrollTo({ left: t.classList.contains("mk-more") ? to : 0, behavior: RM ? "auto" : "smooth" });
+});
+/* the first time the list comes into view the stats slide a little to the side and back */
+let mkSeen = false,
+  mkEye = null;
+function mkPeek() {
+  const t = document.querySelector(".tbl.mkt");
+  mkEye?.disconnect();
+  if (!t || mkSeen || RM || !("IntersectionObserver" in window)) return;
+  mkEye = new IntersectionObserver(
+    ([x]) => {
+      if (!x.isIntersecting || mkSeen) return;
+      mkEye.disconnect();
+      mkSeen = true;
+      if (!t.classList.contains("mk-more") || t.scrollLeft) return;
+      let stop = false;
+      t.addEventListener("pointerdown", () => (stop = true), { once: true, passive: true });
+      const t0 = performance.now() + 500,
+        go = (now) => {
+          const u = (now - t0) / 1100;
+          if (stop || !t.isConnected) return;
+          t.scrollLeft = u <= 0 || u >= 1 ? 0 : 54 * Math.sin(Math.PI * u) ** 2;
+          if (u < 1) requestAnimationFrame(go);
+        };
+      requestAnimationFrame(go);
+    },
+    { rootMargin: "0px 0px -35% 0px" },
+  );
+  mkEye.observe(t.querySelector("thead"));
 }
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
 function refreshMarket() {
@@ -281,7 +339,7 @@ function marketHtml() {
     </div>`;
   })()}
 
-  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th></th></tr></thead><tbody id="mrows">
+  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th class="mk-end"><button type="button" class="mk-go" aria-label="Visa mer statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
   <p id="mmore">${moreBtn(rows)}</p></section>

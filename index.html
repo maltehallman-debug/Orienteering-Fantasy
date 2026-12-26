@@ -1947,13 +1947,15 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 @media (max-width:899px){
   /* the list uses the whole width of the screen */
   .tbl.mkt{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;border-radius:0!important;box-shadow:none!important}
-  .mkt-panel{overflow:visible!important}
+  /* --mk-w: a wider phone gives the names more room, but the next column always shows by half: there is more to the right */
+  .mkt-panel{overflow:visible!important;--mk-w:clamp(-7px,(100vw - 402px)*.58,60px)}
+  @media (max-width:379px){.mkt-panel{--mk-w:0px!important}}
   /* the name column and the button stay put while the stats scroll */
   .mkt td:first-child,.mkt th:first-child{position:sticky!important;left:0!important}
   .mkt td:last-child,.mkt th:last-child{position:sticky!important;right:0!important}
-  .mkt td:first-child,.mkt th:first-child{width:min(49vw,270px)!important;min-width:min(49vw,270px)!important;padding-left:max(14px,env(safe-area-inset-left))!important}
+  .mkt td:first-child,.mkt th:first-child{width:calc(min(49vw,270px) + 16px + var(--mk-w))!important;min-width:calc(min(49vw,270px) + 16px + var(--mk-w))!important;padding-left:max(14px,env(safe-area-inset-left))!important}
   .mkt .who-wrap{gap:9px!important}.mkt .who-wrap .av{width:32px!important;height:32px!important}
-  .mkt .who-wrap>div{max-width:calc(min(49vw,270px) - 55px)!important}
+  .mkt .who-wrap>div{max-width:calc(min(49vw,270px) - 48px + var(--mk-w))!important}
   .mkt .who{font-size:13.5px!important;letter-spacing:-.015em;padding:6px 0;margin:-6px 0}
   .mkt td .sub{font-size:12px!important;line-height:1.35}
   .mkt :is(th,td):nth-child(2):not(:last-child){display:none!important}
@@ -2359,11 +2361,12 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 .factsmini b{font:800 15px/1 var(--font)!important;color:var(--ds-navy)!important}
 .factsmini b.dn{color:var(--ds-bad)!important}
 /* the runner list sits inside the Löpare box under the search field, the whole list scaled down a little so it keeps its
-   own proportions (same margins, same columns, the name and the button still stay put while the stats scroll) */
+   own proportions (same columns, the name and the button still stay put while the stats scroll). The rows go from edge to
+   edge of the box, and --mk-in puts the pictures and the buttons in line with the search field */
 @media all{
-  .tbl.mkt{width:auto!important;max-width:none!important;margin:0!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1px var(--ds-line)!important;zoom:.86}
-  .mkt td:first-child,.mkt th:first-child{padding-left:12px!important}
-  .mkt td:last-child,.mkt th:last-child{padding-right:10px!important}
+  .tbl.mkt{width:auto!important;max-width:none!important;--mk-in:calc(var(--ds-pad) / .86);margin:0 calc(var(--mk-in) * -1)!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1px var(--ds-line)!important;zoom:.86}
+  .mkt td:first-child,.mkt th:first-child{padding-left:var(--mk-in)!important}
+  .mkt td:last-child,.mkt th:last-child{padding-right:var(--mk-in)!important}
 }
 /* your own row in the league tables: the navy mark sits a little to the left of the row, clear of the placing */
 .lgl-r.in{position:relative;box-shadow:none!important;overflow:visible}
@@ -3039,7 +3042,7 @@ body>.container>:has(+.bigpills){margin-bottom:56px!important}
 @media (min-width:1100px){#facts>div,#facts>div+div{box-shadow:0 1px 0 rgba(0,40,71,.04),inset 0 0 0 1px var(--ds-line,#e3e7ec)!important}}
 
 @media (min-width:900px){
-  .tbl.mkt{width:auto!important;max-width:100%!important}
+  .tbl.mkt{width:auto!important;--mk-in:var(--ds-pad)}
   .mkt table{min-width:100%!important}
   .mkt td:first-child,.mkt th:first-child{width:200px!important;min-width:200px!important}
   .mkt .who-wrap>div{max-width:166px!important}
@@ -4153,6 +4156,18 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 /* a runner without a photo: the picture is in the colour of the level */
 #mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
 .map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}
+/* more stats to the right: the columns fade out under the buttons, and the arrow over the buttons goes there */
+.map .mkt :is(th,td):last-child:not(#_)::before{content:"";position:absolute;top:0;bottom:2px;right:100%;width:34px;pointer-events:none;opacity:0;transition:opacity .2s ease;background:linear-gradient(90deg,transparent,var(--mk-bg,#fff) 88%)}
+.map .mkt.mk-more :is(th,td):last-child:not(#_)::before{opacity:1}
+.map .mkt tr.in{--mk-bg:#edf4fa}
+.map .mkt.mk-more #mrows td:last-child:not(#_#_){box-shadow:inset 0 -1px 0 #e4eaf0!important}
+.map .mkt .mk-go:not(#_){display:none;position:relative;width:100%;height:28px;margin:-8px 0;padding:0;border:0;background:none!important;box-shadow:none!important;color:var(--ds-navy)!important;place-items:center;cursor:pointer}
+.map .mkt:is(.mk-more,.mk-last) .mk-go:not(#_){display:grid}
+.mk-go::after{content:"";position:absolute;inset:-9px 0}
+.mk-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .3s cubic-bezier(.23,1,.32,1)}
+.mk-last .mk-go svg{rotate:180deg}
+@media (prefers-reduced-motion:no-preference){.mk-more .mk-go svg{animation:mkGo 1.6s cubic-bezier(.45,0,.4,1) infinite}}
+@keyframes mkGo{0%,55%,100%{translate:-2px 0}28%{translate:5px 0}}
 /* ---------- the chips (036-chips.js) ----------
    Small cards of the site's own white, with the emblem in navy. Chosen: navy with a yellow emblem. Used: sunk and grey. */
 .chm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;margin:16px 0 6px}
@@ -7136,6 +7151,64 @@ function vInit() {
   vSeen.clear();
   vFresh = true;
   vDraw(true);
+  mkEdge();
+  mkPeek();
+}
+/* the stats go on to the right of the screen: a fade and an arrow over the buttons say so (195-runner-list.css). The arrow takes
+   you to the next columns and turns round at the end */
+function mkEdge() {
+  const t = document.querySelector(".tbl.mkt");
+  if (!t) return;
+  const left = t.scrollWidth - t.clientWidth - t.scrollLeft,
+    more = left > 4,
+    any = t.scrollWidth - t.clientWidth > 4;
+  t.classList.toggle("mk-more", more);
+  t.classList.toggle("mk-last", any && !more);
+  t.querySelector(".mk-go")?.setAttribute("aria-label", more ? "Visa mer statistik" : "Tillbaka till första kolumnen");
+}
+document.addEventListener("scroll", (e) => e.target.classList?.contains("mkt") && mkEdge(), { passive: true, capture: true });
+addEventListener("resize", mkEdge, { passive: true });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.(".mk-go");
+  if (!b) return;
+  const t = b.closest(".mkt"),
+    x = (e) => e.getBoundingClientRect(),
+    [who, ...cols] = [...t.querySelectorAll("thead th")].filter((e) => e.offsetWidth),
+    end = x(cols.pop()).left;
+  /* the first column that is cut off comes to stand next to the names */
+  const next = cols.find((e) => x(e).right > end + 2),
+    k = x(t).width / t.clientWidth,
+    to = next ? t.scrollLeft + (x(next).left - x(who).right) / k : 1e4;
+  mkSeen = true;
+  t.scrollTo({ left: t.classList.contains("mk-more") ? to : 0, behavior: RM ? "auto" : "smooth" });
+});
+/* the first time the list comes into view the stats slide a little to the side and back */
+let mkSeen = false,
+  mkEye = null;
+function mkPeek() {
+  const t = document.querySelector(".tbl.mkt");
+  mkEye?.disconnect();
+  if (!t || mkSeen || RM || !("IntersectionObserver" in window)) return;
+  mkEye = new IntersectionObserver(
+    ([x]) => {
+      if (!x.isIntersecting || mkSeen) return;
+      mkEye.disconnect();
+      mkSeen = true;
+      if (!t.classList.contains("mk-more") || t.scrollLeft) return;
+      let stop = false;
+      t.addEventListener("pointerdown", () => (stop = true), { once: true, passive: true });
+      const t0 = performance.now() + 500,
+        go = (now) => {
+          const u = (now - t0) / 1100;
+          if (stop || !t.isConnected) return;
+          t.scrollLeft = u <= 0 || u >= 1 ? 0 : 54 * Math.sin(Math.PI * u) ** 2;
+          if (u < 1) requestAnimationFrame(go);
+        };
+      requestAnimationFrame(go);
+    },
+    { rootMargin: "0px 0px -35% 0px" },
+  );
+  mkEye.observe(t.querySelector("thead"));
 }
 /* typing only redraws the list, never the search box: no lost spaces, capitals or å/ä/ö mid-composition */
 function refreshMarket() {
@@ -7197,7 +7270,7 @@ function marketHtml() {
     </div>`;
   })()}
 
-  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th></th></tr></thead><tbody id="mrows">
+  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th class="mk-end"><button type="button" class="mk-go" aria-label="Visa mer statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
   <p id="mmore">${moreBtn(rows)}</p></section>
