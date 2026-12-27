@@ -76,17 +76,45 @@ try{var _sk=Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token
 {{css/gate.css}}
 </style>
 <script>/* apply the saved theme before first paint, so the page never flashes the wrong colours */
-document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
+document.documentElement.classList.add("booting");document.documentElement.dataset.theme="light";try{localStorage.removeItem("of-theme")}catch(e){}
 /* iPhone and iPad (Safari's touch-callout support is iOS-only): Apple's Liquid Glass look. ?glass=1 previews it elsewhere */
 try{document.documentElement.classList.add("gbar");if(/[?&]glass=1/.test(location.search))document.documentElement.classList.add("glass")}catch(e){}</script>
+<!-- the loading screen. The page's own look (css/site) stands after it in the body: the screen is drawn while the rest is on its way -->
+<style>
+{{css/boot.css}}
+</style>
+<!-- an iPhone shows a picture of its own from the tap on the icon until the page is there (white without one); it must fit the screen exactly -->
+<link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="icons/start/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width:744px) and (device-height:1133px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width:768px) and (device-height:1024px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width:810px) and (device-height:1080px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width:834px) and (device-height:1112px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width:834px) and (device-height:1210px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/1668x2420.png">
+<link rel="apple-touch-startup-image" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width:1032px) and (device-height:1376px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/2064x2752.png">
+</head>
+<body>
+{{boot.html}}
 <style>
 {{css/site/*.css}}
 </style>
 <style id="dx-css">
 {{css/demo.css}}
 </style>
-</head>
-<body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="g-in">
  <svg class="g-logo" viewBox="2.6 2.6 29.6 23.5" aria-hidden="true"><g transform="translate(-.4 -.9) scale(.0322)"><path d="M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z" fill="#fff"/><g transform="translate(540 240)"><path d="M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z" fill="#ffe74d"/><path d="M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235" fill="none" stroke="#ffe74d" stroke-width="40" stroke-linecap="round"/><rect x="-30" y="360" width="60" height="110" fill="#ffe74d"/><path d="M-140 580H140L112 470H-112Z" fill="#ffe74d"/><circle cx="0" cy="145" r="88" fill="none" stroke="#003c68" stroke-width="34"/></g><path d="M150 610L120 690H230ZM930 610L960 690H850Z" fill="#c9d3dc"/><path d="M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z" fill="#e8edf2"/><rect x="190" y="530" width="700" height="150" rx="8" fill="#fff"/><text x="540" y="652" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="112" letter-spacing="6" fill="#003c68" text-anchor="middle">FANTASY</text></g></svg>
  <span class="g-k">Sluten beta</span>
@@ -149,8 +177,11 @@ const EV_LINKS=false;
 {{js/*.js}}
 </script>
 <script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
-window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s)},
-  function(){var h=document.documentElement;h.classList.remove("gated");
+function bootOff(){var b=document.getElementById("boot");document.documentElement.classList.remove("booting");if(!b)return;b.classList.add("off");setTimeout(function(){b.remove()},320)}
+window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s);
+  /* two frames: the first page is on the screen before the loading screen lets go */
+  requestAnimationFrame(function(){requestAnimationFrame(bootOff)})},
+  function(){var h=document.documentElement;h.classList.remove("gated");bootOff();
     var v=document.getElementById("view")||document.body,m=document.createElement("div");m.className="card";m.style.cssText="margin:24px auto;max-width:520px;text-align:center;padding:24px";
     m.innerHTML='<h3 style="margin:0 0 8px">Spelet kunde inte laddas</h3><p class="note" style="margin:0 0 14px">Kontrollera anslutningen och försök igen.</p><button class="btn on" onclick="location.reload()">Ladda om</button>';
     v.innerHTML="";v.appendChild(m)});

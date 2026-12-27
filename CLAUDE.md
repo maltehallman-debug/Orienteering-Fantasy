@@ -50,7 +50,8 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 
 ## Where things are
 
-`src/page.html` is the skeleton: head scripts, beta gate, header, footer, `{{includes}}`. `src/js`, in order:
+`src/page.html` is the skeleton: head scripts, beta gate, header, footer, `{{includes}}`. `src/boot.html` + `src/css/boot.css` is the loading screen (gone as soon as
+the game is drawn, `bootOff()`); `icons/start/` holds the same logo per iPhone and iPad size, shown before the page is there. `src/js`, in order:
 
 | File | Contents |
 |---|---|
