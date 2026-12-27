@@ -263,24 +263,16 @@ document.documentElement.classList.add("booting");document.documentElement.datas
 try{document.documentElement.classList.add("gbar");if(/[?&]glass=1/.test(location.search))document.documentElement.classList.add("glass")}catch(e){}</script>
 <!-- the loading screen. The page's own look (css/site) stands after it in the body: the screen is drawn while the rest is on its way -->
 <style>
-/* the first thing on the screen, before the game and its data are in: the logo and a runner on a small course (src/boot.html). Only
+/* the first thing on the screen, before the game and its data are in: the logo and a spinner (src/boot.html). Only
    transform and opacity move, so it runs on while the browser is busy starting the game. It goes the moment the game is drawn */
 html.booting{background:#003c68!important}
 #boot{position:fixed;inset:0;z-index:99999;display:block!important;background:#003c68;transition:opacity .28s ease;-webkit-user-select:none;user-select:none}
 #boot.off{opacity:0;pointer-events:none}
-#boot .bt-mark{position:absolute;left:50%;top:50%;width:148px;height:117px;margin:-59px 0 0 -74px}
-#boot .bt-course{position:absolute;left:50%;top:50%;width:200px;height:64px;margin:92px 0 0 -100px;animation:btIn .3s ease .25s both}
-#boot svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#boot b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#ffe74d;animation:btRun 2.4s linear infinite both}
-#boot b:nth-of-type(1){animation-delay:.12s;opacity:.2;margin:3px;width:4px;height:4px}#boot b:nth-of-type(2){animation-delay:.08s;opacity:.35;margin:2px;width:6px;height:6px}#boot b:nth-of-type(3){animation-delay:.04s;opacity:.55;margin:1px;width:8px;height:8px}
-#boot i{position:absolute;left:62px;top:4px;width:24px;height:24px;box-sizing:border-box;border:2px solid #ffe74d;border-radius:50%;opacity:0;animation:btPunch 2.4s linear infinite both}
-#boot i:nth-of-type(1){animation-delay:.6s}#boot i:nth-of-type(2){left:116px;top:35px;animation-delay:1.2s}#boot i:nth-of-type(3){left:174px;top:9px;animation-delay:1.8s}
+#boot .bt-mark{position:absolute;left:50%;top:50%;width:148px;height:117px;margin:-59px 0 0 -72px}
+#boot i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:96px 0 0 -14px;box-sizing:border-box;border:3px solid rgba(255,255,255,.18);border-top-color:#ffe74d;border-radius:50%;animation:btSpin .8s linear infinite,btIn .3s ease .25s both}
+@keyframes btSpin{to{transform:rotate(1turn)}}
 @keyframes btIn{from{opacity:0}}
-/* control to control: away quickly, calmly in to the punch */
-@keyframes btRun{0%{transform:translate(14px,43px);animation-timing-function:cubic-bezier(.45,0,.3,1)}25%{transform:translate(74px,16px);animation-timing-function:cubic-bezier(.45,0,.3,1)}
-  50%{transform:translate(128px,47px);animation-timing-function:cubic-bezier(.45,0,.3,1)}75%,92%{transform:translate(186px,21px)}92.01%,100%{transform:translate(14px,43px)}}
-@keyframes btPunch{0%{opacity:0;transform:scale(.9);animation-timing-function:cubic-bezier(.23,1,.32,1)}1%{opacity:1;transform:scale(.95)}25%,100%{opacity:0;transform:scale(1.7)}}
-@media (prefers-reduced-motion:reduce){#boot b,#boot i{animation:none}#boot b:nth-of-type(-n+3){display:none}#boot b{transform:translate(14px,43px)}}
+@media (prefers-reduced-motion:reduce){#boot i{animation-duration:2.4s,.3s}}
 </style>
 <!-- an iPhone shows a picture of its own from the tap on the icon until the page is there (white without one); it must fit the screen exactly -->
 <link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="icons/start/640x1136.png">
@@ -309,7 +301,7 @@ html.booting{background:#003c68!important}
 <body>
 <div id="boot" role="status" aria-label="Laddar">
  <img class="bt-mark" alt="" width="148" height="117" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='296' height='235' viewBox='2.6 2.6 29.6 23.5'%3E%3Cdefs%3E%3ClinearGradient id='lgG' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='580'%3E%3Cstop stop-color='%23fff6b0'/%3E%3Cstop offset='.3' stop-color='%23ffe74d'/%3E%3Cstop offset='1' stop-color='%23f3c81a'/%3E%3C/linearGradient%3E%3ClinearGradient id='lgW' gradientUnits='userSpaceOnUse' x1='0' y1='530' x2='0' y2='700'%3E%3Cstop offset='.45' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23d5e0ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(-.4 -.9) scale(.0322)'%3E%3Cg transform='translate(0 30)'%3E%3Cpath d='M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z' fill='%237f9ab2'/%3E%3Cg transform='translate(540 240)'%3E%3Cpath d='M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z' fill='%23a27a00'/%3E%3Cpath d='M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235' fill='none' stroke='%23a27a00' stroke-width='40' stroke-linecap='round'/%3E%3Cpath d='M-30 360H30V470H112L140 580H-140L-112 470H-30Z' fill='%23a27a00'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M540 120l18 37 41 6-30 29 7 41-36-19-36 19 7-41-30-29 41-6z' fill='%23fff'/%3E%3Cg transform='translate(540 240)'%3E%3Cpath d='M-210 0H210C210 220 120 350 0 370C-120 350-210 220-210 0Z' fill='url(%23lgG)'/%3E%3Cpath d='M-205 50C-320 50-330 190-205 235M205 50C320 50 330 190 205 235' fill='none' stroke='url(%23lgG)' stroke-width='40' stroke-linecap='round'/%3E%3Cpath d='M-30 360H30V470H112L140 580H-140L-112 470H-30Z' fill='url(%23lgG)'/%3E%3Ccircle cx='0' cy='145' r='88' fill='none' stroke='%23003c68' stroke-width='34'/%3E%3C/g%3E%3Cpath d='M150 610L120 690H230ZM930 610L960 690H850Z' fill='%23c9d3dc'/%3E%3Cg transform='translate(0 32)'%3E%3Cpath d='M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z' fill='%236f8aa3'/%3E%3C/g%3E%3Cpath d='M95 560H230V700H95L140 630ZM985 560H850V700H985L940 630Z' fill='%23dfe7ee'/%3E%3Cg transform='translate(0 32)'%3E%3Crect x='190' y='530' width='700' height='150' rx='8' fill='%237f9ab2'/%3E%3C/g%3E%3Crect x='190' y='530' width='700' height='150' rx='8' fill='url(%23lgW)'/%3E%3Cpath fill='%23003c68' d='M241 652V574H305V594H267V652ZM265 627V607H300V627ZM310 652 345 574H371L405 652H378L352 586H363L337 652ZM331 638 338 619H374L380 638ZM415 652V574H437L477 621H467V574H493V652H471L431 604H441V652ZM528 652V594H505V574H578V594H555V652ZM582 652 616 574H642L677 652H649L624 586H634L609 652ZM602 638 609 619H645L652 638ZM716 654Q706 654 697 652Q688 649 682 646L690 626Q696 630 703 632Q710 634 716 634Q720 634 722 633Q724 633 725 632Q726 631 726 629Q726 627 724 626Q722 625 718 624Q714 623 709 622Q705 621 700 620Q696 618 692 615Q688 613 685 609Q683 605 683 598Q683 591 687 585Q691 579 699 575Q708 572 720 572Q728 572 735 573Q743 575 749 579L741 598Q735 595 730 593Q725 592 719 592Q716 592 713 593Q711 593 710 594Q709 596 709 597Q709 599 712 600Q714 601 718 602Q722 603 726 604Q731 605 736 606Q740 608 744 610Q748 613 750 617Q753 621 753 627Q753 635 748 641Q744 647 736 650Q728 654 716 654ZM787 652V618L793 633L757 574H785L809 614H793L817 574H843L807 633L813 618V652Z'/%3E%3C/g%3E%3C/svg%3E">
- <div class="bt-course" aria-hidden="true"><svg viewBox="0 0 200 64"><path d="M14 33l10 17H4zM22 39L63.5 20.5M85 22L117 41.500M139 42L175 25.500"/><circle cx="74" cy="16" r="11"/><circle cx="128" cy="47" r="11"/><circle cx="186" cy="21" r="11"/><circle cx="186" cy="21" r="7"/></svg><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
+ <i aria-hidden="true"></i>
 </div>
 <style>
 html,body{color-scheme:only light}
