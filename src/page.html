@@ -177,7 +177,7 @@ const EV_LINKS=false;
 {{js/*.js}}
 </script>
 <script>/* start the game once its data is in: the game script runs as an ordinary script, so it works as before */
-function bootOff(){var b=document.getElementById("boot");document.documentElement.classList.remove("booting");if(!b)return;b.classList.add("off");setTimeout(function(){b.remove()},320)}
+function bootOff(){var b=document.getElementById("boot");document.documentElement.classList.remove("booting");if(!b)return;b.classList.add("off");setTimeout(function(){b.remove()},120)}
 window.__Dp.then(function(d){window.__D=d;var s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.appendChild(s);
   /* two frames: the first page is on the screen before the loading screen lets go */
   requestAnimationFrame(function(){requestAnimationFrame(bootOff)})},

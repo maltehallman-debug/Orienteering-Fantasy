@@ -1,7 +1,7 @@
 /* the first thing on the screen, before the game and its data are in: the logo and a spinner (src/boot.html). Only
    transform and opacity move, so it runs on while the browser is busy starting the game. It goes the moment the game is drawn */
 html.booting{background:#003c68!important}
-#boot{position:fixed;inset:0;z-index:99999;display:block!important;background:#003c68;transition:opacity .28s ease;-webkit-user-select:none;user-select:none}
+#boot{position:fixed;inset:0;z-index:99999;display:block!important;background:#003c68;transition:opacity .1s linear;-webkit-user-select:none;user-select:none}
 #boot.off{opacity:0;pointer-events:none}
 #boot .bt-mark{position:absolute;left:50%;top:50%;width:148px;height:117px;margin:-59px 0 0 -72px}
 #boot i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:96px 0 0 -14px;box-sizing:border-box;border:3px solid rgba(255,255,255,.18);border-top-color:#ffe74d;border-radius:50%;animation:btSpin .8s linear infinite,btIn .3s ease .25s both}
