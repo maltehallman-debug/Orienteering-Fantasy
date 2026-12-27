@@ -48,9 +48,14 @@
 /* a runner without a photo: the picture is in the colour of the level */
 #mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
 .map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}
-/* the buttons (and the names, once the stats have moved) lie on top of the stats and cast a shadow on them: there is more under there */
-.map .mkt :is(th,td):is(:first-child,:last-child):not(:only-child,#_)::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;opacity:0;transition:opacity .2s ease;
-  background:linear-gradient(var(--mk-to),rgba(0,34,62,.24),rgba(0,34,62,.13) 18%,rgba(0,34,62,.06) 45%,rgba(0,34,62,.02) 72%,transparent)}
-.map .mkt :is(th,td):last-child:not(#_)::before{right:100%;--mk-to:270deg}
-.map .mkt :is(th,td):first-child:not(#_)::before{left:100%;--mk-to:90deg}
-.map .mkt.mk-more :is(th,td):last-child:not(#_)::before,.map .mkt.mk-past :is(th,td):first-child:not(#_)::before{opacity:1}
+/* the buy button floats over the stats while there are more of them to the right (.mk-more): its cell is clear up to the middle of
+   the button, so the numbers slide in under it, and the button casts a soft shadow on them */
+.map .mkt tr{--mk-bg:#fff}.map #mrows tr.in{--mk-bg:#edf4fa}
+.map .mkt.mk-more #mrows tr[data-v] td:last-child:not(#_#_){background:linear-gradient(90deg,transparent 30px,var(--mk-bg) 38px)!important}
+.map .mkt.mk-more thead th:last-child:not(#_#_){background:linear-gradient(90deg,transparent,var(--mk-bg) 30px)!important}
+.map #mrows .mk-act .btn:not(#_#_#_){transition:box-shadow .25s ease,transform .12s cubic-bezier(.23,1,.32,1)}
+.map .mkt.mk-more #mrows .mk-act .btn:not(#_#_#_){box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.08),0 1px 2px rgba(0,34,62,.16),-3px 4px 10px rgba(0,34,62,.2),-8px 8px 20px rgba(0,34,62,.14)!important}
+.map .mkt.mk-more #mrows .mk-act .btn:disabled:not(#_#_#_){background:#f4f7fa!important}
+/* the names, once the stats have moved in under them: a short fade */
+.map .mkt :is(th,td):first-child:not(:only-child,#_)::before{content:"";position:absolute;top:0;bottom:2.5px;left:100%;width:18px;pointer-events:none;opacity:0;transition:opacity .2s ease;background:linear-gradient(90deg,var(--mk-bg),transparent)}
+.map .mkt.mk-past :is(th,td):first-child:not(#_)::before{opacity:1}

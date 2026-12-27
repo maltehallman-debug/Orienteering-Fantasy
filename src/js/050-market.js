@@ -223,8 +223,7 @@ function vInit() {
   mkEdge();
   mkPeek();
 }
-/* the names and the buttons lie on top of the stats: they cast a shadow on the side where there is more under them
-   (195-runner-list.css) */
+/* the buttons float over the stats while there are more of them to the right (195-runner-list.css) */
 function mkEdge() {
   const t = document.querySelector(".tbl.mkt");
   if (!t) return;
