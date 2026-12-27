@@ -4156,18 +4156,12 @@ html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
 /* a runner without a photo: the picture is in the colour of the level */
 #mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
 .map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}
-/* more stats to the right: the columns fade out under the buttons, and the arrow over the buttons goes there */
-.map .mkt :is(th,td):last-child:not(#_)::before{content:"";position:absolute;top:0;bottom:2px;right:100%;width:34px;pointer-events:none;opacity:0;transition:opacity .2s ease;background:linear-gradient(90deg,transparent,var(--mk-bg,#fff) 88%)}
-.map .mkt.mk-more :is(th,td):last-child:not(#_)::before{opacity:1}
-.map .mkt tr.in{--mk-bg:#edf4fa}
-.map .mkt.mk-more #mrows td:last-child:not(#_#_){box-shadow:inset 0 -1px 0 #e4eaf0!important}
-.map .mkt .mk-go:not(#_){display:none;position:relative;width:100%;height:28px;margin:-8px 0;padding:0;border:0;background:none!important;box-shadow:none!important;color:var(--ds-navy)!important;place-items:center;cursor:pointer}
-.map .mkt:is(.mk-more,.mk-last) .mk-go:not(#_){display:grid}
-.mk-go::after{content:"";position:absolute;inset:-9px 0}
-.mk-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .3s cubic-bezier(.23,1,.32,1)}
-.mk-last .mk-go svg{rotate:180deg}
-@media (prefers-reduced-motion:no-preference){.mk-more .mk-go svg{animation:mkGo 1.6s cubic-bezier(.45,0,.4,1) infinite}}
-@keyframes mkGo{0%,55%,100%{translate:-2px 0}28%{translate:5px 0}}
+/* the buttons (and the names, once the stats have moved) lie on top of the stats and cast a shadow on them: there is more under there */
+.map .mkt :is(th,td):is(:first-child,:last-child):not(:only-child,#_)::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;opacity:0;transition:opacity .2s ease;
+  background:linear-gradient(var(--mk-to),rgba(0,34,62,.24),rgba(0,34,62,.13) 18%,rgba(0,34,62,.06) 45%,rgba(0,34,62,.02) 72%,transparent)}
+.map .mkt :is(th,td):last-child:not(#_)::before{right:100%;--mk-to:270deg}
+.map .mkt :is(th,td):first-child:not(#_)::before{left:100%;--mk-to:90deg}
+.map .mkt.mk-more :is(th,td):last-child:not(#_)::before,.map .mkt.mk-past :is(th,td):first-child:not(#_)::before{opacity:1}
 /* ---------- the chips (036-chips.js) ----------
    Small cards of the site's own white, with the emblem in navy. Chosen: navy with a yellow emblem. Used: sunk and grey. */
 .chm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;margin:16px 0 6px}
@@ -7154,34 +7148,16 @@ function vInit() {
   mkEdge();
   mkPeek();
 }
-/* the stats go on to the right of the screen: a fade and an arrow over the buttons say so (195-runner-list.css). The arrow takes
-   you to the next columns and turns round at the end */
+/* the names and the buttons lie on top of the stats: they cast a shadow on the side where there is more under them
+   (195-runner-list.css) */
 function mkEdge() {
   const t = document.querySelector(".tbl.mkt");
   if (!t) return;
-  const left = t.scrollWidth - t.clientWidth - t.scrollLeft,
-    more = left > 4,
-    any = t.scrollWidth - t.clientWidth > 4;
-  t.classList.toggle("mk-more", more);
-  t.classList.toggle("mk-last", any && !more);
-  t.querySelector(".mk-go")?.setAttribute("aria-label", more ? "Visa mer statistik" : "Tillbaka till första kolumnen");
+  t.classList.toggle("mk-more", t.scrollWidth - t.clientWidth - t.scrollLeft > 4);
+  t.classList.toggle("mk-past", t.scrollLeft > 4);
 }
 document.addEventListener("scroll", (e) => e.target.classList?.contains("mkt") && mkEdge(), { passive: true, capture: true });
 addEventListener("resize", mkEdge, { passive: true });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest?.(".mk-go");
-  if (!b) return;
-  const t = b.closest(".mkt"),
-    x = (e) => e.getBoundingClientRect(),
-    [who, ...cols] = [...t.querySelectorAll("thead th")].filter((e) => e.offsetWidth),
-    end = x(cols.pop()).left;
-  /* the first column that is cut off comes to stand next to the names */
-  const next = cols.find((e) => x(e).right > end + 2),
-    k = x(t).width / t.clientWidth,
-    to = next ? t.scrollLeft + (x(next).left - x(who).right) / k : 1e4;
-  mkSeen = true;
-  t.scrollTo({ left: t.classList.contains("mk-more") ? to : 0, behavior: RM ? "auto" : "smooth" });
-});
 /* the first time the list comes into view the stats slide a little to the side and back */
 let mkSeen = false,
   mkEye = null;
@@ -7270,7 +7246,7 @@ function marketHtml() {
     </div>`;
   })()}
 
-  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th class="mk-end"><button type="button" class="mk-go" aria-label="Visa mer statistik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></th></tr></thead><tbody id="mrows">
+  <div class="tbl mkt"><table class="mk-s-${curSort()}"><thead><tr><th class="mk-who"><button data-sort="name">Löpare${sortKey === "name" ? (sortDir < 0 ? " ↓" : " ↑") : ""}</button>${by === "price" ? "" : `<span aria-hidden="true"> · </span><button data-sort="price">Pris</button>`}</th><th>Nivå</th>${mkCols.map((c) => MK_COL[c].h || th(c, MK_COL[c].l, MK_COL[c].t)).join("")}<th></th></tr></thead><tbody id="mrows">
   ${marketBody(rows)}
   </tbody></table></div>
   <p id="mmore">${moreBtn(rows)}</p></section>
