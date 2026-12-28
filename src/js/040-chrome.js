@@ -176,6 +176,7 @@ try {
 /* the icons of the pages, one family: a 24 grid, one line weight, round ends. [the lines, what is filled when the page is
    open (its details are holes, so the glass shows through)]. The filled one lies on top and is let in from below, see
    190-tab-icons.css */
+/* [the lines, the filled icon, lines that only the unfilled one has] */
 const TAB_ICON = {
   home: [
     '<path d="M9.25 20.25H5.75A2.75 2.75 0 0 1 3 17.5v-6.6c0-.85.39-1.65 1.05-2.18l6.2-4.95a2.8 2.8 0 0 1 3.5 0l6.2 4.95c.66.53 1.05 1.33 1.05 2.18v6.6a2.75 2.75 0 0 1-2.75 2.75h-3.5v-4a2.75 2.75 0 0 0-5.5 0z"/>',
@@ -194,8 +195,9 @@ const TAB_ICON = {
     "M7 5c0-.69.56-1.25 1.25-1.25h7.5c.69 0 1.25.56 1.25 1.25v4.5a5 5 0 0 1-10 0zM8 20.25a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3zM12.00 6.2L12.63 7.68L14.23 7.82L13.03 8.88L13.38 10.45L12.00 9.63L10.62 10.45L10.97 8.88L9.77 7.82L11.37 7.68z",
   ],
   profile: [
-    '<circle cx="12" cy="12" r="8.75"/><circle class="d" cx="12" cy="9.9" r="2.9"/><path class="d" d="M6.3 18.3c1.05-2 3.15-3.2 5.7-3.2s4.65 1.2 5.7 3.2"/>',
+    '<circle cx="12" cy="12" r="8.75"/>',
     "M3.25 12a8.75 8.75 0 1 0 17.5 0 8.75 8.75 0 1 0-17.5 0zM8.9 9.7a3.1 3.1 0 1 1 6.2 0 3.1 3.1 0 1 1-6.2 0zM6.6 17.7c1.1-2 3.1-3.1 5.4-3.1s4.3 1.1 5.4 3.1a7.85 7.85 0 0 1-10.8 0z",
+    '<circle cx="12" cy="9.9" r="2.9"/><path d="M6.3 18.3c1.05-2 3.15-3.2 5.7-3.2s4.65 1.2 5.7 3.2"/>',
   ],
   ch: [
     '<path d="M5.25 21V4"/><path d="M5.25 4.25h11.9c.85 0 1.33.97.82 1.65l-2.22 2.95 2.22 2.95c.51.68.03 1.65-.82 1.65H5.25z"/>',
@@ -203,7 +205,7 @@ const TAB_ICON = {
   ],
 };
 const tabIcon = (k) =>
-  `<i class="ti" aria-hidden="true"><svg class="ti-l" viewBox="0 0 24 24">${TAB_ICON[k][0]}</svg><svg class="ti-f" viewBox="0 0 24 24"><path class="f" d="${TAB_ICON[k][1]}"/>${TAB_ICON[k][0]}</svg></i>`;
+  `<i class="ti" aria-hidden="true"><svg class="ti-l" viewBox="0 0 24 24">${TAB_ICON[k][0]}</svg>${TAB_ICON[k][2] ? `<svg class="ti-d" viewBox="0 0 24 24">${TAB_ICON[k][2]}</svg>` : ""}<svg class="ti-f" viewBox="0 0 24 24"><path class="f" d="${TAB_ICON[k][1]}"/>${TAB_ICON[k][0]}</svg></i>`;
 function renderTabs() {
   const t = [
     ["home", "Hem"],

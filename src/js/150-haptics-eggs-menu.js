@@ -249,7 +249,7 @@ const HM_ITEMS = [
   ["profile", "Profil"],
 ];
 const HM_ICON = {
-  ...Object.fromEntries(Object.entries(TAB_ICON).map(([k, v]) => [k, v[0]])),
+  ...Object.fromEntries(Object.entries(TAB_ICON).map(([k, v]) => [k, v[0] + (v[2] || "")])),
   rules: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',
   contact: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
 };

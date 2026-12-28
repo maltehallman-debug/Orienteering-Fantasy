@@ -3,9 +3,10 @@
    way in Safari showed it before the animation, so the icon filled twice. The surface is the upper edge of the clip */
 .ti{display:grid;font-style:normal}
 .ti>svg{grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.ti-f .f{fill:currentColor;fill-rule:evenodd;stroke:none}.ti-f .d{display:none}
-/* the lines inside an icon give way to the holes in the filled one, as the liquid passes them */
-.ti-l .d{transition:opacity .12s .1s}:is([aria-selected="true"],.hov)>.ti .ti-l .d{opacity:0;transition-delay:.3s}.dragging button:not(.hov)>.ti .ti-l .d{opacity:1}
+.ti-f .f{fill:currentColor;fill-rule:evenodd;stroke:none}
+/* the lines inside an icon give way to the holes in the filled one, as the liquid passes them. They are a picture of their own and come
+   back without a transition: inside the other one Safari could leave them faded out, and the profile was an empty ring */
+:is([aria-selected="true"],.hov)>.ti .ti-d{opacity:0;transition:opacity .12s .3s}.dragging button:not(.hov)>.ti .ti-d{opacity:1;transition:none}
 .ti-f{clip-path:polygon(0% 104.0%,12.5% 104.0%,25% 104.0%,37.5% 104.0%,50% 104.0%,62.5% 104.0%,75% 104.0%,87.5% 104.0%,100% 104.0%,100% 100%,0 100%);transition:clip-path .3s cubic-bezier(.4,0,.6,1)}
 :is([aria-selected="true"],.hov)>.ti .ti-f{clip-path:polygon(0% -6.0%,12.5% -6.0%,25% -6.0%,37.5% -6.0%,50% -6.0%,62.5% -6.0%,75% -6.0%,87.5% -6.0%,100% -6.0%,100% 100%,0 100%);transition:none}
 html:is(.glass,.gbar) .tabbar button.hov{color:var(--navy)}
