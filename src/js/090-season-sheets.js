@@ -154,7 +154,7 @@ function czGeom(fc, cc) {
   const a = fc.getBoundingClientRect(),
     b = cc.getBoundingClientRect(),
     s = fc.offsetWidth / cc.offsetWidth;
-  return `translate(${(a.left + a.width / 2 - (b.left + b.width / 2)).toFixed(1)}px,${(a.top + a.height / 2 - (b.top + b.height / 2)).toFixed(1)}px) scale(${s.toFixed(3)}) rotate(-7deg)`;
+  return `translate(${(a.left + a.width / 2 - (b.left + b.width / 2)).toFixed(1)}px,${(a.top + a.height / 2 - (b.top + b.height / 2)).toFixed(1)}px) scale(${s.toFixed(3)})`;
 }
 function cardZoom(fc) {
   if (document.getElementById("cardZoom")) return;

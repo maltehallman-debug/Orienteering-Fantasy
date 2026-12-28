@@ -36,7 +36,6 @@ function profile(i) {
     shownW = first < 0 ? [] : wk.slice(first);
   const r = pr(),
     p = ru.p ? E.price(i, r) : 0,
-    dp = ru.p && r > LIVE ? p - E.price(i, r - 1) : 0,
     tier = TIERS[tierOf(i)],
     k = idle(i);
   const own = (() => {
@@ -91,26 +90,24 @@ function profile(i) {
         .join("")
     : `<p class="note" style="margin:0">Inga lopp den här säsongen än. Säsongen startar med Sverigepremiären${D.launch && D.launch.dates ? " " + esc(launchDates()) : ""}.</p>`;
   const later = (ENT[i] || []).map((x) => D.upcoming[x]).filter(Boolean);
-  /* entered or not: a row with a mark, and the competitions */
-  const entL = ent && ent.length ? ent : later,
-    entCard =
+  /* entered this week, later, or not at all: one line under the name */
+  const entNow = !!(ent && ent.length),
+    entL = entNow ? ent : later,
+    entLine =
       ent === null && !later.length
         ? ""
-        : `<div class="hm-card rp-c rp-en"><h3 class="${ent && ent.length ? "yes" : ""}"><i aria-hidden="true">${ent && ent.length ? "✓" : "–"}</i>${ent && ent.length ? "Anmäld den här veckan" : "Inte anmäld den här veckan"}</h3>
-    ${entL.length ? `<ol class="hm-top">${entL.map((u) => `<li><span class="hm-who"><span class="who">${esc(compName(u.name))}</span><span class="sub">${dayName(u.date)} ${dshort(u.date)}</span></span></li>`).join("")}</ol>` : ""}</div>`;
+        : entL.length
+          ? `<span class="rp-en yes"><i aria-hidden="true">✓</i>Anmäld till ${esc([...new Set(entL.map((u) => compName(u.name).replace(/\s*[,-]\s*(dag|etapp|e)\s*\d.*$/i, "")))].slice(0, 2).join(" och "))}${entNow ? "" : " " + dshort(entL[0].date)}</span>`
+          : `<span class="rp-en">Inte anmäld den här veckan</span>`;
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
-  const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
-  /* the numbers, right under the top */
+  /* the four numbers, right under the top; the card has the class rating */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Klassbetyg", classRating(i))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
-  const sName = surname(nameOf(i)),
-    fName = nameOf(i).endsWith(sName) ? nameOf(i).slice(0, -sName.length).trim() : "";
+    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
-  const eb = `${tier[1]} · ${esc(ru.k)}`,
-    idleTxt = k
-      ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
-      : "";
+  const idleTxt = k
+    ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
+    : "";
   const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
     MAP
       ? mapCard(i, { sub: [esc(ru.k)], pv: 1 })
@@ -120,7 +117,7 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top = `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${fName ? `<small>${esc(fName)}</small> ` : ""}<span>${esc(sName)}</span></h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`;
+  const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${fcard}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
@@ -129,7 +126,6 @@ function profile(i) {
    ${top}
    <div class="rp-body">
    ${facts}
-   ${entCard}
    ${DX ? dxPrice(i) : ""}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
@@ -143,7 +139,7 @@ function profile(i) {
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }
-/* the first name over the surname, which gets smaller until it fits on its row; a very long one takes two */
+/* the name gets smaller until it fits on its row; a very long one takes two */
 function fitName() {
   const h = document.querySelector("#modal .rp-v5 .rp-id h2");
   if (!h) return;
@@ -152,10 +148,10 @@ function fitName() {
   h.classList.remove("rows");
   size(1);
   let k = fits();
-  if (k < 0.62 && / /.test(h.lastElementChild.textContent)) {
+  if (k < 0.7 && / /.test(h.lastElementChild.textContent)) {
     h.classList.add("rows");
-    size(0.8);
-    k = Math.min(1, fits()) * 0.8;
+    size(0.86);
+    k = Math.min(1, fits()) * 0.86;
   }
   size(Math.min(1, k));
 }

@@ -3,26 +3,19 @@
 .rp-tg-gold{--tc:#e5b53a}.rp-tg-silver{--tc:#aab5c0}.rp-tg-bronze{--tc:#c98a55}
 .rp3 .rp-body{display:grid;gap:18px;padding-top:26px}
 .rp3 .rp-hd{position:relative;isolation:isolate}
-/* the top is a plate of the runner's own metal, pointed at the bottom like the cards, with light from behind the card.
-   --lt/--dk the metal, --ed its thickness, --cx/--cy where the card is */
-.rp3{--lt:#ffe48a;--dk:#e3b440;--ed:#a8790f;--cx:86px;--cy:176px}.rp-tg-silver{--lt:#e6edf4;--dk:#a9b8c8;--ed:#73859a}.rp-tg-bronze{--lt:#ffd3b0;--dk:#d58d5c;--ed:#8f5127}
-.rp-hd::before,.rp-hd::after{content:"";position:absolute;z-index:-1;inset:-60px -40px 0;pointer-events:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),50% 100%,0 calc(100% - 30px))}
-.rp-hd::before{background:var(--ed);translate:0 5px}
-.rp-hd::after{background:radial-gradient(circle at var(--cx) var(--cy),rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 100px,transparent 210px),linear-gradient(160deg,var(--lt),var(--dk))}
-@media (min-width:641px){.rp3{--cx:126px;--cy:190px}}
-.rp3 .rp-hd h2{margin:0;text-wrap:balance}
-.rp3 .rp-club{font:600 15px/1.3 var(--font);color:#12385a}
-.rp-dl{padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.88);font:700 12.5px/1.2 var(--font);font-variant-numeric:tabular-nums}.rp-dl.up{color:var(--ds-good,#1a9e4b)}.rp-dl.dn{color:var(--ds-bad,#d23b3b)}
-.rp3 .rp-idle{display:inline-block;margin-top:12px;font:800 10px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px 5px;border-radius:999px}
+/* a breath of the runner's own metal behind the card */
+.rp3{--lt:255,214,84}.rp-tg-silver{--lt:160,184,208}.rp-tg-bronze{--lt:232,150,96}
+.rp-hd::before{content:"";position:absolute;z-index:-1;inset:-60px -40px 0;pointer-events:none;background:radial-gradient(58% 56% at 50% 46%,rgba(var(--lt),.5),rgba(var(--lt),.18) 55%,rgba(var(--lt),0))}
+.rp3 .rp-club{font:500 16px/1.3 var(--font);color:#4d5a67}
+.rp-dl{font:700 15px/1.2 var(--font);font-variant-numeric:tabular-nums}.rp-dl.up{color:var(--ds-good,#1a9e4b)}.rp-dl.dn{color:var(--ds-bad,#d23b3b)}
+.rp3 .rp-idle{margin-top:8px;padding:7px 12px;border-radius:99px;font:700 13px/1 var(--font);letter-spacing:0;text-transform:none}
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-/* the six numbers: three in a row on one slab, thin lines between */
-.rp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:4px 0;border-radius:20px;text-align:center}
-.rp-nums div{position:relative;display:flex;flex-direction:column-reverse;gap:7px;padding:16px 4px 15px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
-.rp-nums dd{margin:0;font:700 34px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
-.rp-nums div:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:18px;bottom:16px;width:1px;background:rgba(0,40,71,.12)}
-.rp-nums div:nth-child(n+4)::after{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:rgba(0,40,71,.12)}
+/* the four numbers in one row on a slab */
+.rp-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:18px 6px 17px;border-radius:20px;text-align:center}
+.rp-nums div{display:flex;flex-direction:column-reverse;gap:7px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
+.rp-nums dd{margin:0;font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
 /* the sections are slabs (155-depth.css) */
 .rp3 .hm-card.rp-c{padding:18px}
 .rp3 .hm-card h3{margin:0 0 12px!important;font-size:19px!important;color:#002847}
@@ -35,31 +28,25 @@
 .rp3 .hm-who .who{font-weight:700;white-space:normal;overflow:visible}
 .rp3 .rp-plc{box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);font:700 20px/1 "Barlow Condensed",var(--font)!important;color:#002847;font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
 /* entered or not */
-.rp-en h3:not(#_){display:flex;align-items:center;gap:12px;margin:0!important;font-size:17px!important}.rp-en h3 i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:800 15px/1 var(--font);color:#4d5a67;background:#e3eaf1;box-shadow:var(--d-sunk)}
-.rp-en h3.yes i{color:#fff;background:linear-gradient(180deg,#2fae5d,#117a38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #0a5325}.rp-en .hm-top{margin:12px 0 0 42px}
+.rp-en{margin-top:6px;font:600 15px/1.3 var(--font);color:#4d5a67;text-wrap:balance}.rp-en.yes{color:var(--ds-good,#117a38)}
+.rp-en i{display:inline-block;width:20px;height:20px;margin-right:7px;border-radius:50%;font:800 11px/20px var(--font);vertical-align:1px;color:#fff;background:var(--ds-good,#117a38)}
 .rp-pos{color:var(--ds-good,#1a9e4b)}.rp-neg{color:var(--ds-bad,#d23b3b)}
 .rp3 .phbox{background:#f1f5f8!important;box-shadow:none!important;border-radius:18px!important;padding:16px 18px!important}
 .rp3 .rmline{text-align:center;margin:2px 0 14px}
 .rp3 .rp-buy{margin-top:8px}
 
-/* ---------- the top: the runner's card, small and tilted, floats on the left; the name and the price big beside it ===== */
-.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:8px 0 52px 4px}
-.rp-fc{position:relative;width:132px;perspective:800px;transform:rotate(-7deg)}
+/* ---------- the top: the runner's card in the middle, the name under it ---------- */
+.rp-v5 .rp-hd{display:grid;justify-items:center;gap:26px;padding:14px 0 0;text-align:center}
+.rp-fc{position:relative;width:132px;perspective:800px}
 .rp-fl{position:relative;isolation:isolate}
 .rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
 .rp-fc .lc-shd{display:none}
 /* the card sizes its own photo: the profile's big-avatar rules must not reach it */
 .rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
 .rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,34,62,.28),transparent);pointer-events:none}
-.rp-v5 .rp-id{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px;min-width:0}
-.rp-v5 .rp-id{width:100%;box-sizing:border-box;padding-top:18px}.rp-v5 .rp-id h2{--sz:46px;font:900 calc(var(--sz)*var(--nm,1))/1.05 var(--font)!important;letter-spacing:-.04em!important;color:#002847!important;margin:4px 0 2px!important;white-space:nowrap;justify-self:stretch}
-.rp-v5 .rp-id h2>*{display:block;width:max-content}.rp-v5 .rp-id h2.rows{white-space:normal}.rp-v5 .rp-id h2.rows span{width:auto}
-.rp-v5 .rp-id h2 small{font:700 20px/1.2 var(--font);letter-spacing:-.02em}
-.rp-bigp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
-.rp-bigp b{font:700 46px/.9 "Barlow Condensed",var(--font);color:#003c68;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.rp-bigp .rp-dl{font-size:14px}
-.rp-v5 .next-k:not(#_){margin:0;font:600 14px/1.2 var(--font);letter-spacing:0;text-transform:none;color:#12385a!important}
-.rp-v5 .rp-idle{margin-top:8px}
+.rp-v5 .rp-id{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;width:100%;min-width:0;padding:0}
+.rp-v5 .rp-id h2{--sz:40px;justify-self:stretch;margin:0!important;font:900 calc(var(--sz)*var(--nm,1))/1.08 var(--font)!important;letter-spacing:-.04em!important;color:#002847!important;white-space:nowrap}
+.rp-v5 .rp-id h2>*{display:block;width:max-content;margin-inline:auto}.rp-v5 .rp-id h2.rows{white-space:normal}.rp-v5 .rp-id h2.rows span{width:auto}
 @media (prefers-reduced-motion:no-preference){
   .rp-fl{animation:rpFloat 6s ease-in-out infinite}
   .rp-gl{animation:rpShade 6s ease-in-out infinite}
@@ -82,8 +69,7 @@
   #cardZoom .rp-zc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);--g:1}
 }
 @media (max-width:640px){
-  .rp-v5 .rp-id{padding-right:0}.rp-v5 .rp-id h2{--sz:32px}.rp-v5 .rp-id h2 small{font-size:18px}
-  .rp-bigp b{font-size:38px}
+  .rp-v5 .rp-id h2{--sz:33px}
 }
 #modal .sheet{overscroll-behavior-y:none}
 /* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) */

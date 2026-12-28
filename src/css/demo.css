@@ -117,17 +117,17 @@
 .dx .dx-price svg{position:relative;width:100%;height:112px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
 .dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:30px 4px 10px}
-/* the curve lies in a sunk field with a few lines */
-.dxp-g::before{content:"";position:absolute;inset:-14px -4px 0;border-radius:14px;background:repeating-linear-gradient(transparent 0 26px,rgba(0,40,71,.08) 26px 27px),#f3f7fa;box-shadow:var(--d-sunk)}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:14px 0 0}
+.dx .dx-price .st{fill:none;stroke:#8fa1b3;stroke-width:1.5;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* what it costs now stands over the curve */
+.dxp-top{display:flex;align-items:center;gap:10px}.dxp-top h3:not(#_){flex:1;margin:0!important}.dxp-top b{font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
 .dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
-.dx .dxp-lim{display:flex;justify-content:space-between;font:600 14px var(--font);color:#4d5a67;margin-top:4px}
-.dx .dxp-m{position:relative;height:16px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 1px 0 #fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(60,30,0,.2)),linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
-.dx .dxp-m i{position:absolute;top:-4px;left:clamp(12px,var(--p),calc(100% - 12px));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#003c68 0 5px,transparent 5.5px),linear-gradient(180deg,#fff,#e6edf4);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.18),0 2px 0 #9fb0c0,0 6px 10px -3px rgba(0,34,62,.5);animation:dxSlideM 1.2s var(--dx-eo) both .5s}
+.dx .dxp-lim{margin:8px 0 22px;font:500 14px/1.2 var(--font);color:#4d5a67}
+.dx .dxp-m{position:relative;height:10px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 1px 0 #fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(60,30,0,.2)),linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
+.dx .dxp-m i{position:absolute;top:-7px;left:clamp(12px,var(--p),calc(100% - 12px));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#003c68 0 5px,transparent 5.5px),linear-gradient(180deg,#fff,#e6edf4);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.18),0 2px 0 #9fb0c0,0 6px 10px -3px rgba(0,34,62,.5);animation:dxSlideM 1.2s var(--dx-eo) both .5s}
 @keyframes dxSlideM{from{left:0}}
-.dx .dxp-t{position:relative;height:18px;margin-top:12px;font:600 14px var(--font);color:#4d5a67}
-.dx .dxp-t span{position:absolute;left:0;white-space:nowrap}
+.dx .dxp-t{display:grid;margin-top:13px;font:500 14px/1.2 var(--font);color:#4d5a67;text-align:center}.dx .dxp-t .on{font-weight:800;color:#002847}
 .dx .rp-bars i{animation:dxGrow .55s var(--dx-eo) both .3s}
 /* ---- the full pass over every page ---- */
 /* the demo bar: one row, also on phones; sheets keep clear of it */
@@ -183,7 +183,7 @@
 @media (min-width:641px) and (max-width:980px){.dx .gh-grid>.gh-f:last-child:nth-child(odd){grid-column:1/-1}}
 /* the week */
 /* the runner sheet */
-.dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
+
 .dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
 @media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
 /* bigger touch areas, same look */

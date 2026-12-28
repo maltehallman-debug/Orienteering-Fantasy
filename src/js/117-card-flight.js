@@ -45,7 +45,7 @@ function flyCard(fc, el, from, to, home, done) {
       air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
       mix = (k) => a[k] + (b[k] - a[k]) * q,
       there = home ? 1 - q : q; /* 0 at home, 1 in the profile */
-    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - air * 26).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(2)}deg) rotateX(${(-air * 10).toFixed(2)}deg) rotate(${(-7 * there).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(4)})`;
+    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - air * 26).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(2)}deg) rotateX(${(-air * 10).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(4)})`;
     sh.style.opacity = (air * 0.5).toFixed(3);
     if (A) {
       B.style.opacity = flyEase(there, 0.15, 0.6).toFixed(3);
