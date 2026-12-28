@@ -30,6 +30,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map #paper canvas{position:absolute;left:0;top:0}
 @media (min-width:1100px){.map #paper{left:var(--sbw)}}
 .map #stage.on{opacity:1}
+/* behind the loading screen it is there at once, so blue goes over into blue */
+.map.booting #stage{transition:none}
 .map #stage canvas{position:absolute;top:0;left:0;display:block}
 @media (min-width:1100px){.map #stage{left:var(--sbw)}}
 
