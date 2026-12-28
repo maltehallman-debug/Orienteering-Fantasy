@@ -5,10 +5,12 @@ function lgName(code) {
   return myLgn[code] || code.replace(/-[A-Z0-9]{4}$/, "").replace(/_/g, " ");
 }
 /* open a sheet, or swap its content in place when the same sheet is already open (no replayed animation) */
-/* sheets leave the way they came (reverse of the entrance), then are removed */
+/* sheets leave the way they came, at once, from where they are (also half way in), then are removed */
 function closeModal(fromPop) {
   const md = document.querySelector("#modal .modal");
-  if (!md) return;
+  if (!md || md.classList.contains("closing")) return;
+  const plain = RM || md.dataset.swiped || getComputedStyle(md).animationName === "none";
+  if (!plain) leaveModal(md);
   /* closing steps back in the history; some phones scroll the page on that step, so the page is held where it was */
   if (!fromPop && (history.state || {}).sheet) {
     const y = scrollY,
@@ -30,11 +32,16 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
-  flyOut();
-  if (RM || md.dataset.swiped || !getComputedStyle(md).animationName) {
+  if (plain) {
+    flyOut();
     $("#modal").innerHTML = "";
-    return;
   }
+}
+function leaveModal(md) {
+  flyOut();
+  const sh = md.querySelector(".sheet"),
+    now = getComputedStyle(sh);
+  [sh.style.transform, sh.style.opacity, md.style.opacity] = [now.transform, now.opacity, getComputedStyle(md).opacity];
   md.classList.add("closing");
   const end = () => {
     if (md.isConnected && md.classList.contains("closing")) $("#modal").innerHTML = "";
@@ -42,7 +49,7 @@ function closeModal(fromPop) {
   md.addEventListener("animationend", (e) => {
     if (e.target === md.querySelector(".sheet")) end();
   });
-  setTimeout(end, 320);
+  setTimeout(end, 460);
 }
 /* phones: pull a sheet down to close it. It follows the finger once the sheet is scrolled to its top; let go far
    enough down, or flick it, and it slides away, otherwise it springs back */

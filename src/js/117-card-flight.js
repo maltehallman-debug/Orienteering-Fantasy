@@ -4,7 +4,8 @@
    The two cards are not quite alike (their size, so their smallest texts, and their shadows). Both fly, one on the other,
    and one becomes the other in the air: at each end it looks exactly like the card that stands there. */
 let flyHomeOf = null /* where the open profile's card came from: { i, el, r: its place then, small } */,
-  flyPress = null;
+  flyPress = null,
+  flyBack = null; /* turns the card round while it is on its way into the profile */
 document.addEventListener(
   "click",
   (e) => {
@@ -22,7 +23,7 @@ const flyEase = (q, a, b) => {
   return k * k * (3 - 2 * k);
 };
 /* `from` and `to` give a middle and a width in every frame, since both may move meanwhile; `el` is the card at home */
-function flyCard(fc, el, from, to, home, done) {
+function flyCard(fc, el, from, to, home, done, turn = 0) {
   const w = fc.offsetWidth,
     g = document.createElement("div"),
     wa = flyHomeOf.small ? 0 : el.offsetWidth;
@@ -36,6 +37,8 @@ function flyCard(fc, el, from, to, home, done) {
   g.querySelectorAll(".fly").forEach((x) => x.classList.remove("fly"));
   document.body.append(g);
   const h = g.offsetHeight,
+    way = Math.hypot(to()[0] - from()[0], to()[1] - from()[1]),
+    far = Math.max(0.3, Math.min(1, way / 420)) /* a short way is a small hop, a long one a flight */,
     side = Math.sign(to()[0] - from()[0]) || 1,
     [sh, A, B] = [".fly-sh", ".fly-a", ".fly-b"].map((x) => g.querySelector(x));
   const draw = ([x]) => {
@@ -44,8 +47,11 @@ function flyCard(fc, el, from, to, home, done) {
       b = to(),
       air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
       mix = (k) => a[k] + (b[k] - a[k]) * q,
-      there = home ? 1 - q : q; /* 0 at home, 1 in the profile */
-    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - air * 26).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(2)}deg) rotateX(${(-air * 10).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(4)})`;
+      there = home ? 1 - q : q /* 0 at home, 1 in the profile */,
+      lift = air * far;
+    /* it leaves over the sheet, and comes home under the menu and the header, where its place is */
+    if (home) g.style.zIndex = q > 0.5 && !document.querySelector("#modal .modal") ? 39 : "";
+    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - lift * 40).toFixed(2)}px,0) perspective(900px) rotateY(${(side * lift * 30).toFixed(2)}deg) rotateX(${(-lift * 12).toFixed(2)}deg) rotate(${(turn * (1 - Math.min(1, q))).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + lift * 0.12)).toFixed(4)})`;
     sh.style.opacity = (air * 0.5).toFixed(3);
     if (A) {
       B.style.opacity = flyEase(there, 0.15, 0.6).toFixed(3);
@@ -53,13 +59,14 @@ function flyCard(fc, el, from, to, home, done) {
     } else g.style.opacity = Math.max(0, Math.min(1, there * 3.4)).toFixed(2); /* a small picture: the card grows out of it */
   };
   draw([0]);
-  const s = spring([0], home ? 15 : 12.5, home ? 0.95 : 0.8, draw, () => {
+  const s = spring([0], home ? 13.5 : 12.5, home ? 0.84 : 0.8, draw, () => {
     done();
     /* the real card is drawn before this one goes: never a frame with neither, and never two shadows */
     g.classList.add("down");
     requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
   });
   s.to([100]);
+  return () => s.to([0]);
 }
 function flyIn(i) {
   const p = flyPress;
@@ -75,20 +82,29 @@ function flyIn(i) {
   fc.classList.add("fly");
   if (!p.small) p.el.classList.add("fly");
   const w = fc.offsetWidth;
-  flyCard(
+  let there = flyPose(p.r, w),
+    turned = false;
+  const back = flyCard(
     fc,
     p.el,
     () => flyPose(p.r, p.r.width),
-    () => flyPose(fl.isConnected ? fl.getBoundingClientRect() : p.r, w),
+    () => (fl.isConnected && !turned ? (there = flyPose(fl.getBoundingClientRect(), w)) : there),
     false,
     () => {
+      flyBack = null;
       fc.classList.remove("fly");
       p.el.classList.remove("fly");
     },
   );
+  flyBack = () => {
+    turned = true;
+    flyBack = flyHomeOf = null;
+    back();
+  };
 }
 /* called when the profile starts to leave, however it is closed */
 function flyOut() {
+  if (flyBack) return flyBack();
   const p = flyHomeOf,
     fc = document.querySelector("#modal .rp-fc:not(.fly)");
   if (!p || !fc || RM) return;
@@ -96,8 +112,11 @@ function flyOut() {
     ? p.el
     : document.querySelector(p.small ? `#view tr[data-v="${p.i}"] .av` : `#view .sqc[data-card="${p.i}"] .lc`);
   if (!el) return;
-  const r = el.getBoundingClientRect(),
-    a = fc.getBoundingClientRect(),
+  /* the card hangs and sways in the profile: it leaves from exactly there */
+  const fl = fc.querySelector(".rp-fl"),
+    m = new DOMMatrix(getComputedStyle(fl).transform),
+    r = el.getBoundingClientRect(),
+    a = fl.getBoundingClientRect(),
     from = flyPose(a, fc.offsetWidth);
   if (!r.width || r.bottom < 60 || r.top > innerHeight - 60 || a.top > innerHeight) return;
   fc.classList.add("fly");
@@ -115,6 +134,7 @@ function flyOut() {
       el.classList.remove("fly");
       flyHomeOf = null;
     },
+    (Math.atan2(m.b, m.a) * 180) / Math.PI,
   );
 }
 /* ---------- bought and sold ----------

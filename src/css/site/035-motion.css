@@ -38,11 +38,15 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   .modal{animation:fade .45s ease-out}
   .modal .sheet{animation:sheetZoom .42s var(--ease-out)}
   @keyframes sheetZoom{from{opacity:0;transform:scale(.9)}}
-  .modal.closing{animation:fade .22s ease-out reverse forwards}
-  .modal.closing .sheet{animation:sheetZoom .22s var(--ease-out) reverse forwards}
+  /* closing has keyframes of its own: the opening ones are already used up and would not play again */
+  .modal.closing{pointer-events:none;animation:fadeOut .3s ease-out forwards}
+  @keyframes fadeOut{to{background-color:rgba(15,23,42,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+  .modal.closing .sheet{animation:sheetOut .2s var(--ease-out) forwards}
+  @keyframes sheetOut{to{opacity:0;transform:scale(.95)}}
   @media (max-width:640px){
     .modal .sheet{animation:sheetUp .46s var(--ease-drawer)}
-    .modal.closing .sheet{animation:sheetUp .26s var(--ease-out) reverse forwards}
+    .modal.closing .sheet{animation:sheetDown .38s cubic-bezier(.32,.72,0,1) forwards}
+    @keyframes sheetDown{to{transform:translateY(100%)}}
     @keyframes sheetUp{from{transform:translateY(100%)}}
   }
   .stamp{animation:stampIn .8s var(--spring) both,stampOut .7s ease-in 2.4s forwards}

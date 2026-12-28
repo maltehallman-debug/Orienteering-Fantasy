@@ -49,7 +49,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .lghead>.nudge b:not(#_){color:var(--map-ink)!important}.map .lghead>.note:not(#_){color:var(--map-ink-2)!important}.map .lghead .host:not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important}
 .map .gh-intro h1 em:not(#_),.map #hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
 .map .gh-intro h1 em::after,.map #hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
-.map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
+.map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 calc(26px - .24em)!important;padding-bottom:.24em}/* the box holds the whole g: Safari cuts what hangs outside it while the title moves */
 .map .hm-txt h2:not(#_){font-size:clamp(36px,5.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important;text-wrap:balance}
 .map .hm-k:not(#_){color:var(--ds-yellow)!important}
 .map .pf-hero .sub:not(#_){color:var(--map-ink-2)!important}
@@ -188,7 +188,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 }
 @keyframes mapSwipe{from{transform:translateX(90px)}}
 @keyframes mapLift{from{opacity:.2;translate:0 56px}}
-@keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
+@keyframes mapTitle{from{opacity:0;translate:0 28px}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}

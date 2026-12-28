@@ -16,11 +16,13 @@ async function pushCloud() {
     const nm = (mgrName || "Manager").slice(0, 24),
       tm = myTeam.trim().slice(0, 30) || null,
       up = {};
-    if (nameOk(nm)) up.name = nm;
-    if (nameOk(tm)) up.team = tm;
+    /* only what was changed here: a phone that still has the old names must not write them over the new ones */
+    if (nameOk(nm) && nm !== myPf.name) up.name = nm;
+    if (nameOk(tm) && tm !== myPf.team) up.team = tm;
     if (Object.keys(up).length) {
       const p = await cloud.sb.from("profiles").update(up).eq("id", cloud.uid);
       if (p.error) throw p.error;
+      Object.assign(myPf, up);
     }
     const rows = Object.entries(rounds).map(([k, v]) => ({ user_id: cloud.uid, round: +k, pts: v, updated_at: new Date().toISOString() }));
     if (rows.length) {
@@ -361,7 +363,8 @@ async function onSession(session) {
       cloud.sb.from("league_members").select("code").eq("user_id", cloud.uid),
     ]);
     if (sv.error || pf.error || mb.error) throw new Error("load");
-    const v = sv.data && sv.data.state;
+    const v = sv.data && sv.data.state,
+      newer = mine && localTs > ((v && v.ts) || 0); /* this device has something the account has not got yet */
     /* the account's save wins over a game played signed out; between two copies of the same account's game, the newer one wins */
     if (v && v.ver !== 5) {
       mgrName = v.name || mgrName;
@@ -396,6 +399,11 @@ async function onSession(session) {
     if (pf.data) {
       myFlag = pf.data.name_flag || null;
       myPf = { name: pf.data.name || "", team: pf.data.team || "" };
+      /* the names on the account count, unless they were changed here since */
+      if (!newer) {
+        mgrName = pf.data.name || mgrName;
+        myTeam = pf.data.team || myTeam;
+      }
       if (!myTeam && pf.data.team) myTeam = pf.data.team;
       if (!myTeam && session.user.user_metadata && session.user.user_metadata.team)
         myTeam = String(session.user.user_metadata.team).slice(0, 30);

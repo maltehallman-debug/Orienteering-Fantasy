@@ -932,11 +932,15 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   .modal{animation:fade .45s ease-out}
   .modal .sheet{animation:sheetZoom .42s var(--ease-out)}
   @keyframes sheetZoom{from{opacity:0;transform:scale(.9)}}
-  .modal.closing{animation:fade .22s ease-out reverse forwards}
-  .modal.closing .sheet{animation:sheetZoom .22s var(--ease-out) reverse forwards}
+  /* closing has keyframes of its own: the opening ones are already used up and would not play again */
+  .modal.closing{pointer-events:none;animation:fadeOut .3s ease-out forwards}
+  @keyframes fadeOut{to{background-color:rgba(15,23,42,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+  .modal.closing .sheet{animation:sheetOut .2s var(--ease-out) forwards}
+  @keyframes sheetOut{to{opacity:0;transform:scale(.95)}}
   @media (max-width:640px){
     .modal .sheet{animation:sheetUp .46s var(--ease-drawer)}
-    .modal.closing .sheet{animation:sheetUp .26s var(--ease-out) reverse forwards}
+    .modal.closing .sheet{animation:sheetDown .38s cubic-bezier(.32,.72,0,1) forwards}
+    @keyframes sheetDown{to{transform:translateY(100%)}}
     @keyframes sheetUp{from{transform:translateY(100%)}}
   }
   .stamp{animation:stampIn .8s var(--spring) both,stampOut .7s ease-in 2.4s forwards}
@@ -3372,7 +3376,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .lghead>.nudge b:not(#_){color:var(--map-ink)!important}.map .lghead>.note:not(#_){color:var(--map-ink-2)!important}.map .lghead .host:not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important}
 .map .gh-intro h1 em:not(#_),.map #hero .intro h1 em:not(#_){color:var(--ds-yellow)!important}
 .map .gh-intro h1 em::after,.map #hero .intro h1 em::after{background:var(--ds-yellow)!important;opacity:.35}
-.map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 26px!important}
+.map #view>h2:not(#_){font-size:clamp(34px,5vw,52px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 calc(26px - .24em)!important;padding-bottom:.24em}/* the box holds the whole g: Safari cuts what hangs outside it while the title moves */
 .map .hm-txt h2:not(#_){font-size:clamp(36px,5.4vw,60px)!important;letter-spacing:-.035em!important;line-height:1!important;text-wrap:balance}
 .map .hm-k:not(#_){color:var(--ds-yellow)!important}
 .map .pf-hero .sub:not(#_){color:var(--map-ink-2)!important}
@@ -3511,7 +3515,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 }
 @keyframes mapSwipe{from{transform:translateX(90px)}}
 @keyframes mapLift{from{opacity:.2;translate:0 56px}}
-@keyframes mapTitle{from{opacity:0;translate:0 28px;filter:blur(8px)}}
+@keyframes mapTitle{from{opacity:0;translate:0 28px}}
 @keyframes mapHover{from{translate:0 -5px;rotate:-.7deg}to{translate:0 6px;rotate:.7deg}}
 @keyframes mapNudge{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}
 @keyframes mapBox{from{opacity:.2;translate:0 56px;scale:.95}}
@@ -4032,7 +4036,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 /* ---------- the profile page (085-profile.js): the picture, the numbers, the medal shelf and the lists ---------- */
 .pf-av{position:relative;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-hero .pf-id .pf-av .mdot.big{width:76px!important;height:76px!important;font-size:30px!important}
-.pf-hero h2:not(#_){text-wrap:balance}
+.pf-hero h2:not(#_){text-wrap:balance;padding-bottom:.2em;margin-bottom:calc(4px - .2em)!important}
 .pf-mail{display:block;margin-top:3px;font:500 12px/1.35 var(--font);color:var(--map-ink-2);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .map .pf-av .mdot.big:not(#_){box-shadow:inset 0 2px 1px rgba(255,255,255,.75),0 0 0 3px #fff,0 7px 0 1px #a9bccd,0 16px 22px -6px rgba(0,16,34,.7)!important}
 .pf-av .pf-ic{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--d-gold-edge),0 5px 8px -2px rgba(0,16,34,.6);transition:translate .12s}
@@ -10342,10 +10346,12 @@ function lgName(code) {
   return myLgn[code] || code.replace(/-[A-Z0-9]{4}$/, "").replace(/_/g, " ");
 }
 /* open a sheet, or swap its content in place when the same sheet is already open (no replayed animation) */
-/* sheets leave the way they came (reverse of the entrance), then are removed */
+/* sheets leave the way they came, at once, from where they are (also half way in), then are removed */
 function closeModal(fromPop) {
   const md = document.querySelector("#modal .modal");
-  if (!md) return;
+  if (!md || md.classList.contains("closing")) return;
+  const plain = RM || md.dataset.swiped || getComputedStyle(md).animationName === "none";
+  if (!plain) leaveModal(md);
   /* closing steps back in the history; some phones scroll the page on that step, so the page is held where it was */
   if (!fromPop && (history.state || {}).sheet) {
     const y = scrollY,
@@ -10367,11 +10373,16 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
-  flyOut();
-  if (RM || md.dataset.swiped || !getComputedStyle(md).animationName) {
+  if (plain) {
+    flyOut();
     $("#modal").innerHTML = "";
-    return;
   }
+}
+function leaveModal(md) {
+  flyOut();
+  const sh = md.querySelector(".sheet"),
+    now = getComputedStyle(sh);
+  [sh.style.transform, sh.style.opacity, md.style.opacity] = [now.transform, now.opacity, getComputedStyle(md).opacity];
   md.classList.add("closing");
   const end = () => {
     if (md.isConnected && md.classList.contains("closing")) $("#modal").innerHTML = "";
@@ -10379,7 +10390,7 @@ function closeModal(fromPop) {
   md.addEventListener("animationend", (e) => {
     if (e.target === md.querySelector(".sheet")) end();
   });
-  setTimeout(end, 320);
+  setTimeout(end, 460);
 }
 /* phones: pull a sheet down to close it. It follows the finger once the sheet is scrolled to its top; let go far
    enough down, or flick it, and it slides away, otherwise it springs back */
@@ -12064,7 +12075,8 @@ if (document.fonts) {
    The two cards are not quite alike (their size, so their smallest texts, and their shadows). Both fly, one on the other,
    and one becomes the other in the air: at each end it looks exactly like the card that stands there. */
 let flyHomeOf = null /* where the open profile's card came from: { i, el, r: its place then, small } */,
-  flyPress = null;
+  flyPress = null,
+  flyBack = null; /* turns the card round while it is on its way into the profile */
 document.addEventListener(
   "click",
   (e) => {
@@ -12082,7 +12094,7 @@ const flyEase = (q, a, b) => {
   return k * k * (3 - 2 * k);
 };
 /* `from` and `to` give a middle and a width in every frame, since both may move meanwhile; `el` is the card at home */
-function flyCard(fc, el, from, to, home, done) {
+function flyCard(fc, el, from, to, home, done, turn = 0) {
   const w = fc.offsetWidth,
     g = document.createElement("div"),
     wa = flyHomeOf.small ? 0 : el.offsetWidth;
@@ -12096,6 +12108,8 @@ function flyCard(fc, el, from, to, home, done) {
   g.querySelectorAll(".fly").forEach((x) => x.classList.remove("fly"));
   document.body.append(g);
   const h = g.offsetHeight,
+    way = Math.hypot(to()[0] - from()[0], to()[1] - from()[1]),
+    far = Math.max(0.3, Math.min(1, way / 420)) /* a short way is a small hop, a long one a flight */,
     side = Math.sign(to()[0] - from()[0]) || 1,
     [sh, A, B] = [".fly-sh", ".fly-a", ".fly-b"].map((x) => g.querySelector(x));
   const draw = ([x]) => {
@@ -12104,8 +12118,11 @@ function flyCard(fc, el, from, to, home, done) {
       b = to(),
       air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
       mix = (k) => a[k] + (b[k] - a[k]) * q,
-      there = home ? 1 - q : q; /* 0 at home, 1 in the profile */
-    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - air * 26).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 34).toFixed(2)}deg) rotateX(${(-air * 10).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + air * 0.1)).toFixed(4)})`;
+      there = home ? 1 - q : q /* 0 at home, 1 in the profile */,
+      lift = air * far;
+    /* it leaves over the sheet, and comes home under the menu and the header, where its place is */
+    if (home) g.style.zIndex = q > 0.5 && !document.querySelector("#modal .modal") ? 39 : "";
+    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - lift * 40).toFixed(2)}px,0) perspective(900px) rotateY(${(side * lift * 30).toFixed(2)}deg) rotateX(${(-lift * 12).toFixed(2)}deg) rotate(${(turn * (1 - Math.min(1, q))).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + lift * 0.12)).toFixed(4)})`;
     sh.style.opacity = (air * 0.5).toFixed(3);
     if (A) {
       B.style.opacity = flyEase(there, 0.15, 0.6).toFixed(3);
@@ -12113,13 +12130,14 @@ function flyCard(fc, el, from, to, home, done) {
     } else g.style.opacity = Math.max(0, Math.min(1, there * 3.4)).toFixed(2); /* a small picture: the card grows out of it */
   };
   draw([0]);
-  const s = spring([0], home ? 15 : 12.5, home ? 0.95 : 0.8, draw, () => {
+  const s = spring([0], home ? 13.5 : 12.5, home ? 0.84 : 0.8, draw, () => {
     done();
     /* the real card is drawn before this one goes: never a frame with neither, and never two shadows */
     g.classList.add("down");
     requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
   });
   s.to([100]);
+  return () => s.to([0]);
 }
 function flyIn(i) {
   const p = flyPress;
@@ -12135,20 +12153,29 @@ function flyIn(i) {
   fc.classList.add("fly");
   if (!p.small) p.el.classList.add("fly");
   const w = fc.offsetWidth;
-  flyCard(
+  let there = flyPose(p.r, w),
+    turned = false;
+  const back = flyCard(
     fc,
     p.el,
     () => flyPose(p.r, p.r.width),
-    () => flyPose(fl.isConnected ? fl.getBoundingClientRect() : p.r, w),
+    () => (fl.isConnected && !turned ? (there = flyPose(fl.getBoundingClientRect(), w)) : there),
     false,
     () => {
+      flyBack = null;
       fc.classList.remove("fly");
       p.el.classList.remove("fly");
     },
   );
+  flyBack = () => {
+    turned = true;
+    flyBack = flyHomeOf = null;
+    back();
+  };
 }
 /* called when the profile starts to leave, however it is closed */
 function flyOut() {
+  if (flyBack) return flyBack();
   const p = flyHomeOf,
     fc = document.querySelector("#modal .rp-fc:not(.fly)");
   if (!p || !fc || RM) return;
@@ -12156,8 +12183,11 @@ function flyOut() {
     ? p.el
     : document.querySelector(p.small ? `#view tr[data-v="${p.i}"] .av` : `#view .sqc[data-card="${p.i}"] .lc`);
   if (!el) return;
-  const r = el.getBoundingClientRect(),
-    a = fc.getBoundingClientRect(),
+  /* the card hangs and sways in the profile: it leaves from exactly there */
+  const fl = fc.querySelector(".rp-fl"),
+    m = new DOMMatrix(getComputedStyle(fl).transform),
+    r = el.getBoundingClientRect(),
+    a = fl.getBoundingClientRect(),
     from = flyPose(a, fc.offsetWidth);
   if (!r.width || r.bottom < 60 || r.top > innerHeight - 60 || a.top > innerHeight) return;
   fc.classList.add("fly");
@@ -12175,6 +12205,7 @@ function flyOut() {
       el.classList.remove("fly");
       flyHomeOf = null;
     },
+    (Math.atan2(m.b, m.a) * 180) / Math.PI,
   );
 }
 /* ---------- bought and sold ----------
@@ -17772,11 +17803,13 @@ async function pushCloud() {
     const nm = (mgrName || "Manager").slice(0, 24),
       tm = myTeam.trim().slice(0, 30) || null,
       up = {};
-    if (nameOk(nm)) up.name = nm;
-    if (nameOk(tm)) up.team = tm;
+    /* only what was changed here: a phone that still has the old names must not write them over the new ones */
+    if (nameOk(nm) && nm !== myPf.name) up.name = nm;
+    if (nameOk(tm) && tm !== myPf.team) up.team = tm;
     if (Object.keys(up).length) {
       const p = await cloud.sb.from("profiles").update(up).eq("id", cloud.uid);
       if (p.error) throw p.error;
+      Object.assign(myPf, up);
     }
     const rows = Object.entries(rounds).map(([k, v]) => ({ user_id: cloud.uid, round: +k, pts: v, updated_at: new Date().toISOString() }));
     if (rows.length) {
@@ -18117,7 +18150,8 @@ async function onSession(session) {
       cloud.sb.from("league_members").select("code").eq("user_id", cloud.uid),
     ]);
     if (sv.error || pf.error || mb.error) throw new Error("load");
-    const v = sv.data && sv.data.state;
+    const v = sv.data && sv.data.state,
+      newer = mine && localTs > ((v && v.ts) || 0); /* this device has something the account has not got yet */
     /* the account's save wins over a game played signed out; between two copies of the same account's game, the newer one wins */
     if (v && v.ver !== 5) {
       mgrName = v.name || mgrName;
@@ -18152,6 +18186,11 @@ async function onSession(session) {
     if (pf.data) {
       myFlag = pf.data.name_flag || null;
       myPf = { name: pf.data.name || "", team: pf.data.team || "" };
+      /* the names on the account count, unless they were changed here since */
+      if (!newer) {
+        mgrName = pf.data.name || mgrName;
+        myTeam = pf.data.team || myTeam;
+      }
       if (!myTeam && pf.data.team) myTeam = pf.data.team;
       if (!myTeam && session.user.user_metadata && session.user.user_metadata.team)
         myTeam = String(session.user.user_metadata.team).slice(0, 30);
