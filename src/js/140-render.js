@@ -432,4 +432,5 @@ function render() {
   ghFx();
   if (DX) dxAfter();
   if (MAP) stageSync();
+  tourMaybe();
 }

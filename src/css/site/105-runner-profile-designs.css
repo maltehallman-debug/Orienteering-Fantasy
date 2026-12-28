@@ -2,7 +2,12 @@
 .rp3{display:grid;gap:0;--tc:#a9b4bf}
 .rp-tg-gold{--tc:#e5b53a}.rp-tg-silver{--tc:#aab5c0}.rp-tg-bronze{--tc:#c98a55}
 .rp3 .rp-body{display:grid;gap:16px;padding-top:24px}
-.rp3 .rp-hd{position:relative}
+.rp3 .rp-hd{position:relative;isolation:isolate}
+/* the light of the runner's own metal behind the card, from edge to edge, with beams from the card; it ends in the white */
+.rp3{--lt:#ffdc6b;--ly:255,255,255}.rp-tg-silver{--lt:#bccddd}.rp-tg-bronze{--lt:#f0b48a}
+.rp-hd::before,.rp-hd::after{content:"";position:absolute;z-index:-1;inset:-60px -40px -34px;pointer-events:none;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+.rp-hd::before{background:radial-gradient(circle at 104px 150px,#fff 0,color-mix(in srgb,var(--lt) 55%,#fff) 74px,transparent 300px),linear-gradient(105deg,color-mix(in srgb,var(--lt) 78%,#fff),color-mix(in srgb,var(--lt) 26%,#fff) 70%)}
+.rp-hd::after{background:repeating-conic-gradient(from 8deg at 104px 150px,rgba(var(--ly),.55) 0 7deg,rgba(var(--ly),0) 9deg 22deg,rgba(var(--ly),.55) 24deg 30deg)}
 .rp3 .rp-hd h2{margin:0;text-wrap:balance}
 .rp3 .rp-club{font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-dl{font:700 12.5px/1.2 var(--font);font-variant-numeric:tabular-nums}.rp-dl.up{color:var(--ds-good,#1a9e4b)}.rp-dl.dn{color:var(--ds-bad,#d23b3b)}
@@ -10,10 +15,13 @@
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-/* the six numbers: three in a row on one soft face */
-.rp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;margin:0;padding:18px 8px 17px;border-radius:18px;background:#f1f5f8;text-align:center}
-.rp-nums>div{display:flex;flex-direction:column-reverse;gap:6px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
-.rp-nums dd{margin:0;font:700 30px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
+/* the six numbers: one slab, the three that matter in white on navy, the rest under them */
+.rp-nums{overflow:hidden;border-radius:20px;text-align:center}
+.rp-nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:15px 8px 14px}
+.rp-nums div{display:flex;flex-direction:column-reverse;gap:6px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
+.rp-nums dd{margin:0;font:700 28px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
+.rp-nums dl:first-child{padding:20px 8px 17px;background:radial-gradient(70% 130% at 16% 0,rgba(255,255,255,.2),transparent),var(--d-navy,#003c68);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 var(--d-navy-edge,#00213c)}
+.rp-nums dl:first-child dt{color:#d5e4f1}.rp-nums dl:first-child dd{font-size:46px;color:#fff;text-shadow:0 2px 0 rgba(0,20,40,.55)}.rp-nums dl:first-child div:first-child dd{color:#ffe74d}
 /* the sections are slabs (155-depth.css) */
 .rp3 .hm-card.rp-c{padding:18px}
 .rp3 .hm-card h3{margin:0 0 12px!important;font-size:19px!important;color:#002847}
@@ -21,10 +29,10 @@
 .rp3 .rp-bars i{background:var(--ds-navy,#003c68);border-radius:6px 6px 2px 2px}.rp3 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp3 .rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
 .rp-grp+.rp-grp{margin-top:16px}
 .rp-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--line,#e3e7ec)}
-.rp-gh b{font:800 18px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:12px;margin-left:1px;opacity:.6}
+.rp-gh b{font:700 24px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:12px;margin-left:1px;opacity:.6}
 .rp3 .hm-top li{gap:12px}
 .rp3 .hm-who .who{font-weight:700;white-space:normal;overflow:visible}
-.rp3 .rp-plc{width:26px;color:var(--ds-ink,#0b0f14);font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
+.rp3 .rp-plc{box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);font:700 20px/1 "Barlow Condensed",var(--font)!important;color:#002847;font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
 .rp3 .rp-ck{color:var(--ds-good,#1a9e4b)}
 .rp-pos{color:var(--ds-good,#1a9e4b)}.rp-neg{color:var(--ds-bad,#d23b3b)}
 .rp3 .phbox{background:#f1f5f8!important;box-shadow:none!important;border-radius:18px!important;padding:16px 18px!important}

@@ -101,7 +101,7 @@ function profile(i) {
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
   /* the numbers, right under the top */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
+    facts = `<div class="rp-nums"><dl>${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}</dl><dl>${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl></div>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
@@ -126,8 +126,8 @@ function profile(i) {
    <div class="rp-body">
    ${facts}
    ${entCard}
-   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${DX ? dxPrice(i) : ""}
+   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>

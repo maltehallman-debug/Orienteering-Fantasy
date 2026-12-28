@@ -255,6 +255,7 @@ const HM_ICON = {
 };
 HM_ICON.out = '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
 HM_ICON.idea = PF_IC.idea;
+HM_ICON.play = '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>';
 const hmSvg = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open) {
@@ -271,7 +272,7 @@ function hmOpen(open) {
         ? `<button type="button" role="menuitem" class="hm-who" data-hmtab="profile"><span class="dot">${myAv ? `<img src="${esc(avPublic(myAv))}" alt="">` : esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span><span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></button>`
         : "") +
       `<div class="hm-l">${HM_ITEMS.map(([k, l]) => row(`data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}"`, k, l)).join("")}
-      <hr>${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
+      <hr>${row('data-hminfo="tour"', "play", "Så spelar du")}${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
       ${dbOk ? `<hr>${row('data-hmout="1"', "out", "Logga ut", "hm-out")}` : ""}</div>`;
   }
   p.hidden = !open;
@@ -301,6 +302,7 @@ document.addEventListener(
         if (window.__DEMO) demoOut();
         else signOutAll();
       } else if (it.dataset.hminfo === "menu") infoMenu();
+      else if (it.dataset.hminfo === "tour") tourStart();
       else if (it.dataset.hminfo === "tips") {
         fbMsg = "";
         fbSheet();

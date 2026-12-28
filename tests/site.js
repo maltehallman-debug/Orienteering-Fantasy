@@ -90,8 +90,25 @@ const GROUPS = [
     tabs: TABS,
     sheets: ["menu", "points", "more", "data", "terms", "privacy", "contact", "runner"],
   },
-  { name: "user", url: "/?sandbox=1", setup: role("user"), tabs: TABS, sheets: ["runner", "chips", "week", "feedback", "password"] },
+  {
+    name: "user",
+    url: "/?sandbox=1",
+    setup: role("user"),
+    tabs: TABS,
+    sheets: ["runner", "chips", "week", "feedback", "password"],
+  },
   { name: "admin", url: "/?sandbox=1", setup: role("admin"), tabs: ["home", "profile"] },
+  {
+    name: "tour",
+    url: "/?sandbox=1",
+    setup: role("user"),
+    steps: Object.fromEntries(
+      ["start", "buy", "move", "boost", "lock", "leagues", "join", "end"].map((s, k) => [
+        s,
+        k ? `document.querySelector("#tour .tr-go").click()` : "tourStart()",
+      ]),
+    ),
+  },
   {
     name: "demo",
     url: "/?demo=live",

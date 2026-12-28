@@ -114,10 +114,12 @@
 /* living data */
 /* line and area are uncovered together from the left. (Dashes cannot draw this line: with a stroke that keeps its
    width in a stretched drawing they are measured on screen, and the line stops short of the curve.) */
-.dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
+.dx .dx-price svg{position:relative;width:100%;height:112px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
-.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative}
+.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:30px 4px 10px}
+/* the curve lies in a sunk field with a few lines */
+.dxp-g::before{content:"";position:absolute;inset:-14px -4px 0;border-radius:14px;background:repeating-linear-gradient(transparent 0 26px,rgba(0,40,71,.08) 26px 27px),#f3f7fa;box-shadow:var(--d-sunk)}
 .dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
 .dx .dxp-lim{display:flex;justify-content:space-between;font:700 12px var(--font);color:var(--muted,#5a6b7d);margin-top:4px}

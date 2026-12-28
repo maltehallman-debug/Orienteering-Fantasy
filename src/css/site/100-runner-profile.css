@@ -20,8 +20,7 @@
 .rp-bars small{font:600 11px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
 .rp .phbox{margin-top:2px;background:var(--ds-tint,rgba(0,60,104,.06))!important;border-radius:var(--ds-r-box,20px)!important}.rp .rmline{margin:2px 0 0}
 @media (max-width:640px){.rp-id h2{font-size:22px!important}}
-.rp-buy{position:sticky;bottom:-22px;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(rgba(255,255,255,0),#fff 26px);pointer-events:none}
+.rp-buy{position:sticky;bottom:-22px;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .rp-buy>*{pointer-events:auto}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}

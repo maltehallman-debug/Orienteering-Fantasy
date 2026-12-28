@@ -2470,8 +2470,7 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-bars small{font:600 11px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
 .rp .phbox{margin-top:2px;background:var(--ds-tint,rgba(0,60,104,.06))!important;border-radius:var(--ds-r-box,20px)!important}.rp .rmline{margin:2px 0 0}
 @media (max-width:640px){.rp-id h2{font-size:22px!important}}
-.rp-buy{position:sticky;bottom:-22px;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(rgba(255,255,255,0),#fff 26px);pointer-events:none}
+.rp-buy{position:sticky;bottom:-22px;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .rp-buy>*{pointer-events:auto}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
@@ -2489,7 +2488,12 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3{display:grid;gap:0;--tc:#a9b4bf}
 .rp-tg-gold{--tc:#e5b53a}.rp-tg-silver{--tc:#aab5c0}.rp-tg-bronze{--tc:#c98a55}
 .rp3 .rp-body{display:grid;gap:16px;padding-top:24px}
-.rp3 .rp-hd{position:relative}
+.rp3 .rp-hd{position:relative;isolation:isolate}
+/* the light of the runner's own metal behind the card, from edge to edge, with beams from the card; it ends in the white */
+.rp3{--lt:#ffdc6b;--ly:255,255,255}.rp-tg-silver{--lt:#bccddd}.rp-tg-bronze{--lt:#f0b48a}
+.rp-hd::before,.rp-hd::after{content:"";position:absolute;z-index:-1;inset:-60px -40px -34px;pointer-events:none;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+.rp-hd::before{background:radial-gradient(circle at 104px 150px,#fff 0,color-mix(in srgb,var(--lt) 55%,#fff) 74px,transparent 300px),linear-gradient(105deg,color-mix(in srgb,var(--lt) 78%,#fff),color-mix(in srgb,var(--lt) 26%,#fff) 70%)}
+.rp-hd::after{background:repeating-conic-gradient(from 8deg at 104px 150px,rgba(var(--ly),.55) 0 7deg,rgba(var(--ly),0) 9deg 22deg,rgba(var(--ly),.55) 24deg 30deg)}
 .rp3 .rp-hd h2{margin:0;text-wrap:balance}
 .rp3 .rp-club{font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 .rp-dl{font:700 12.5px/1.2 var(--font);font-variant-numeric:tabular-nums}.rp-dl.up{color:var(--ds-good,#1a9e4b)}.rp-dl.dn{color:var(--ds-bad,#d23b3b)}
@@ -2497,10 +2501,13 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-/* the six numbers: three in a row on one soft face */
-.rp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;margin:0;padding:18px 8px 17px;border-radius:18px;background:#f1f5f8;text-align:center}
-.rp-nums>div{display:flex;flex-direction:column-reverse;gap:6px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
-.rp-nums dd{margin:0;font:700 30px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
+/* the six numbers: one slab, the three that matter in white on navy, the rest under them */
+.rp-nums{overflow:hidden;border-radius:20px;text-align:center}
+.rp-nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:15px 8px 14px}
+.rp-nums div{display:flex;flex-direction:column-reverse;gap:6px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
+.rp-nums dd{margin:0;font:700 28px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
+.rp-nums dl:first-child{padding:20px 8px 17px;background:radial-gradient(70% 130% at 16% 0,rgba(255,255,255,.2),transparent),var(--d-navy,#003c68);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 var(--d-navy-edge,#00213c)}
+.rp-nums dl:first-child dt{color:#d5e4f1}.rp-nums dl:first-child dd{font-size:46px;color:#fff;text-shadow:0 2px 0 rgba(0,20,40,.55)}.rp-nums dl:first-child div:first-child dd{color:#ffe74d}
 /* the sections are slabs (155-depth.css) */
 .rp3 .hm-card.rp-c{padding:18px}
 .rp3 .hm-card h3{margin:0 0 12px!important;font-size:19px!important;color:#002847}
@@ -2508,10 +2515,10 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-bars i{background:var(--ds-navy,#003c68);border-radius:6px 6px 2px 2px}.rp3 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp3 .rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
 .rp-grp+.rp-grp{margin-top:16px}
 .rp-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--line,#e3e7ec)}
-.rp-gh b{font:800 18px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:12px;margin-left:1px;opacity:.6}
+.rp-gh b{font:700 24px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:12px;margin-left:1px;opacity:.6}
 .rp3 .hm-top li{gap:12px}
 .rp3 .hm-who .who{font-weight:700;white-space:normal;overflow:visible}
-.rp3 .rp-plc{width:26px;color:var(--ds-ink,#0b0f14);font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
+.rp3 .rp-plc{box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);font:700 20px/1 "Barlow Condensed",var(--font)!important;color:#002847;font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
 .rp3 .rp-ck{color:var(--ds-good,#1a9e4b)}
 .rp-pos{color:var(--ds-good,#1a9e4b)}.rp-neg{color:var(--ds-bad,#d23b3b)}
 .rp3 .phbox{background:#f1f5f8!important;box-shadow:none!important;border-radius:18px!important;padding:16px 18px!important}
@@ -3890,6 +3897,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .fly-a,.fly-b{isolation:isolate}.fly-a{position:absolute;left:50%;top:50%;translate:-50% -50%}.fly-b{position:relative}
 /* the shadow it throws while it is high up */
 .fly-sh{position:absolute;inset:6% 4% -8%;translate:0 16%;border-radius:22%;background:#001d38;filter:blur(13px);opacity:0}
+/* the money a bought or sold runner took or gave, under "Banken" */
+.fly-pay{position:fixed;z-index:401;padding:7px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;font:700 20px/1 "Barlow Condensed",var(--font);color:#002847;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 8px 14px -4px rgba(0,22,42,.5)}.fly-pay.in{color:var(--ds-good)}
 .fly-card.down :is(.fly-sh,.lc-shd,.rp-gl):not(#_#_){visibility:hidden}
 .rp-fc.fly .rp-fl,.rp-fc.fly .rp-gl{animation:none}
 /* a row of one box has no next box to peek at */
@@ -4186,6 +4195,33 @@ button.cc:focus-visible{outline:3px solid #003c68;outline-offset:3px}
 .chi .d{opacity:.62}
 #view .side .sd-chip .chi{position:absolute;right:9px;top:8px;width:18px;height:18px;color:#ffe74d}
 #view .side .sd-chip.on .chev{display:none}
+/* ---------- the walk-through (183-tour.js): the page dimmed but for one thing, a box with the words, a finger ---------- */
+#tour{position:fixed;inset:0;z-index:58;pointer-events:none;animation:trIn .3s ease-out both;transition:opacity .25s}#tour.out{opacity:0}
+@keyframes trIn{from{opacity:0}}
+.tr-hole{position:absolute;left:0;top:0;border-radius:20px;box-shadow:0 0 0 3px #ffe74d,0 0 0 200vmax rgba(0,22,42,.72);transition:box-shadow .3s}
+/* a card in the hand: the whole page is lit, so the place it goes to shows */
+html.dg-on .tr-hole{box-shadow:0 0 0 3px transparent,0 0 0 200vmax rgba(0,22,42,0)}
+.tr-box{position:absolute;left:0;top:0;width:min(350px,calc(100vw - 24px));box-sizing:border-box;padding:18px 18px 16px;border-radius:22px;outline:none;pointer-events:auto;transition:translate .42s cubic-bezier(.3,1.1,.4,1),opacity .2s;color:#002847;background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-edge),0 18px 30px -10px rgba(0,12,30,.55)}
+html.dg-on .tr-box{opacity:0}
+.tr-box h2:not(#_){margin:0 0 4px!important;padding:0;font:800 21px/1.2 var(--font);letter-spacing:-.025em;color:#002847}
+.tr-box p{margin:0;font:500 16px/1.4 var(--font);color:#4d5a67;text-wrap:balance}
+.tr-n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;min-height:46px}
+.tr-x{padding:12px 0;white-space:nowrap;border:0;background:none;font:600 15px/1.2 var(--font);color:#4d5a67;cursor:pointer}.tr-x[hidden]{display:none}
+.tr-d{display:flex;gap:5px}.tr-d i{width:6px;height:6px;border-radius:6px;background:#c6d2dd;transition:width .3s cubic-bezier(.3,1.2,.4,1),background .2s}.tr-d i.on{width:16px;background:#003c68}
+.tr-n .btn{width:auto;flex:none}
+/* the finger: presses the lit button, or holds the card and takes it to its place */
+.tr-f{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(0,40,71,.36);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 4px 12px rgba(0,34,62,.35);transition:opacity .2s}
+.tr-f::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid #ffd91f;opacity:0}
+.tr-f.none,.did .tr-f,html.dg-on .tr-f{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){#tour,.tr-box{animation:none;transition:none}.tr-f{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .tr-f{animation:trPress 1.7s ease-in-out infinite both}.tr-f::after{animation:trRing 1.7s ease-out infinite both}
+  .tr-f.drag{animation:trDrag 3.2s cubic-bezier(.4,0,.3,1) infinite both}.tr-f.drag::after{animation:trHold 3.2s ease-out infinite both}
+}
+@keyframes trPress{0%,12%{transform:translate(12px,16px);opacity:0}32%{transform:none;opacity:1}42%{transform:scale(.76)}54%{transform:none;opacity:1}78%,100%{transform:translate(6px,10px);opacity:0}}
+@keyframes trRing{0%,42%{opacity:0;transform:scale(.6)}46%{opacity:.95}72%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes trDrag{0%{transform:translate(12px,20px);opacity:0}10%{transform:none;opacity:1}15%,34%{transform:scale(.8);opacity:1}68%,76%{transform:translate(var(--x,0),var(--y,0)) scale(.8);opacity:1}88%,100%{transform:translate(var(--x,0),var(--y,0)) scale(1.2);opacity:0}}
+@keyframes trHold{0%,14%{opacity:0;transform:scale(.6)}18%{opacity:1}34%{opacity:1;transform:scale(1.15)}40%,100%{opacity:0;transform:scale(1.5)}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -4304,10 +4340,12 @@ button.cc:focus-visible{outline:3px solid #003c68;outline-offset:3px}
 /* living data */
 /* line and area are uncovered together from the left. (Dashes cannot draw this line: with a stroke that keeps its
    width in a stretched drawing they are measured on screen, and the line stops short of the curve.) */
-.dx .dx-price svg{width:100%;height:96px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
+.dx .dx-price svg{position:relative;width:100%;height:112px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
-.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative}
+.dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:30px 4px 10px}
+/* the curve lies in a sunk field with a few lines */
+.dxp-g::before{content:"";position:absolute;inset:-14px -4px 0;border-radius:14px;background:repeating-linear-gradient(transparent 0 26px,rgba(0,40,71,.08) 26px 27px),#f3f7fa;box-shadow:var(--d-sunk)}
 .dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
 .dx .dxp-lim{display:flex;justify-content:space-between;font:700 12px var(--font);color:var(--muted,#5a6b7d);margin-top:4px}
@@ -11862,7 +11900,7 @@ function profile(i) {
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
   /* the numbers, right under the top */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
+    facts = `<div class="rp-nums"><dl>${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}</dl><dl>${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl></div>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
@@ -11887,8 +11925,8 @@ function profile(i) {
    <div class="rp-body">
    ${facts}
    ${entCard}
-   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${DX ? dxPrice(i) : ""}
+   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
@@ -12039,6 +12077,113 @@ function flyOut() {
       flyHomeOf = null;
     },
   );
+}
+/* ---------- bought and sold ----------
+   Bought: the card comes out of the row, up toward you, and goes into its place in the team, or into "Trupp" at the top when
+   the place is not on the screen. Sold: the card leaves the same way and goes into "Banken". The money that went or came
+   shows under "Banken". In the profile the big card itself turns round once, or bows.
+   tradeFrom() is asked before the page is drawn again, and gives back what to do after. */
+const factAt = (k) =>
+  document.querySelector(`#factsMini.show>div:nth-child(${k})`) || document.querySelector(`#facts>div:nth-child(${k + 1})`);
+const onScreen = (b) => b.width && b.bottom > 70 && b.top < innerHeight - 70;
+function tradeFrom(i, t, sell) {
+  if (RM || !MAP) return () => {};
+  if (t.closest("#modal")) return () => tradeTurn(sell);
+  const box = t.closest("tr,.sqc"),
+    el = box && (box.querySelector(".lc") || box.querySelector(".av")),
+    r = el && el.getBoundingClientRect(),
+    small = el && !el.matches(".lc"),
+    cost = E.price(i, pr());
+  if (!r || !r.width) return () => {};
+  return () => {
+    const mine = document.querySelector(`#view .sqc[data-card="${i}"] .sqc-sh`),
+      place = !sell && mine && onScreen(mine.getBoundingClientRect()) ? mine : null,
+      fact = () => factAt(sell ? 2 : 3),
+      goal = place || fact();
+    if (!goal || !onScreen({ width: 1, top: goal.getBoundingClientRect().top + 60, bottom: goal.getBoundingClientRect().bottom + 60 }))
+      return;
+    if (place) {
+      place.style.visibility = "hidden";
+      place.closest(".sqc").style.animation = "none";
+    }
+    const g = document.createElement("div"),
+      W = 118;
+    g.className = "fly-card";
+    g.setAttribute("aria-hidden", "true");
+    g.style.width = W + "px";
+    g.innerHTML = `<i class="fly-sh"></i><div class="fly-b"><div class="lc pc fifa-${TIERS[tierOf(i)][0]}">${mapCard(i, { sub: [D.runners[i].k] })}</div></div>`;
+    document.body.append(g);
+    const h = g.offsetHeight,
+      sh = g.querySelector(".fly-sh"),
+      a = flyPose(r, r.width);
+    let paid = false;
+    const draw = ([x]) => {
+      const q = Math.max(0, Math.min(1, x / 100)),
+        c = (place || fact() || g).getBoundingClientRect(),
+        b = flyPose(c, place ? c.width : 26),
+        air = Math.sin(Math.PI * Math.pow(q, 0.7)),
+        go = flyEase(q, 0.12, 1) /* it lifts first, then it goes */,
+        w = a[2] + (b[2] - a[2]) * go + air * (small ? 74 : 16),
+        side = Math.sign(b[0] - a[0]) || 1;
+      g.style.transform = `translate3d(${(a[0] + (b[0] - a[0]) * go - W / 2).toFixed(2)}px,${(a[1] + (b[1] - a[1]) * go - h / 2 - air * 22).toFixed(2)}px,0) perspective(900px) rotateY(${(side * air * 30).toFixed(2)}deg) rotateX(${(-air * 14).toFixed(2)}deg) rotate(${(side * air * (sell ? 9 : 4)).toFixed(2)}deg) scale(${(w / W).toFixed(4)})`;
+      sh.style.opacity = (air * 0.5).toFixed(3);
+      g.style.opacity = Math.min(small ? q * 9 : 1, place ? 1 : (1 - q) * 9).toFixed(3);
+      if (q > 0.94 && !paid) {
+        paid = true;
+        tradePaid(sell, cost);
+      }
+    };
+    draw([0]);
+    spring([0], 8.5, 1, draw, () => {
+      if (place) {
+        place.style.visibility = "";
+        place.animate([{ transform: "scale(1)" }, { transform: "scale(.965)" }, { transform: "scale(1)" }], {
+          duration: 260,
+          easing: "ease-out",
+        });
+        g.classList.add("down");
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
+    }).to([100]);
+  };
+}
+/* the two numbers take it: they give a little, and the money shows */
+function tradePaid(sell, cost) {
+  const hit = [{ scale: 1 }, { scale: 1.1 }, { scale: 1 }],
+    o = { duration: 420, easing: "cubic-bezier(.2,1.4,.4,1)" };
+  (sell ? [2] : [2, 3]).forEach((k) => factAt(k)?.animate(hit, o));
+  const bank = factAt(2);
+  if (!bank) return;
+  const b = bank.getBoundingClientRect(),
+    m = document.createElement("b");
+  m.className = "fly-pay" + (sell ? " in" : "");
+  m.setAttribute("aria-hidden", "true");
+  m.textContent = (sell ? "+" : "−") + fm(cost);
+  m.style.left = b.left + b.width / 2 + "px";
+  m.style.top = b.bottom + 8 + "px";
+  document.body.append(m);
+  m.animate(
+    [
+      { opacity: 0, transform: "translate(-50%,-14px) scale(.8)" },
+      { opacity: 1, transform: "translate(-50%,0)", offset: 0.18 },
+      { opacity: 1, transform: "translate(-50%,0)", offset: 0.75 },
+      { opacity: 0, transform: "translate(-50%,-8px)" },
+    ],
+    { duration: 1500, easing: "cubic-bezier(.23,1,.32,1)" },
+  ).onfinish = () => m.remove();
+}
+function tradeTurn(sell) {
+  const c = document.querySelector("#modal .rp-fl"),
+    b = document.querySelector("#modal .rp-act");
+  if (!c) return;
+  const p = (s) => ({ transform: "perspective(800px) " + s });
+  c.animate(
+    sell
+      ? [p("none"), p("translateY(12px) rotateX(-24deg) scale(.88)"), p("none")]
+      : [p("rotateY(0deg)"), p("translateY(-20px) rotateY(200deg) scale(1.14)"), p("rotateY(360deg) scale(.97)"), p("rotateY(360deg)")],
+    { duration: sell ? 620 : 900, easing: "cubic-bezier(.35,0,.2,1)" },
+  );
+  b?.animate([{ scale: 0.95 }, { scale: 1.02 }, { scale: 1 }], { duration: 380, easing: "ease-out" });
 }
 /* ---- a runner photo without its background (MAP): a small model finds the person, here in the browser, so the photo is not sent
    anywhere for it. It is fetched only when someone picks a photo. Whatever goes wrong, the plain photo is used and fades into the card ---- */
@@ -14013,6 +14158,7 @@ function render() {
   ghFx();
   if (DX) dxAfter();
   if (MAP) stageSync();
+  tourMaybe();
 }
 /* ---------- the map stage ----------
    The site is an orienteering course and every page is a control on it: Hem is the start, Lag the week's
@@ -15888,6 +16034,7 @@ const HM_ICON = {
 };
 HM_ICON.out = '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>';
 HM_ICON.idea = PF_IC.idea;
+HM_ICON.play = '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>';
 const hmSvg = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HM_ICON[k]}</svg>`;
 function hmOpen(open) {
@@ -15904,7 +16051,7 @@ function hmOpen(open) {
         ? `<button type="button" role="menuitem" class="hm-who" data-hmtab="profile"><span class="dot">${myAv ? `<img src="${esc(avPublic(myAv))}" alt="">` : esc((tm || nm || "?").slice(0, 1).toUpperCase())}</span><span><b>${esc(tm || nm)}</b>${tm ? `<small>${esc(nm)}</small>` : ""}</span></button>`
         : "") +
       `<div class="hm-l">${HM_ITEMS.map(([k, l]) => row(`data-hmtab="${k}" aria-current="${tab === k ? "page" : "false"}"`, k, l)).join("")}
-      <hr>${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
+      <hr>${row('data-hminfo="tour"', "play", "Så spelar du")}${dbOk ? row('data-hminfo="tips"', "idea", "Tipsa oss") : ""}${row('data-hminfo="menu"', "rules", "Regler och villkor")}${row('data-hminfo="contact"', "contact", "Kontakt")}
       ${dbOk ? `<hr>${row('data-hmout="1"', "out", "Logga ut", "hm-out")}` : ""}</div>`;
   }
   p.hidden = !open;
@@ -15934,6 +16081,7 @@ document.addEventListener(
         if (window.__DEMO) demoOut();
         else signOutAll();
       } else if (it.dataset.hminfo === "menu") infoMenu();
+      else if (it.dataset.hminfo === "tour") tourStart();
       else if (it.dataset.hminfo === "tips") {
         fbMsg = "";
         fbSheet();
@@ -16424,6 +16572,7 @@ document.addEventListener("click", (ev) => {
   }
   if (d.add !== undefined) {
     const i = +d.add;
+    let after = null;
     buzz(canAddReason(i) ? "warn" : "ok");
     if (!canAddReason(i)) {
       plan.squad.push(i);
@@ -16434,13 +16583,16 @@ document.addEventListener("click", (ev) => {
       save();
       const [x, y] = centerOf(t);
       burst(x, y, 14);
+      after = tradeFrom(i, t);
     }
     render();
     if (profileOpen === i && document.querySelector("#modal .rp")) profile(i);
+    if (after) after();
     return;
   }
   if (d.sell !== undefined) {
-    const i = +d.sell;
+    const i = +d.sell,
+      after = tradeFrom(i, t, true);
     buzz("tap");
     plan.squad = plan.squad.filter((j) => j !== i);
     plan.a = (plan.a || []).filter((j) => j !== i);
@@ -16449,6 +16601,7 @@ document.addEventListener("click", (ev) => {
     save();
     render();
     if (profileOpen === i && document.querySelector("#modal .rp")) profile(i);
+    after();
     return;
   }
   if (d.swap !== undefined) {
@@ -18652,6 +18805,259 @@ document.addEventListener("click", (e) => {
   }
   if (t.id === "authOut") signOutAll();
 });
+/* ---------- the walk-through, once for a new manager (look in 200-tour.css) ----------
+   It goes through the real site: the page is dimmed but for the thing to press, and a small box says what it is. Doing it
+   goes on to the next step, and so does "Nästa". Until it is over only the lit thing answers. The header menu has it too.
+   A step: the page it is on (none: the one you are on), what is lit, the words, what may be pressed, and when it is done. */
+const TOUR_K = "of-tour";
+const trAt = (s) => [...document.querySelectorAll(s)].find((e) => e.getClientRects().length);
+const trCard = () => trAt("#view .sq-b .sqc[data-card]") || trAt("#view .sq-a .sqc[data-card]");
+const TOUR = [
+  {
+    el: () => trAt('nav [data-tab="team"]'),
+    h: "Välkommen!",
+    p: "Börja med att öppna Lag.",
+    skip: () => tab === "team",
+    done: () => tab === "team",
+  },
+  {
+    tab: "team",
+    el: () => (trAt("#mrows [data-add]:not([disabled])") || trAt("#mrows [data-prof]"))?.closest("tr"),
+    at: ".mk-act .btn",
+    ok: "#mrows [data-add],#mrows",
+    h: "Köp en löpare",
+    p: `Du har ${fm(D.budget)} till ${D.squad} löpare.`,
+    was: () => plan.squad.length,
+    done: (n) => plan.squad.length > n,
+  },
+  {
+    tab: "team",
+    el: () => trAt("#view [data-autofill]")?.closest(".sqc-slot"),
+    at: "[data-autofill]",
+    ok: "[data-autofill]",
+    h: "Fyll resten",
+    p: "Autofyll väljer åt dig. Du kan byta löpare när du vill.",
+    skip: () => !trAt("#view [data-autofill]"),
+    done: () => plan.squad.length === D.squad,
+  },
+  {
+    tab: "team",
+    el: () => trCard()?.querySelector(".sqc-sh"),
+    to: () => trAt(trCard()?.closest(".sq-a") ? "#view .sq-b>*" : "#view .sq-a>:last-child"),
+    ok: "#view .sqc-sh",
+    hold: true,
+    h: "Håll in och dra",
+    p: () => (trCard()?.closest(".sq-a") ? "Lag 1 får dubbla poäng. Prova att flytta kortet." : "Lag 1 får dubbla poäng. Dra kortet dit."),
+    skip: () => !trAt("#view .sqc .sw:not([disabled])"),
+    was: () => String(plan.a),
+    done: (a) => String(plan.a) !== a,
+  },
+  {
+    tab: "team",
+    el: () => trAt("#view .sq-a .sqc:not(.boosted) .boost:not([disabled])"),
+    ok: "#view .boost",
+    h: "Boosta en löpare",
+    p: "Löparen får dubbla poäng en gång till. En per omgång.",
+    was: () => plan.captain,
+    done: (i) => plan.captain !== i,
+  },
+  { tab: "team", el: () => trAt("#hero .lag-cd"), h: "Då låses laget", p: "Kl 20:00 kvällen före veckans första stora tävling." },
+  {
+    el: () => trAt('nav [data-tab="leagues"]'),
+    h: "Tävla mot kompisar",
+    p: "Öppna Ligor.",
+    skip: () => tab === "leagues",
+    done: () => tab === "leagues",
+  },
+  {
+    tab: "leagues",
+    el: () => trAt("#joinCode")?.closest(".lg-f"),
+    at: "#joinCode",
+    ok: "#view .lg-f",
+    h: "Gå med i en liga",
+    p: "Skriv koden du fått av en kompis, eller starta en egen.",
+    done: () => document.activeElement?.id === "joinCode",
+  },
+];
+let tourOn = null;
+function tourStart() {
+  if (tourOn) return;
+  sheetAway();
+  const box = document.createElement("div");
+  box.id = "tour";
+  box.innerHTML = `<i class="tr-hole"></i><i class="tr-f"></i><div class="tr-box" role="dialog" aria-live="polite" aria-labelledby="trH" tabindex="-1"><h2 id="trH"></h2><p></p><div class="tr-n"><button type="button" class="tr-x">Hoppa över</button><span class="tr-d" aria-hidden="true">${"<i></i>".repeat(TOUR.length)}</span><button type="button" class="btn go tr-go"></button></div></div>`;
+  document.body.append(box);
+  const q = (s) => box.querySelector(s),
+    hole = q(".tr-hole"),
+    tip = q(".tr-box"),
+    dot = q(".tr-f"),
+    ev = ["click", "pointerdown"];
+  let k = -1,
+    was,
+    raf = 0,
+    t0 = 0,
+    from = null,
+    cur = null,
+    next = 0,
+    gone = 0;
+  const end = () => {
+    if (!tourOn) return;
+    tourOn = null;
+    cancelAnimationFrame(raf);
+    clearTimeout(next);
+    ev.forEach((n) => removeEventListener(n, guard, true));
+    removeEventListener("keydown", key, true);
+    box.classList.add("out");
+    setTimeout(() => box.remove(), RM ? 0 : 260);
+  };
+  /* the lit thing in the middle of the page; what is fixed to the screen stays where it is */
+  const centre = (s) => {
+    const el = s.el();
+    if (!el || el.closest("nav,.tabbar")) return;
+    let { top, bottom } = el.getBoundingClientRect();
+    if (s.to && s.to()) {
+      const b = s.to().getBoundingClientRect();
+      top = Math.min(top, b.top);
+      bottom = Math.max(bottom, b.bottom);
+    }
+    scrollTo({ top: Math.max(0, scrollY + (top + bottom) / 2 - innerHeight * 0.42), behavior: RM ? "instant" : "smooth" });
+  };
+  const go = (n) => {
+    clearTimeout(next);
+    next = 0;
+    while (TOUR[n] && TOUR[n].skip && (!TOUR[n].tab || TOUR[n].tab === tab) && TOUR[n].skip()) n++;
+    const s = TOUR[n];
+    if (!s) return end();
+    if (s.tab && s.tab !== tab)
+      nav(() => {
+        tab = s.tab;
+      });
+    if (s.skip && s.skip()) return go(n + 1);
+    k = n;
+    was = s.was && s.was();
+    from = cur;
+    t0 = performance.now();
+    gone = 0;
+    box.classList.remove("did");
+    q("h2").textContent = s.h;
+    q("p").textContent = typeof s.p === "function" ? s.p() : s.p;
+    q(".tr-go").textContent = n < TOUR.length - 1 ? "Nästa" : "Klar";
+    q(".tr-x").hidden = n === TOUR.length - 1;
+    box.querySelectorAll(".tr-d i").forEach((d, j) => d.classList.toggle("on", j === n));
+    dot.className = "tr-f" + (s.to ? " drag" : s.done ? "" : " none");
+    if (!RM)
+      tip.animate(
+        [
+          { opacity: 0, transform: "translateY(10px) scale(.97)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 380, easing: "cubic-bezier(.2,1.2,.4,1)" },
+      );
+    centre(s);
+    tip.focus({ preventScroll: true });
+  };
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const s = TOUR[k],
+      now = performance.now(),
+      el = s.el();
+    if (!next && s.done && s.done(was)) {
+      /* done: a moment to see what it did */
+      buzz("ok");
+      box.classList.add("did");
+      next = setTimeout(() => go(k + 1), s.at || s.to ? 900 : 350);
+    }
+    if (!el) {
+      /* it was pressed and has gone, or this page does not have it */
+      if (!next && (gone = gone || now) < now - 1500) go(k + 1);
+      return;
+    }
+    gone = 0;
+    const b = el.getBoundingClientRect(),
+      m = 8,
+      to = [Math.max(4, b.left - m), b.top - m, Math.min(innerWidth - 4, b.right + m), b.bottom + m],
+      e = RM || !from ? 1 : 1 - Math.pow(1 - Math.min(1, (now - t0) / 520), 4);
+    cur = from ? to.map((x, j) => from[j] + (x - from[j]) * e) : to;
+    const [l, t, r, d] = cur;
+    hole.style.cssText = `transform:translate(${l.toFixed(1)}px,${t.toFixed(1)}px);width:${(r - l).toFixed(1)}px;height:${(d - t).toFixed(1)}px`;
+    /* the box stands under the lit thing (and the place a card goes to), or over it where there is no room */
+    let top = to[1],
+      low = to[3];
+    const p = s.to && s.to(),
+      a = p && p.getBoundingClientRect(),
+      w = tip.offsetWidth,
+      h = tip.offsetHeight;
+    if (a) {
+      top = Math.min(top, a.top);
+      low = Math.max(low, a.bottom);
+    }
+    const y = low + 14 + h < innerHeight - 8 ? low + 14 : top - 14 - h > 8 ? top - 14 - h : innerHeight - h - 12,
+      x = Math.max(12, Math.min(innerWidth - w - 12, (to[0] + to[2] - w) / 2));
+    tip.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    const c = ((s.at && el.querySelector(s.at)) || el).getBoundingClientRect();
+    dot.style.cssText = `left:${c.left + c.width / 2}px;top:${c.top + c.height / 2}px;${a ? `--x:${a.left + a.width / 2 - c.left - c.width / 2}px;--y:${a.top + a.height / 2 - c.top - c.height / 2}px` : ""}`;
+  };
+  /* only the box and the lit thing answer; anything else gives the box a nudge */
+  const guard = (e) => {
+    const s = TOUR[k],
+      t = e.target;
+    if (!t.closest || tip.contains(t)) return;
+    const el = s.el(),
+      ok = s.ok
+        ? t.closest(s.ok) && (!t.closest("[data-prof],[data-sell]") || (s.hold && e.type === "pointerdown"))
+        : s.done && el && el.contains(t);
+    if (ok && !next) return;
+    e.stopImmediatePropagation();
+    if (e.type !== "click") return;
+    e.preventDefault();
+    if (!RM && !next) tip.animate([{ scale: 1 }, { scale: 1.035 }, { scale: 1 }], { duration: 240, easing: "ease-out" });
+  };
+  const key = (e) => {
+    if (e.key === "Escape") {
+      e.stopImmediatePropagation();
+      end();
+    } else if (e.key === "Tab") {
+      /* the keyboard goes round in the box and the lit thing */
+      const lit = TOUR[k].done && !next ? TOUR[k].el() : null,
+        all = [
+          ...(lit ? (lit.matches("button") ? [lit] : lit.querySelectorAll("button:not([data-prof]),input")) : []),
+          ...tip.querySelectorAll("button:not([hidden])"),
+        ],
+        i = all.indexOf(document.activeElement);
+      e.preventDefault();
+      all[(i + (e.shiftKey ? (i < 0 ? 0 : all.length - 1) : 1)) % all.length].focus({ preventScroll: true });
+    }
+  };
+  q(".tr-x").addEventListener("click", end);
+  q(".tr-go").addEventListener("click", () => go(k + 1));
+  ev.forEach((n) => addEventListener(n, guard, true));
+  addEventListener("keydown", key, true);
+  tourOn = { end };
+  go(0);
+  if (tourOn) frame();
+}
+/* a new manager: signed in, the names are chosen, no runner bought yet and nothing else open. Asked after every render() */
+let tourT = 0;
+function tourMaybe() {
+  const ask = () => {
+    if (tourOn || !cloud.ready || !dbOk || !myTeam.trim() || myFlag || pendingJoin || plan.squad.length || state.log.length) return false;
+    if (document.querySelector("#modal .modal")) return false;
+    try {
+      return !localStorage.getItem(TOUR_K);
+    } catch (e) {
+      return false;
+    }
+  };
+  clearTimeout(tourT);
+  if (!ask()) return;
+  tourT = setTimeout(() => {
+    if (!ask()) return;
+    try {
+      localStorage.setItem(TOUR_K, "1");
+    } catch (e) {}
+    tourStart();
+  }, 900);
+}
 render();
 if (window.__DEMO) {
   demoLive();

@@ -10,6 +10,8 @@
 .fly-a,.fly-b{isolation:isolate}.fly-a{position:absolute;left:50%;top:50%;translate:-50% -50%}.fly-b{position:relative}
 /* the shadow it throws while it is high up */
 .fly-sh{position:absolute;inset:6% 4% -8%;translate:0 16%;border-radius:22%;background:#001d38;filter:blur(13px);opacity:0}
+/* the money a bought or sold runner took or gave, under "Banken" */
+.fly-pay{position:fixed;z-index:401;padding:7px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;font:700 20px/1 "Barlow Condensed",var(--font);color:#002847;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 8px 14px -4px rgba(0,22,42,.5)}.fly-pay.in{color:var(--ds-good)}
 .fly-card.down :is(.fly-sh,.lc-shd,.rp-gl):not(#_#_){visibility:hidden}
 .rp-fc.fly .rp-fl,.rp-fc.fly .rp-gl{animation:none}
 /* a row of one box has no next box to peek at */

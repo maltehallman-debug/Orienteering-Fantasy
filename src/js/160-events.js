@@ -312,6 +312,7 @@ document.addEventListener("click", (ev) => {
   }
   if (d.add !== undefined) {
     const i = +d.add;
+    let after = null;
     buzz(canAddReason(i) ? "warn" : "ok");
     if (!canAddReason(i)) {
       plan.squad.push(i);
@@ -322,13 +323,16 @@ document.addEventListener("click", (ev) => {
       save();
       const [x, y] = centerOf(t);
       burst(x, y, 14);
+      after = tradeFrom(i, t);
     }
     render();
     if (profileOpen === i && document.querySelector("#modal .rp")) profile(i);
+    if (after) after();
     return;
   }
   if (d.sell !== undefined) {
-    const i = +d.sell;
+    const i = +d.sell,
+      after = tradeFrom(i, t, true);
     buzz("tap");
     plan.squad = plan.squad.filter((j) => j !== i);
     plan.a = (plan.a || []).filter((j) => j !== i);
@@ -337,6 +341,7 @@ document.addEventListener("click", (ev) => {
     save();
     render();
     if (profileOpen === i && document.querySelector("#modal .rp")) profile(i);
+    after();
     return;
   }
   if (d.swap !== undefined) {
