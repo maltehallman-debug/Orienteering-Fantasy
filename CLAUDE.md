@@ -78,6 +78,7 @@ the game is drawn, `bootOff()`); `icons/start/` holds the same logo per iPhone a
 | 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
 | 112-rules-page | the rules page as a course, and the points calculator (look in `180-rules.css`, also for the rules and terms sheets in 110) |
 | 117-card-flight | the card that flies from the squad or the list into the runner's profile and home again, and into the team or the bank when a runner is bought or sold (`tradeFrom()`) |
+| 116-price-scrub | drawing a finger along the price curve in the profile to read the price there |
 | 115-runner-sheet, 118-photo-cutout, 120-photos-avatar | runner profile, removing a photo's background in the browser (`vendor/selfie-segmentation-*`, and `vendor/mediapipe-vision-*` for the one person who is pressed; stored next to the photo, `photo_submissions.cut`), photo upload |
 | 125-admin, 130-admin-instagram | admin cards on the profile page, Instagram pictures |
 | 135-page-top, 140-render | hero, `render()`, navigation, DOM morphing, history |

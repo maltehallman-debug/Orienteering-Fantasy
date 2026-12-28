@@ -399,7 +399,7 @@ if (DX) {
     true,
   );
 }
-/* the runner's price over the year, drawn in, and where it sits between Brons, Silver and Guld */
+/* the runner's price over the year, drawn in and read with a finger (116-price-scrub.js), and where it sits between Brons, Silver and Guld */
 function dxPrice(i) {
   const r = pr(),
     pts = [];
@@ -424,8 +424,7 @@ function dxPrice(i) {
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
   const dp = r > LIVE ? p - E.price(i, r - 1) : 0;
   return `<div class="hm-card rp-c dx-price"><div class="dxp-top"><h3>Pris</h3>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}<b>${fmFull(p)}</b></div>
-   <div class="dxp-g"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="st" d="M0,${Y(pts[0][1])}H${W}"/><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i style="top:${((Y(p) / H) * 100).toFixed(1)}%"></i></div>
-   <div class="dxp-lim">Säsongsstart ${fm(pts[0][1])}</div>
+   <div class="dxp-g" role="slider" tabindex="0" aria-label="Priset under säsongen" aria-valuemin="0" aria-valuemax="${pts.length - 1}" aria-valuenow="${pts.length - 1}" aria-valuetext="${fmFull(p)}" data-p="${pts.map((x) => x[1])}" data-y="${pts.map((x) => ((Y(x[1]) / H) * 100).toFixed(2))}" style="--y:${((Y(p) / H) * 100).toFixed(2)}%"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i></i></div>
    <div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t" style="grid-template-columns:${at(t[1])}% ${(at(t[0]) - at(t[1])).toFixed(1)}% 1fr">${["Brons", "Silver", "Guld"].map((x, k) => `<span class="${(p >= t[0] ? 2 : p >= t[1] ? 1 : 0) === k ? "on" : ""}">${x}</span>`).join("")}</div></div>`;
 }

@@ -4336,13 +4336,16 @@ html.dg-on .tr-box{opacity:0}
 .dx .dx-price svg{position:relative;width:100%;height:112px;display:block;overflow:visible;animation:dxWipe 1.3s var(--dx-io) .25s both}
 @keyframes dxWipe{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
 .dx .dx-price .ln{fill:none;stroke:#003c68;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:14px 0 0}
-.dx .dx-price .st{fill:none;stroke:#8fa1b3;stroke-width:1.5;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dx .dx-price .ar{fill:url(#dxPg)}.dxp-g{position:relative;margin:14px 0 22px;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
+.dxp-g:focus-visible{outline:3px solid #003c68;outline-offset:6px;border-radius:8px}
+/* a thin line through the dot while the curve is read; what changed last week steps aside */
+.dxp-g::after{content:"";position:absolute;top:-6px;bottom:0;left:calc(1.25% + var(--x,1)*97.5%);width:2px;margin-left:-1px;border-radius:2px;background:#003c68;opacity:0;transition:opacity .18s ease}
+.reading .dxp-g::after{opacity:.28}.dx-price .rp-dl{transition:opacity .18s ease}.dx-price.reading .rp-dl{opacity:0}
 /* what it costs now stands over the curve */
 .dxp-top{display:flex;align-items:center;gap:10px}.dxp-top h3:not(#_){flex:1;margin:0!important}.dxp-top b{font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
-.dxp-g i{position:absolute;right:1.25%;width:14px;height:14px;margin:-7px -7px 0 0;border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
+.dxp-g i{position:absolute;z-index:1;left:calc(1.25% + var(--x,1)*97.5%);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;transition:scale .2s var(--dx-eo);border-radius:50%;background:#ffe74d;box-shadow:0 0 0 3px #003c68,0 3px 7px rgba(0,40,71,.4);animation:dxPop .4s var(--dx-eo) 1.3s backwards}
 @keyframes dxFade{from{opacity:0}}
-.dx .dxp-lim{margin:8px 0 22px;font:500 14px/1.2 var(--font);color:#4d5a67}
+.reading .dxp-g i{scale:1.3}
 .dx .dxp-m{position:relative;height:10px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,40,71,.16),0 1px 0 #fff;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(60,30,0,.2)),linear-gradient(90deg,#c4703f 0 var(--b),#b9c3cd var(--b) var(--s),#d7a83c var(--s))}
 .dx .dxp-m i{position:absolute;top:-7px;left:clamp(12px,var(--p),calc(100% - 12px));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle,#003c68 0 5px,transparent 5.5px),linear-gradient(180deg,#fff,#e6edf4);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(0,40,71,.18),0 2px 0 #9fb0c0,0 6px 10px -3px rgba(0,34,62,.5);animation:dxSlideM 1.2s var(--dx-eo) both .5s}
 @keyframes dxSlideM{from{left:0}}
@@ -6088,7 +6091,7 @@ if (DX) {
     true,
   );
 }
-/* the runner's price over the year, drawn in, and where it sits between Brons, Silver and Guld */
+/* the runner's price over the year, drawn in and read with a finger (116-price-scrub.js), and where it sits between Brons, Silver and Guld */
 function dxPrice(i) {
   const r = pr(),
     pts = [];
@@ -6113,8 +6116,7 @@ function dxPrice(i) {
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
   const dp = r > LIVE ? p - E.price(i, r - 1) : 0;
   return `<div class="hm-card rp-c dx-price"><div class="dxp-top"><h3>Pris</h3>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}<b>${fmFull(p)}</b></div>
-   <div class="dxp-g"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="st" d="M0,${Y(pts[0][1])}H${W}"/><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i style="top:${((Y(p) / H) * 100).toFixed(1)}%"></i></div>
-   <div class="dxp-lim">Säsongsstart ${fm(pts[0][1])}</div>
+   <div class="dxp-g" role="slider" tabindex="0" aria-label="Priset under säsongen" aria-valuemin="0" aria-valuemax="${pts.length - 1}" aria-valuenow="${pts.length - 1}" aria-valuetext="${fmFull(p)}" data-p="${pts.map((x) => x[1])}" data-y="${pts.map((x) => ((Y(x[1]) / H) * 100).toFixed(2))}" style="--y:${((Y(p) / H) * 100).toFixed(2)}%"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i></i></div>
    <div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t" style="grid-template-columns:${at(t[1])}% ${(at(t[0]) - at(t[1])).toFixed(1)}% 1fr">${["Brons", "Silver", "Guld"].map((x, k) => `<span class="${(p >= t[0] ? 2 : p >= t[1] ? 1 : 0) === k ? "on" : ""}">${x}</span>`).join("")}</div></div>`;
 }
@@ -11954,6 +11956,109 @@ if (document.fonts) {
   document.fonts.ready.then(() => fitName());
   document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => fitName());
 }
+/* ---------- the price curve under the finger ----------
+   Draw along the curve in a runner's profile and the big price over it says what the runner cost there; let go and both
+   go back to today. The curve is drawn by dxPrice() (030-demo-design.js), look in demo.css. */
+(() => {
+  let on = null; /* the curve that is read right now */
+  const dots = new WeakMap(),
+    list = (g, n) => g.dataset[n].split(",").map(Number);
+  /* the dot at x (0 the first week, 1 today): on the line, also between two weeks */
+  const place = (g, x) => {
+    const y = list(g, "y"),
+      k = Math.max(0, Math.min(1, x)) * (y.length - 1),
+      a = Math.floor(k),
+      b = Math.min(y.length - 1, a + 1);
+    g.style.setProperty("--x", (k / (y.length - 1)).toFixed(4));
+    g.style.setProperty("--y", (y[a] + (y[b] - y[a]) * (k - a)).toFixed(2) + "%");
+    return Math.round(k);
+  };
+  const say = (g, k) => {
+    const v = list(g, "p")[k],
+      el = g.parentElement.querySelector(".dxp-top b");
+    g.setAttribute("aria-valuenow", k);
+    g.setAttribute("aria-valuetext", fmFull(v));
+    if (el.textContent !== fmFull(v)) el.textContent = fmFull(v);
+  };
+  const dot = (g) => {
+    if (!dots.has(g)) {
+      const s = spring([1], 20, 1, ([x]) => place(g, x));
+      dots.set(g, s);
+    }
+    return dots.get(g);
+  };
+  const read = (g, clientX) => {
+    const r = g.getBoundingClientRect(),
+      x = Math.max(0, Math.min(1, (clientX - r.left - r.width * 0.0125) / (r.width * 0.975))),
+      s = dot(g);
+    on = g;
+    g.parentElement.classList.add("reading");
+    s.stop();
+    s.x = [x];
+    s.v = [0];
+    say(g, place(g, x));
+  };
+  const leave = () => {
+    if (!on) return;
+    const g = on;
+    on = null;
+    g.parentElement.classList.remove("reading");
+    say(g, list(g, "p").length - 1);
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) place(g, 1);
+    else dot(g).to([1]);
+  };
+  const at = (e) => e.target.closest && e.target.closest(".dxp-g[data-p]");
+  /* a finger may be on its way to scroll: it reads once it moves sideways or rests */
+  let wait = null;
+  const drop = () => {
+    if (wait) clearTimeout(wait.t);
+    wait = null;
+  };
+  document.addEventListener("pointerdown", (e) => {
+    const g = at(e);
+    if (!g || !e.isPrimary) return;
+    if (e.pointerType === "mouse") return read(g, e.clientX);
+    drop();
+    wait = { g, x: e.clientX, id: e.pointerId };
+    wait.t = setTimeout(() => {
+      if (wait) read(wait.g, wait.x);
+    }, 130);
+  });
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "mouse") {
+        const g = e.buttons && on ? on : at(e);
+        return g ? read(g, e.clientX) : leave();
+      }
+      if (!wait || e.pointerId !== wait.id) return;
+      if (on || Math.abs(e.clientX - wait.x) > 4) read(wait.g, e.clientX);
+    },
+    { passive: true },
+  );
+  ["pointerup", "pointercancel"].forEach((n) =>
+    document.addEventListener(n, (e) => {
+      if (e.pointerType === "mouse" && at(e)) return;
+      drop();
+      leave();
+    }),
+  );
+  document.addEventListener("keydown", (e) => {
+    const g = at(e),
+      step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!g || !step) return;
+    e.preventDefault();
+    const n = list(g, "p").length - 1,
+      k = Math.max(0, Math.min(n, +g.getAttribute("aria-valuenow") + step));
+    on = g;
+    g.parentElement.classList.toggle("reading", k < n);
+    dot(g).stop();
+    dot(g).x = [k / n];
+    place(g, k / n);
+    say(g, k);
+  });
+  document.addEventListener("focusout", (e) => at(e) && leave());
+})();
 /* ---------- the card's flight ----------
    A runner's profile opens from the card, row or picture that was pressed: the card leaves its place there, turns in the
    air and lands in the profile. When the profile closes it flies home, if home is still on the screen.
