@@ -322,6 +322,7 @@ function dxRoll() {
 function renderFacts() {
   if (tab !== "team" || done()) {
     setHTML($("#facts"), "");
+    $("#factsMini").hidden = true;
     return;
   }
   const bank = done() ? state.bank : E.bankAfter(state, plan.squad);
@@ -355,6 +356,7 @@ function miniFacts() {
     : Math.max(0, n.getBoundingClientRect().bottom); /* the sidebar has no bottom edge over the page */
   const show = tab === "team" && !!(f && f.firstChild) && f.getBoundingClientRect().bottom < nb + 4;
   if (show && m.style.top !== nb + "px") m.style.top = nb + "px";
+  m.hidden = tab !== "team"; /* they belong to the team page: another page never shows them on their way out */
   if (m.classList.contains("show") !== show) m.classList.toggle("show", show);
   if (show) lgPills();
   lgBar();

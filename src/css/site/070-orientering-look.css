@@ -106,7 +106,7 @@ td,th{border-color:#ededed!important}
 .factsmini{position:fixed;left:0;right:0;z-index:39;display:flex;justify-content:center;gap:0;pointer-events:none;
   padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
   visibility:hidden;transition:visibility 0s linear .34s}
-.factsmini.show{pointer-events:auto;visibility:visible;transition:none}
+.factsmini.show{pointer-events:auto;visibility:visible;transition:none}.factsmini[hidden]{display:none}
 /* it slides down from behind the menu, the three boxes one after another, and slides back up the same way */
 .factsmini>div{transform:translate3d(0,-110%,0);transition:transform .3s cubic-bezier(.65,0,.35,1)}
 .factsmini.show>div{transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}

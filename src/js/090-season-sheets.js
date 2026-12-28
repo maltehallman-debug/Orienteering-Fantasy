@@ -52,6 +52,15 @@ function leaveModal(md) {
 (() => {
   let g = null;
   const mob = matchMedia("(max-width:640px)");
+  /* what lies between the sheet and the page, the dark and the blur: k is how much of it is left, 1 to 0 */
+  const veil = (md, k) => {
+    const b = `blur(${(4 * Math.max(0, 1.4 * k - 0.4)).toFixed(2)}px)`;
+    md.style.backgroundColor = `rgba(15,23,42,${(+md.dataset.dark * k).toFixed(3)})`;
+    md.style.setProperty("-webkit-backdrop-filter", b);
+    md.style.setProperty("backdrop-filter", b);
+  };
+  const veilMs = (md, t) =>
+    (md.style.transition = ["background-color", "-webkit-backdrop-filter", "backdrop-filter"].map((x) => `${x} ${t}`).join());
   const scrolledInside = (el, sh) => {
     for (let n = el; n && n !== sh; n = n.parentElement) if (n.scrollTop > 0) return true;
     return false;
@@ -92,6 +101,7 @@ function leaveModal(md) {
           g.y = t.clientY;
           g.sh.style.transition = "none";
           g.md.style.transition = "none";
+          g.md.dataset.dark ||= (getComputedStyle(g.md).backgroundColor.match(/[\d.]+/g) || [])[3] || 0.45;
         }
       }
       if (!g.on) return;
@@ -100,7 +110,7 @@ function leaveModal(md) {
       g.pts.push([t.clientY, e.timeStamp]);
       if (g.pts.length > 6) g.pts.shift();
       g.sh.style.transform = `translate3d(0,${g.dy}px,0)`;
-      g.md.style.backgroundColor = `rgba(15,23,42,${(0.45 * Math.max(0, 1 - g.dy / (g.sh.offsetHeight || 600))).toFixed(3)})`;
+      veil(g.md, Math.max(0, 1 - g.dy / (g.sh.offsetHeight || 600)));
     },
     { passive: false },
   );
@@ -119,21 +129,23 @@ function leaveModal(md) {
       /* it leaves at the speed of the finger */
       const ms = Math.round(Math.max(130, Math.min(280, ((sh.offsetHeight - dy) / Math.max(v, 0.4)) * 1.4)));
       sh.style.transition = `transform ${ms}ms ${v > 0.5 ? "cubic-bezier(.2,.6,.4,1)" : ease}`;
-      md.style.transition = `background-color ${ms}ms ease-out`;
+      veilMs(md, ms + "ms ease-out");
       sh.style.transform = "translate3d(0,100%,0)";
-      md.style.backgroundColor = "rgba(15,23,42,0)";
+      veil(md, 0);
+      md.style.pointerEvents = "none";
       md.dataset.swiped = "1";
       setTimeout(() => {
         profileOpen = null;
         phForm = null;
         phMsg = "";
+        md.style.visibility = "hidden"; /* stepping back in the history takes a moment */
         closeModal();
-      }, ms - 10);
+      }, ms);
     } else {
       /* let go too early: back up again, with the speed it had */
       sh.style.transform = "";
-      md.style.transition = "background-color .32s ease-out";
-      md.style.backgroundColor = "";
+      veilMs(md, ".32s ease-out");
+      veil(md, 1);
       const back = spring(
         [dy],
         19,
