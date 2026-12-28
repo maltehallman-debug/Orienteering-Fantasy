@@ -160,7 +160,7 @@ function setHTML(el, html) {
 }
 /* a small DOM morph: keeps every node that is still there, changes only what differs */
 let lastTab = null;
-const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "fly", "ok"]; /* "ok": a photo that has loaded */
+const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "ok"]; /* "ok": a photo that has loaded */
 function morphNode(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && (a.dataset.card || "") !== (b.dataset.card || ""))) {
     a.replaceWith(b);

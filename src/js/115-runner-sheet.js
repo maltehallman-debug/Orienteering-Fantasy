@@ -121,7 +121,6 @@ function profile(i) {
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
   const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${facts[0]}${fcard}${facts[1]}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
-  const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
@@ -137,7 +136,6 @@ function profile(i) {
    ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>${why ? esc(why) : "Köp"} <span>${fm(p)}</span></button>`}</div>` : ""}</div>`,
   );
   fitName();
-  if (opens) flyIn(i);
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }

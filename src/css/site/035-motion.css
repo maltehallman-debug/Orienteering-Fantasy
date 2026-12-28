@@ -45,6 +45,9 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   @keyframes sheetOut{to{opacity:0;transform:scale(.95)}}
   @media (max-width:640px){
     .modal .sheet{animation:sheetUp .46s var(--ease-drawer)}
+    /* a blur under something that moves is slow on a phone */
+    .modal.closing:not(#_){-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:fadeOutPhone}
+    @keyframes fadeOutPhone{to{background-color:rgba(15,23,42,0)}}
     .modal.closing .sheet{animation:sheetDown .38s cubic-bezier(.32,.72,0,1) forwards}
     @keyframes sheetDown{to{transform:translateY(100%)}}
     @keyframes sheetUp{from{transform:translateY(100%)}}

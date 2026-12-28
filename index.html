@@ -939,6 +939,9 @@ body.reel-hold>:not(#reel),body.reel-hold>:not(#reel) *,body.reel-hold>:not(#ree
   @keyframes sheetOut{to{opacity:0;transform:scale(.95)}}
   @media (max-width:640px){
     .modal .sheet{animation:sheetUp .46s var(--ease-drawer)}
+    /* a blur under something that moves is slow on a phone */
+    .modal.closing:not(#_){-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:fadeOutPhone}
+    @keyframes fadeOutPhone{to{background-color:rgba(15,23,42,0)}}
     .modal.closing .sheet{animation:sheetDown .38s cubic-bezier(.32,.72,0,1) forwards}
     @keyframes sheetDown{to{transform:translateY(100%)}}
     @keyframes sheetUp{from{transform:translateY(100%)}}
@@ -2542,8 +2545,7 @@ html.cfg-picking *{cursor:crosshair!important}
   .rp-gl{animation:rpShade 6s ease-in-out infinite}
   @keyframes rpFloat{0%,100%{transform:none}50%{transform:translate3d(0,-7px,0) rotate(1.5deg)}}
   @keyframes rpShade{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
-  .rp-fc .lc{animation:rpCardIn .6s var(--ease-out,cubic-bezier(.23,1,.32,1)) both;transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
-  @keyframes rpCardIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+  .rp-fc .lc{transition:transform .35s var(--ease-out,cubic-bezier(.23,1,.32,1))}
   .rp-fc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.05);--g:1}
 }
 .rp-fc{cursor:zoom-in;-webkit-tap-highlight-color:transparent;outline:none}
@@ -3882,22 +3884,19 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 /* the same round button closes the runner's profile */
 .map .rp-x:not(#_){top:0;right:0;width:40px;height:40px;background:#edf2f6;color:#33414e}.map .rp-v5 .rp-x:not(#_){top:2px}
 .map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
-/* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight to and from a profile (117-card-flight.js) ---- */
+/* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight when a runner is bought or sold (117-card-flight.js) ---- */
 .lean{--g:var(--lf,0);transition:none!important}
 .sqc.lean .lc:not(#_),.lineup .lc.lean:not(#_){transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-6px)) scale(calc(1 + var(--lf,0)*.06))!important;transition:none!important}
 .rp-fc.lean .lc:not(#_),#cardZoom .rp-zc.lean .lc:not(#_){transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(1 + var(--lf,0)*.05))!important;transition:none!important}
 .sqc.lean .lc-shd:not(#_),.lc-w:has(.lc.lean) .lc-shd:not(#_){translate:none;transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--lf,0)*-3px)) scale(calc(1 + var(--lf,0)*.055));transition:none}
-.sqc-sh:has(.lc.fly) .lc-shd:not(#_),.lc-w:has(.lc.fly) .lc-shd:not(#_){visibility:hidden}
-.fly:not(#_){visibility:hidden!important}
 .fly-card{position:fixed;left:0;top:0;z-index:400;pointer-events:none;transform-origin:50% 50%;will-change:transform}
-.fly-card :is(.lc,.lc-shd,.rp-fl,.rp-gl):not(#_#_){animation:none;transition:none}.fly-card .lc:not(#_){display:block;width:100%;margin:0;transform:none}.fly-card .lc:not(#_)::after{animation:none!important}
-.fly-a,.fly-b{isolation:isolate}.fly-a{position:absolute;left:50%;top:50%;translate:-50% -50%}.fly-b{position:relative}
+.fly-card .lc:not(#_#_){animation:none;transition:none}.fly-card .lc:not(#_){display:block;width:100%;margin:0;transform:none}.fly-card .lc:not(#_)::after{animation:none!important}
+.fly-b{isolation:isolate;position:relative}
 /* the shadow it throws while it is high up */
 .fly-sh{position:absolute;inset:6% 4% -8%;translate:0 16%;border-radius:22%;background:#001d38;filter:blur(13px);opacity:0}
 /* the money a bought or sold runner took or gave, under "Banken" */
 .fly-pay{position:fixed;z-index:401;padding:7px 12px;border-radius:99px;pointer-events:none;white-space:nowrap;font:700 20px/1 "Barlow Condensed",var(--font);color:#002847;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 8px 14px -4px rgba(0,22,42,.5)}.fly-pay.in{color:var(--ds-good)}
-.fly-card.down :is(.fly-sh,.lc-shd,.rp-gl):not(#_#_){visibility:hidden}
-.rp-fc.fly .rp-fl,.rp-fc.fly .rp-gl{animation:none}
+.fly-card.down .fly-sh{visibility:hidden}
 /* a row of one box has no next box to peek at */
 @media (max-width:999px){.rail>.card:only-child:not(#_){flex-basis:100%}}
 /* ---------- the rules page (112-rules-page.js): a course of six controls, a calculator, and the way on ---------- */
@@ -10373,13 +10372,9 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
-  if (plain) {
-    flyOut();
-    $("#modal").innerHTML = "";
-  }
+  if (plain) $("#modal").innerHTML = "";
 }
 function leaveModal(md) {
-  flyOut();
   const sh = md.querySelector(".sheet"),
     now = getComputedStyle(sh);
   [sh.style.transform, sh.style.opacity, md.style.opacity] = [now.transform, now.opacity, getComputedStyle(md).opacity];
@@ -10463,7 +10458,6 @@ function leaveModal(md) {
     if (dy > Math.min(140, sh.offsetHeight * 0.3) || (v > 0.5 && dy > 24)) {
       /* it leaves at the speed of the finger */
       const ms = Math.round(Math.max(130, Math.min(280, ((sh.offsetHeight - dy) / Math.max(v, 0.4)) * 1.4)));
-      flyOut();
       sh.style.transition = `transform ${ms}ms ${v > 0.5 ? "cubic-bezier(.2,.6,.4,1)" : ease}`;
       md.style.transition = `background-color ${ms}ms ease-out`;
       sh.style.transform = "translate3d(0,100%,0)";
@@ -11925,7 +11919,6 @@ function profile(i) {
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
   const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${facts[0]}${fcard}${facts[1]}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
-  const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
@@ -11941,7 +11934,6 @@ function profile(i) {
    ${ru.p ? `<div class="rp-buy">${inS ? `<button class="rp-act sell" data-sell="${i}">Sälj <span>${fm(p)}</span></button>` : `<button class="rp-act" data-add="${i}" ${why ? "disabled" : ""}>${why ? esc(why) : "Köp"} <span>${fm(p)}</span></button>`}</div>` : ""}</div>`,
   );
   fitName();
-  if (opens) flyIn(i);
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }
@@ -12069,150 +12061,16 @@ if (document.fonts) {
   });
   document.addEventListener("focusout", (e) => at(e) && leave());
 })();
-/* ---------- the card's flight ----------
-   A runner's profile opens from the card, row or picture that was pressed: the card leaves its place there, turns in the
-   air and lands in the profile. When the profile closes it flies home, if home is still on the screen.
-   The two cards are not quite alike (their size, so their smallest texts, and their shadows). Both fly, one on the other,
-   and one becomes the other in the air: at each end it looks exactly like the card that stands there. */
-let flyHomeOf = null /* where the open profile's card came from: { i, el, r: its place then, small } */,
-  flyPress = null,
-  flyBack = null; /* turns the card round while it is on its way into the profile */
-document.addEventListener(
-  "click",
-  (e) => {
-    const b = e.target.closest && e.target.closest("[data-prof]");
-    if (!b) return;
-    const row = b.closest(".sqc,.lc-w,tr,li") || b,
-      el = b.closest(".lc") || row.querySelector(".lc") || row.querySelector(".av") || b.querySelector(".av");
-    flyPress = el && { i: +b.dataset.prof, el, r: el.getBoundingClientRect(), small: !el.matches(".lc"), t: performance.now() };
-  },
-  true,
-);
-const flyPose = (r, w) => [r.left + r.width / 2, r.top + r.height / 2, w];
-const flyEase = (q, a, b) => {
-  const k = Math.max(0, Math.min(1, (q - a) / (b - a)));
-  return k * k * (3 - 2 * k);
-};
-/* `from` and `to` give a middle and a width in every frame, since both may move meanwhile; `el` is the card at home */
-function flyCard(fc, el, from, to, home, done, turn = 0) {
-  const w = fc.offsetWidth,
-    g = document.createElement("div"),
-    wa = flyHomeOf.small ? 0 : el.offsetWidth;
-  g.className = "fly-card";
-  g.setAttribute("aria-hidden", "true");
-  g.style.width = w + "px";
-  g.innerHTML =
-    `<i class="fly-sh"></i>` +
-    (wa ? `<span class="fly-a lc-w" style="width:${wa}px;scale:${(w / wa).toFixed(4)}">${el.parentNode.innerHTML}</span>` : "") +
-    `<div class="fly-b">${fc.innerHTML}</div>`;
-  g.querySelectorAll(".fly").forEach((x) => x.classList.remove("fly"));
-  document.body.append(g);
-  const h = g.offsetHeight,
-    way = Math.hypot(to()[0] - from()[0], to()[1] - from()[1]),
-    far = Math.max(0.3, Math.min(1, way / 420)) /* a short way is a small hop, a long one a flight */,
-    side = Math.sign(to()[0] - from()[0]) || 1,
-    [sh, A, B] = [".fly-sh", ".fly-a", ".fly-b"].map((x) => g.querySelector(x));
-  const draw = ([x]) => {
-    const q = x / 100,
-      a = from(),
-      b = to(),
-      air = Math.sin(Math.max(0, Math.min(1, q)) * Math.PI),
-      mix = (k) => a[k] + (b[k] - a[k]) * q,
-      there = home ? 1 - q : q /* 0 at home, 1 in the profile */,
-      lift = air * far;
-    /* it leaves over the sheet, and comes home under the menu and the header, where its place is */
-    if (home) g.style.zIndex = q > 0.5 && !document.querySelector("#modal .modal") ? 39 : "";
-    g.style.transform = `translate3d(${(mix(0) - w / 2).toFixed(2)}px,${(mix(1) - h / 2 - lift * 40).toFixed(2)}px,0) perspective(900px) rotateY(${(side * lift * 30).toFixed(2)}deg) rotateX(${(-lift * 12).toFixed(2)}deg) rotate(${(turn * (1 - Math.min(1, q))).toFixed(2)}deg) scale(${((mix(2) / w) * (1 + lift * 0.12)).toFixed(4)})`;
-    sh.style.opacity = (air * 0.5).toFixed(3);
-    if (A) {
-      B.style.opacity = flyEase(there, 0.15, 0.6).toFixed(3);
-      A.style.opacity = (1 - flyEase(there, 0.6, 0.95)).toFixed(3);
-    } else g.style.opacity = Math.max(0, Math.min(1, there * 3.4)).toFixed(2); /* a small picture: the card grows out of it */
-  };
-  draw([0]);
-  const s = spring([0], home ? 13.5 : 12.5, home ? 0.84 : 0.8, draw, () => {
-    done();
-    /* the real card is drawn before this one goes: never a frame with neither, and never two shadows */
-    g.classList.add("down");
-    requestAnimationFrame(() => requestAnimationFrame(() => g.remove()));
-  });
-  s.to([100]);
-  return () => s.to([0]);
-}
-function flyIn(i) {
-  const p = flyPress;
-  flyPress = null;
-  flyHomeOf = null;
-  const fc = document.querySelector("#modal .rp-fc"),
-    fl = fc && fc.querySelector(".rp-fl");
-  if (RM || !MAP || !fl || !p || p.i !== i || performance.now() - p.t > 700 || !p.r.width) return;
-  flyHomeOf = p;
-  fl.querySelector(".lc")
-    .getAnimations()
-    .forEach((a) => a.finish());
-  fc.classList.add("fly");
-  if (!p.small) p.el.classList.add("fly");
-  const w = fc.offsetWidth;
-  let there = flyPose(p.r, w),
-    turned = false;
-  const back = flyCard(
-    fc,
-    p.el,
-    () => flyPose(p.r, p.r.width),
-    () => (fl.isConnected && !turned ? (there = flyPose(fl.getBoundingClientRect(), w)) : there),
-    false,
-    () => {
-      flyBack = null;
-      fc.classList.remove("fly");
-      p.el.classList.remove("fly");
-    },
-  );
-  flyBack = () => {
-    turned = true;
-    flyBack = flyHomeOf = null;
-    back();
-  };
-}
-/* called when the profile starts to leave, however it is closed */
-function flyOut() {
-  if (flyBack) return flyBack();
-  const p = flyHomeOf,
-    fc = document.querySelector("#modal .rp-fc:not(.fly)");
-  if (!p || !fc || RM) return;
-  const el = p.el.isConnected
-    ? p.el
-    : document.querySelector(p.small ? `#view tr[data-v="${p.i}"] .av` : `#view .sqc[data-card="${p.i}"] .lc`);
-  if (!el) return;
-  /* the card hangs and sways in the profile: it leaves from exactly there */
-  const fl = fc.querySelector(".rp-fl"),
-    m = new DOMMatrix(getComputedStyle(fl).transform),
-    r = el.getBoundingClientRect(),
-    a = fl.getBoundingClientRect(),
-    from = flyPose(a, fc.offsetWidth);
-  if (!r.width || r.bottom < 60 || r.top > innerHeight - 60 || a.top > innerHeight) return;
-  fc.classList.add("fly");
-  if (!p.small) el.classList.add("fly");
-  flyCard(
-    fc,
-    el,
-    () => from,
-    () => {
-      const b = el.isConnected ? el.getBoundingClientRect() : r;
-      return flyPose(b, b.width);
-    },
-    true,
-    () => {
-      el.classList.remove("fly");
-      flyHomeOf = null;
-    },
-    (Math.atan2(m.b, m.a) * 180) / Math.PI,
-  );
-}
 /* ---------- bought and sold ----------
    Bought: the card comes out of the row, up toward you, and goes into its place in the team, or into "Trupp" at the top when
    the place is not on the screen. Sold: the card leaves the same way and goes into "Banken". The money that went or came
    shows under "Banken". In the profile the big card itself turns round once, or bows.
    tradeFrom() is asked before the page is drawn again, and gives back what to do after. */
+const flyPose = (r, w) => [r.left + r.width / 2, r.top + r.height / 2, w]; /* a middle and a width */
+const flyEase = (q, a, b) => {
+  const k = Math.max(0, Math.min(1, (q - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
 const factAt = (k) =>
   document.querySelector(`#factsMini.show>div:nth-child(${k})`) || document.querySelector(`#facts>div:nth-child(${k + 1})`);
 const onScreen = (b) => b.width && b.bottom > 70 && b.top < innerHeight - 70;
@@ -14018,7 +13876,7 @@ function setHTML(el, html) {
 }
 /* a small DOM morph: keeps every node that is still there, changes only what differs */
 let lastTab = null;
-const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "fly", "ok"]; /* "ok": a photo that has loaded */
+const KEEPCLS = ["rv", "rv-in", "rv-up", "settled", "tilt", "lean", "ok"]; /* "ok": a photo that has loaded */
 function morphNode(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && (a.dataset.card || "") !== (b.dataset.card || ""))) {
     a.replaceWith(b);

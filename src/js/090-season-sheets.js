@@ -32,13 +32,9 @@ function closeModal(fromPop) {
       return;
     } catch (e) {}
   }
-  if (plain) {
-    flyOut();
-    $("#modal").innerHTML = "";
-  }
+  if (plain) $("#modal").innerHTML = "";
 }
 function leaveModal(md) {
-  flyOut();
   const sh = md.querySelector(".sheet"),
     now = getComputedStyle(sh);
   [sh.style.transform, sh.style.opacity, md.style.opacity] = [now.transform, now.opacity, getComputedStyle(md).opacity];
@@ -122,7 +118,6 @@ function leaveModal(md) {
     if (dy > Math.min(140, sh.offsetHeight * 0.3) || (v > 0.5 && dy > 24)) {
       /* it leaves at the speed of the finger */
       const ms = Math.round(Math.max(130, Math.min(280, ((sh.offsetHeight - dy) / Math.max(v, 0.4)) * 1.4)));
-      flyOut();
       sh.style.transition = `transform ${ms}ms ${v > 0.5 ? "cubic-bezier(.2,.6,.4,1)" : ease}`;
       md.style.transition = `background-color ${ms}ms ease-out`;
       sh.style.transform = "translate3d(0,100%,0)";
