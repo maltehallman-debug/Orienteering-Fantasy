@@ -1272,12 +1272,7 @@ nav.tabs .ind.on{opacity:1}
 .seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line-2);overflow:hidden}
 .seg button{border:0;background:none;padding:7px 11px;font:600 13px/1 var(--font);color:var(--text-2)}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
-.fbkind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
-.fbkind button{border:0;border-radius:16px;padding:12px 8px;background:var(--surface-2);color:var(--text);font:600 14px/1.2 var(--font);display:grid;justify-items:center;gap:6px;cursor:pointer}
-.fbkind button i{font-style:normal;font-size:22px;line-height:1}
-.fbkind button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
 .fbitem .sub{display:block;margin-top:2px}
-#fbText{font:500 16px/1.45 var(--font);letter-spacing:0;text-transform:none}
 .fbitem p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 /* cards cast a clear shadow and glow in their own metal, also on phones where there is no hover */
 .sqc-sh{--glow:rgba(127,138,155,.42);filter:drop-shadow(0 2px 2px var(--cs1)) drop-shadow(0 12px 14px var(--cs2)) drop-shadow(0 4px 18px var(--glow))}
@@ -3620,7 +3615,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
 
 /* white: buttons, tiles, round controls */
-.map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn:not(.on),.mk-pill:not(.on),.sw,.rm,.boost:not(.on),.bd-arr:disabled,.fbkind button,.phpick .phc,.rp-act.sell,.rp-act:disabled,.shr-ic,.dxp-r,.bigpills>*):not(#_){
+.map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn:not(.on),.mk-pill:not(.on),.sw,.rm,.boost:not(.on),.bd-arr:disabled,.phpick .phc,.rp-act.sell,.rp-act:disabled,.shr-ic,.dxp-r,.bigpills>*):not(#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
 .map :is(.sw,.rm,.boost,.bd-arr,.mk-pill,.shr-ic):not(#_){--h:2px}
 .map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.wkbtn,.px-card):not(#_#_),.map #modal :is(.card,.kv>div,.dxp-st li):not(#_#_){
@@ -3643,7 +3638,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map :is(.demobar-out,.sqh .x:not(.b),.tag.big):not(#_),.map .squad-panel .x:not(.b):not(#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 5px 9px -3px var(--d-ground)!important}
 .map .squad-panel .x.b:not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge)!important}
 
-.map :is(.bd-arr:not(:disabled),.fbkind button[aria-checked="true"],.mk-fbtn.on,.mk-pill.on,.rp-act:not(.sell):not(:disabled)):not(#_#_),.map #view .side .sd-chip.on:not(#_#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--d-navy-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
+.map :is(.bd-arr:not(:disabled),.mk-fbtn.on,.mk-pill.on,.rp-act:not(.sell):not(:disabled)):not(#_#_),.map #view .side .sd-chip.on:not(#_#_){background:var(--d-navy)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--h) 0 var(--d-navy-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
 @media (min-width:1100px){.map :is(header.nav #mgr.acct,#sbLive,#tabs button[aria-selected="true"]):not(#_#_){box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,20,40,.3),0 3px 0 rgba(0,24,46,.6),0 12px 20px -10px rgba(0,12,26,.7)!important}}
 
 /* glass on the map: a thick pane, its lower side in shade */
@@ -3668,8 +3663,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
 
 /* pressed: down onto its own side */
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,.fbkind button,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
   transform:translateY(var(--h))!important;transition-duration:.06s!important;box-shadow:inset 0 2px 5px rgba(0,20,40,.24),inset 0 0 0 1px rgba(0,40,71,.14),0 0 0 rgba(0,0,0,0)!important}
 @media (prefers-contrast:more){:root.map{--d-line:#0b0f14;--d-edge:#0b0f14;--d-card:#5b6773}}
 @media print{:root.map{--h:0px}}
@@ -3869,8 +3864,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .ad-phone>span::before{content:"";position:absolute;top:10px;left:50%;width:50px;height:13px;margin-left:-25px;border-radius:9px;background:#0a1622}
 .ad-phone i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ad-phone img{width:44px;height:44px;margin:-4px;border-radius:12px;box-shadow:0 3px 0 #001a30,0 12px 18px rgba(0,12,30,.55)}
 /* the steps to the app, and the list of rivals */
-.aps{list-style:none;margin:0;padding:0;display:grid;gap:18px}.aps li{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:15px}
-.aps svg{box-sizing:border-box;width:50px;height:50px;padding:12px;border-radius:15px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 var(--d-navy-edge)}
+.aps{list-style:none;margin:0;padding:0;display:grid;gap:18px}.aps li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:16px}
+.aps svg{width:28px;height:28px;color:#003c68}
 .aps b{display:block;font:700 17px/1.3 var(--font);color:#002847}.aps span>span{display:block;margin-top:2px;font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#4d5a67)}
 .riv ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:11px}.riv li[hidden]{display:none}
 .riv li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px 15px 11px 12px;border:0;border-radius:16px;text-align:left;color:#002847;background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge);cursor:pointer;transition:translate .12s,box-shadow .12s}.riv li button:active{translate:0 3px;box-shadow:inset 0 0 0 1px var(--d-line)}
@@ -3893,49 +3888,48 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .lg-new .ad-us .ad-t>b{font-size:18px;margin:0}.lg-new .ad-us .ad-t>span,.lg-new .ad-b .btn+.btn{display:none}
 .lg-new .ad-us .ad-b{justify-content:center;margin-top:10px}.map .lg-new .ad-b .btn:not(#_){flex:0 0 auto;padding-inline:20px!important}
 @media (min-width:761px){.lg-new .ad-fan:not(#_){zoom:.8}.lg-new .ad-us .ad-t>b{font-size:20px}}
-/* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
-:is(.wkc-top,.ih){--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
-:is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
-.wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
-.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)!important}
-.wkc-top .hd:not(#_){display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px}.wkc-top .hd>.btn{grid-column:3;grid-row:1}.wkc-t{grid-column:2;grid-row:1;text-align:center}
-.wkc-t h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-t>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
-/* the wheel has no face of its own: the days lie on the map and fade away at the sides */
-.wkc-w{margin:16px calc(-1*var(--pad)) 0}
-.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+/* ---------- the top of every sheet: a title on the white and the round close button ---------- */
+:is(.wkc-top,.ih){--pad:22px;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 14px;margin:0 0 20px}
+:is(.wkc-top,.ih) .hd:not(#_){display:contents}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;background:#edf2f6!important;box-shadow:none!important;color:#33414e!important}
+.map #modal .sheet :is(.wkc-t,.ih) h2:not(#_){grid-column:1;grid-row:1;margin:0!important;font:800 28px/1.12 var(--font);letter-spacing:-.035em;color:#002847;text-wrap:balance}
+:is(.wkc-t,.ih)>span{display:block;margin-top:4px;font:500 16px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.ih>span{grid-column:1}
+/* ---------- the week calendar (058-week-calendar.js) ---------- */
+.wkc-t{grid-column:1;grid-row:1}.wkc-top>:not(.hd){grid-column:1/-1}
+/* the wheel has no face of its own: the days lie on the white and fade away at the sides */
+.wkc-w{margin:20px calc(-1*var(--pad)) 0}
+.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 5%,#000 95%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 5%,#000 95%,transparent 98%)}
 .wkc-c::-webkit-scrollbar{display:none}.wkc-c.held{scroll-snap-type:none;cursor:grabbing}
 .wkc-wk{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 0 0}
-.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:var(--map-ink-2);-webkit-tap-highlight-color:transparent}
+.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:#7b8894;-webkit-tap-highlight-color:transparent}
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
-.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}
-.wkc-d.leg::before{content:"";position:absolute;top:40px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:#ffe74d;transform-origin:0 50%}
-.wkc-d.leg:not(.race)::before{right:calc(50% + 15px);width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg::before{width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg:not(.race)::before{width:calc(100% - 30px)}
-.wkc-d.now i{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.wkc-d.lock b{background:#fff;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#fff}.wkc svg{width:15px;height:15px;display:block}
+.wkc-d.race i{color:#002847}.wkc-d.race b{background:#003c68;color:#fff;font-size:22px}
+.wkc-d.leg::before{content:"";position:absolute;top:41px;right:50%;width:100%;height:2px;background:#003c68;transform-origin:0 50%}
+.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffd91f}.wkc-d.now:not(.race) b{color:#002847}
+.wkc-d.lock:not(.race) b{background:#e6edf3;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#003c68}.wkc svg{width:15px;height:15px;display:block}
 /* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
-.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;opacity:0}.wkc-dots i:first-child{background:#ffe74d;opacity:1}
-.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:21px;margin:16px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
-/* below: white slabs, as thick as the boxes on the pages */
-.wkc-b{padding:14px 18px;border-radius:20px;background:linear-gradient(180deg,#fff 60%,#f1f5f9);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--d-card),0 14px 20px -8px rgba(0,34,62,.26)}
-.wkc-day{margin-bottom:20px;scroll-margin:20px}.wkc-day h3:not(#_){margin:0 0 4px;font:700 14px/1.3 var(--font);letter-spacing:0;color:#003c68}.wkc-day h3 span{font-weight:500;color:var(--ds-ink-2,#5b6773)}
-.wkc-day ul{list-style:none;margin:0;padding:0}.wkc-day li{display:flex;align-items:center;gap:14px;padding:8px 0}.wkc-day li+li{border-top:1px solid var(--line)}.wkc-day li>div{flex:1;min-width:0}
-.wkc-day li b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
+.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7b8894;opacity:0}.wkc-dots i:first-child{background:#003c68;opacity:1}
+.wkc-lk{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#f1f5f8;font:500 15px/1.35 var(--font);color:#33414e}.wkc-lk:empty{display:none}.wkc-lk svg{flex:none;color:#003c68}.wkc-lk span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;flex:1}.wkc-lk b{color:#002847;font-weight:700;white-space:nowrap}
+/* below: the days as in a diary, the date to the left and its races to the right */
+.wkc-day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);scroll-margin:20px}.wkc-day:first-child{border-top:0}
+.wkc-day h3:not(#_){display:grid;justify-items:center;align-content:start;gap:3px;margin:0;padding-top:7px;letter-spacing:0}.wkc-day h3 span{font:600 13px/1 var(--font);color:#5b6773}.wkc-day h3 b{font:700 30px/1 "Barlow Condensed",var(--font);color:#002847}
+.wkc-day ul{display:grid;gap:8px;list-style:none;margin:0;padding:0}.wkc-day li{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:10px 14px 10px 20px;border-radius:14px;background:#f1f5f8}.wkc-day li>div{flex:1;min-width:0}
+.wkc-day li::before{content:"";position:absolute;left:8px;top:11px;bottom:11px;width:4px;border-radius:2px;background:#003c68}
+.wkc-day li b{display:block;font:700 16px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
 .wkc-me{flex:none;display:flex;align-items:center}.wkc-me .av{--s:30px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-10px}.wkc-me i{margin-left:6px;font:700 13px/1 var(--font);color:#003c68}
 .wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc .ad-ln{margin:22px 0 4px}
 .wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
-.wkc-l{padding-block:4px}.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:14px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:15px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 15px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc-l button+button{border-top:1px solid var(--line)}.wkc-l b{font:700 16px/1.3 var(--font);color:#002847}.wkc-l span{white-space:nowrap}.wkc-l button:active{opacity:.6}
-.wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
+.wkc :is(button,a):focus-visible{outline:3px solid #003c68;outline-offset:2px;border-radius:14px}
 @media (hover:hover) and (pointer:fine){.wkc-l button:hover b,.wkc-day a:hover{text-decoration:underline;text-underline-offset:3px}}
 /* as tall whichever week it shows, so the wheel stays under the thumb */
 #modal .sheet:has(.wkc){height:min(760px,88vh);height:min(760px,88dvh)}
 @media (max-width:640px){#modal .sheet:has(.wkc){height:88dvh}
-  :is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* the handle is seen on the map and on the white */
-  #modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
-@media (prefers-reduced-motion:no-preference){.wkc-day.hit{animation:wkcHit .5s ease-out}}
-@keyframes wkcHit{40%{translate:0 3px;box-shadow:inset 0 0 0 2px #0d6fb5,0 2px 0 var(--d-card),0 8px 12px -8px rgba(0,34,62,.26)}}
+  :is(.wkc-top,.ih){--pad:16px;margin-top:2px}}
+@media (prefers-reduced-motion:no-preference){.wkc-day.hit li{animation:wkcHit .6s ease-out}}
+@keyframes wkcHit{35%{background:#cfe0ee}}
 /* the same round button closes the runner's profile */
 .map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
 .map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
@@ -4009,13 +4003,16 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .rl-l .ii:not(#_){box-sizing:border-box;width:42px;height:42px;padding:10px;border-radius:13px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge)}
 .rl-l:focus-visible,.ih-b :is(summary,button):focus-visible{outline:3px solid #003c68;outline-offset:2px}
 
-/* ---------- the sheets about the rules (110-leagues-rules-info.js): the title stands on the map, as in the week calendar ---------- */
-.ih h2:not(#_){margin:6px 0 0;font:800 29px/1.08 var(--font);letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.ih-n{display:flex;gap:8px;margin:18px calc(var(--pad)*-1) -6px;padding:2px var(--pad) 8px;overflow-x:auto;scrollbar-width:none}.ih-n::-webkit-scrollbar{display:none}
-.ih-n button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:99px;font:600 14px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,20,40,.55);cursor:pointer;transition:translate .12s,box-shadow .12s}
-.ih-n button:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ih-n [aria-current]{color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 #a98600}
-.ih-n button:focus-visible{outline:3px solid #fff;outline-offset:1px}
-.ih-l{display:grid;gap:11px}.ih-l+.ih-l{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+/* ---------- the sheets about the rules (110-leagues-rules-info.js): the names of the others under the title ---------- */
+/* the menu: plain rows in two groups */
+.ih-m .ih-l{padding:4px 16px;border-radius:18px;background:#f1f5f8}.ih-m .ih-l+.ih-l{margin-top:14px}
+.ih-m .rl-l:not(#_){grid-template-columns:24px minmax(0,1fr) 18px;gap:16px;min-height:58px;padding:0;border-radius:0;background:none;box-shadow:none}.ih-m .rl-l+.rl-l{border-top:1px solid #dbe3ea}.ih-m .rl-l:active{translate:none;opacity:.55}
+.ih-m .rl-l .ii:not(#_#_){width:24px;height:24px;padding:0;color:#003c68;background:none;box-shadow:none}
+.ih-n{grid-column:1/-1;display:flex;gap:8px;margin:16px calc(var(--pad)*-1) 0;padding:3px var(--pad);overflow-x:auto;scrollbar-width:none}.ih-n::-webkit-scrollbar{display:none}
+.ih-n button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:99px;font:600 14px/1 var(--font);color:#33414e;background:#edf2f6;cursor:pointer;transition:background .15s,color .15s}
+.ih-n button:active{background:#dbe4ec}.ih-n [aria-current]:not(#_){color:#fff;background:#003c68}
+.ih-n button:focus-visible{outline:3px solid #003c68;outline-offset:1px}
+.ih-l{display:grid}
 .ih-b{margin:0;color:#1d2a36}.ih-b>p,.ih-b details p{max-width:66ch;margin:0 0 12px;font:500 16px/1.55 var(--font);color:#33414e;text-wrap:pretty}.ih-b b{color:#002847}
 .ih-b h3:not(#_){margin:30px 0 10px;font:800 20px/1.2 var(--font);letter-spacing:-.02em;color:#002847;scroll-margin-top:24px}.ih-b h3:focus{outline:0}
 .ih-b ul,.ih-b ol{list-style:none;margin:0;padding:0}
@@ -4042,13 +4039,24 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .ih-b.legal h3:not(#_){font-size:18px;margin:28px 0 8px}.ih-b.legal p{color:#33414e}
 .ih-b.legal .note:not(#_){font:600 15px/1.45 var(--font);color:#4d5a67}
 .ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
+/* fields in a sheet: a soft grey face, no edge */
+.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f1f5f8!important;box-shadow:none!important}
+/* "Tipsa oss" (180-auth-feedback.js): what it is about on one track, the white thumb slides to it */
+.fbkind{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:4px;border-radius:16px;background:#e9eff4}
+.fbkind::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,34,62,.16),0 4px 10px -2px rgba(0,34,62,.18);transition:transform .32s cubic-bezier(.3,1.15,.4,1)}
+.fbkind:has(:nth-child(2)[aria-checked=true])::before{transform:translateX(100%)}.fbkind:has(:nth-child(3)[aria-checked=true])::before{transform:translateX(200%)}
+.fbkind button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 6px;border:0;border-radius:12px;background:none;font:700 15px/1 var(--font);color:#5b6773;cursor:pointer;transition:color .2s}.fbkind [aria-checked=true]{color:#002847}
+.fbkind i{display:grid}.fbkind svg{width:21px;height:21px}
+#fbText:not(#_){display:block;width:100%;min-height:168px;padding:16px!important;border-radius:16px!important;font:500 16px/1.5 var(--font);resize:none}
+#fbMsg{margin:10px 0 0;color:var(--warn)}#fbMsg:empty{display:none}.ih-b #fbSend{width:100%;min-height:54px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.fbkind::before{transition:none}}
 @media (max-width:640px){.ih-b #rmSend{flex:1 1 100%;min-height:52px}}
-@media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:rgba(255,255,255,.24)}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
+@media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:#dfe8ef}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
 
 @media (prefers-reduced-motion:no-preference){
   .rl-out li em{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
   .ih-b details::details-content{height:0;overflow:clip;opacity:0;transition:height .38s cubic-bezier(.2,.9,.3,1),opacity .25s,content-visibility .38s allow-discrete}.ih-b details[open]::details-content{height:auto;opacity:1}
-  .turn :is(.ih h2,.ih .wkc-k,.ih-b){animation:ihTurn .42s cubic-bezier(.2,.9,.3,1) backwards}.turn .ih-b{animation-delay:.05s}
+  .turn :is(.ih h2,.ih-b){animation:ihTurn .42s cubic-bezier(.2,.9,.3,1) backwards}.turn .ih-b{animation-delay:.05s}
   .ih-scale li{animation:ihUp .5s cubic-bezier(.2,1.2,.4,1) calc(.12s + var(--k)*.07s) backwards;transform-origin:50% 100%}
   /* the drawings and the course are made as they come into view, and follow the finger */
   @supports (animation-timeline:view()){
@@ -7431,7 +7439,7 @@ function raceTags(r) {
   );
 }
 /* ---------- the week calendar (a sheet; look in 170-week-calendar.css) ----------
-   On top, on the map: the round, its seven days on a wheel, and when it locks. The wheel holds every day from this week to the
+   On top: the round, its seven days on a wheel, and when it locks. The wheel holds every day from this week to the
    end of the season; it turns with a finger and stops on whole weeks. A day with races is a control on a course.
    Below: the races day by day, with the own runners who have entered, and the rounds that come next. */
 const WK_LOCK =
@@ -7491,7 +7499,7 @@ function wkNext(r) {
   const L = [];
   for (let q = r + 1; q < E.R && L.length < 4; q++) if (!D.rounds[q].skip) L.push(q);
   if (!L.length) return "";
-  return `<h3 class="wkc-h">Kommande omgångar</h3><div class="wkc-b wkc-l">${L.map((q) => {
+  return `<h3 class="wkc-h">Kommande omgångar</h3><div class="wkc-l">${L.map((q) => {
     const rd = D.rounds[q];
     return `<button type="button" data-week="${q}"><b>${rd.launch ? "Sverigepremiären" : rdName(rd)}</b><span>${rd.launch && D.launch ? launchDates() : dspan(rd.start, rd.end)}</span></button>`;
   }).join("")}</div>`;
@@ -7504,7 +7512,7 @@ function wkBody(r) {
       ? [...new Set(c.map((x) => x.date))]
           .map(
             (d) =>
-              `<section class="wkc-b wkc-day" id="wkd-${d}"><h3>${wkCap(dayName(d))} <span>${dshort(d)}</span></h3><ul>${c
+              `<section class="wkc-day" id="wkd-${d}"><h3 aria-label="${wkCap(dayName(d))} ${dshort(d)}"><span>${wkCap(dayName(d)).slice(0, 3)}</span><b>${+d.slice(8)}</b></h3><ul>${c
                 .filter((x) => x.date === d)
                 .map((x) => wkRace(x, r))
                 .join("")}</ul></section>`,
@@ -7520,7 +7528,7 @@ const wkTitle = (r) => {
 const wkLock = (r) =>
   D.rounds[r].skip
     ? ""
-    : `${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Laget låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span>`;
+    : `${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span>`;
 /* the seven days of a week on the wheel */
 function wkStrip(r) {
   const rd = D.rounds[r],
@@ -8382,7 +8390,7 @@ function appSheet() {
   showSheet(
     "app",
     "Lägg till appen",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Lägg till appen</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Lägg till appen</h2></header>
    <ol class="aps">${appSteps()
      .map(
        ([ic, h, p]) =>
@@ -8431,7 +8439,7 @@ function rivalSheet() {
   showSheet(
     "rival",
     "Välj din rival",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Duell</span><button class="btn" data-close="1">Stäng</button></div><h2>Välj din rival</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Välj din rival</h2></header>
    <div class="riv">${L.length > 7 ? `<label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="rivQ" placeholder="Sök lag eller manager" aria-label="Sök lag eller manager" autocomplete="off" autocorrect="off"></label>` : ""}${L.length ? `<ul>${list}</ul>` : none}</div>`,
   );
 }
@@ -10627,7 +10635,7 @@ function chipSheet() {
   showSheet(
     "chips",
     "Chips",
-    `<header class="ih"><div class="hd"><span class="wkc-k">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span><button class="btn" data-close="1">Stäng</button></div><h2>Chips</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Chips</h2><span class="wkc-k">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span></header>
    <div class="chm">${E.CHIPS.map((c) => {
      const used = state.chips[c],
        on = plan.chip === c,
@@ -10948,7 +10956,7 @@ function lgEditSheet() {
   showSheet(
     "lgedit",
     "Ändra ligan",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Din liga</span><button class="btn" data-close="1">Stäng</button></div><h2>Ändra ligan</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Ändra ligan</h2></header>
    <div class="lge"><label for="lgeName">Namn</label><div class="lg-f"><input class="name" id="lgeName" maxlength="24" value="${esc(name)}" autocomplete="off"><button type="button" class="btn on" data-lge="name"${off}>Spara</button></div>
    ${msg ? `<p class="lge-m" role="status">${esc(msg)}</p>` : ""}
    <h3>Medlemmar</h3>${
@@ -11088,7 +11096,7 @@ function medalSheet() {
   showSheet(
     "medals",
     "Medaljer",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Din profil</span><button class="btn" data-close="1">Stäng</button></div><h2>Medaljer</h2></header><p class="note" style="margin:0 0 14px">Välj vilken medalj som syns bredvid ditt namn i ligorna.</p>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Medaljer</h2></header><p class="note" style="margin:0 0 14px">Välj vilken medalj som syns bredvid ditt namn i ligorna.</p>
    <div class="mpick" role="radiogroup" aria-label="Medalj i ligorna">${myBadges.map((b) => `<button class="mp ${cur === b.id ? "on" : ""}" role="radio" aria-checked="${cur === b.id}" data-bdgfeat="${esc(b.id)}">${medal(b)}<span><b>${esc(b.name)}</b>${b.description ? `<span class="sub">${esc(b.description)}</span>` : ""}</span><i class="ck" aria-hidden="true"></i></button>`).join("")}
     <button class="mp none ${cur ? "" : "on"}" role="radio" aria-checked="${!cur}" data-bdgfeat=""><span class="nomd" aria-hidden="true">–</span><span><b>Ingen medalj</b><span class="sub">Visa bara ditt lagnamn.</span></span><i class="ck" aria-hidden="true"></i></button></div>`,
   );
@@ -11502,7 +11510,7 @@ function infoMenu() {
   showSheet(
     "infomenu",
     "Regler och villkor",
-    `<div class="ih-m"><header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
+    `<div class="ih-m"><header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
    <div class="ih-l">${it('data-gorules="1"', "rules", "Så funkar det")}${it('data-info="points"', "sum", "Så räknas poängen")}${it('data-info="more"', "chip", "Chips, nivåer och ligor")}${it('data-info="data"', "data", "Om datan")}</div>
    <div class="ih-l">${it('data-info="terms"', "terms", "Användarvillkor")}${it('data-info="privacy"', "privacy", "Integritetspolicy")}${it('data-info="contact"', "contact", "Kontakt och anmälan")}</div></div>`,
   );
@@ -11534,15 +11542,15 @@ const INFO_TABS = [
 ];
 function infoSheet(k) {
   if (!INFO_TABS.some(([i]) => i === k)) k = "points";
-  const hd = (t, e) =>
-    `<header class="ih"><div class="hd"><span class="wkc-k">${e}</span><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
+  const hd = (t) =>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
   /* one part of the formula: what it is worth stands to the right */
   const li = (h, v, p) => `<li><b>${h}</b><strong>${v}</strong><p>${p}</p></li>`,
     dl = (h, p) => `<details><summary>${h}</summary><p>${p}</p></details>`,
     n = (x) => x.toLocaleString("sv-SE");
   const body = {
     points: () =>
-      hd("Så räknas poängen", "Regler") +
+      hd("Så räknas poängen") +
       `<div class="info ih-b"><ol class="ih-scale" aria-label="Vad ett lopp brukar ge">${[
         ["−1", "Fel&shy;stämpling"],
         ["1", "I mål"],
@@ -11565,7 +11573,7 @@ function infoSheet(k) {
   <h3>Klassbetyg</h3>${MAP ? `<div class="ih-cr" aria-hidden="true"><i></i><span style="--x:0">40</span><span style="--x:.27">56</span><span style="--x:1">99</span></div><p>Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar.</p>` : ""}
   <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
-      hd("Chips, nivåer och ligor", "Regler") +
+      hd("Chips, nivåer och ligor") +
       `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c chm">${E.CHIPS.map((c) => `<li class="cc">${chipCard(c)}</li>`).join("")}</ul>
   <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
@@ -11577,7 +11585,7 @@ function infoSheet(k) {
   ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
   ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,
     data: () =>
-      hd("Om datan", "Data") +
+      hd("Om datan") +
       `<div class="info ih-b"><ul class="ih-k"><li><b>${n(D.events.length)}</b><span>lopp sedan ${dshort(D.events[0].date)}</span></li><li><b>${n(D.runners.filter((x) => x.p).length)}</b><span>löpare med minst 3 starter</span></li><li><b>${dshort(D.asof)}</b><span>senaste resultatet</span></li></ul>
   ${dl("Vilka lopp räknas?", `D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.`)}
   ${dl("Var kommer resultaten ifrån?", "Från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.")}
@@ -11591,7 +11599,7 @@ function infoSheet(k) {
   /* ---------- terms, privacy and the contact point ---------- */
   const lk = (k, t) => `<button class="linkish" data-info="${k}">${t}</button>`;
   body.terms = () =>
-    hd("Användarvillkor", "Villkor") +
+    hd("Användarvillkor") +
     `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}. Genom att skapa ett konto godkänner du villkoren.</p>
   <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare.</p>
@@ -11605,7 +11613,7 @@ function infoSheet(k) {
   <h3>9. Ändringar och lag</h3><p>Villkoren kan ändras. Vid större ändringar meddelar vi det i spelet. Svensk lag gäller.</p>
   <p>${lk("privacy", "Integritetspolicy")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.privacy = () =>
-    hd("Integritetspolicy", "Integritet") +
+    hd("Integritetspolicy") +
     `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}.</p>
   <h3>Personuppgiftsansvarig</h3><p>${CONTROLLER} Frågor och begäranden skickas via ${lk("contact", "kontaktformuläret")}.</p>
@@ -11622,7 +11630,7 @@ function infoSheet(k) {
   <p>Inga automatiska beslut med rättslig verkan fattas om dig. Uppgifterna används inte för reklam eller profilering.</p>
   <p>${lk("terms", "Användarvillkor")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.contact = () =>
-    hd("Kontakt och anmälan", "Kontakt") +
+    hd("Kontakt och anmälan") +
     `<div class="info ih-b"><p>Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
    <div class="field"><label for="rmKind">Gäller</label><select class="name" id="rmKind">${[
      ["runner", "Ta bort en löpare ur spelet"],
@@ -16974,7 +16982,7 @@ document.addEventListener("click", (ev) => {
     showSheet(
       "leave|" + c,
       "Lämna " + lgName(c),
-      `<header class="ih"><div class="hd"><span class="wkc-k">Lämna ligan</span><button class="btn" data-close="1">Stäng</button></div><h2>Lämna ${esc(lgName(c))}?</h2></header>
+      `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Lämna ${esc(lgName(c))}?</h2></header>
       <p class="note" style="margin:0 0 16px">Ditt lag försvinner ur ligans tabell. Du kan gå med igen med koden <b>${esc(c)}</b>${myOwn[c] ? ", och då kan du fortfarande ändra ligan" : ""}.</p>
       <div class="lg-actions"><button class="btn danger" data-leaveok="${esc(c)}">Ja, lämna ligan</button><button class="btn" data-close="1">Avbryt</button></div>`,
     );
@@ -17410,10 +17418,7 @@ function teamSheet() {
     <div class="field"><label for="tsTeam">Lagnamn</label><input class="name" id="tsTeam" maxlength="30" autocapitalize="words" autocomplete="off"></div>
     <p class="note" style="margin:8px 0 0;color:var(--warn)">${esc(tsMsg)}</p>
     <div class="row"><button class="btn on" id="tsSave">Spara</button></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#tsTeam");
-    x && x.focus();
-  }, 60);
+  focusIn("#tsTeam");
 }
 /* a new account made with Google has not chosen names or accepted the terms yet: ask once, before anything else */
 let gsMsg = "",
@@ -17431,11 +17436,7 @@ function googleSheet() {
     <label class="agree"><input type="checkbox" id="gsAgree" ${ag ? "checked" : ""}> <span>Jag är minst 13 år och godkänner <button type="button" class="linkish" data-info="terms">villkoren</button>.</span></label>
     <p class="note" style="margin:0;color:var(--warn)">${esc(gsMsg)}</p>
     <div class="row"><button class="btn on" id="gsSave" ${gsBusy ? "disabled" : ""}>${gsBusy ? "Sparar…" : "Spara och fortsätt"}</button></div></div></div>`;
-  if (!nm)
-    setTimeout(() => {
-      const x = $("#gsName");
-      x && x.focus();
-    }, 60);
+  if (!nm) focusIn("#gsName");
 }
 async function saveGoogleSheet() {
   if (gsBusy) return;
@@ -18375,35 +18376,49 @@ const FBK = {
   idea: ["💡", "Idé", "Vad skulle göra spelet bättre?"],
   other: ["💬", "Annat", "Skriv vad du vill."],
 };
+/* the field of a sheet that has just opened. Not on a touch screen (the keyboard would cover the sheet), and not before the sheet
+   stands still: the browser scrolls to a field that gets the focus, and the sheet jumped up instead of sliding */
+function focusIn(id) {
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) setTimeout(() => $(id)?.focus({ preventScroll: true }), 420);
+}
 function fbSheet() {
-  const t = ($("#fbText") || {}).value;
-  $("#modal").innerHTML = `<div class="modal" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="Tipsa oss">
-    <header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b"><p>Det du skickar går direkt till oss som gör spelet.</p>
+  showSheet(
+    "feedback",
+    "Tipsa oss",
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b">
     <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK)
       .map(
         ([k, [ic, l]]) =>
           `<button type="button" role="radio" aria-checked="${fbKind === k}" data-fbkind="${k}"><i aria-hidden="true">${DX ? dxFbIc(k) : ic}</i>${l}</button>`,
       )
       .join("")}</div>
-    <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t || "")}</textarea></div>
-    <p class="note" id="fbMsg" style="margin:8px 0 0;color:var(--warn)">${esc(fbMsg)}</p>
-    <div class="row"><button class="btn go" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button></div></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#fbText");
-    x && x.focus();
-  }, 60);
+    <textarea class="name" id="fbText" aria-label="Ditt tips" maxlength="4000" rows="6" placeholder="${FBK[fbKind][2]}"></textarea>
+    <p class="note" id="fbMsg" role="status"></p>
+    <button class="btn go" id="fbSend">Skicka</button></div>`,
+  );
+  fbState();
+  focusIn("#fbText");
+}
+/* what the open sheet says: the text that is being written is never touched */
+function fbState() {
+  const m = $("#fbMsg"),
+    b = $("#fbSend");
+  if (m) m.textContent = fbMsg;
+  if (!b) return;
+  b.disabled = fbBusy;
+  b.textContent = fbBusy ? "Skickar…" : "Skicka";
 }
 async function sendFb() {
   if (fbBusy || !cloud.sb || !cloud.uid) return;
   const m = (($("#fbText") || {}).value || "").trim();
   if (m.length < 3) {
     fbMsg = "Skriv lite mer, så att vi förstår.";
-    fbSheet();
+    fbState();
     return;
   }
   fbBusy = true;
   fbMsg = "";
-  fbSheet();
+  fbState();
   const ctx = `${TABS_SV[tab] || tab} · ${innerWidth}×${innerHeight} · ${navigator.userAgent}`.slice(0, 500);
   try {
     const q = await cloud.sb.from("feedback").insert({ kind: fbKind, message: m.slice(0, 4000), context: ctx });
@@ -18415,7 +18430,7 @@ async function sendFb() {
   } catch (e) {
     fbBusy = false;
     fbMsg = "Kunde inte skicka just nu. Försök igen om en stund.";
-    fbSheet();
+    fbState();
   }
 }
 async function fbDone(id) {
@@ -18427,15 +18442,12 @@ async function fbDone(id) {
 function pwSheet() {
   pwOpen = true;
   $("#modal").innerHTML = `<div class="modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
-    <header class="ih"><div class="hd"><span class="wkc-k">Ditt konto</span></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
+    <header class="ih"><div class="hd"></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
     <div class="field"><label for="pwNew">Nytt lösenord</label><input class="name" id="pwNew" type="password" autocomplete="new-password" minlength="8"></div>
     <div class="field"><label for="pwNew2">Samma lösenord igen</label><input class="name" id="pwNew2" type="password" autocomplete="new-password" enterkeyhint="done"></div>
     <p class="note" id="pwMsg" style="margin:8px 0 0;color:var(--warn)">${esc(pwMsg)}</p>
     <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#pwNew");
-    x && x.focus();
-  }, 60);
+  focusIn("#pwNew");
 }
 function pwDone() {
   if (!pwOpen && !pwBusy) return;

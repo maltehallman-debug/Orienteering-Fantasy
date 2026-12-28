@@ -24,7 +24,7 @@ function lgEditSheet() {
   showSheet(
     "lgedit",
     "Ändra ligan",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Din liga</span><button class="btn" data-close="1">Stäng</button></div><h2>Ändra ligan</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Ändra ligan</h2></header>
    <div class="lge"><label for="lgeName">Namn</label><div class="lg-f"><input class="name" id="lgeName" maxlength="24" value="${esc(name)}" autocomplete="off"><button type="button" class="btn on" data-lge="name"${off}>Spara</button></div>
    ${msg ? `<p class="lge-m" role="status">${esc(msg)}</p>` : ""}
    <h3>Medlemmar</h3>${

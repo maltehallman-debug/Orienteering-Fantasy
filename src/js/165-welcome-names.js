@@ -62,10 +62,7 @@ function teamSheet() {
     <div class="field"><label for="tsTeam">Lagnamn</label><input class="name" id="tsTeam" maxlength="30" autocapitalize="words" autocomplete="off"></div>
     <p class="note" style="margin:8px 0 0;color:var(--warn)">${esc(tsMsg)}</p>
     <div class="row"><button class="btn on" id="tsSave">Spara</button></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#tsTeam");
-    x && x.focus();
-  }, 60);
+  focusIn("#tsTeam");
 }
 /* a new account made with Google has not chosen names or accepted the terms yet: ask once, before anything else */
 let gsMsg = "",
@@ -83,11 +80,7 @@ function googleSheet() {
     <label class="agree"><input type="checkbox" id="gsAgree" ${ag ? "checked" : ""}> <span>Jag är minst 13 år och godkänner <button type="button" class="linkish" data-info="terms">villkoren</button>.</span></label>
     <p class="note" style="margin:0;color:var(--warn)">${esc(gsMsg)}</p>
     <div class="row"><button class="btn on" id="gsSave" ${gsBusy ? "disabled" : ""}>${gsBusy ? "Sparar…" : "Spara och fortsätt"}</button></div></div></div>`;
-  if (!nm)
-    setTimeout(() => {
-      const x = $("#gsName");
-      x && x.focus();
-    }, 60);
+  if (!nm) focusIn("#gsName");
 }
 async function saveGoogleSheet() {
   if (gsBusy) return;

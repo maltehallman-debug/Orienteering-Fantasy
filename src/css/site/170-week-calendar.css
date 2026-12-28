@@ -1,46 +1,45 @@
-/* ---------- the week calendar (058-week-calendar.js): the top is the map, the days are a course on it ---------- */
-:is(.wkc-top,.ih){--pad:22px;margin:-22px -22px 20px;padding:20px var(--pad) 22px;color:#fff;background:radial-gradient(90% 90% at 78% 0%,#0f629e,rgba(13,89,144,0) 70%),var(--map-lines) center/900px,linear-gradient(180deg,#003c68,#002c50)}
-:is(.wkc-top,.ih) .hd:not(#_){display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;border:0;background:none}
-.wkc-k{font:700 13px/1.3 var(--font);color:#ffe74d}
-.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){background:rgba(255,255,255,.16)!important;color:#fff!important;gap:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)!important}
-.wkc-top .hd:not(#_){display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px}.wkc-top .hd>.btn{grid-column:3;grid-row:1}.wkc-t{grid-column:2;grid-row:1;text-align:center}
-.wkc-t h2:not(#_){margin:0;font:800 26px/1.1 var(--font);letter-spacing:-.03em;color:#fff}.wkc-t>span{display:block;margin-top:5px;font:500 15px/1.3 var(--font);color:var(--map-ink-2)}
-/* the wheel has no face of its own: the days lie on the map and fade away at the sides */
-.wkc-w{margin:16px calc(-1*var(--pad)) 0}
-.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
+/* ---------- the top of every sheet: a title on the white and the round close button ---------- */
+:is(.wkc-top,.ih){--pad:22px;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 14px;margin:0 0 20px}
+:is(.wkc-top,.ih) .hd:not(#_){display:contents}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;background:#edf2f6!important;box-shadow:none!important;color:#33414e!important}
+.map #modal .sheet :is(.wkc-t,.ih) h2:not(#_){grid-column:1;grid-row:1;margin:0!important;font:800 28px/1.12 var(--font);letter-spacing:-.035em;color:#002847;text-wrap:balance}
+:is(.wkc-t,.ih)>span{display:block;margin-top:4px;font:500 16px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.ih>span{grid-column:1}
+/* ---------- the week calendar (058-week-calendar.js) ---------- */
+.wkc-t{grid-column:1;grid-row:1}.wkc-top>:not(.hd){grid-column:1/-1}
+/* the wheel has no face of its own: the days lie on the white and fade away at the sides */
+.wkc-w{margin:20px calc(-1*var(--pad)) 0}
+.wkc-c{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 5%,#000 95%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 5%,#000 95%,transparent 98%)}
 .wkc-c::-webkit-scrollbar{display:none}.wkc-c.held{scroll-snap-type:none;cursor:grabbing}
 .wkc-wk{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 0 0}
-.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:var(--map-ink-2);-webkit-tap-highlight-color:transparent}
+.wkc-d{position:relative;display:grid;justify-items:center;gap:9px;padding:0 0 22px;color:#7b8894;-webkit-tap-highlight-color:transparent}
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
-.wkc-d.race{color:#fff}.wkc-d.race b{border:3px solid #ffe74d;font-size:23px;box-shadow:0 0 18px rgba(255,231,77,.3)}
-.wkc-d.leg::before{content:"";position:absolute;top:40px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:#ffe74d;transform-origin:0 50%}
-.wkc-d.leg:not(.race)::before{right:calc(50% + 15px);width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg::before{width:calc(100% - 35px)}.wkc-d.leg:not(.race)+.leg:not(.race)::before{width:calc(100% - 30px)}
-.wkc-d.now i{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.wkc-d.lock b{background:#fff;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#fff}.wkc svg{width:15px;height:15px;display:block}
+.wkc-d.race i{color:#002847}.wkc-d.race b{background:#003c68;color:#fff;font-size:22px}
+.wkc-d.leg::before{content:"";position:absolute;top:41px;right:50%;width:100%;height:2px;background:#003c68;transform-origin:0 50%}
+.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffd91f}.wkc-d.now:not(.race) b{color:#002847}
+.wkc-d.lock:not(.race) b{background:#e6edf3;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#003c68}.wkc svg{width:15px;height:15px;display:block}
 /* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
-.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;opacity:0}.wkc-dots i:first-child{background:#ffe74d;opacity:1}
-.wkc-lk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:21px;margin:16px 0 0;font:500 15px/1.35 var(--font);color:#fff}.wkc-lk svg{flex:none}.wkc-lk b{color:#ffe74d;font-weight:700;white-space:nowrap}
-/* below: white slabs, as thick as the boxes on the pages */
-.wkc-b{padding:14px 18px;border-radius:20px;background:linear-gradient(180deg,#fff 60%,#f1f5f9);box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.09),0 5px 0 var(--d-card),0 14px 20px -8px rgba(0,34,62,.26)}
-.wkc-day{margin-bottom:20px;scroll-margin:20px}.wkc-day h3:not(#_){margin:0 0 4px;font:700 14px/1.3 var(--font);letter-spacing:0;color:#003c68}.wkc-day h3 span{font-weight:500;color:var(--ds-ink-2,#5b6773)}
-.wkc-day ul{list-style:none;margin:0;padding:0}.wkc-day li{display:flex;align-items:center;gap:14px;padding:8px 0}.wkc-day li+li{border-top:1px solid var(--line)}.wkc-day li>div{flex:1;min-width:0}
-.wkc-day li b{display:block;font:700 17px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
+.wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7b8894;opacity:0}.wkc-dots i:first-child{background:#003c68;opacity:1}
+.wkc-lk{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#f1f5f8;font:500 15px/1.35 var(--font);color:#33414e}.wkc-lk:empty{display:none}.wkc-lk svg{flex:none;color:#003c68}.wkc-lk span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;flex:1}.wkc-lk b{color:#002847;font-weight:700;white-space:nowrap}
+/* below: the days as in a diary, the date to the left and its races to the right */
+.wkc-day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);scroll-margin:20px}.wkc-day:first-child{border-top:0}
+.wkc-day h3:not(#_){display:grid;justify-items:center;align-content:start;gap:3px;margin:0;padding-top:7px;letter-spacing:0}.wkc-day h3 span{font:600 13px/1 var(--font);color:#5b6773}.wkc-day h3 b{font:700 30px/1 "Barlow Condensed",var(--font);color:#002847}
+.wkc-day ul{display:grid;gap:8px;list-style:none;margin:0;padding:0}.wkc-day li{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:10px 14px 10px 20px;border-radius:14px;background:#f1f5f8}.wkc-day li>div{flex:1;min-width:0}
+.wkc-day li::before{content:"";position:absolute;left:8px;top:11px;bottom:11px;width:4px;border-radius:2px;background:#003c68}
+.wkc-day li b{display:block;font:700 16px/1.3 var(--font);color:#002847;text-wrap:pretty}.wkc-day li div>span{display:block;margin-top:2px;font:500 14px/1.35 var(--font);color:var(--ds-ink-2,#5b6773)}.wkc-day a{color:inherit;text-decoration:none}.wkc-x{margin-left:8px;color:#8a5a00;font-style:normal}
 .wkc-me{flex:none;display:flex;align-items:center}.wkc-me .av{--s:30px;flex:none;box-shadow:0 0 0 2px #fff}.wkc-me .av+.av{margin-left:-10px}.wkc-me i{margin-left:6px;font:700 13px/1 var(--font);color:#003c68}
 .wkc-no{display:grid;gap:5px;padding:14px 0 6px;text-align:center}.wkc-no b{font:700 18px/1.3 var(--font);color:#002847}.wkc-no span{font:500 15px/1.4 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc .ad-ln{margin:22px 0 4px}
 .wkc-h:not(#_){margin:26px 0 8px;font:800 19px/1.2 var(--font);letter-spacing:-.02em}
-.wkc-l{padding-block:4px}.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:14px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
+.wkc-l button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:15px 0;border:0;background:none;cursor:pointer;text-align:left;font:500 15px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
 .wkc-l button+button{border-top:1px solid var(--line)}.wkc-l b{font:700 16px/1.3 var(--font);color:#002847}.wkc-l span{white-space:nowrap}.wkc-l button:active{opacity:.6}
-.wkc :is(button,a):focus-visible{outline:3px solid #ffe74d;outline-offset:2px;border-radius:14px}.wkc>:not(.wkc-top) :is(button,a):focus-visible,.wkc-l button:focus-visible{outline-color:#003c68}
+.wkc :is(button,a):focus-visible{outline:3px solid #003c68;outline-offset:2px;border-radius:14px}
 @media (hover:hover) and (pointer:fine){.wkc-l button:hover b,.wkc-day a:hover{text-decoration:underline;text-underline-offset:3px}}
 /* as tall whichever week it shows, so the wheel stays under the thumb */
 #modal .sheet:has(.wkc){height:min(760px,88vh);height:min(760px,88dvh)}
 @media (max-width:640px){#modal .sheet:has(.wkc){height:88dvh}
-  :is(.wkc-top,.ih){--pad:16px;margin:-26px -16px 14px;padding-top:30px}
-  /* the handle is seen on the map and on the white */
-  #modal .sheet:has(.wkc,.ih){background:linear-gradient(#0f5388,#0f5388) 0 0/100% 40px no-repeat local,#fff!important}#modal .sheet:has(.wkc,.ih)::before{background:rgba(158,184,208,.9)}}
-@media (prefers-reduced-motion:no-preference){.wkc-day.hit{animation:wkcHit .5s ease-out}}
-@keyframes wkcHit{40%{translate:0 3px;box-shadow:inset 0 0 0 2px #0d6fb5,0 2px 0 var(--d-card),0 8px 12px -8px rgba(0,34,62,.26)}}
+  :is(.wkc-top,.ih){--pad:16px;margin-top:2px}}
+@media (prefers-reduced-motion:no-preference){.wkc-day.hit li{animation:wkcHit .6s ease-out}}
+@keyframes wkcHit{35%{background:#cfe0ee}}
 /* the same round button closes the runner's profile */
 .map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
 .map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}

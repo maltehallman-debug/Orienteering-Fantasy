@@ -52,13 +52,16 @@
 .rl-l .ii:not(#_){box-sizing:border-box;width:42px;height:42px;padding:10px;border-radius:13px;color:#ffe74d;background:var(--d-navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge)}
 .rl-l:focus-visible,.ih-b :is(summary,button):focus-visible{outline:3px solid #003c68;outline-offset:2px}
 
-/* ---------- the sheets about the rules (110-leagues-rules-info.js): the title stands on the map, as in the week calendar ---------- */
-.ih h2:not(#_){margin:6px 0 0;font:800 29px/1.08 var(--font);letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.ih-n{display:flex;gap:8px;margin:18px calc(var(--pad)*-1) -6px;padding:2px var(--pad) 8px;overflow-x:auto;scrollbar-width:none}.ih-n::-webkit-scrollbar{display:none}
-.ih-n button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:99px;font:600 14px/1 var(--font);color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,20,40,.55);cursor:pointer;transition:translate .12s,box-shadow .12s}
-.ih-n button:active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.ih-n [aria-current]{color:#002847;background:var(--d-gold);box-shadow:inset 0 1px 0 #fff,0 2px 0 #a98600}
-.ih-n button:focus-visible{outline:3px solid #fff;outline-offset:1px}
-.ih-l{display:grid;gap:11px}.ih-l+.ih-l{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+/* ---------- the sheets about the rules (110-leagues-rules-info.js): the names of the others under the title ---------- */
+/* the menu: plain rows in two groups */
+.ih-m .ih-l{padding:4px 16px;border-radius:18px;background:#f1f5f8}.ih-m .ih-l+.ih-l{margin-top:14px}
+.ih-m .rl-l:not(#_){grid-template-columns:24px minmax(0,1fr) 18px;gap:16px;min-height:58px;padding:0;border-radius:0;background:none;box-shadow:none}.ih-m .rl-l+.rl-l{border-top:1px solid #dbe3ea}.ih-m .rl-l:active{translate:none;opacity:.55}
+.ih-m .rl-l .ii:not(#_#_){width:24px;height:24px;padding:0;color:#003c68;background:none;box-shadow:none}
+.ih-n{grid-column:1/-1;display:flex;gap:8px;margin:16px calc(var(--pad)*-1) 0;padding:3px var(--pad);overflow-x:auto;scrollbar-width:none}.ih-n::-webkit-scrollbar{display:none}
+.ih-n button{flex:none;min-height:38px;padding:0 15px;border:0;border-radius:99px;font:600 14px/1 var(--font);color:#33414e;background:#edf2f6;cursor:pointer;transition:background .15s,color .15s}
+.ih-n button:active{background:#dbe4ec}.ih-n [aria-current]:not(#_){color:#fff;background:#003c68}
+.ih-n button:focus-visible{outline:3px solid #003c68;outline-offset:1px}
+.ih-l{display:grid}
 .ih-b{margin:0;color:#1d2a36}.ih-b>p,.ih-b details p{max-width:66ch;margin:0 0 12px;font:500 16px/1.55 var(--font);color:#33414e;text-wrap:pretty}.ih-b b{color:#002847}
 .ih-b h3:not(#_){margin:30px 0 10px;font:800 20px/1.2 var(--font);letter-spacing:-.02em;color:#002847;scroll-margin-top:24px}.ih-b h3:focus{outline:0}
 .ih-b ul,.ih-b ol{list-style:none;margin:0;padding:0}
@@ -85,13 +88,24 @@
 .ih-b.legal h3:not(#_){font-size:18px;margin:28px 0 8px}.ih-b.legal p{color:#33414e}
 .ih-b.legal .note:not(#_){font:600 15px/1.45 var(--font);color:#4d5a67}
 .ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
+/* fields in a sheet: a soft grey face, no edge */
+.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f1f5f8!important;box-shadow:none!important}
+/* "Tipsa oss" (180-auth-feedback.js): what it is about on one track, the white thumb slides to it */
+.fbkind{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:4px;border-radius:16px;background:#e9eff4}
+.fbkind::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,34,62,.16),0 4px 10px -2px rgba(0,34,62,.18);transition:transform .32s cubic-bezier(.3,1.15,.4,1)}
+.fbkind:has(:nth-child(2)[aria-checked=true])::before{transform:translateX(100%)}.fbkind:has(:nth-child(3)[aria-checked=true])::before{transform:translateX(200%)}
+.fbkind button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 6px;border:0;border-radius:12px;background:none;font:700 15px/1 var(--font);color:#5b6773;cursor:pointer;transition:color .2s}.fbkind [aria-checked=true]{color:#002847}
+.fbkind i{display:grid}.fbkind svg{width:21px;height:21px}
+#fbText:not(#_){display:block;width:100%;min-height:168px;padding:16px!important;border-radius:16px!important;font:500 16px/1.5 var(--font);resize:none}
+#fbMsg{margin:10px 0 0;color:var(--warn)}#fbMsg:empty{display:none}.ih-b #fbSend{width:100%;min-height:54px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.fbkind::before{transition:none}}
 @media (max-width:640px){.ih-b #rmSend{flex:1 1 100%;min-height:52px}}
-@media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:rgba(255,255,255,.24)}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
+@media (hover:hover) and (pointer:fine){.ih-n button:not([aria-current]):hover{background:#dfe8ef}.ih-b summary:hover,.ih-toc button:hover{text-decoration:underline;text-underline-offset:4px}.rl-x[aria-pressed=false]:hover{background:rgba(255,255,255,.2)}}
 
 @media (prefers-reduced-motion:no-preference){
   .rl-out li em{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
   .ih-b details::details-content{height:0;overflow:clip;opacity:0;transition:height .38s cubic-bezier(.2,.9,.3,1),opacity .25s,content-visibility .38s allow-discrete}.ih-b details[open]::details-content{height:auto;opacity:1}
-  .turn :is(.ih h2,.ih .wkc-k,.ih-b){animation:ihTurn .42s cubic-bezier(.2,.9,.3,1) backwards}.turn .ih-b{animation-delay:.05s}
+  .turn :is(.ih h2,.ih-b){animation:ihTurn .42s cubic-bezier(.2,.9,.3,1) backwards}.turn .ih-b{animation-delay:.05s}
   .ih-scale li{animation:ihUp .5s cubic-bezier(.2,1.2,.4,1) calc(.12s + var(--k)*.07s) backwards;transform-origin:50% 100%}
   /* the drawings and the course are made as they come into view, and follow the finger */
   @supports (animation-timeline:view()){

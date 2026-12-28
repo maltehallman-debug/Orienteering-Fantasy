@@ -56,7 +56,7 @@ function appSheet() {
   showSheet(
     "app",
     "Lägg till appen",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Lägg till appen</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Lägg till appen</h2></header>
    <ol class="aps">${appSteps()
      .map(
        ([ic, h, p]) =>
@@ -105,7 +105,7 @@ function rivalSheet() {
   showSheet(
     "rival",
     "Välj din rival",
-    `<header class="ih"><div class="hd"><span class="wkc-k">Duell</span><button class="btn" data-close="1">Stäng</button></div><h2>Välj din rival</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Välj din rival</h2></header>
    <div class="riv">${L.length > 7 ? `<label class="mk-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="rivQ" placeholder="Sök lag eller manager" aria-label="Sök lag eller manager" autocomplete="off" autocorrect="off"></label>` : ""}${L.length ? `<ul>${list}</ul>` : none}</div>`,
   );
 }

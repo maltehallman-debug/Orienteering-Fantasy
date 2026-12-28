@@ -1,5 +1,5 @@
 /* ---------- the week calendar (a sheet; look in 170-week-calendar.css) ----------
-   On top, on the map: the round, its seven days on a wheel, and when it locks. The wheel holds every day from this week to the
+   On top: the round, its seven days on a wheel, and when it locks. The wheel holds every day from this week to the
    end of the season; it turns with a finger and stops on whole weeks. A day with races is a control on a course.
    Below: the races day by day, with the own runners who have entered, and the rounds that come next. */
 const WK_LOCK =
@@ -59,7 +59,7 @@ function wkNext(r) {
   const L = [];
   for (let q = r + 1; q < E.R && L.length < 4; q++) if (!D.rounds[q].skip) L.push(q);
   if (!L.length) return "";
-  return `<h3 class="wkc-h">Kommande omgångar</h3><div class="wkc-b wkc-l">${L.map((q) => {
+  return `<h3 class="wkc-h">Kommande omgångar</h3><div class="wkc-l">${L.map((q) => {
     const rd = D.rounds[q];
     return `<button type="button" data-week="${q}"><b>${rd.launch ? "Sverigepremiären" : rdName(rd)}</b><span>${rd.launch && D.launch ? launchDates() : dspan(rd.start, rd.end)}</span></button>`;
   }).join("")}</div>`;
@@ -72,7 +72,7 @@ function wkBody(r) {
       ? [...new Set(c.map((x) => x.date))]
           .map(
             (d) =>
-              `<section class="wkc-b wkc-day" id="wkd-${d}"><h3>${wkCap(dayName(d))} <span>${dshort(d)}</span></h3><ul>${c
+              `<section class="wkc-day" id="wkd-${d}"><h3 aria-label="${wkCap(dayName(d))} ${dshort(d)}"><span>${wkCap(dayName(d)).slice(0, 3)}</span><b>${+d.slice(8)}</b></h3><ul>${c
                 .filter((x) => x.date === d)
                 .map((x) => wkRace(x, r))
                 .join("")}</ul></section>`,
@@ -88,7 +88,7 @@ const wkTitle = (r) => {
 const wkLock = (r) =>
   D.rounds[r].skip
     ? ""
-    : `${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Laget låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span>`;
+    : `${WK_LOCK}<span>${hasStarted(r) ? "Lagen är låsta" : `Låses ${lockText(r).replace(/ \d+ \S+ kl/, " kl")} <b>${wkLeft(r)}</b>`}</span>`;
 /* the seven days of a week on the wheel */
 function wkStrip(r) {
   const rd = D.rounds[r],

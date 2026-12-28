@@ -274,7 +274,7 @@ function chipSheet() {
   showSheet(
     "chips",
     "Chips",
-    `<header class="ih"><div class="hd"><span class="wkc-k">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span><button class="btn" data-close="1">Stäng</button></div><h2>Chips</h2></header>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Chips</h2><span class="wkc-k">${E.CHIPS.filter((c) => !state.chips[c]).length} av ${E.CHIPS.length} kvar</span></header>
    <div class="chm">${E.CHIPS.map((c) => {
      const used = state.chips[c],
        on = plan.chip === c,

@@ -49,35 +49,49 @@ const FBK = {
   idea: ["💡", "Idé", "Vad skulle göra spelet bättre?"],
   other: ["💬", "Annat", "Skriv vad du vill."],
 };
+/* the field of a sheet that has just opened. Not on a touch screen (the keyboard would cover the sheet), and not before the sheet
+   stands still: the browser scrolls to a field that gets the focus, and the sheet jumped up instead of sliding */
+function focusIn(id) {
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) setTimeout(() => $(id)?.focus({ preventScroll: true }), 420);
+}
 function fbSheet() {
-  const t = ($("#fbText") || {}).value;
-  $("#modal").innerHTML = `<div class="modal" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="Tipsa oss">
-    <header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b"><p>Det du skickar går direkt till oss som gör spelet.</p>
+  showSheet(
+    "feedback",
+    "Tipsa oss",
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Tipsa oss</h2></header><div class="ih-b">
     <div class="fbkind" role="radiogroup" aria-label="Vad gäller det?">${Object.entries(FBK)
       .map(
         ([k, [ic, l]]) =>
           `<button type="button" role="radio" aria-checked="${fbKind === k}" data-fbkind="${k}"><i aria-hidden="true">${DX ? dxFbIc(k) : ic}</i>${l}</button>`,
       )
       .join("")}</div>
-    <div class="field"><label for="fbText">Ditt tips</label><textarea class="name" id="fbText" maxlength="4000" rows="5" placeholder="${FBK[fbKind][2]}">${esc(t || "")}</textarea></div>
-    <p class="note" id="fbMsg" style="margin:8px 0 0;color:var(--warn)">${esc(fbMsg)}</p>
-    <div class="row"><button class="btn go" id="fbSend" ${fbBusy ? "disabled" : ""}>${fbBusy ? "Skickar…" : "Skicka"}</button></div></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#fbText");
-    x && x.focus();
-  }, 60);
+    <textarea class="name" id="fbText" aria-label="Ditt tips" maxlength="4000" rows="6" placeholder="${FBK[fbKind][2]}"></textarea>
+    <p class="note" id="fbMsg" role="status"></p>
+    <button class="btn go" id="fbSend">Skicka</button></div>`,
+  );
+  fbState();
+  focusIn("#fbText");
+}
+/* what the open sheet says: the text that is being written is never touched */
+function fbState() {
+  const m = $("#fbMsg"),
+    b = $("#fbSend");
+  if (m) m.textContent = fbMsg;
+  if (!b) return;
+  b.disabled = fbBusy;
+  b.textContent = fbBusy ? "Skickar…" : "Skicka";
 }
 async function sendFb() {
   if (fbBusy || !cloud.sb || !cloud.uid) return;
   const m = (($("#fbText") || {}).value || "").trim();
   if (m.length < 3) {
     fbMsg = "Skriv lite mer, så att vi förstår.";
-    fbSheet();
+    fbState();
     return;
   }
   fbBusy = true;
   fbMsg = "";
-  fbSheet();
+  fbState();
   const ctx = `${TABS_SV[tab] || tab} · ${innerWidth}×${innerHeight} · ${navigator.userAgent}`.slice(0, 500);
   try {
     const q = await cloud.sb.from("feedback").insert({ kind: fbKind, message: m.slice(0, 4000), context: ctx });
@@ -89,7 +103,7 @@ async function sendFb() {
   } catch (e) {
     fbBusy = false;
     fbMsg = "Kunde inte skicka just nu. Försök igen om en stund.";
-    fbSheet();
+    fbState();
   }
 }
 async function fbDone(id) {
@@ -101,15 +115,12 @@ async function fbDone(id) {
 function pwSheet() {
   pwOpen = true;
   $("#modal").innerHTML = `<div class="modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Välj ett nytt lösenord">
-    <header class="ih"><div class="hd"><span class="wkc-k">Ditt konto</span></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
+    <header class="ih"><div class="hd"></div><h2>Välj ett nytt lösenord</h2></header><div class="ih-b"><p>Minst 8 tecken. Sedan är du inloggad som vanligt.</p>
     <div class="field"><label for="pwNew">Nytt lösenord</label><input class="name" id="pwNew" type="password" autocomplete="new-password" minlength="8"></div>
     <div class="field"><label for="pwNew2">Samma lösenord igen</label><input class="name" id="pwNew2" type="password" autocomplete="new-password" enterkeyhint="done"></div>
     <p class="note" id="pwMsg" style="margin:8px 0 0;color:var(--warn)">${esc(pwMsg)}</p>
     <div class="row"><button class="btn on" id="pwSave" ${pwBusy ? "disabled" : ""}>${pwBusy ? "Ett ögonblick…" : "Spara lösenordet"}</button><button class="btn" id="pwLater">Senare</button></div></div></div></div>`;
-  setTimeout(() => {
-    const x = $("#pwNew");
-    x && x.focus();
-  }, 60);
+  focusIn("#pwNew");
 }
 function pwDone() {
   if (!pwOpen && !pwBusy) return;

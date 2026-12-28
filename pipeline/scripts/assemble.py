@@ -52,7 +52,7 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;color:#002847;margin:32
 def build_legal(page, key):
     """The terms or the privacy policy as a plain page, from the same text as the sheet in the game, so it can be
     linked from outside (Google's sign-in review asks for both) and read without the app or a login."""
-    m = re.search(r'body\.' + key + r'\s*=\s*\(\)\s*=>\s*hd\("([^"]+)",\s*"[^"]*"\)\s*\+\s*`(.*?)`;', page, re.S)
+    m = re.search(r'body\.' + key + r'\s*=\s*\(\)\s*=>\s*hd\("([^"]+)"\)\s*\+\s*`(.*?)`;', page, re.S)
     assert m, f"the text of the sheet '{key}' was not found in src/js"
     title, body = m.groups()
     const = lambda name: re.search(r'const ' + name + r'\s*=\s*"([^"]*)"', page).group(1)

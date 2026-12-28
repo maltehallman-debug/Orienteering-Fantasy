@@ -65,7 +65,7 @@ function infoMenu() {
   showSheet(
     "infomenu",
     "Regler och villkor",
-    `<div class="ih-m"><header class="ih"><div class="hd"><span class="wkc-k">Fantasy Orientering</span><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
+    `<div class="ih-m"><header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Regler och villkor</h2></header>
    <div class="ih-l">${it('data-gorules="1"', "rules", "Så funkar det")}${it('data-info="points"', "sum", "Så räknas poängen")}${it('data-info="more"', "chip", "Chips, nivåer och ligor")}${it('data-info="data"', "data", "Om datan")}</div>
    <div class="ih-l">${it('data-info="terms"', "terms", "Användarvillkor")}${it('data-info="privacy"', "privacy", "Integritetspolicy")}${it('data-info="contact"', "contact", "Kontakt och anmälan")}</div></div>`,
   );
@@ -97,15 +97,15 @@ const INFO_TABS = [
 ];
 function infoSheet(k) {
   if (!INFO_TABS.some(([i]) => i === k)) k = "points";
-  const hd = (t, e) =>
-    `<header class="ih"><div class="hd"><span class="wkc-k">${e}</span><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
+  const hd = (t) =>
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>${t}</h2><nav class="ih-n" aria-label="Regler och villkor">${INFO_TABS.map(([i, l]) => `<button type="button" data-info="${i}"${i === k ? ' aria-current="page"' : ""}>${l}</button>`).join("")}</nav></header>`;
   /* one part of the formula: what it is worth stands to the right */
   const li = (h, v, p) => `<li><b>${h}</b><strong>${v}</strong><p>${p}</p></li>`,
     dl = (h, p) => `<details><summary>${h}</summary><p>${p}</p></details>`,
     n = (x) => x.toLocaleString("sv-SE");
   const body = {
     points: () =>
-      hd("Så räknas poängen", "Regler") +
+      hd("Så räknas poängen") +
       `<div class="info ih-b"><ol class="ih-scale" aria-label="Vad ett lopp brukar ge">${[
         ["−1", "Fel&shy;stämpling"],
         ["1", "I mål"],
@@ -128,7 +128,7 @@ function infoSheet(k) {
   <h3>Klassbetyg</h3>${MAP ? `<div class="ih-cr" aria-hidden="true"><i></i><span style="--x:0">40</span><span style="--x:.27">56</span><span style="--x:1">99</span></div><p>Siffran på kortet visar löparens plats i sin egen klass: den bästa har 99, en löpare mitt i klassen ungefär 56. När poängen räknas jämförs löparen i stället med alla damer eller alla herrar.</p>` : ""}
   <p>Varje löpares klassbetyg bygger på hur snabbt hen springer jämfört med resten av fältet, justerat för hur starkt fältet var, i alla ${D.events.length} lopp i datan. Det avgör hur mycket en slagen löpare är värd.</p><p>Klassbetyget används bara för att räkna poäng. Priserna använder det aldrig, de bygger bara på resultat från före omgången.</p></div>`,
     more: () =>
-      hd("Chips, nivåer och ligor", "Regler") +
+      hd("Chips, nivåer och ligor") +
       `<div class="info ih-b"><h3>Chips</h3><p>Varje chip kan användas en gång, och ett per omgång.</p><ul class="ih-c chm">${E.CHIPS.map((c) => `<li class="cc">${chipCard(c)}</li>`).join("")}</ul>
   <h3>Nivåer</h3><ul class="ih-t"><li class="g"><b>Guld</b><span>från ${fm(D.tiers[0])}</span></li><li class="s"><b>Silver</b><span>från ${fm(D.tiers[1])}</span></li><li class="b"><b>Brons</b><span>under ${fm(D.tiers[1])}</span></li></ul>
   <p>Nivån följer priset och priset följer formen, så en löpare kan flytta upp eller ner en nivå. Löpare säljs till dagens pris.</p>
@@ -140,7 +140,7 @@ function infoSheet(k) {
   ${dl("När laget låses", `Din trupp sparas av sig själv och låses kvällen före veckans första stora tävling, kl 20:00. Är den inte komplett spelar din senaste kompletta trupp. Säsongen pågår ${dshort(D.rounds[LIVE].start)} till ${dshort(D.rounds[E.R - 1].end)}.`)}
   ${dl("Ligor", "Andra managers ser ditt lag och dina poäng när en omgång har startat, aldrig innan.")}</div>`,
     data: () =>
-      hd("Om datan", "Data") +
+      hd("Om datan") +
       `<div class="info ih-b"><ul class="ih-k"><li><b>${n(D.events.length)}</b><span>lopp sedan ${dshort(D.events[0].date)}</span></li><li><b>${n(D.runners.filter((x) => x.p).length)}</b><span>löpare med minst 3 starter</span></li><li><b>${dshort(D.asof)}</b><span>senaste resultatet</span></li></ul>
   ${dl("Vilka lopp räknas?", `D/H 16–21-resultat från ${D.events.length} lopp mellan ${dshort(D.events[0].date)} och ${dshort(D.events[D.events.length - 1].date)}, varje klass med minst 3 i mål. Bara riktiga tävlingar räknas: riktiga H/D 16-, 18-, 20- och 21-klasser (vanliga eller elit), minst två av åldersgrupperna i loppet (en för mästerskap), och inga klubbmästerskap, träningstävlingar, ungdomsserier, MTBO eller OL-skytte. Stafetter räknas på lagets resultat; patrull och sammanlagt räknas inte.`)}
   ${dl("Var kommer resultaten ifrån?", "Från liveresultat.orientering.se, där arrangörerna publicerar sina resultat, och bara för svenska lopp. En grön ✓ visar en löpare som är anmäld till ett lopp den här veckan.")}
@@ -154,7 +154,7 @@ function infoSheet(k) {
   /* ---------- terms, privacy and the contact point ---------- */
   const lk = (k, t) => `<button class="linkish" data-info="${k}">${t}</button>`;
   body.terms = () =>
-    hd("Användarvillkor", "Villkor") +
+    hd("Användarvillkor") +
     `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}. Genom att skapa ett konto godkänner du villkoren.</p>
   <h3>1. Om tjänsten</h3><p>Fantasy Orientering är ett gratis, ideellt fanprojekt som drivs av Malte Hallman som privatperson. Det har ingen koppling till Svenska Orienteringsförbundet (Svensk Orientering), liveresultat.orientering.se eller någon klubb eller arrangör, och är inte godkänt av dem. Namn och varumärken som nämns tillhör sina ägare.</p>
@@ -168,7 +168,7 @@ function infoSheet(k) {
   <h3>9. Ändringar och lag</h3><p>Villkoren kan ändras. Vid större ändringar meddelar vi det i spelet. Svensk lag gäller.</p>
   <p>${lk("privacy", "Integritetspolicy")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.privacy = () =>
-    hd("Integritetspolicy", "Integritet") +
+    hd("Integritetspolicy") +
     `<div class="info ih-b legal">
   <p class="note">Gäller från ${LEGAL_DATE}.</p>
   <h3>Personuppgiftsansvarig</h3><p>${CONTROLLER} Frågor och begäranden skickas via ${lk("contact", "kontaktformuläret")}.</p>
@@ -185,7 +185,7 @@ function infoSheet(k) {
   <p>Inga automatiska beslut med rättslig verkan fattas om dig. Uppgifterna används inte för reklam eller profilering.</p>
   <p>${lk("terms", "Användarvillkor")} · ${lk("contact", "Kontakt och anmälan")}</p></div>`;
   body.contact = () =>
-    hd("Kontakt och anmälan", "Kontakt") +
+    hd("Kontakt och anmälan") +
     `<div class="info ih-b"><p>Här kan du be att en löpare tas bort, anmäla ett namn eller en bild, fråga om dina personuppgifter eller kontakta oss om något annat. Inget konto behövs. Vi läser allt och svarar om du lämnar en kontaktuppgift.</p>
    <div class="field"><label for="rmKind">Gäller</label><select class="name" id="rmKind">${[
      ["runner", "Ta bort en löpare ur spelet"],
