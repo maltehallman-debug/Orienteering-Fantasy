@@ -100,6 +100,7 @@ let sortChosen = false,
   confirmMode = false,
   mgrName = "",
   myTeam = "",
+  nameNew = {} /* {name, team}: typed on this device and not on the account yet; nothing else may change the account's names */,
   myAv = null,
   avBusy = false,
   avMsg = "",
@@ -233,6 +234,7 @@ try {
     mgrName = s.name || "";
     myTeam = s.team || "";
     localTs = s.ts || 0;
+    nameNew = s.nameNew || {};
     myLeagues = s.leagues || [];
     myLgn = s.lgn || {};
     viewRound = Math.max(0, state.round - 1);
@@ -253,6 +255,7 @@ const blob = () => ({
   name: mgrName,
   team: myTeam,
   ts: localTs,
+  nameNew,
   leagues: myLeagues,
   lgn: myLgn,
   sets: mySets,
@@ -268,6 +271,7 @@ function resetLocal() {
   syncMsg = "";
   mgrName = "";
   myTeam = "";
+  nameNew = {};
   myAv = null;
   avMsg = "";
   myLeagues = [];

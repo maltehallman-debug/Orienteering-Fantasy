@@ -131,6 +131,7 @@ function saveTeamSheet() {
     return teamSheet();
   }
   myTeam = v;
+  nameNew.team = 1;
   tsMsg = "";
   $("#modal").innerHTML = "";
   save();
@@ -200,10 +201,12 @@ async function saveRename() {
     if (up.name) {
       mgrName = up.name;
       myPf.name = up.name;
+      delete nameNew.name;
     }
     if (up.team) {
       myTeam = up.team;
       myPf.team = up.team;
+      delete nameNew.team;
     }
     myFlag = null;
     rnF = { name: "", team: "" };

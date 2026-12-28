@@ -16,14 +16,21 @@ async function pushCloud() {
     const nm = (mgrName || "Manager").slice(0, 24),
       tm = myTeam.trim().slice(0, 30) || null,
       up = {};
-    /* only what was changed here: a phone that still has the old names must not write them over the new ones */
-    if (nameOk(nm) && nm !== myPf.name) up.name = nm;
-    if (nameOk(tm) && tm !== myPf.team) up.team = tm;
+    /* only a name that was typed here, or that the account lacks: a copy of the game with the old names must never write them over
+       the new ones (on an iPhone the installed app and Safari are two copies) */
+    if (nameOk(nm) && nm !== myPf.name && (nameNew.name || !myPf.name)) up.name = nm;
+    if (nameOk(tm) && (tm || "") !== myPf.team && (nameNew.team || !myPf.team)) up.team = tm;
     if (Object.keys(up).length) {
       const p = await cloud.sb.from("profiles").update(up).eq("id", cloud.uid);
       if (p.error) throw p.error;
-      Object.assign(myPf, up);
+      if ("name" in up) myPf.name = up.name;
+      if ("team" in up) myPf.team = up.team || "";
     }
+    /* what the account has now is no longer new, unless it was changed again on the way */
+    const had = Object.keys(nameNew).length;
+    if ((mgrName || "Manager").slice(0, 24) === myPf.name) delete nameNew.name;
+    if (myTeam.trim().slice(0, 30) === myPf.team) delete nameNew.team;
+    if (had && !Object.keys(nameNew).length) localStorage.setItem(KEY, JSON.stringify(blob()));
     const rows = Object.entries(rounds).map(([k, v]) => ({ user_id: cloud.uid, round: +k, pts: v, updated_at: new Date().toISOString() }));
     if (rows.length) {
       const r = await cloud.sb.from("scores").upsert(rows);
@@ -309,12 +316,29 @@ function watchLeague(code) {
   leagueUnsubs[code] = () => clearInterval(iv);
 }
 let startSet = false;
+/* a page that has been open in the background shows the names the account has now */
+async function freshNames() {
+  try {
+    const q = await cloud.sb.from("profiles").select("name,team").eq("id", cloud.uid).maybeSingle(),
+      p = q.data;
+    if (q.error || !p || !cloud.ready) return;
+    myPf = { name: p.name || "", team: p.team || "" };
+    const nm = nameNew.name ? mgrName : p.name || mgrName,
+      tm = nameNew.team ? myTeam : p.team || myTeam;
+    if (nm === mgrName && tm === myTeam) return;
+    mgrName = nm;
+    myTeam = tm;
+    localStorage.setItem(KEY, JSON.stringify(blob()));
+    render();
+  } catch (e) {}
+}
 async function onSession(session) {
   authWait = false;
   if (session && session.user && cloud.ready && cloud.uid === session.user.id) {
     render();
+    freshNames();
     return;
-  } /* token refresh: same account, already loaded */
+  } /* back on the page or a new token: same account, already loaded */
   Object.keys(leagueUnsubs).forEach((c) => {
     try {
       leagueUnsubs[c]();
@@ -364,7 +388,7 @@ async function onSession(session) {
     ]);
     if (sv.error || pf.error || mb.error) throw new Error("load");
     const v = sv.data && sv.data.state,
-      newer = mine && localTs > ((v && v.ts) || 0); /* this device has something the account has not got yet */
+      typed = nameNew.name ? mgrName : ""; /* v.name below would hide it */
     /* the account's save wins over a game played signed out; between two copies of the same account's game, the newer one wins */
     if (v && v.ver !== 5) {
       mgrName = v.name || mgrName;
@@ -399,11 +423,9 @@ async function onSession(session) {
     if (pf.data) {
       myFlag = pf.data.name_flag || null;
       myPf = { name: pf.data.name || "", team: pf.data.team || "" };
-      /* the names on the account count, unless they were changed here since */
-      if (!newer) {
-        mgrName = pf.data.name || mgrName;
-        myTeam = pf.data.team || myTeam;
-      }
+      /* the names on the account count, unless they were typed here and have not got there yet */
+      mgrName = typed || pf.data.name || mgrName;
+      if (!nameNew.team) myTeam = pf.data.team || myTeam;
       if (!myTeam && pf.data.team) myTeam = pf.data.team;
       if (!myTeam && session.user.user_metadata && session.user.user_metadata.team)
         myTeam = String(session.user.user_metadata.team).slice(0, 30);

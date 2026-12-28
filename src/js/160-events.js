@@ -851,11 +851,13 @@ document.addEventListener("input", (ev) => {
   }
   if (t.id === "mgrName") {
     mgrName = t.value.slice(0, 24);
+    nameNew.name = 1;
     nameNote();
     save();
   }
   if (t.id === "teamName") {
     myTeam = t.value.slice(0, 30);
+    nameNew.team = 1;
     nameNote();
     save();
   }
