@@ -46,7 +46,7 @@ function teamView() {
     `<span class="th-t" style="--w:${nameEm(tn + " 2")}"><b>${esc(tn)} ${n}</b><span class="x${n > 1 ? " b" : ""}">×${n > 1 ? 1 : 2}</span></span>`;
 
   return `<div class="two"><div class="sq-col"><div class="panel squad-panel">
-   <h2 style="margin-top:0">Din trupp</h2>
+   <h2 class="sq-h" style="margin-top:0">Din trupp<button type="button" class="sq-i" data-tour="1" aria-label="Så spelar du"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.6M12 7.4v.1"/></svg></button></h2>
    <div class="squadwrap">
    <div class="teamhead">${th(1)}</div>
    <div class="squad ab sq-a">${teamRows(A, AS, "A", 0)}</div>

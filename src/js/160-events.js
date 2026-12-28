@@ -35,6 +35,10 @@ document.addEventListener("click", (ev) => {
     phMsg = "";
     return;
   }
+  if (d.tour) {
+    tourStart();
+    return;
+  }
   if (d.prof !== undefined) {
     profile(+d.prof);
     return;

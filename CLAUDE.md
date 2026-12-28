@@ -88,7 +88,7 @@ the game is drawn, `bootOff()`); `icons/start/` holds the same logo per iPhone a
 | 160-events | the page's main click, key and input handlers (`data-*` attributes) |
 | 162-card-drag | dragging a runner's card between the A and the B team (map theme) |
 | 170-cloud, 175-gate, 180-auth-feedback | Supabase sync, beta gate, sign-in, passwords, feedback, joining leagues |
-| 183-tour | "Så spelar du": the walk-through on the real pages, one lit thing at a time (`TOUR`), once for a new manager (`tourMaybe()`) and from the header menu (look in `200-tour.css`) |
+| 183-tour | "Så spelar du": the walk-through on the real pages, one lit thing at a time (`TOUR`), once for a new manager (`tourMaybe()`) from the header menu and from the i beside "Din trupp" (look in `200-tour.css`) |
 | 185-boot | start |
 
 `pipeline/scripts`, in the order `refresh.sh` runs them: `parse_comps`, `classes`, `fetch_results` (liveresultat) →
