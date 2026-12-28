@@ -24,7 +24,7 @@
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
 
 /* the sheets: what lies on the white is a slab, what is written in is sunk, what is chosen is navy */
-.map #modal :is(.rp-c,.rp-nums,.phbox,.wkc-day li,.wkc-lk,.ih-m .ih-l):not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 10px 16px -8px var(--d-ground)!important}
+.map #modal :is(.rp-c,.rp-nums,.phbox,.ih-m .ih-l):not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 10px 16px -8px var(--d-ground)!important}
 .map #modal :is(.ih-n button:not([aria-current]),.rp-x,.rp-addph:not(.pulse),.hd>.btn[data-close]):not(#_#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 6px 10px -4px var(--d-ground)!important;transition:translate .12s,box-shadow .12s}
 .map #modal :is(.ih-n button,.rp-x,.rp-addph,.hd>.btn[data-close]):not(#_#_):active{translate:0 2px;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line)!important}
 .map #modal .ih-n [aria-current]:not(#_#_),.map #modal .wkc-d.race b:not(#_){position:relative;background:var(--d-navy)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 6px 10px -4px var(--d-ground)!important}
