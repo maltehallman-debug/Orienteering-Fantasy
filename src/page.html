@@ -109,6 +109,8 @@ try{document.documentElement.classList.add("gbar");if(/[?&]glass=1/.test(locatio
 </head>
 <body>
 {{boot.html}}
+<script>/* as an app on an iPhone the page starts under the clock, but the phone's own start picture fills the screen: the logo goes up by half of that, so it stands still when the page takes over */
+ if(navigator.standalone)(function(){var d=screen.height-innerHeight;if(d>0&&d<120&&innerWidth===screen.width)document.getElementById("boot").style.setProperty("--up",-d/2+"px")})()</script>
 <style>
 {{css/site/*.css}}
 </style>
