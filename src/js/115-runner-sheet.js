@@ -101,9 +101,12 @@ function profile(i) {
           : `<span class="rp-en">Inte anmäld den här veckan</span>`;
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
-  /* the four numbers, right under the top; the card has the class rating */
+  /* the four numbers, two on each side of the card; the card has the class rating */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`;
+    facts = [
+      `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}</dl>`,
+      `<dl class="rp-nums">${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`,
+    ];
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const idleTxt = k
     ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
@@ -117,7 +120,7 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${fcard}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
+  const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${facts[0]}${fcard}${facts[1]}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
@@ -125,7 +128,6 @@ function profile(i) {
     `<div class="rp rp3 rp-v5 rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
-   ${facts}
    ${DX ? dxPrice(i) : ""}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}

@@ -2498,8 +2498,8 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-/* the four numbers in one row on a slab */
-.rp-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:18px 6px 17px;border-radius:20px;text-align:center}
+/* the four numbers: two on each side of the card, below the buttons in the corners */
+.rp-nums{align-self:end;display:grid;gap:24px;width:100%;margin:0;padding-bottom:34px}
 .rp-nums div{display:flex;flex-direction:column-reverse;gap:7px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
 .rp-nums dd{margin:0;font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
 /* the sections are slabs (155-depth.css) */
@@ -2522,7 +2522,7 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-buy{margin-top:8px}
 
 /* ---------- the top: the runner's card in the middle, the name under it ---------- */
-.rp-v5 .rp-hd{display:grid;justify-items:center;gap:26px;padding:14px 0 0;text-align:center}
+.rp-v5 .rp-hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px 0;padding:14px 0 0;text-align:center}
 .rp-fc{position:relative;width:132px;perspective:800px}
 .rp-fl{position:relative;isolation:isolate}
 .rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
@@ -2530,7 +2530,7 @@ html.cfg-picking *{cursor:crosshair!important}
 /* the card sizes its own photo: the profile's big-avatar rules must not reach it */
 .rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
 .rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,34,62,.28),transparent);pointer-events:none}
-.rp-v5 .rp-id{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;width:100%;min-width:0;padding:0}
+.rp-v5 .rp-id{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;width:100%;min-width:0;padding:0}
 .rp-v5 .rp-id h2{--sz:40px;justify-self:stretch;margin:0!important;font:900 calc(var(--sz)*var(--nm,1))/1.08 var(--font)!important;letter-spacing:-.04em!important;color:#002847!important;white-space:nowrap}
 .rp-v5 .rp-id h2>*{display:block;width:max-content;margin-inline:auto}.rp-v5 .rp-id h2.rows{white-space:normal}.rp-v5 .rp-id h2.rows span{width:auto}
 @media (prefers-reduced-motion:no-preference){
@@ -3564,7 +3564,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
 
 /* the sheets: what lies on the white is a slab, what is written in is sunk, what is chosen is navy */
-.map #modal :is(.rp-c,.rp-nums,.phbox,.ih-m .ih-l):not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 10px 16px -8px var(--d-ground)!important}
+.map #modal :is(.rp-c,.phbox,.ih-m .ih-l):not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 10px 16px -8px var(--d-ground)!important}
 .map #modal :is(.ih-n button:not([aria-current]),.rp-x,.rp-addph:not(.pulse),.hd>.btn[data-close]):not(#_#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 6px 10px -4px var(--d-ground)!important;transition:translate .12s,box-shadow .12s}
 .map #modal :is(.ih-n button,.rp-x,.rp-addph,.hd>.btn[data-close]):not(#_#_):active{translate:0 2px;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line)!important}
 .map #modal .ih-n [aria-current]:not(#_#_),.map #modal .wkc-d.race b:not(#_){position:relative;background:var(--d-navy)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 6px 10px -4px var(--d-ground)!important}
@@ -11893,9 +11893,12 @@ function profile(i) {
           : `<span class="rp-en">Inte anmäld den här veckan</span>`;
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
-  /* the four numbers, right under the top; the card has the class rating */
+  /* the four numbers, two on each side of the card; the card has the class rating */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`;
+    facts = [
+      `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}</dl>`,
+      `<dl class="rp-nums">${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`,
+    ];
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const idleTxt = k
     ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
@@ -11909,7 +11912,7 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${fcard}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
+  const top = `<header class="rp-hd">${X}${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}" aria-label="Lägg till foto">${PH_CAM}<span class="w">Lägg till foto</span><span class="n">Foto</span></button>` : ""}${facts[0]}${fcard}${facts[1]}<div class="rp-id"><h2><span>${esc(nameOf(i))}</span></h2><span class="rp-club">${esc(clubOf(i))} · ${esc(ru.k)}</span>${entLine}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
@@ -11917,7 +11920,6 @@ function profile(i) {
     `<div class="rp rp3 rp-v5 rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
-   ${facts}
    ${DX ? dxPrice(i) : ""}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}

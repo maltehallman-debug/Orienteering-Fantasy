@@ -12,8 +12,8 @@
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-/* the four numbers in one row on a slab */
-.rp-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:18px 6px 17px;border-radius:20px;text-align:center}
+/* the four numbers: two on each side of the card, below the buttons in the corners */
+.rp-nums{align-self:end;display:grid;gap:24px;width:100%;margin:0;padding-bottom:34px}
 .rp-nums div{display:flex;flex-direction:column-reverse;gap:7px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
 .rp-nums dd{margin:0;font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
 /* the sections are slabs (155-depth.css) */
@@ -36,7 +36,7 @@
 .rp3 .rp-buy{margin-top:8px}
 
 /* ---------- the top: the runner's card in the middle, the name under it ---------- */
-.rp-v5 .rp-hd{display:grid;justify-items:center;gap:26px;padding:14px 0 0;text-align:center}
+.rp-v5 .rp-hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px 0;padding:14px 0 0;text-align:center}
 .rp-fc{position:relative;width:132px;perspective:800px}
 .rp-fl{position:relative;isolation:isolate}
 .rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
@@ -44,7 +44,7 @@
 /* the card sizes its own photo: the profile's big-avatar rules must not reach it */
 .rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
 .rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,34,62,.28),transparent);pointer-events:none}
-.rp-v5 .rp-id{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;width:100%;min-width:0;padding:0}
+.rp-v5 .rp-id{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;width:100%;min-width:0;padding:0}
 .rp-v5 .rp-id h2{--sz:40px;justify-self:stretch;margin:0!important;font:900 calc(var(--sz)*var(--nm,1))/1.08 var(--font)!important;letter-spacing:-.04em!important;color:#002847!important;white-space:nowrap}
 .rp-v5 .rp-id h2>*{display:block;width:max-content;margin-inline:auto}.rp-v5 .rp-id h2.rows{white-space:normal}.rp-v5 .rp-id h2.rows span{width:auto}
 @media (prefers-reduced-motion:no-preference){
