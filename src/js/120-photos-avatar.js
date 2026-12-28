@@ -11,6 +11,8 @@ function photoSection(i) {
     .join("");
   if (!dbOk)
     return `<div class="phbox"><h3>Är det här du?</h3><p class="note" style="margin:0">Logga in för att lägga till ett eget foto${youthCls(i) ? ", eller så kan en förälder eller vårdnadshavare göra det åt dig" : ""}. Det syns på ditt kort när det har godkänts.</p><div class="row"><button class="btn" id="phSignIn">Logga in för att lägga till ett foto</button></div></div>`;
+  /* the button beside the card says it already */
+  if ((!phForm || phForm.i !== i) && MAP && !runnerPhoto(i) && !list) return "";
   if (!phForm || phForm.i !== i)
     return `<div class="phbox"><h3>Är det här du?</h3>${list}<div class="row"><button class="btn on" data-phopen="${i}">Lägg till ett foto</button></div></div>`;
   const f = phForm,

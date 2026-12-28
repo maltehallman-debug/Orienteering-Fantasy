@@ -425,7 +425,7 @@ function dxPrice(i) {
   return `<div class="hm-card rp-c dx-price"><h3>Pris i år</h3><div class="dxp-g"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Priset från ${fm(pts[0][1])} till ${fm(p)}"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".34"/><stop offset="1" stop-color="#1a6aa8" stop-opacity=".02"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i style="top:${((Y(p) / H) * 100).toFixed(1)}%"></i></div>
    <div class="dxp-lim"><span>Säsongsstart ${fm(pts[0][1])}</span><span>Nu ${fm(p)}</span></div>
    <h3 style="margin-top:14px">Nivå</h3><div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
-   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver ${fm(t[1])}</span><span style="left:${at(t[0])}%">Guld ${fm(t[0])}</span></div></div>`;
+   <div class="dxp-t"><span>Brons</span><span style="left:${at(t[1])}%">Silver</span><span style="left:${at(t[0])}%">Guld</span></div></div>`;
 }
 const dxSkel = (n) => `<div class="dx-skel" aria-label="Laddar">${"<i></i>".repeat(n)}</div>`;
 /* when the list changes (a search, a filter, a new order) the rows on screen settle in one after another; scrolling

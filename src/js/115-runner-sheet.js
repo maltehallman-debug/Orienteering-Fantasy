@@ -91,17 +91,21 @@ function profile(i) {
         .join("")
     : `<p class="note" style="margin:0">Inga lopp den här säsongen än. Säsongen startar med Sverigepremiären${D.launch && D.launch.dates ? " " + esc(launchDates()) : ""}.</p>`;
   const later = (ENT[i] || []).map((x) => D.upcoming[x]).filter(Boolean);
-  const entCard =
-    ent === null && !later.length
-      ? ""
-      : `<div class="hm-card rp-c"><span class="eyebrow">Anmälan</span><h3>${ent && ent.length ? "Anmäld den här spelveckan" : "Inte anmäld den här spelveckan"}</h3>
-    ${(ent && ent.length ? ent : later).length ? `<ol class="hm-top">${(ent && ent.length ? ent : later).map((u) => `<li><span class="hm-n rp-ck" aria-hidden="true">✓</span><span class="hm-who"><span class="who">${esc(compName(u.name))}</span><span class="sub">${dayName(u.date)} ${dshort(u.date)}</span></span></li>`).join("")}</ol>` : `<p class="note" style="margin:0">${D.rounds[R()] ? esc(rdName(D.rounds[R()])) + " · " + dshort(D.rounds[R()].start) + " – " + dshort(D.rounds[R()].end) : ""}</p>`}</div>`;
+  /* entered or not: a row with a mark, and the competitions */
+  const entL = ent && ent.length ? ent : later,
+    entCard =
+      ent === null && !later.length
+        ? ""
+        : `<div class="hm-card rp-c rp-en"><h3 class="${ent && ent.length ? "yes" : ""}"><i aria-hidden="true">${ent && ent.length ? "✓" : "–"}</i>${ent && ent.length ? "Anmäld den här veckan" : "Inte anmäld den här veckan"}</h3>
+    ${entL.length ? `<ol class="hm-top">${entL.map((u) => `<li><span class="hm-who"><span class="who">${esc(compName(u.name))}</span><span class="sub">${dayName(u.date)} ${dshort(u.date)}</span></span></li>`).join("")}</ol>` : ""}</div>`;
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
   /* the numbers, right under the top */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
-    facts = `<div class="rp-nums"><dl>${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}</dl><dl>${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl></div>`;
+    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Klassbetyg", classRating(i))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
+  const sName = surname(nameOf(i)),
+    fName = nameOf(i).endsWith(sName) ? nameOf(i).slice(0, -sName.length).trim() : "";
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
@@ -116,7 +120,7 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top = `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`;
+  const top = `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${fName ? `<small>${esc(fName)}</small> ` : ""}<span>${esc(sName)}</span></h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
@@ -139,21 +143,21 @@ function profile(i) {
   requestAnimationFrame(fitName);
   setTimeout(fitName, 450); /* again once the sheet has settled and the fonts are in */
 }
-/* the name on one line at its full size: if the whole name does not fit, only the surname */
+/* the first name over the surname, which gets smaller until it fits on its row; a very long one takes two */
 function fitName() {
   const h = document.querySelector("#modal .rp-v5 .rp-id h2");
   if (!h) return;
-  const full = h.dataset.full || (h.dataset.full = h.textContent);
-  h.textContent = full;
-  const rg = document.createRange();
-  rg.selectNodeContents(h);
-  const over = () => rg.getBoundingClientRect().width > h.getBoundingClientRect().width - 0.5;
-  if (over()) {
-    h.title = full;
-    h.textContent = surname(full);
-    rg.selectNodeContents(h);
-    if (over()) h.textContent = full.trim().split(/\s+/).pop();
-  } else h.removeAttribute("title");
+  const size = (x) => h.style.setProperty("--nm", x.toFixed(3)),
+    fits = () => (h.clientWidth - 1) / Math.max(1, ...[...h.children].map((x) => x.scrollWidth || x.getBoundingClientRect().width));
+  h.classList.remove("rows");
+  size(1);
+  let k = fits();
+  if (k < 0.62 && / /.test(h.lastElementChild.textContent)) {
+    h.classList.add("rows");
+    size(0.8);
+    k = Math.min(1, fits()) * 0.8;
+  }
+  size(Math.min(1, k));
 }
 addEventListener("resize", () => fitName(), { passive: true });
 if (document.fonts) {
