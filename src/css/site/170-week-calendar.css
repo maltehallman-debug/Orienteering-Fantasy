@@ -1,7 +1,7 @@
 /* ---------- the top of every sheet: a title on the white and the round close button ---------- */
 :is(.wkc-top,.ih){--pad:22px;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 14px;margin:0 0 20px}
 :is(.wkc-top,.ih) .hd:not(#_){display:contents}
-.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;background:#edf2f6!important;box-shadow:none!important;color:#33414e!important}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;color:#33414e!important}
 .map #modal .sheet :is(.wkc-t,.ih) h2:not(#_){grid-column:1;grid-row:1;margin:0!important;font:800 28px/1.12 var(--font);letter-spacing:-.035em;color:#002847;text-wrap:balance}
 :is(.wkc-t,.ih)>span{display:block;margin-top:4px;font:500 16px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.ih>span{grid-column:1}
 /* ---------- the week calendar (058-week-calendar.js) ---------- */
@@ -15,7 +15,7 @@
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
 .wkc-d.race i{color:#002847}.wkc-d.race b{background:#003c68;color:#fff;font-size:22px}
 .wkc-d.leg::before{content:"";position:absolute;top:41px;right:50%;width:100%;height:2px;background:#003c68;transform-origin:0 50%}
-.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffd91f}.wkc-d.now:not(.race) b{color:#002847}
+.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{outline:2px solid #ffd91f;outline-offset:3px}.wkc-d.now:not(.race) b{color:#002847}
 .wkc-d.lock:not(.race) b{background:#e6edf3;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#003c68}.wkc svg{width:15px;height:15px;display:block}
 /* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
 .wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7b8894;opacity:0}.wkc-dots i:first-child{background:#003c68;opacity:1}
@@ -41,5 +41,5 @@
 @media (prefers-reduced-motion:no-preference){.wkc-day.hit li{animation:wkcHit .6s ease-out}}
 @keyframes wkcHit{35%{background:#cfe0ee}}
 /* the same round button closes the runner's profile */
-.map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
+.map .rp-x:not(#_){top:0;right:0;width:40px;height:40px;background:#edf2f6;color:#33414e}.map .rp-v5 .rp-x:not(#_){top:2px}
 .map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}

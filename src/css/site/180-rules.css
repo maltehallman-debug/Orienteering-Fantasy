@@ -88,8 +88,8 @@
 .ih-b.legal h3:not(#_){font-size:18px;margin:28px 0 8px}.ih-b.legal p{color:#33414e}
 .ih-b.legal .note:not(#_){font:600 15px/1.45 var(--font);color:#4d5a67}
 .ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
-/* fields in a sheet: a soft grey face, no edge */
-.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f1f5f8!important;box-shadow:none!important}
+/* fields in a sheet: a soft grey face, sunk (155-depth.css) */
+.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f4f7fa!important}
 /* "Tipsa oss" (180-auth-feedback.js): what it is about on one track, the white thumb slides to it */
 .fbkind{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:4px;border-radius:16px;background:#e9eff4}
 .fbkind::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,34,62,.16),0 4px 10px -2px rgba(0,34,62,.18);transition:transform .32s cubic-bezier(.3,1.15,.4,1)}

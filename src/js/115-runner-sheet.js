@@ -26,11 +26,6 @@ function flip() {
   });
 }
 let profileOpen = null;
-/* the runner profile's look: one of four designs (?pv=1-4 to try the others) */
-const PV = (() => {
-  const m = location.search.match(/[?&]pv=([1-5])/);
-  return m ? +m[1] : 5;
-})();
 function profile(i) {
   profileOpen = i;
   const ru = D.runners[i],
@@ -104,22 +99,14 @@ function profile(i) {
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
-  const facts = `<div class="facts rp-facts">
-    <div><span>Poäng</span><b>${fp(s.total)}</b></div><div><span>Per vecka</span><b>${fp(s.weeks ? s.perWeek : 0)}</b></div><div><span>Form</span><b>${s.weeks ? fp(s.form) : "–"}</b></div>
-    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${classRating(i)}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
-  /* the numbers as one table: a label on the left, the value on the right */
-  const trow = (l, v, x) => `<div><dt>${l}</dt><dd>${v}${x || ""}</dd></div>`;
-  const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
-    ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
-    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
+  /* the numbers, right under the top */
+  const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
+    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
       ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
       : "";
-  const pill = `<span class="rp-pill"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}`;
-  const v = PV;
-  /* four ways to draw the top; everything below it is the same */
   const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
     MAP
       ? mapCard(i, { sub: [esc(ru.k)], pv: 1 })
@@ -129,29 +116,19 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top =
-    v === 5
-      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
-      : v === 1
-        ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
-        : v === 2
-          ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
-          : v === 3
-            ? `<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i, "lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
-            : `<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i, "lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}</div></div></header>`;
+  const top = `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
-    `<div class="rp rp3 ${v === 5 ? "rp-v2 rp-v5" : "rp-v" + v} rp-tg-${tier[0]}">
+    `<div class="rp rp3 rp-v5 rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
+   ${facts}
    ${entCard}
-   ${v === 5 ? "" : facts}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${DX ? dxPrice(i) : ""}
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
-   ${v === 5 ? stats : ""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>

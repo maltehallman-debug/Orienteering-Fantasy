@@ -73,17 +73,14 @@
 .map .pc-cut img{width:100%;height:100%;display:block;filter:drop-shadow(0 1cqw 2cqw rgba(0,0,0,.35))}
 .map .av.ph:has(.pic.ok) .silh{visibility:hidden}
 /* add a photo: beside the card in the profile */
-.map .rp-addph:not(#_){display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font:700 14px/1 var(--font);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.2),0 3px 0 rgba(0,20,40,.55)}
-.map .rp-addph:active:not(#_){transform:translateY(2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 1px 0 rgba(0,20,40,.55)}
+.map .rp-addph:not(#_){display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:#edf2f6;color:#002847;font:700 14px/1 var(--font)}
+.map .rp-addph:active:not(#_){background:#dbe4ec}
 .map .rp-addph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-/* the top of the profile: the card stands on a hill of contour lines, lit from behind. --rp-w the card's width, --rp-x its centre */
-.map .rp-v5{--rp-w:100px;--rp-x:68px}
-.map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),var(--map-lines) calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
+/* the top of the profile. --rp-w: the card's width */
+.map .rp-v5{--rp-w:108px}
 .map .rp-v5 .rp-fc{width:var(--rp-w)}.map .rp-fl>.lc-shd:not(#_){display:block}
-@media (min-width:641px){.map .rp-v5{--rp-w:140px;--rp-x:110px}.map .rp-v5 .rp-hd:not(#_){padding:44px 40px 44px 40px;gap:36px}}
-@media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
-/* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
-.map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+@media (min-width:641px){.map .rp-v5{--rp-w:150px}.map .rp-v5 .rp-hd:not(#_){padding:14px 0 14px 12px;gap:36px}.map .rp-v5 .rp-id{padding:0 40px 0 0}}
+@media (max-width:360px){.map .rp-v5{--rp-w:92px}.map .rp-v5 .rp-hd:not(#_){gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}

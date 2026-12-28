@@ -185,7 +185,6 @@
 /* the runner sheet */
 .dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
 .dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
-.dx .rp-hd .rp-dl.up:not(#_){color:#86efac!important}.dx .rp-hd .rp-dl.dn:not(#_){color:#fca5a5!important}
 @media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
 /* bigger touch areas, same look */
 @media (pointer:coarse){.dx .sqc-ctl button{position:relative}.dx .sqc-ctl button::after{content:"";position:absolute;inset:-8px -1px}}

@@ -2446,10 +2446,9 @@ html.cfg-picking *{cursor:crosshair!important}
 #setSay{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;width:max-content;max-width:min(340px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:#002847;color:#fff;font:600 14px/1.35 var(--font);text-align:center;box-shadow:0 14px 34px -12px rgba(0,40,71,.6);translate:-50% 12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,translate .2s cubic-bezier(.23,1,.32,1),visibility .2s}
 #setSay.on{translate:-50% 0;opacity:1;visibility:visible}
 @media (prefers-reduced-motion:reduce){#setSay{translate:-50% 0}}
-/* ---------- the runner profile (a sheet): a dark card with contour lines on top, one row of key numbers, the weeks
-   as bars and the races as a plain list ---------- */
-.sheet[data-key^="prof|"]{padding-top:0!important;overflow-x:hidden;position:relative}
-.sheet[data-key^="prof|"]::before{position:absolute;left:50%;top:8px;margin:0!important;transform:translateX(-50%);background:rgba(255,255,255,.4)!important;z-index:2}
+/* ---------- the runner profile (a sheet): the card and the price on top, the key numbers, the races as a plain
+   list and the weeks as bars ---------- */
+.sheet[data-key^="prof|"]{overflow-x:hidden;position:relative}
 .rp{display:grid;gap:14px}
 .rp-id{display:grid;gap:6px;min-width:0;padding-right:36px}
 .rp-id h2{margin:0;color:#fff;font:800 26px/1.08 var(--display,var(--font))!important;letter-spacing:-.02em;text-wrap:balance}
@@ -2469,10 +2468,8 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-bars small{font:600 11px/1 var(--font);color:var(--ds-ink-3,#8a96a3)}
 .rp .phbox{margin-top:2px;background:var(--ds-tint,rgba(0,60,104,.06))!important;border-radius:var(--ds-r-box,20px)!important}.rp .rmline{margin:2px 0 0}
 @media (max-width:640px){.rp-id h2{font-size:22px!important}}
-@media (max-width:640px){.sheet[data-key^="prof|"]{padding-top:0!important}}
-/* every section: the same white card, its heading inside */
-.rp-buy{position:sticky;bottom:0;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
-  background:none;pointer-events:none}
+.rp-buy{position:sticky;bottom:-22px;z-index:2;display:grid;gap:6px;margin:0 -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(rgba(255,255,255,0),#fff 26px);pointer-events:none}
 .rp-buy>*{pointer-events:auto}
 .rp-act{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;cursor:pointer;background:var(--ds-navy,#003c68);color:#fff;
   font:800 16px/1 var(--font);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(0,40,71,.8);touch-action:manipulation;transition:transform .12s ease-out,background-color .15s ease}
@@ -2483,36 +2480,28 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp-act:active:not(:disabled){transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.rp-act:not(.sell):not(:disabled):hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 88%,#000)}}
 @media (max-width:640px){
-  .rp-buy{margin:0 -16px -16px;padding-left:16px;padding-right:16px}}
+  .rp-buy{bottom:-20px;margin:0 -16px -20px;padding-left:16px;padding-right:16px}}
 
 
-/* ===== The runner profile: four designs built from the site's own parts (the hero's kicker and big heading, the
-   white number tiles, the white cards with a small label over a heading, the top-list rows, the navy pill) ===== */
+/* ===== The runner profile (115-runner-sheet.js) ===== */
 .rp3{display:grid;gap:0;--tc:#a9b4bf}
 .rp-tg-gold{--tc:#e5b53a}.rp-tg-silver{--tc:#aab5c0}.rp-tg-bronze{--tc:#c98a55}
-.rp3 .rp-body{display:grid;gap:12px;padding-top:16px}
+.rp3 .rp-body{display:grid;gap:16px;padding-top:24px}
 .rp3 .rp-hd{position:relative}
 .rp3 .rp-hd h2{margin:0;text-wrap:balance}
 .rp3 .rp-club{font:500 14px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}
-.rp3 .rp-hrow{display:flex;gap:16px;align-items:center;padding-right:44px}
-.rp3 .rp-hid{display:grid;gap:5px;min-width:0}
-.rp3 .rp-hd .av.lg{--s:84px;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tc),0 12px 24px -12px rgba(0,30,60,.5)}
-.rp3 .rp-prow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
-.rp-pill{display:inline-flex;align-items:baseline;gap:6px;padding:9px 15px 8px;border-radius:999px;background:var(--ds-navy,#003c68);color:#fff}
-.rp-pill b{font:800 17px/1 var(--font);font-variant-numeric:tabular-nums}.rp-pill span{font:500 13px/1 var(--font)}
 .rp-dl{font:700 12.5px/1.2 var(--font);font-variant-numeric:tabular-nums}.rp-dl.up{color:var(--ds-good,#1a9e4b)}.rp-dl.dn{color:var(--ds-bad,#d23b3b)}
 .rp3 .rp-idle{display:inline-block;margin-top:12px;font:800 10px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px 5px;border-radius:999px}
 .rp3 .rp-idle.y{background:#fff4bf;color:#6b5100}.rp3 .rp-idle.r{background:#fde2e0;color:#a3261d}
 .rp3 .rp-x{position:absolute;top:16px;right:0;z-index:3;background:color-mix(in srgb,var(--ds-navy,#003c68) 8%,transparent);color:var(--ds-navy,#003c68)}
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
-.sheet[data-key^="prof|"]:has(.rp-v1,.rp-v4)::before{background:rgba(0,40,71,.18)!important}
-/* the six numbers: the site's own white tiles, three in a row */
-.sheet .rp3 .facts.rp-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-content:stretch!important;margin:0!important;gap:8px!important}
-.sheet .rp3 .facts.rp-facts>div,.sheet .rp3 .facts.rp-facts>div+div{padding:10px 6px 11px!important;background:var(--surface,#fff)!important;background-image:none!important;box-shadow:inset 0 0 0 1px var(--ds-line,#e3e7ec)!important;border-radius:var(--ds-r-ctl,14px)!important;transform:none!important}
-.sheet .rp3 .facts.rp-facts b{font-size:22px!important}
-/* the cards */
-.rp3 .hm-card.rp-c{padding:16px 18px}
-.rp3 .hm-card h3{margin:2px 0 10px!important}
+/* the six numbers: three in a row on one soft face */
+.rp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;margin:0;padding:18px 8px 17px;border-radius:18px;background:#f1f5f8;text-align:center}
+.rp-nums>div{display:flex;flex-direction:column-reverse;gap:6px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
+.rp-nums dd{margin:0;font:700 30px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
+/* the sections are slabs (155-depth.css) */
+.rp3 .hm-card.rp-c{padding:18px}
+.rp3 .hm-card h3{margin:0 0 12px!important;font-size:19px!important;color:#002847}
 .rp3 .rp-bars{background:none!important;box-shadow:none!important;padding:6px 0 0!important;border-radius:0!important;min-height:80px}
 .rp3 .rp-bars i{background:var(--ds-navy,#003c68);border-radius:6px 6px 2px 2px}.rp3 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp3 .rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
 .rp-grp+.rp-grp{margin-top:16px}
@@ -2523,64 +2512,25 @@ html.cfg-picking *{cursor:crosshair!important}
 .rp3 .rp-plc{width:26px;color:var(--ds-ink,#0b0f14);font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
 .rp3 .rp-ck{color:var(--ds-good,#1a9e4b)}
 .rp-pos{color:var(--ds-good,#1a9e4b)}.rp-neg{color:var(--ds-bad,#d23b3b)}
-.rp3 .phbox{background:var(--surface,#fff)!important;box-shadow:inset 0 0 0 1px var(--line,#e3e7ec)!important;border-radius:20px!important;padding:16px 18px!important}
+.rp3 .phbox{background:#f1f5f8!important;box-shadow:none!important;border-radius:18px!important;padding:16px 18px!important}
 .rp3 .rmline{text-align:center;font-size:12.5px;margin:2px 0 4px}
 .rp3 .rp-buy{margin-top:8px}
-/* 1 Ljus: like the top of the home page, on white */
-.rp-v1 .rp-hd{padding:30px 0 2px}
-.rp-v1 .rp-hd h2{font:900 30px/1.02 var(--font)!important;letter-spacing:-.03em!important;color:var(--ds-ink,#0b0f14)!important}
-.rp-v1 .hm-k{margin:0}
-/* 2 Mörkblå: the navy of the week cards, the kicker in yellow, the price in a yellow pill */
-.rp-v2 .rp-hd{margin:0 -22px;padding:30px 22px 24px;border-radius:0 0 26px 26px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1'%3E%3Cpath d='M0,12.0 L8,13.9 L16,15.6 L24,17.2 L32,18.4 L40,19.2 L48,19.7 L56,19.8 L64,19.5 L72,18.9 L80,18.0 L88,17.0 L96,15.9 L104,14.9 L112,14.0 L120,13.2 L128,12.7 L136,12.3 L144,12.1 L152,12.0 L160,12.0 L168,12.0 L176,11.9 L184,11.7 L192,11.3 L200,10.8 L208,10.0 L216,9.1 L224,8.1 L232,7.0 L240,6.0 L248,5.1 L256,4.5 L264,4.2 L272,4.3 L280,4.8 L288,5.6 L296,6.8 L304,8.4 L312,10.1 L320,12.0'/%3E%3Cpath d='M0,41.0 L8,41.6 L16,41.7 L24,41.4 L32,40.7 L40,39.8 L48,38.6 L56,37.3 L64,36.0 L72,34.8 L80,33.8 L88,32.9 L96,32.2 L104,31.7 L112,31.3 L120,31.0 L128,30.7 L136,30.5 L144,30.1 L152,29.6 L160,29.0 L168,28.2 L176,27.3 L184,26.3 L192,25.4 L200,24.5 L208,23.8 L216,23.3 L224,23.2 L232,23.5 L240,24.2 L248,25.3 L256,26.8 L264,28.6 L272,30.6 L280,32.8 L288,34.9 L296,36.9 L304,38.6 L312,40.0 L320,41.0'/%3E%3Cpath d='M0,59.9 L8,58.6 L16,57.1 L24,55.7 L32,54.3 L40,53.1 L48,52.1 L56,51.3 L64,50.7 L72,50.3 L80,50.0 L88,49.7 L96,49.5 L104,49.2 L112,48.9 L120,48.3 L128,47.7 L136,47.0 L144,46.2 L152,45.4 L160,44.6 L168,44.1 L176,43.7 L184,43.7 L192,44.1 L200,44.9 L208,46.0 L216,47.6 L224,49.4 L232,51.4 L240,53.5 L248,55.6 L256,57.6 L264,59.3 L272,60.7 L280,61.6 L288,62.1 L296,62.2 L304,61.7 L312,61.0 L320,59.9'/%3E%3Cpath d='M0,71.7 L8,70.8 L16,70.2 L24,69.8 L32,69.6 L40,69.5 L48,69.6 L56,69.6 L64,69.6 L72,69.5 L80,69.3 L88,68.9 L96,68.4 L104,67.8 L112,67.1 L120,66.5 L128,65.9 L136,65.6 L144,65.5 L152,65.7 L160,66.3 L168,67.3 L176,68.6 L184,70.1 L192,71.9 L200,73.8 L208,75.6 L216,77.3 L224,78.8 L232,79.9 L240,80.7 L248,81.0 L256,80.9 L264,80.3 L272,79.4 L280,78.3 L288,76.9 L296,75.5 L304,74.1 L312,72.8 L320,71.7'/%3E%3Cpath d='M0,89.5 L8,89.9 L16,90.2 L24,90.5 L32,90.7 L40,90.7 L48,90.5 L56,90.2 L64,89.7 L72,89.1 L80,88.5 L88,87.9 L96,87.4 L104,87.2 L112,87.2 L120,87.6 L128,88.3 L136,89.3 L144,90.5 L152,92.0 L160,93.5 L168,95.0 L176,96.5 L184,97.7 L192,98.6 L200,99.2 L208,99.4 L216,99.2 L224,98.6 L232,97.7 L240,96.5 L248,95.2 L256,93.9 L264,92.6 L272,91.4 L280,90.5 L288,89.8 L296,89.4 L304,89.2 L312,89.3 L320,89.5'/%3E%3Cpath d='M0,110.9 L8,110.9 L16,110.7 L24,110.3 L32,109.8 L40,109.2 L48,108.6 L56,108.2 L64,107.9 L72,107.9 L80,108.2 L88,108.8 L96,109.7 L104,110.8 L112,112.2 L120,113.6 L128,115.1 L136,116.4 L144,117.5 L152,118.4 L160,118.9 L168,119.1 L176,118.8 L184,118.2 L192,117.2 L200,116.0 L208,114.7 L216,113.3 L224,112.0 L232,110.9 L240,109.9 L248,109.2 L256,108.9 L264,108.7 L272,108.9 L280,109.2 L288,109.6 L296,110.1 L304,110.5 L312,110.8 L320,110.9'/%3E%3Cpath d='M0,128.5 L8,128.2 L16,127.9 L24,127.9 L32,128.1 L40,128.6 L48,129.3 L56,130.4 L64,131.7 L72,133.2 L80,134.7 L88,136.3 L96,137.7 L104,138.9 L112,139.8 L120,140.3 L128,140.4 L136,140.1 L144,139.4 L152,138.3 L160,136.9 L168,135.4 L176,133.8 L184,132.3 L192,130.8 L200,129.6 L208,128.7 L216,128.0 L224,127.7 L232,127.7 L240,127.8 L248,128.1 L256,128.5 L264,128.9 L272,129.3 L280,129.5 L288,129.6 L296,129.5 L304,129.2 L312,128.9 L320,128.5'/%3E%3Cpath d='M0,149.2 L8,150.3 L16,151.6 L24,153.1 L32,154.7 L40,156.4 L48,158.1 L56,159.6 L64,160.8 L72,161.7 L80,162.2 L88,162.2 L96,161.7 L104,160.8 L112,159.5 L120,157.9 L128,156.1 L136,154.2 L144,152.3 L152,150.5 L160,149.0 L168,147.7 L176,146.8 L184,146.2 L192,145.9 L200,145.9 L208,146.1 L216,146.4 L224,146.8 L232,147.2 L240,147.6 L248,147.8 L256,147.9 L264,147.9 L272,147.8 L280,147.8 L288,147.7 L296,147.8 L304,148.0 L312,148.5 L320,149.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/320px 160px repeat,linear-gradient(150deg,#0a4f86 0%,var(--ds-navy,#003c68) 55%,#022c4d 100%)}
-.rp-v2 .rp-x{right:16px;background:rgba(255,255,255,.14);color:#fff}
-.rp-v2 .next-k{color:var(--gul,#ffe74d)!important;margin:0}
-.rp-v2 .rp-hd h2{font:900 28px/1.04 var(--font)!important;letter-spacing:-.025em!important;color:#fff!important}
-.rp-v2 .rp-club{color:#cfe0ef}
-.rp-v2 .rp-hd .av.lg{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tc),0 12px 24px -10px rgba(0,0,0,.6)}
-.rp-v2 .rp-pill{background:var(--gul,#ffe74d);color:#002847}
-.rp-v2 .rp-dl.up{color:#86efac}.rp-v2 .rp-dl.dn{color:#fca5a5}
-.rp-v2 .rp-idle.y{background:rgba(255,231,77,.18);color:#ffe74d}.rp-v2 .rp-idle.r{background:rgba(255,120,110,.2);color:#ffb3ab}
-/* 3 Skog: the photo from the team page, fading into the white, the runner on its edge */
-.rp-v3 .rp-img{display:block;margin:0 -22px;height:168px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-.rp-v3 .rp-img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
-.rp-v3 .rp-x{top:16px;right:16px;background:rgba(255,255,255,.85);color:var(--ds-navy,#003c68)}
-.rp-v3 .rp-htx{position:relative;margin-top:-64px;display:grid;justify-items:start;gap:6px}
-.rp-v3 .rp-htx .av.lg{margin-bottom:8px}
-.rp-v3 .hm-k{margin:0}
-.rp-v3 .rp-hd h2{font:900 34px/1 var(--font)!important;letter-spacing:-.03em!important;color:var(--ds-ink,#0b0f14)!important}
-.rp-v3 .rp-prow{margin-top:10px}
-/* 4 Kort: the whole top as one white card, the price on the right */
-.rp-v4 .rp-hd{padding-top:60px}
-.rp-v4 .rp-x{top:14px}
-.rp-v4 .rp-idc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
-.rp-v4 .rp-idc .av.lg{--s:64px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tc)}
-.rp-v4 .rp-hd h2{font:800 20px/1.1 var(--font)!important;letter-spacing:-.015em!important;color:var(--ds-ink,#0b0f14)!important}
-.rp-v4 .rp-hid{gap:4px}.rp-v4 .rp-idle{margin-top:4px;justify-self:start}
-.rp-pr{display:grid;justify-items:end;gap:4px}
-.rp-pr b{font:800 26px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums}
-.rp-prv{display:flex;align-items:baseline;gap:5px}.rp-prv small{font:700 12px/1 var(--font);color:var(--ds-ink-2,#5b6773)}.rp-pr .rp-dl{font-size:11px}
-.sheet[data-key^="prof|"]:has(.rp-v3)::before{background:rgba(255,255,255,.9)!important;z-index:3}
-@media (max-width:640px){
-  .rp-v2 .rp-hd,.rp-v3 .rp-img{margin-left:-16px;margin-right:-16px}.rp-v2 .rp-hd{padding:30px 16px 22px}
-  .rp3 .rp-hd .av.lg{--s:72px}.rp-v1 .rp-hd h2{font-size:26px!important}.rp-v2 .rp-hd h2{font-size:24px!important}.rp-v3 .rp-hd h2{font-size:29px!important}
-  .rp-v4 .rp-idc{grid-template-columns:auto minmax(0,1fr);row-gap:12px}.rp-v4 .rp-pr{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line,#e3e7ec)}
-  .rp3 .hm-card.rp-c{padding:14px 16px}.sheet .rp3 .facts.rp-facts b{font-size:20px!important}}
 
-/* ===== the runner profile, design 5: the runner's card, small and tilted, floats on the left; the name and the price big beside it ===== */
-.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:40px 40px 40px 44px}
+/* ---------- the top: the runner's card, small and tilted, floats on the left; the name and the price big beside it ===== */
+.rp-v5 .rp-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:2px 0 8px 6px}
 .rp-fc{position:relative;width:132px;perspective:800px;transform:rotate(-7deg)}
 .rp-fl{position:relative;isolation:isolate}
 .rp-fc .lc{cursor:default;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
 .rp-fc .lc-shd{display:none}
 /* the card sizes its own photo: the profile's big-avatar rules must not reach it */
 .rp3 .rp-hd .rp-fc .lc .av.lg{--s:42cqw!important;box-shadow:0 0 0 1.6cqw var(--rim),0 0 0 calc(1.6cqw + 1px) rgba(0,0,0,.12),0 2cqw 4cqw -1cqw rgba(0,0,0,.45)!important;font:700 17cqw/1 var(--display)!important;margin:0!important}
-.rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.rp-gl{position:absolute;left:12%;right:12%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,34,62,.28),transparent);pointer-events:none}
 .rp-v5 .rp-id{display:grid;justify-items:start;gap:4px;min-width:0}
-.rp-v5 .rp-id{width:100%}.rp-v5 .rp-id h2{font:900 34px/1.05 var(--font)!important;letter-spacing:-.035em!important;color:#fff!important;margin:2px 0 2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
+.rp-v5 .rp-id{width:100%;box-sizing:border-box;padding-top:18px}.rp-v5 .rp-id h2{font:900 34px/1.05 var(--font)!important;letter-spacing:-.035em!important;color:#002847!important;margin:2px 0 2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}
 .rp-bigp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
-.rp-bigp b{font:800 46px/.9 "Barlow Condensed",var(--font);color:var(--gul,#ffe74d);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.rp-bigp>span:not(.rp-dl){font:700 14px/1 var(--font);color:#cfe0ef}
-.rp-bigp .rp-dl{flex-basis:100%;font-size:12px}
+.rp-bigp b{font:700 46px/.9 "Barlow Condensed",var(--font);color:#003c68;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rp-bigp .rp-dl{font-size:14px}
+.rp-v5 .next-k:not(#_){margin:0;font:600 14px/1.2 var(--font);letter-spacing:0;text-transform:none;color:#4d5a67!important}
 .rp-v5 .rp-idle{margin-top:8px}
 @media (prefers-reduced-motion:no-preference){
   .rp-fl{animation:rpFloat 6s ease-in-out infinite}
@@ -2603,24 +2553,13 @@ html.cfg-picking *{cursor:crosshair!important}
   #cardZoom .cz-fl{animation:rpFloat 6s ease-in-out infinite}
   #cardZoom .rp-zc.tilt .lc{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);--g:1}
 }
-/* the table */
-.sheet .rp-tbl{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.rp-tbl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ds-line,#e3e7ec)}
-.rp-tbl>div:nth-child(-n+2){border-top:0}
-.rp-tbl dt{font:600 14px/1.2 var(--font);color:var(--ds-ink-2,#5b6773)}
-.rp-tbl dd{margin:0;font:800 22px/1 "Barlow Condensed",var(--font);color:var(--ds-navy,#003c68);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:640px){
-  .rp-v5 .rp-hd{gap:16px;padding:46px 16px 30px 18px}
-  .rp-fc{width:86px}
   .rp-v5 .rp-id h2{font-size:22px!important}
   .rp-bigp b{font-size:38px}
-  .sheet .rp-tbl{grid-template-columns:1fr}.rp-tbl>div:nth-child(2){border-top:1px solid var(--ds-line,#e3e7ec)}
 }
-@media (max-width:360px){.rp-fc{width:80px}.rp-v5 .rp-hd{gap:14px;padding-left:16px}}
 #modal .sheet{overscroll-behavior-y:none}
-/* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) and behind the top of the profile sheet */
+/* no white hairline: navy above the sticky header (covers subpixel gaps while scrolling) */
 header.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#003c68;pointer-events:none}
-#modal .sheet:has(.rp-v2 .rp-hd){background:linear-gradient(90deg,#0a4f86,#003c68) 0 0/100% 40px no-repeat local,#fff!important;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)!important}
 /* ---------- the home page for visitors (not signed in) ---------- */
 .gh-intro{grid-template-columns:1fr}
 @keyframes ghLine{from{background-size:0% 100%}to{background-size:100% 100%}}
@@ -3622,7 +3561,12 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 5px) 12px -5px var(--d-ground)!important}
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
 
-.map #modal .rp-c:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 #cbd6e0,0 12px 18px -12px var(--d-ground)!important}
+/* the sheets: what lies on the white is a slab, what is written in is sunk, what is chosen is navy */
+.map #modal :is(.rp-c,.rp-nums,.phbox,.wkc-day li,.wkc-lk,.ih-m .ih-l):not(#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 3px 0 var(--d-edge),0 10px 16px -8px var(--d-ground)!important}
+.map #modal :is(.ih-n button:not([aria-current]),.rp-x,.rp-addph:not(.pulse),.hd>.btn[data-close]):not(#_#_){background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 6px 10px -4px var(--d-ground)!important;transition:translate .12s,box-shadow .12s}
+.map #modal :is(.ih-n button,.rp-x,.rp-addph,.hd>.btn[data-close]):not(#_#_):active{translate:0 2px;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line)!important}
+.map #modal .ih-n [aria-current]:not(#_#_),.map #modal .wkc-d.race b:not(#_){position:relative;background:var(--d-navy)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--d-navy-edge),0 6px 10px -4px var(--d-ground)!important}
+.map #modal .fbkind:not(#_){background:#e6edf3;box-shadow:var(--d-sunk)}.map #modal .fbkind::before{background:var(--d-face);box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge),0 6px 10px -4px var(--d-ground)}
 
 /* the site's hover turns white buttons black with white text: here the face stays, so the text stays dark */
 @media (hover:hover) and (pointer:fine){.map .btn:not(.on):not(.go):not(.light):not(.more):not(.danger):not(#_):hover{color:var(--ds-ink)!important;filter:brightness(.97)}
@@ -3784,17 +3728,14 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map .pc-cut img{width:100%;height:100%;display:block;filter:drop-shadow(0 1cqw 2cqw rgba(0,0,0,.35))}
 .map .av.ph:has(.pic.ok) .silh{visibility:hidden}
 /* add a photo: beside the card in the profile */
-.map .rp-addph:not(#_){display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font:700 14px/1 var(--font);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.2),0 3px 0 rgba(0,20,40,.55)}
-.map .rp-addph:active:not(#_){transform:translateY(2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 1px 0 rgba(0,20,40,.55)}
+.map .rp-addph:not(#_){display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px 0 12px;border:0;border-radius:99px;cursor:pointer;background:#edf2f6;color:#002847;font:700 14px/1 var(--font)}
+.map .rp-addph:active:not(#_){background:#dbe4ec}
 .map .rp-addph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-/* the top of the profile: the card stands on a hill of contour lines, lit from behind. --rp-w the card's width, --rp-x its centre */
-.map .rp-v5{--rp-w:100px;--rp-x:68px}
-.map .rp-v5 .rp-hd:not(#_){padding:52px 16px 34px 18px;gap:20px;background:radial-gradient(circle at var(--rp-x) 50%,rgba(120,200,255,.62) 0,rgba(70,160,230,.3) calc(var(--rp-w)*.8),rgba(40,130,205,0) calc(var(--rp-w)*1.9)),var(--map-lines) calc(var(--rp-x) - 500px) calc(50% + 0px)/1000px 1000px no-repeat,radial-gradient(circle at var(--rp-x) 50%,#0b5a99 0,#003c68 62%) #003c68}
+/* the top of the profile. --rp-w: the card's width */
+.map .rp-v5{--rp-w:108px}
 .map .rp-v5 .rp-fc{width:var(--rp-w)}.map .rp-fl>.lc-shd:not(#_){display:block}
-@media (min-width:641px){.map .rp-v5{--rp-w:140px;--rp-x:110px}.map .rp-v5 .rp-hd:not(#_){padding:44px 40px 44px 40px;gap:36px}}
-@media (max-width:360px){.map .rp-v5{--rp-w:92px;--rp-x:62px}.map .rp-v5 .rp-hd:not(#_){padding-left:16px;gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
-/* the sheet is navy at the top here: the same navy behind the header, and no white edge of light over it */
-.map #modal .sheet:not(#_):has(.rp-v5){background:linear-gradient(#003c68,#003c68) 0 0/100% 60px no-repeat local,#fff!important;box-shadow:0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
+@media (min-width:641px){.map .rp-v5{--rp-w:150px}.map .rp-v5 .rp-hd:not(#_){padding:14px 0 14px 12px;gap:36px}.map .rp-v5 .rp-id{padding:0 40px 0 0}}
+@media (max-width:360px){.map .rp-v5{--rp-w:92px}.map .rp-v5 .rp-hd:not(#_){gap:14px}.map .rp-addph:not(#_){padding:0 12px 0 10px;gap:6px;font-size:13px}}
 /* the small round pictures in lists: the card's own figure in blue-grey */
 .map .av.sil:not(#_){--pc-s1:#64809b;--pc-s2:#4d6983;--pc-s3:#1d3a56;background:linear-gradient(180deg,#eef4f9,#c6d5e3)!important}
 .map .av .pc-bust:not(#_){width:100%;height:100%}
@@ -3891,7 +3832,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 /* ---------- the top of every sheet: a title on the white and the round close button ---------- */
 :is(.wkc-top,.ih){--pad:22px;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;gap:0 14px;margin:0 0 20px}
 :is(.wkc-top,.ih) .hd:not(#_){display:contents}
-.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;background:#edf2f6!important;box-shadow:none!important;color:#33414e!important}
+.map #modal .sheet :is(.wkc-top,.ih) .hd>.btn[data-close]:not(#_):not(#_){grid-column:2;grid-row:1;align-self:start;gap:0;color:#33414e!important}
 .map #modal .sheet :is(.wkc-t,.ih) h2:not(#_){grid-column:1;grid-row:1;margin:0!important;font:800 28px/1.12 var(--font);letter-spacing:-.035em;color:#002847;text-wrap:balance}
 :is(.wkc-t,.ih)>span{display:block;margin-top:4px;font:500 16px/1.3 var(--font);color:var(--ds-ink-2,#5b6773)}.ih>span{grid-column:1}
 /* ---------- the week calendar (058-week-calendar.js) ---------- */
@@ -3905,7 +3846,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .wkc-d i{font:600 13px/1 var(--font)}.wkc-d b{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border-radius:50%;font:700 21px/1 "Barlow Condensed",var(--font)}
 .wkc-d.race i{color:#002847}.wkc-d.race b{background:#003c68;color:#fff;font-size:22px}
 .wkc-d.leg::before{content:"";position:absolute;top:41px;right:50%;width:100%;height:2px;background:#003c68;transform-origin:0 50%}
-.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffd91f}.wkc-d.now:not(.race) b{color:#002847}
+.wkc-d.now i{color:#002847;font-weight:800}.wkc-d.now b{outline:2px solid #ffd91f;outline-offset:3px}.wkc-d.now:not(.race) b{color:#002847}
 .wkc-d.lock:not(.race) b{background:#e6edf3;color:#002847}.wkc-d em{position:absolute;bottom:0;color:#003c68}.wkc svg{width:15px;height:15px;display:block}
 /* a dot for each week, the one shown in the middle: they follow the wheel and get smaller further away */
 .wkc-dots{position:relative;height:8px;margin-top:10px}.wkc-dots i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7b8894;opacity:0}.wkc-dots i:first-child{background:#003c68;opacity:1}
@@ -3931,7 +3872,7 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 @media (prefers-reduced-motion:no-preference){.wkc-day.hit li{animation:wkcHit .6s ease-out}}
 @keyframes wkcHit{35%{background:#cfe0ee}}
 /* the same round button closes the runner's profile */
-.map .rp-x:not(#_){top:18px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,18,38,.55)}
+.map .rp-x:not(#_){top:0;right:0;width:40px;height:40px;background:#edf2f6;color:#33414e}.map .rp-v5 .rp-x:not(#_){top:2px}
 .map .rp-x::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
 /* ---- what has weight under a finger: cards that lean (022-spring.js), the card's flight to and from a profile (117-card-flight.js) ---- */
 .lean{--g:var(--lf,0);transition:none!important}
@@ -4039,8 +3980,8 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .ih-b.legal h3:not(#_){font-size:18px;margin:28px 0 8px}.ih-b.legal p{color:#33414e}
 .ih-b.legal .note:not(#_){font:600 15px/1.45 var(--font);color:#4d5a67}
 .ih-b .field{gap:7px;margin-bottom:17px}.ih-b .field .name:not(#_){box-sizing:border-box;width:100%;max-width:none}.ih-b .field label:not(#_#_){font:600 15px/1.3 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#002847!important}
-/* fields in a sheet: a soft grey face, no edge */
-.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f1f5f8!important;box-shadow:none!important}
+/* fields in a sheet: a soft grey face, sunk (155-depth.css) */
+.map .sheet .ih-b :is(input,textarea,select).name:not(#_#_):not(:focus){background-color:#f4f7fa!important}
 /* "Tipsa oss" (180-auth-feedback.js): what it is about on one track, the white thumb slides to it */
 .fbkind{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px;padding:4px;border-radius:16px;background:#e9eff4}
 .fbkind::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,34,62,.16),0 4px 10px -2px rgba(0,34,62,.18);transition:transform .32s cubic-bezier(.3,1.15,.4,1)}
@@ -4430,7 +4371,6 @@ button.cc:focus-visible{outline:3px solid #003c68;outline-offset:3px}
 /* the runner sheet */
 .dx .dx-price h3+.dxp-m{margin-top:12px}.dx .dx-price h3[style]:not(#_){margin-top:26px!important}
 .dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
-.dx .rp-hd .rp-dl.up:not(#_){color:#86efac!important}.dx .rp-hd .rp-dl.dn:not(#_){color:#fca5a5!important}
 @media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
 /* bigger touch areas, same look */
 @media (pointer:coarse){.dx .sqc-ctl button{position:relative}.dx .sqc-ctl button::after{content:"";position:absolute;inset:-8px -1px}}
@@ -11843,11 +11783,6 @@ function flip() {
   });
 }
 let profileOpen = null;
-/* the runner profile's look: one of four designs (?pv=1-4 to try the others) */
-const PV = (() => {
-  const m = location.search.match(/[?&]pv=([1-5])/);
-  return m ? +m[1] : 5;
-})();
 function profile(i) {
   profileOpen = i;
   const ru = D.runners[i],
@@ -11921,22 +11856,14 @@ function profile(i) {
   const inS = plan.squad.includes(i),
     why = inS ? "" : canAddReason(i);
   const best = shownW.some((x) => x.races) ? Math.max(...shownW.filter((x) => x.races).map((x) => x.pts)) : null;
-  const facts = `<div class="facts rp-facts">
-    <div><span>Poäng</span><b>${fp(s.total)}</b></div><div><span>Per vecka</span><b>${fp(s.weeks ? s.perWeek : 0)}</b></div><div><span>Form</span><b>${s.weeks ? fp(s.form) : "–"}</b></div>
-    <div><span>Starter</span><b>${s.starts}</b></div><div><span>Klassbetyg</span><b>${classRating(i)}</b></div>${own !== null ? `<div><span>Ägs av</span><b>${own}%</b></div>` : `<div><span>Bästa vecka</span><b>${best === null ? "–" : fp(best)}</b></div>`}</div>`;
-  /* the numbers as one table: a label on the left, the value on the right */
-  const trow = (l, v, x) => `<div><dt>${l}</dt><dd>${v}${x || ""}</dd></div>`;
-  const stats = `<div class="hm-card rp-c rp-tc"><h3>Statistik</h3><dl class="rp-tbl">
-    ${trow("Poäng", fp(s.total))}${trow("Poäng per vecka", fp(s.weeks ? s.perWeek : 0))}${trow("Form", s.weeks ? fp(s.form) : "–")}
-    ${trow("Bästa vecka", best === null ? "–" : fp(best))}${trow("Starter", s.starts)}${trow("Klassbetyg", classRating(i))}${own !== null ? trow("Ägs av", own + "%") : ""}</dl></div>`;
+  /* the numbers, right under the top */
+  const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
+    facts = `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}${num("Form", s.weeks ? fp(s.form) : "–")}${num("Starter", s.starts)}${num("Klassbetyg", classRating(i))}${own !== null ? num("Ägs av", own + "%") : num("Bästa vecka", best === null ? "–" : fp(best))}</dl>`;
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const eb = `${tier[1]} · ${esc(ru.k)}`,
     idleTxt = k
       ? `<span class="rp-idle ${k === 2 ? "r" : "y"}">${k === 2 ? "Inget lopp på 10 veckor" : "Inget lopp på 2 veckor"}</span>`
       : "";
-  const pill = `<span class="rp-pill"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}`;
-  const v = PV;
-  /* four ways to draw the top; everything below it is the same */
   const fcard = `<div class="rp-fc" role="button" tabindex="0" aria-label="Visa kortet större"><div class="rp-fl"><span class="lc-shd"></span><div class="lc ${MAP ? "pc " : ""}fifa-${tier[0]}">${
     MAP
       ? mapCard(i, { sub: [esc(ru.k)], pv: 1 })
@@ -11946,29 +11873,19 @@ function profile(i) {
     <span class="lc-st"><span><b>${ru.p ? kSuf(fm(p)) : "–"}</b><i>Pris</i></span><span><b>${fp(s.weeks ? s.perWeek : 0)}</b><i>P / v</i></span></span>
     <span class="lc-club">${esc(clubOf(i))}</span>`
   }</div></div><i class="rp-gl"></i></div>`;
-  const top =
-    v === 5
-      ? `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`
-      : v === 1
-        ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
-        : v === 2
-          ? `<header class="rp-hd">${X}<div class="rp-hrow">${avatar(i, "lg")}<div class="rp-hid"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span></div></div><div class="rp-prow">${pill}</div>${idleTxt}</header>`
-          : v === 3
-            ? `<header class="rp-hd">${X}<picture class="rp-img"><img src="img/lag-skog-1100.jpg" alt="" decoding="async"></picture><div class="rp-htx">${avatar(i, "lg")}<span class="hm-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-prow">${pill}</div>${idleTxt}</div></header>`
-            : `<header class="rp-hd">${X}<div class="hm-card rp-idc">${avatar(i, "lg")}<div class="rp-hid"><span class="eyebrow">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span>${idleTxt}</div><div class="rp-pr"><span class="rp-prv"><b>${ru.p ? fm(p) : "–"}</b></span>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fm(Math.abs(dp))} sedan förra veckan</span>` : ""}</div></div></header>`;
+  const top = `<header class="rp-hd">${X}${fcard}<div class="rp-id"><span class="next-k">${eb}</span><h2>${esc(nameOf(i))}</h2><span class="rp-club">${esc(clubOf(i))}</span><div class="rp-bigp"><b>${ru.p ? fmFull(p) : "–"}</b>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}</div>${MAP && !PHOTOS_OFF && !runnerPhoto(i) && !(phForm && phForm.i === i) ? `<button type="button" class="rp-addph${adSeek() ? " pulse" : ""}" data-phopen="${i}">${PH_CAM}Lägg till foto</button>` : ""}${idleTxt}</div></header>`;
   const opens = !document.querySelector(`#modal .sheet[data-key="prof|${i}"]`);
   showSheet(
     "prof|" + i,
     nameOf(i),
-    `<div class="rp rp3 ${v === 5 ? "rp-v2 rp-v5" : "rp-v" + v} rp-tg-${tier[0]}">
+    `<div class="rp rp3 rp-v5 rp-tg-${tier[0]}">
    ${top}
    <div class="rp-body">
+   ${facts}
    ${entCard}
-   ${v === 5 ? "" : facts}
    <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
    ${DX ? dxPrice(i) : ""}
    ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
-   ${v === 5 ? stats : ""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>
