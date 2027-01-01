@@ -48,14 +48,28 @@
 /* a runner without a photo: the picture is in the colour of the level */
 #mrows .tr-gold{--la:#fff0b3;--lb:#e3a814}#mrows .tr-silver{--la:#f3f6f9;--lb:#a5b2c0}#mrows .tr-bronze{--la:#fbd9bd;--lb:#c9763a}
 .map #mrows .av.sil:not(#_#_){background:linear-gradient(160deg,var(--la),var(--lb))!important}
-/* the buy button floats over the stats while there are more of them to the right (.mk-more): its cell is clear up to the middle of
-   the button, so the numbers slide in under it, and the button casts a soft shadow on them */
+/* phones: the name, --n whole columns and the button fill the width exactly, and a list drawn sideways stops on a whole column */
+@media (max-width:899px){
+  .map .tbl.mkt:not(#_){--n:2;--c:15;--b:81px;container-type:inline-size;scroll-snap-type:x mandatory;scroll-padding-left:calc(100% - var(--n)*var(--c)*1% - var(--b))}
+  .map .mkt :is(th,td):first-child:not([colspan],#_){--w:calc(100cqw - var(--n)*var(--c)*1cqw - var(--b));width:var(--w)!important;min-width:var(--w)!important;max-width:var(--w)}
+  .map .mkt :is(th,td):not(:first-child,:last-child,#_){--w:calc(var(--c)*1cqw);width:var(--w)!important;min-width:var(--w)!important;max-width:var(--w)}
+  .map .mkt thead th:not(:first-child,:last-child){scroll-snap-align:start}
+  .map .mkt thead th:first-child:not(#_){overflow:visible;white-space:nowrap}
+  .map .mkt :is(th,td):last-child:not([colspan],#_){width:var(--b)!important;min-width:var(--b)!important;box-sizing:border-box}
+  .map .mkt :is(th,td):not([colspan],#_){box-sizing:border-box}
+  .map .mkt .who-wrap>div:not(#_){max-width:none!important;flex:1;min-width:0;contain:inline-size}
+  .map .mkt .spark{width:100%;max-width:60px;margin:auto}
+}
+@media (min-width:560px) and (max-width:899px){.map .tbl.mkt:not(#_){--n:5;--c:9.4}}
+@media (max-width:374px){.map .mkt thead th:not(#_){font-size:10px!important;letter-spacing:0!important}}
+/* the buy button floats over the stats while there are more of them to the right (.mk-more): its cell is clear at its
+   left edge only, so a number slides in under it, and the button casts a soft shadow on it */
 .map .mkt tr{--mk-bg:#fff}.map #mrows tr.in{--mk-bg:#edf4fa}
-.map .mkt.mk-more #mrows tr[data-v] td:last-child:not(#_#_){background:linear-gradient(90deg,transparent 30px,var(--mk-bg) 38px)!important}
-.map .mkt.mk-more thead th:last-child:not(#_#_){background:linear-gradient(90deg,transparent,var(--mk-bg) 30px)!important}
+.map .mkt.mk-more #mrows tr[data-v] td:last-child:not(#_#_){background:linear-gradient(90deg,transparent,var(--mk-bg) 16px)!important}
+.map .mkt.mk-more thead th:last-child:not(#_#_){background:linear-gradient(90deg,transparent,var(--mk-bg) 16px)!important}
 .map #mrows .mk-act .btn:not(#_#_#_){transition:box-shadow .25s ease,transform .12s cubic-bezier(.23,1,.32,1)}
 .map .mkt.mk-more #mrows .mk-act .btn:not(#_#_#_){box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.08),0 1px 2px rgba(0,34,62,.16),-3px 4px 10px rgba(0,34,62,.2),-8px 8px 20px rgba(0,34,62,.14)!important}
 .map .mkt.mk-more #mrows .mk-act .btn:disabled:not(#_#_#_){background:#f4f7fa!important}
 /* the names, once the stats have moved in under them: a short fade */
-.map .mkt :is(th,td):first-child:not(:only-child,#_)::before{content:"";position:absolute;top:0;bottom:2.5px;left:100%;width:18px;pointer-events:none;opacity:0;transition:opacity .2s ease;background:linear-gradient(90deg,var(--mk-bg),transparent)}
+.map .mkt :is(th,td):first-child:not(:only-child,#_)::before{content:"";position:absolute;top:0;bottom:2.5px;left:100%;width:8px;pointer-events:none;opacity:0;transition:opacity .2s ease;background:linear-gradient(90deg,var(--mk-bg),transparent)}
 .map .mkt.mk-past :is(th,td):first-child:not(#_)::before{opacity:1}

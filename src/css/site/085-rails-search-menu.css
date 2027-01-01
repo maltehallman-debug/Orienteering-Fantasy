@@ -5,7 +5,6 @@
 .rail-h{margin:22px 0 0!important;font:800 17px/1.2 var(--font)}
 .lg-card .lg-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .lg-card .lg-card-head h3{margin:0!important}
-.lg-card .lg-actions{display:flex;gap:16px;margin-top:auto;padding-top:8px}
 .lg-new{justify-content:flex-start;gap:8px}
 .lg-f{display:flex;gap:8px}.lg-f input.name{flex:1;max-width:none}.lg-f .btn{flex:none}
 @media (max-width:699px){.hm-txt h2{margin:0 0 14px!important}}

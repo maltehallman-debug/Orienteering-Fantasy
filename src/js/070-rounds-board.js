@@ -42,7 +42,8 @@ function boardData(src) {
   const G = isLive() && r >= LIVE ? leagueRows.GLOBAL || [] : [],
     gs = G.map((m) => (m.by[r] ? m.by[r].total : null)).filter((v) => v !== null);
   const best = gs.length ? Math.max(...gs) : null,
-    score = x ? x.total : 0;
+    score = x ? x.total : 0,
+    place = x && gs.length ? gs.filter((v) => v > score).length + 1 : 0;
   const when = isFinal(r) ? "Slutade söndag " + dshort(rd.end) : "";
   const team = sq.length === D.squad ? (lpTeam === "B" ? sq.slice(AS) : sq.slice(0, AS)) : [];
   const cards = team.map((i) => {
@@ -99,7 +100,7 @@ function boardData(src) {
     chip,
     total,
     tr,
-    players: G.length,
+    place,
     best,
     score,
     frac: Math.max(0, Math.min(1, score / Math.max(best || 0, 1000))),
@@ -134,11 +135,10 @@ function weekBoard(src) {
   const { prevW, nextW, x, r, rd } = b,
     arr = b.own ? "data-round" : "data-mround";
   return `<section class="board" aria-label="${rdName(rd)}">
-   <div class="bd-head"><span class="bd-brand">Fantasy<em>Orientering</em></span></div>
+   <div class="bd-week"><button class="bd-arr" ${arr}="${prevW ? prevW.k : ""}" ${prevW ? "" : "disabled"} aria-label="Föregående omgång">‹</button><div><b>${rdName(rd)}</b><span>${[b.when, x && x.chip ? esc(CHIPINFO[x.chip][0]) : "", x && x.carried ? "förra truppen spelade" : ""].filter(Boolean).join(" · ")}</span></div><button class="bd-arr" ${arr}="${nextW ? nextW.k : ""}" ${nextW ? "" : "disabled"} aria-label="Nästa omgång">›</button></div>
    <div class="bd-top"><div class="bd-gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="g0" cx="100" cy="100" r="80" pathLength="100"/>${b.frac > 0 ? `<circle class="g1" cx="100" cy="100" r="80" pathLength="100" style="--f:${(b.frac * 75).toFixed(2)}"/>` : ""}</svg>
     <div class="bd-score"><b class="score" ${x ? `data-count="${b.score / 10}" data-key="board${r}"` : ""}>${x ? fp(b.score) : "–"}</b>${x ? `<span>poäng</span>` : ""}</div></div>
-   <div class="bd-stats"><div><span>Byten</span><b>${b.tr}</b></div><div><span>Totalt</span><b>${fp(b.total)}</b></div><div><span>Spelare</span><b>${b.players || "–"}</b></div><div><span>Högsta</span><b>${b.best !== null ? fp(b.best) : "–"}</b></div></div></div>
-   <div class="bd-week"><button class="bd-arr" ${arr}="${prevW ? prevW.k : ""}" ${prevW ? "" : "disabled"} aria-label="Föregående omgång">‹</button><div><b>${rdName(rd)}</b><span>${[b.when, x && x.chip ? esc(CHIPINFO[x.chip][0]) : "", x && x.carried ? "förra truppen spelade" : ""].filter(Boolean).join(" · ")}</span></div><button class="bd-arr" ${arr}="${nextW ? nextW.k : ""}" ${nextW ? "" : "disabled"} aria-label="Nästa omgång">›</button></div>
+   <div class="bd-stats"><div><span>Byten</span><b>${b.tr}</b></div><div><span>Totalt</span><b>${fp(b.total)}</b></div><div><span>Plats</span><b>${b.place || "–"}</b></div><div><span>Högsta</span><b>${b.best !== null ? fp(b.best) : "–"}</b></div></div></div>
    <div class="bd-tabs"><button data-lteam="A" class="${lpTeam !== "B" ? "on" : ""}">Förstalag <small>×2</small></button><button data-lteam="B" class="${lpTeam === "B" ? "on" : ""}">Andralag <small>×1</small></button></div>
    ${
      b.cards.length

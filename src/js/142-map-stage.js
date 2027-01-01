@@ -1,8 +1,7 @@
 /* ---------- the map stage ----------
    The site is an orienteering course and every page is a control on it: Hem is the start, Lag the week's
    races (1, 2 ...), then Poäng, Ligor and Profil, and the rules are the finish. One canvas behind the top of the page draws a living contour map. When the page
-   changes, the camera runs along the course to the next control. The ground rises under the mouse, and a press
-   is a stone dropped in water. The gate uses the same stage: each field you reach is a control.
+   changes, the camera runs along the course to the next control. The gate uses the same stage: each field you reach is a control.
    Shown where MAP is on (030-demo-design.js): the whole site.
    Drawn only while it is on screen; with reduced motion it is one still picture. */
 /* the team page has one control for each place the week's races are held (dxStops), so the pages after it count on */
@@ -96,9 +95,7 @@ const stage =
       bv = 0,
       gate = false,
       low = 400; /* the names of the races stay above this */
-    const punched = {} /* control: when it was punched */,
-      lamp = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 },
-      waves = [];
+    const punched = {}; /* control: when it was punched */
 
     /* how far the runner has come on a leg of its own, 0 to 1; how much of the course is run; how far it is to control k */
     const part = (C, q) => Math.max(0, Math.min(1, (q - C.a) / (C.b - C.a))),
@@ -127,8 +124,9 @@ const stage =
         b = L[Math.min(k + 1, L.length - 1)];
       return [a[0] + (b[0] - a[0]) * (q - k), a[1] + (b[1] - a[1]) * (q - k)];
     };
-    /* where the maps are handed out: a little before the start. On the course it is -1 */
-    const maps = (L) => [L[0][0] - 112, L[0][1] - 12];
+    /* where the maps are handed out: a little before the start. On the course it is -1. On a phone nearer and higher, clear
+       of the heading */
+    const maps = (L) => (W < 700 ? [L[0][0] - 70, L[0][1] - 34] : [L[0][0] - 112, L[0][1] - 12]);
     /* the way the runner takes: a route choice that bends off the straight leg and meets it again at the controls */
     const way = (L, q, C = cut) => {
       const k = Math.max(-1, Math.min(L.length - 2, Math.floor(q))),
@@ -179,51 +177,6 @@ const stage =
       0.85 * Math.sin(y * 0.0083 + 1.2 * Math.sin(x * 0.0049 - t * 0.028)) +
       0.4 * Math.sin((x - y) * 0.0117 + t * 0.04);
 
-    /* a stone in water: rings follow each other out from where it fell, further and further apart, and die away.
-       `s` counts rings back from the front (0 is the first crest, -1 the next) */
-    const crest = (w, s, d) => (w.a * Math.exp(-1.7 * w.t) * Math.exp(-((s + 1.3) ** 2) / 3)) / Math.sqrt(1 + d / 170);
-    const swell = (w, d) => {
-      const s = (d - w.r) / w.gap;
-      return s > 0.6 || s < -5 ? 0 : crest(w, s, d) * Math.cos(s * 2 * Math.PI);
-    };
-    function rings() {
-      for (const w of waves) {
-        if (w.quiet) continue;
-        for (let s = 0; s > -5; s--) {
-          const R = w.r + s * w.gap;
-          if (R < 2) break;
-          const a = Math.min(1, crest(w, s, R) * 1.25);
-          if (a < 0.02) continue;
-          /* the light comes from the top left: that side of a crest shines, the trough behind it is dark */
-          const l = g.createLinearGradient(w.x - R, w.y - R, w.x + R, w.y + R);
-          l.addColorStop(0, `rgba(255,255,255,${0.75 * a})`);
-          l.addColorStop(0.5, `rgba(176,216,246,${0.3 * a})`);
-          l.addColorStop(1, `rgba(214,236,255,${0.55 * a})`);
-          g.strokeStyle = l;
-          g.lineWidth = 1 + 2.2 * a;
-          g.beginPath();
-          g.arc(w.x, w.y, R, 0, 7);
-          g.stroke();
-          const T = R - w.gap * 0.4;
-          if (T < 1) continue;
-          g.strokeStyle = `rgba(0,28,54,${0.34 * a})`;
-          g.lineWidth = w.gap * 0.42;
-          g.beginPath();
-          g.arc(w.x, w.y, T, 0, 7);
-          g.stroke();
-        }
-        /* the splash itself */
-        const f = 1 - w.t / 0.32;
-        if (f > 0) {
-          const l = g.createRadialGradient(w.x, w.y, 0, w.x, w.y, 16);
-          l.addColorStop(0, `rgba(255,255,255,${0.6 * f * w.a})`);
-          l.addColorStop(1, "rgba(255,255,255,0)");
-          g.fillStyle = l;
-          g.fillRect(w.x - 16, w.y - 16, 32, 32);
-        }
-      }
-    }
-
     /* where everything stands now: on its way from the places it had on the page before */
     function places() {
       const a = spot(),
@@ -269,25 +222,7 @@ const stage =
         ny = Math.ceil((gate ? H : PH) / G) + 1,
         h = new Float32Array(nx * ny);
       for (let j = 0; j < ny; j++)
-        for (let i = 0; i < nx; i++) {
-          const x = i * G,
-            y = y0 + j * G;
-          /* seen through water: a passing ring bends the lines under it */
-          let bx = 0,
-            by = 0;
-          for (const w of waves) {
-            const d = Math.hypot(x - w.x, y - w.y) || 1,
-              m = (swell(w, d) * 15) / d;
-            bx += (x - w.x) * m;
-            by += (y - w.y) * m;
-          }
-          let z = ground(cx + (x + bx - cx) * lift + ox, cy + (y + by - cy) * lift + oy);
-          if (lamp.a > 0.01) {
-            const d = (x - lamp.x) ** 2 + (y - lamp.y) ** 2;
-            if (d < 90000) z += lamp.a * 1.15 * Math.exp(-d / 11000);
-          }
-          h[j * nx + i] = z;
-        }
+        for (let i = 0; i < nx; i++) h[j * nx + i] = ground(cx + (i * G - cx) * lift + ox, cy + (y0 + j * G - cy) * lift + oy);
       /* the contour lines (marching squares), every fifth one bolder */
       const step = 0.2,
         thin = new Path2D(),
@@ -329,20 +264,13 @@ const stage =
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
-      const ink = (far, near) => {
-        const l = g.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, 280);
-        l.addColorStop(0, `rgba(255,236,150,${far + (near - far) * lamp.a})`);
-        l.addColorStop(1, `rgba(168,208,240,${far})`);
-        return l;
-      };
       g.lineWidth = 1;
-      g.strokeStyle = ink(0.15, 0.55);
+      g.strokeStyle = "rgba(168,208,240,.15)";
       g.stroke(thin);
       g.lineWidth = 1.7;
-      g.strokeStyle = ink(0.26, 0.8);
+      g.strokeStyle = "rgba(168,208,240,.26)";
       g.stroke(bold);
       land(all);
-      rings();
       course(g, W, H, all, "255,231,77", "255,255,255", "0,51,88", 1 - Math.min(1, b * 1.8), low);
       card();
     }
@@ -700,9 +628,6 @@ const stage =
       Math.abs(p - goal) > 0.0005 ||
       Math.abs(v) > 0.001 ||
       Math.abs(tail - begun) > 0.003 ||
-      Math.abs(lamp.a - lamp.ta) > 0.01 ||
-      lamp.ta > 0 ||
-      waves.length ||
       route.length ||
       t - (punched[goal] || -9) < 1.3 ||
       past ||
@@ -747,23 +672,10 @@ const stage =
         hit = true;
         punched[goal] = t;
         wait = t + (races() > 2 ? 0.18 : 0.32);
-        const q = (shown && shown[goal]) || spot();
-        waves.push({ x: q[0], y: q[1], a: 0.5, t: 0, r: 0, gap: 14, quiet: true });
       } else if (hit && route.length && t > wait) {
         goal = route.shift();
         leg();
         hit = false;
-      }
-      const k = 1 - Math.exp(-dt * 11);
-      lamp.x += (lamp.tx - lamp.x) * k;
-      lamp.y += (lamp.ty - lamp.y) * k;
-      lamp.a += (lamp.ta - lamp.a) * (1 - Math.exp(-dt * 6));
-      for (let q = waves.length; q--; ) {
-        const wv = waves[q];
-        wv.t += dt;
-        wv.r += (52 + 80 * Math.exp(-wv.t * 2)) * dt;
-        wv.gap = 14 + 8 * wv.t;
-        if (wv.t > 1.7) waves.splice(q, 1);
       }
       draw(true);
       wake();
@@ -771,12 +683,6 @@ const stage =
     function wake() {
       if (!raf && !RM && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    const wave = (x, y, a) => {
-      if (RM) return;
-      if (waves.length > 5) waves.shift();
-      waves.push({ x, y, a, t: 0, r: 0, gap: 14 });
-      wake();
-    };
     /* from the layout, not from the screen: a page that is still sliding in must not move the edge */
     const docLeft = (el) => {
       let x = 0;
@@ -866,7 +772,6 @@ const stage =
         cv.height = Math.round(H * dpr);
         cv.style.width = W + "px";
         cv.style.height = H + "px";
-        if (!lamp.a) [lamp.x, lamp.y] = spot();
         draw();
       }
       glass();
@@ -960,62 +865,13 @@ const stage =
       attributes: true,
       attributeFilter: ["class"],
     });
-    /* a press makes rings only when it is meant for the map: nothing is open that it would close, and there is no button,
-       link, race or box under it. A finger may be about to scroll, so its stone falls when it lifts */
-    const forMap = (e) => {
-      const el = e.target;
-      if (!el.closest || document.querySelector("#modal .modal,#hmenu[aria-expanded=true]")) return false;
-      if (el !== document.body && el !== root && !el.closest(scrollY < 8 ? "body>.container,header.nav,#gate" : "body>.container,#gate"))
-        return false;
-      return !el.closest("a,button,input,select,textarea,label,form,[role=button],[tabindex]," + STAGE_GLASS + "," + STAGE_BOX);
-    };
-    /* the mouse also carries a lamp over the ground; drawn over the map, a finger or a pressed mouse leaves smaller rings */
-    let from = null,
-      tap = false;
-    const point = (e) => {
-      const b = box.getBoundingClientRect(),
-        x = e.clientX - b.left,
-        y = e.clientY - b.top,
-        inside = x >= 0 && y >= 0 && x <= b.width && y <= b.height,
-        mouse = e.pointerType === "mouse";
-      if (mouse) lamp.ta = inside ? 1 : 0;
-      if (e.type === "pointerdown") {
-        from = inside && forMap(e) ? [x, y] : null;
-        tap = !!from && !mouse;
-        if (from && mouse) wave(x, y, 0.8);
-      } else if (e.type === "pointerup") {
-        if (tap) wave(from[0], from[1], 0.8);
-        from = null;
-        tap = false;
-      } else if (from && Math.hypot(x - from[0], y - from[1]) > 48) {
-        if (inside) wave(x, y, 0.4);
-        from = [x, y];
-        tap = false;
-      }
-      if (!inside) return;
-      if (mouse) {
-        if (lamp.a < 0.03) {
-          lamp.x = x;
-          lamp.y = y;
-        }
-        lamp.tx = x;
-        lamp.ty = y;
-      }
-      wake();
-    };
-    if (!RM) {
-      /* before the page's own handlers, which may close what is open */
-      ["pointermove", "pointerdown", "pointerup"].forEach((n) => addEventListener(n, point, { passive: true, capture: true }));
-      addEventListener("pointercancel", () => ((from = null), (tap = false)), { passive: true });
-      root.addEventListener("pointerleave", () => (lamp.ta = 0));
-    }
     /* the gate: name, e-mail and password are controls, the button is the last one */
     document.addEventListener("focusin", (e) => {
       if (!gate) return;
       const k = { gCode: 1, gName: 1, gTeam: 1, gEmail: 2, gPw: 3, gGo: 4 }[e.target.id];
       if (k) go([k]);
     });
-    return { fit, go, waves, punched };
+    return { fit, go, punched };
   })();
 /* boxes and rows already on screen when a page opens come up one after another. Further down the stylesheet moves them with
    the scroll; where the browser cannot do that (Firefox, older Safari), they come up here as they are reached */

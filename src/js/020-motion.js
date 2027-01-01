@@ -23,74 +23,10 @@ if (!RM) {
         raf = 0;
         const p = document.getElementById("par");
         if (p) p.style.transform = `translate3d(0,${(-scrollY * 0.18).toFixed(1)}px,0)`;
-
-        /* a fast scroll can jump past something without it ever counting as on screen: whatever is above comes back from above, whatever is below from below */
-        document.querySelectorAll("#view .rv:not(.rv-in)").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.bottom < 0) el.classList.add("rv-up");
-          else if (r.top > innerHeight) el.classList.remove("rv-up");
-        });
       });
     },
     { passive: true },
   );
-}
-/* things further down the page fade up out of focus when they scroll into view */
-/* and fade out again as they leave, in whichever direction you scroll: below the fold they sink, above it they lift away */
-const revealIO =
-  !RM && "IntersectionObserver" in window
-    ? new IntersectionObserver(
-        (es) => {
-          let k = 0;
-          es.slice()
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-            .forEach((e) => {
-              const el = e.target;
-              if (e.isIntersecting) {
-                if (el.classList.contains("rv-in")) return;
-                /* things that arrive together come in one after another, top first */
-                el.style.setProperty("--rd", Math.min(k++ * 0.07, 0.49).toFixed(2) + "s");
-                el.classList.add("rv-in");
-                if (el.dataset.v) vSeen.add(+el.dataset.v);
-                clearTimeout(el._rv);
-                el._rv = setTimeout(() => {
-                  el.classList.add("settled");
-                  el.style.removeProperty("--rd");
-                }, 1700);
-              } else if (
-                /* scrolling back up: a row leaving at the bottom sinks out again, and comes back in on the way down */
-                el.classList.contains("rv-in") &&
-                e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : innerHeight) - 2
-              ) {
-                clearTimeout(el._rv);
-                el.style.setProperty("--rd", "0s");
-                el.classList.remove("rv-in", "settled");
-                if (el.dataset.v) vSeen.delete(+el.dataset.v);
-              }
-            });
-        },
-        { rootMargin: "-3% 0px -6% 0px" },
-      )
-    : null;
-/* the runner list, on every redraw: rows already on screen stay as they are, the ones below wait to be revealed */
-/* only the runner list fades in as you scroll; everything else is simply there */
-const REVEAL = "#mrows tr.rv-never"; /* the runner list draws only the rows in view: no reveal there */
-function armReveals() {
-  if (!revealIO) return;
-  revealIO.disconnect();
-  const root = document.documentElement;
-  root.classList.add("rv-arm");
-  document.querySelectorAll(REVEAL).forEach((el) => {
-    if (!el.classList.contains("rv-in")) {
-      const r = el.getBoundingClientRect(),
-        seen = r.top < innerHeight * 0.94 && r.bottom > 0;
-      el.classList.add("rv");
-      if (seen) el.classList.add("rv-in", "settled");
-    }
-    revealIO.observe(el);
-  });
-  document.querySelectorAll("#mrows tr[data-v]").forEach((el) => revealIO.observe(el));
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("rv-arm")));
 }
 /* tier cards lean towards the pointer and catch the light where it is */
 if (!RM && matchMedia("(hover:hover) and (pointer:fine)").matches) {
@@ -193,19 +129,3 @@ addEventListener(
   { passive: true, capture: true },
 );
 const BOLT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" fill="currentColor"/></svg>`;
-/* a control punch: two rings spreading from where you pressed */
-function burst(x, y) {
-  if (RM) return;
-  for (const c of ["", "r2"]) {
-    const d = document.createElement("i");
-    d.className = "ripple " + c;
-    d.style.left = x + "px";
-    d.style.top = y + "px";
-    document.body.appendChild(d);
-    setTimeout(() => d.remove(), 900);
-  }
-}
-const centerOf = (el) => {
-  const b = el.getBoundingClientRect();
-  return [b.left + b.width / 2, b.top + b.height / 2];
-};

@@ -81,5 +81,6 @@ if (lock) lock.vice = null;
 if (isLive() && lock && !picks[lock.round] && lock.squad.length === D.squad)
   picks[lock.round] = { squad: lock.squad.slice(), captain: lock.captain, chip: lock.chip || null };
 settle();
-let swapSel = null,
+let cardAt = null /* the runner whose menu is open in the team (163-card-menu.js) */,
+  swapSel = null,
   justChip = null;

@@ -16,12 +16,12 @@ html.glass .tbl tbody tr,html.glass .tbl thead,html.glass th,html.glass td{backg
 html.glass .tbl tbody tr+tr td,html.glass th,html.glass td{border-color:rgba(15,23,42,.06)}
 html.glass .nav{background:rgba(255,255,255,.34)}
 html.glass .modal .sheet{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(34px) saturate(200%) brightness(1.06);backdrop-filter:blur(34px) saturate(200%) brightness(1.06)}
-html.glass .btn:not(.on):not(.go):not(.light):not(.quiet),html.glass .boost:not(.on),html.glass .sqc-ctl .sw,html.glass .sqc-ctl .rm{
+html.glass .btn:not(.on):not(.go):not(.light):not(.quiet){
   background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.3));-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%)}
 @media (max-width:760px){html:is(.glass,.gbar) .tabbar{background:rgba(255,255,255,.26)}html:is(.glass,.gbar) .tabbar .ind{background:rgba(255,255,255,.5)}}
 @media (prefers-reduced-transparency:reduce){
   html.glass{--surface:#fff;--surface-2:#f8fafc;--surface-3:#eef1f5;--hdr:rgba(255,255,255,.96);--surface-grad:linear-gradient(180deg,#fff,#f8fafc)}
-  html.glass .board,html.glass .btn,html.glass .boost,html.glass .modal .sheet{-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.glass .board,html.glass .btn,html.glass .modal .sheet{-webkit-backdrop-filter:none;backdrop-filter:none}
   html.glass .modal .sheet{background:#fff}
 }
 

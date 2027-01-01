@@ -14,7 +14,7 @@ const onScreen = (b) => b.width && b.bottom > 70 && b.top < innerHeight - 70;
 function tradeFrom(i, t, sell) {
   if (RM || !MAP) return () => {};
   if (t.closest("#modal")) return () => tradeTurn(sell);
-  const box = t.closest("tr,.sqc"),
+  const box = t.closest("tr,.sqc") || cardInTeam(i),
     el = box && (box.querySelector(".lc") || box.querySelector(".av")),
     r = el && el.getBoundingClientRect(),
     small = el && !el.matches(".lc"),

@@ -201,7 +201,7 @@ function leagueDetail(code) {
    ${dbOk && !myTeam ? `<div class="nudge"><span><b>Ge ditt lag ett namn</b></span><button class="btn on" data-tab="profile" data-focus="teamName">Namnge ditt lag</button></div>` : ""}
 </div>`;
   const priv = code !== "GLOBAL" && code !== "DEMO";
-  const share = priv ? `<button class="btn on lgt-share" data-sharesheet="${esc(code)}">Dela ligan</button>` : "";
+  const share = priv ? `<button class="btn on lgt-share" data-sharesheet="${esc(code)}">Bjud in</button>` : "";
   const foot = priv
     ? `<div class="lg-foot2"><span></span><button class="btn danger" data-leave="${esc(code)}">Lämna ligan</button></div>`
     : "";

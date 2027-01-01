@@ -41,16 +41,16 @@ const TOUR = [
     hold: true,
     h: "Håll in och dra",
     p: () => (trCard()?.closest(".sq-a") ? "Lag 1 får dubbla poäng. Prova att flytta kortet." : "Lag 1 får dubbla poäng. Dra kortet dit."),
-    skip: () => !trAt("#view .sqc .sw:not([disabled])"),
+    skip: () => !trAt("#view .sqc [data-cmenu]"),
     was: () => String(plan.a),
     done: (a) => String(plan.a) !== a,
   },
   {
     tab: "team",
-    el: () => trAt("#view .sq-a .sqc:not(.boosted) .boost:not([disabled])"),
-    ok: "#view .boost",
+    el: () => trAt("#cardMenu [data-boost]:not(:disabled)") || trAt("#view .sq-a .sqc:not(.boosted) .sqc-sh"),
+    ok: "#view .sqc-sh,#cardMenu [data-boost]",
     h: "Boosta en löpare",
-    p: "Löparen får dubbla poäng en gång till. En per omgång.",
+    p: () => (trAt("#cardMenu") ? "Dubbla poäng en gång till. En löpare per omgång." : "Tryck på kortet. Där flyttar och säljer du också."),
     was: () => plan.captain,
     done: (i) => plan.captain !== i,
   },
@@ -64,9 +64,9 @@ const TOUR = [
   },
   {
     tab: "leagues",
-    el: () => trAt("#joinCode")?.closest(".lg-f"),
+    el: () => trAt("#view #joinCode")?.closest(".lg-f") || trAt("[data-newlg]"),
     at: "#joinCode",
-    ok: "#view .lg-f",
+    ok: "#view .lg-f,[data-newlg]",
     h: "Gå med i en liga",
     p: "Skriv koden du fått av en kompis, eller starta en egen.",
     done: () => document.activeElement?.id === "joinCode",
@@ -92,7 +92,9 @@ function tourStart() {
     from = null,
     cur = null,
     next = 0,
-    gone = 0;
+    gone = 0,
+    lit0 = null /* what was lit in the last frame, and in which step */,
+    litIn = {};
   const end = () => {
     if (!tourOn) return;
     tourOn = null;
@@ -115,6 +117,10 @@ function tourStart() {
     }
     scrollTo({ top: Math.max(0, scrollY + (top + bottom) / 2 - innerHeight * 0.42), behavior: RM ? "instant" : "smooth" });
   };
+  const words = (s) => {
+    const t = typeof s.p === "function" ? s.p() : s.p;
+    if (q("p").textContent !== t) q("p").textContent = t;
+  };
   const go = (n) => {
     clearTimeout(next);
     next = 0;
@@ -133,7 +139,7 @@ function tourStart() {
     gone = 0;
     box.classList.remove("did");
     q("h2").textContent = s.h;
-    q("p").textContent = typeof s.p === "function" ? s.p() : s.p;
+    words(s);
     q(".tr-go").textContent = n < TOUR.length - 1 ? "Nästa" : "Klar";
     q(".tr-x").hidden = n === TOUR.length - 1;
     box.querySelectorAll(".tr-d i").forEach((d, j) => d.classList.toggle("on", j === n));
@@ -166,6 +172,13 @@ function tourStart() {
       return;
     }
     gone = 0;
+    /* the step can have two things after one another: the card, then the button in its menu */
+    if (el !== lit0 && lit0 && lit0.isConnected && lit0 === litIn[k]) {
+      from = cur;
+      t0 = now;
+      words(s);
+    }
+    litIn = { [k]: (lit0 = el) };
     const b = el.getBoundingClientRect(),
       m = 8,
       to = [Math.max(4, b.left - m), b.top - m, Math.min(innerWidth - 4, b.right + m), b.bottom + m],

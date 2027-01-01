@@ -350,11 +350,37 @@ function sheetMorph(cur, inner) {
   t.innerHTML = inner;
   smKids(cur, t, SM_DEPTH);
 }
+/* the heading of a long sheet: once its own heading has scrolled out at the top, a small one with the cross stands there */
+const SHEET_BAR = `<div class="sh-bar" aria-hidden="true"><div><b></b><button type="button" class="rp-x" data-close="1" tabindex="-1"></button></div></div>`;
+function sheetBar(sh) {
+  const bar = sh.querySelector(".sh-bar"),
+    h = bar && sh.querySelector("h2"),
+    x = h && [...sh.querySelectorAll("button[data-close]")].find((b) => !bar.contains(b));
+  if (!x) return;
+  /* on a phone the sheet scrolls, on a computer the page round it; a sticky top counts from inside the padding */
+  const box = getComputedStyle(sh).overflowY === "auto" ? sh : sh.parentElement,
+    dbh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dbh")) || 0,
+    edge = box === sh ? 0 : dbh,
+    on = x.getBoundingClientRect().top < box.getBoundingClientRect().top + edge + 4;
+  bar.style.top = edge - parseFloat(getComputedStyle(box).paddingTop) + "px";
+  if (on) bar.querySelector("b").textContent = h.textContent;
+  bar.classList.toggle("on", on);
+}
+document.addEventListener(
+  "scroll",
+  (e) => {
+    const sh = e.target.closest?.("#modal .modal")?.querySelector(".sheet");
+    if (sh) sheetBar(sh);
+  },
+  { passive: true, capture: true },
+);
 function showSheet(key, label, inner, wide) {
   if (myFlag && key !== "rename") return renameSheet(); /* a flagged name comes first */
+  if (key !== "rename") inner = SHEET_BAR + inner;
   const cur = document.querySelector("#modal .sheet");
   if (cur && cur.dataset.key === key) {
     sheetMorph(cur, inner);
+    sheetBar(cur);
     return;
   }
   try {

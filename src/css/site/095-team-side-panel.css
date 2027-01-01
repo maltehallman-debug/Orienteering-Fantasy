@@ -73,7 +73,6 @@
 .auth-new span{font:600 14px/1.3 var(--font);color:var(--ds-ink,#0b0f14)}
 
 /* the top lists beside the team panel: only on wide screens */
-.side2{display:none}
 
 /* ===== Team page top: the week as one clean navy box; the numbers as clean tiles ===== */
 /* the numbers: white tiles with a hairline, the label small, the number navy */

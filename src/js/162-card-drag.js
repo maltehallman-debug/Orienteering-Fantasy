@@ -1,7 +1,7 @@
 /* ---- moving a runner between the A and the B team (the map theme): lift the card and drag it onto a card or an empty
    place in the other team. A finger holds the card for a moment first, so the page can still be scrolled from a card; a
    mouse just drags. The card you hover over glides to the place that is left, so you see the swap before you let go.
-   The button under the card does the same with two taps (data-swap in 160-events.js). ---- */
+   "Flytta" in the card's menu (163-card-menu.js) does the same with two taps. ---- */
 let flipSkip = false /* the drag has moved the cards itself: no glide after the next render */,
   dragHinted = false;
 /* the two changes: change places with a runner in the other team, or move to an empty place there */
@@ -52,6 +52,7 @@ if (MAP) {
       src = cardEl(i),
       sh = src && src.querySelector(".sqc-sh");
     if (!sh || drag) return;
+    cardMenuOff();
     const r = sh.getBoundingClientRect(),
       g = document.createElement("div");
     g.className = "sqc dg-card";
@@ -173,7 +174,7 @@ if (MAP) {
     if (drag || !e.isPrimary || e.button || swapSel !== null || tab !== "team") return;
     const c = e.target.closest && e.target.closest("#view .sqc-sh"),
       box = c && c.closest(".sqc[data-card]");
-    if (!box || !box.querySelector(".sw:not([disabled])")) return;
+    if (!box || !c.querySelector("[data-cmenu]")) return;
     unpress();
     press = { i: +box.dataset.card, el: c, x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse", t: 0 };
     if (press.touch) {
@@ -217,7 +218,7 @@ if (MAP) {
         e.stopPropagation();
         return;
       }
-      /* with a card picked by its button, a tap anywhere else puts it down again */
+      /* with a card picked by "Flytta", a tap anywhere else puts it down again */
       if (swapSel !== null && tab === "team" && !e.target.closest("[data-swap],[data-swapwith],[data-moveto]")) {
         e.preventDefault();
         e.stopPropagation();

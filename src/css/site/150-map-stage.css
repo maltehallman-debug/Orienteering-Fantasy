@@ -96,21 +96,12 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 .map #view .squad-panel>h2:not(#_){margin-top:4px!important}
 
 /* ---------- the visitor's page: two of the boxes are signs, one yellow and one navy ---------- */
-.map .gh-f:nth-child(3):not(#_){background:var(--ds-yellow)!important}
-.map .gh-f:nth-child(3) .gh-mv span:not(#_){background:rgba(255,255,255,.62)}
-.map .gh-f:nth-child(3) .gh-mv .y:not(#_){background:var(--ds-navy);color:#fff}
-.map .gh-f:nth-child(3) .gh-mv .y i:not(#_){background:var(--ds-yellow);color:var(--ds-navy)}
-.map .gh-f:nth-child(4):not(#_){background:var(--map-bg)!important}
-.map .gh-f:nth-child(4) h3:not(#_),.map .gh-f:nth-child(4) .who:not(#_){color:#fff!important}
-.map .gh-f:nth-child(4) .sub:not(#_){color:var(--map-ink-2)!important}
-.map .gh-f:nth-child(4) li:not(#_){border-color:rgba(255,255,255,.14)!important}
-.map .gh-f:nth-child(4) .gh-plus:not(#_){color:var(--ds-yellow)}
 .map .gh-end:not(#_){background:var(--map-bg)!important}
 
 /* ---------- sheets: the same round close button everywhere (the word stays for screen readers) ---------- */
-.map .sheet .hd>.btn[data-close]:not(#_),.map .sheet .mgr-top>.btn[data-close]:not(#_){position:relative;flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;font-size:0!important;background:var(--ds-tint)!important;box-shadow:none!important;color:var(--ds-ink)!important}
-.map .sheet .hd>.btn[data-close]::before,.map .sheet .mgr-top>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
-@media (hover:hover) and (pointer:fine){.map .sheet .hd>.btn[data-close]:not(#_):hover,.map .sheet .mgr-top>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
+.map .sheet .hd>.btn[data-close]:not(#_){position:relative;flex:none;width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;font-size:0!important;background:var(--ds-tint)!important;box-shadow:none!important;color:var(--ds-ink)!important}
+.map .sheet .hd>.btn[data-close]::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.map .sheet .hd>.btn[data-close]:not(#_):hover{background:var(--ds-tint-2)!important}}
 
 /* ---------- the tab bar: the clear glass as it is; its icons turn white where the map lies under it ---------- */
 @media (max-width:760px){
@@ -159,17 +150,14 @@ html.map{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
   .map #hero.still .go-ar:not(#_){animation:mapNudge 2.4s cubic-bezier(.77,0,.175,1) infinite!important}
   @supports (animation-timeline:view()){
     /* overflow:hidden would make a box its own scroll area, and what is inside it would never move with the page */
-    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map .gh-stack,.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
+    .map #view .hm-news:not(#_),.map #view .hm-lg:not(#_),.map #view .gh-how,.map #view .gh-f,.map #view .board{overflow:clip!important}
     /* boxes come up from the ground as they are scrolled in, their rows one after another */
-    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln):not(.lg-new *),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card,.map #view .sets,.map #view .side{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
+    .map #view>.card,.map #view>.board,.map #view :is(.ad-us,.ad-ln),.map #view .hm-card,.map #view .gh-how,.map #view .gh-f,.map #view .gh-end,.map #view .grid2 .card,.map #view .sets,.map #view .side{animation:mapBox linear both!important;animation-timeline:view()!important;animation-range:entry 0px entry 120px!important}
     .map #view .hm-top li,.map #view .hm-ni,.map #view .lgl-r,.map #view .gh-lg>div,.map #view .gh-mv span,.map #view .gh-how li{animation:mapRow linear both!important;animation-timeline:view()!important;animation-range:entry 10px entry 120px!important}
-    .map #view .gh-stack .av{animation:mapDeal linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
     /* the cards in a tip are dealt out as its box comes up */
     .map #view .ad-us{view-timeline:--tip block}
     .map #view .ad-us .ad-fan>*{animation:mapFan linear both;animation-timeline:--tip;animation-range:entry 20px entry 210px}
     .map #view .gh-ab>div{transform-origin:0 50%;animation:mapGrow linear both;animation-timeline:view();animation-range:entry 20px entry 190px}
-    .map #view .gh-wk span{animation:mapPop linear both;animation-timeline:view();animation-range:entry calc(10px + var(--w,0)*14px) entry calc(110px + var(--w,0)*14px)}
-    .map .gh-wk span:nth-child(2){--w:1}.map .gh-wk span:nth-child(3){--w:2}.map .gh-wk span:nth-child(4){--w:3}.map .gh-wk span:nth-child(5){--w:4}.map .gh-wk span:nth-child(6){--w:5}.map .gh-wk span:nth-child(7){--w:6}
     /* side-scrolling rows: the lists fill row by row with the page (--rail), and glide into a card as it is swiped in (--card).
        The cards themselves keep their size and place sideways: the row snaps to them */
     .map #view :is(.hm-rail,.rail){view-timeline:--rail block;animation:none}

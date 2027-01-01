@@ -410,7 +410,7 @@ async function makeShareImage(src) {
   /* the numbers on both sides, on glass */
   [
     ["Byten", String(b.tr)],
-    ["Spelare", b.players ? String(b.players) : "–"],
+    ["Plats", b.place ? String(b.place) : "–"],
     ["Totalt", fp(b.total) + "p"],
     ["Högsta", b.best !== null ? fp(b.best) + "p" : "–"],
   ].forEach(([l, v], k) => {

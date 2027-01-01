@@ -1,0 +1,17 @@
+/* ---------- the sheets ---------- */
+/* the small heading that takes over when the sheet's own has scrolled out (sheetBar() in 090-season-sheets.js) */
+.sh-bar{position:sticky;top:0;z-index:20;height:0;visibility:hidden;transition:visibility 0s .2s}
+.sh-bar>div{position:absolute;left:-22px;right:-22px;top:0;height:62px;box-sizing:border-box;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;box-shadow:0 1px 0 rgba(0,40,71,.1),0 10px 18px -12px rgba(0,34,62,.28);border-radius:30px 30px 0 0;opacity:0;translate:0 -10px;transition:opacity .18s,translate .24s cubic-bezier(.2,.9,.3,1)}
+.sh-bar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 18px/1.2 var(--font);letter-spacing:-.02em;color:#002847}
+.map #modal .sh-bar .rp-x:not(#_#_#_){position:static;flex:none}
+.sh-bar.on{visibility:visible;transition:none}.sh-bar.on>div{opacity:1;translate:none}
+@media (max-width:640px){.sh-bar>div{left:-16px;right:-16px;padding:0 16px;height:60px}}
+@media (min-width:641px){#modal .modal .sheet:not(#_){overflow:clip}}
+@media (prefers-reduced-motion:reduce){.sh-bar>div{transition:none}}
+/* whose team it is */
+.mgr-id{grid-column:1;grid-row:1;display:flex;align-items:center;gap:14px;min-width:0}.mgr-id>div{min-width:0}
+.mgr-id .mdot:not(#_){width:52px;height:52px;font-size:22px;flex:none}
+.map #modal .mgr-id h2:not(#_){margin:0!important;font:800 26px/1.12 var(--font);letter-spacing:-.035em;color:#002847;overflow-wrap:anywhere}
+.mgr-id span:not(.mdot){display:block;margin-top:4px;font:500 15px/1.3 var(--font);color:var(--ds-ink-2,#4d5a67)}
+/* the week board: the round first */
+.board .bd-week{margin:0 0 12px}.board .bd-week b{font-size:19px;letter-spacing:-.02em}

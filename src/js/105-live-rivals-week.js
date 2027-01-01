@@ -159,6 +159,8 @@ function managerSheet(code, id, view) {
     me = (leagueRows[code] || []).find((x) => x.id === cloud.uid);
   const x = b && b.x,
     r = b && b.r;
+  const st = standings(code),
+    place = st.cur === undefined ? 0 : (st.rows.find((y) => y.id === id) || {}).rank;
   const extra = !x ? "" : `${me && me.id !== id && me.by[r] ? h2h(me, m, r) : ""}`;
   if (!(id in userBadges) && code !== "DEMO") {
     userBadges[id] = [];
@@ -170,8 +172,8 @@ function managerSheet(code, id, view) {
     "mgr|" + code + "|" + id,
     m.name,
     `
+   <header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><div class="mgr-id">${mgrDot(m, true)}<div><h2>${esc(m.name)}</h2><span>${[m.mgr !== m.name ? esc(m.mgr) : "", place && lgSort !== "w" ? `plats ${place} i ${esc(lgName(code))}` : ""].filter(Boolean).join(" · ")}</span></div></div></header>
    ${badgeRow(userBadges[id], id)}${badgeAdmin(id)}
-   <div class="mgr-top"><span></span><button class="btn" data-close="1">Stäng</button></div>
    ${b ? weekBoard(src) : `<p class="note">${esc(m.name)} har inget låst lag än.</p>`}
    ${extra}
 `,

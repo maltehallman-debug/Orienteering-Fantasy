@@ -11,6 +11,11 @@ function placeInd() {
     const el = $(sel),
       ind = el && el.querySelector(".ind"),
       b = el && el.querySelector('[aria-selected="true"]');
+    if (ind && !b) {
+      /* a page that is not in the menu (the rules): no tab is lit */
+      ind.classList.remove("on");
+      ind._x = null;
+    }
     if (!ind || !b || !el.offsetWidth) return;
     if (sel === "#tabs") {
       ind.style.transform = `translateX(${b.offsetLeft + 13}px) scaleX(${Math.max(0, b.offsetWidth - 26)})`;
@@ -360,6 +365,9 @@ function miniFacts() {
   if (show && m.style.top !== nb + "px") m.style.top = nb + "px";
   m.hidden = tab !== "team"; /* they belong to the team page: another page never shows them on their way out */
   if (m.classList.contains("show") !== show) m.classList.toggle("show", show);
+  /* over the runner list the page fades out under them, or the names would show through the glass */
+  const list = show && document.getElementById("market");
+  m.classList.toggle("fade", !!list && list.getBoundingClientRect().top < nb + 40);
   if (show) lgPills();
   lgBar();
 }

@@ -22,20 +22,6 @@
 
 /* chips as round yellow badges with the navy mark, the effect in small type under the name.
    The chip in play turns navy with a yellow ring; a used one goes grey. */
-.coin{gap:4px}
-.coin .disc{width:56px;height:56px;border-radius:50%;color:#003c68;background:#ffe74d!important;
-  box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 6px 12px -8px rgba(0,0,0,.4)!important}
-.coin .disc::before,.coin .disc::after{display:none!important}
-.coin .disc svg{width:24px;height:24px;stroke-width:2.2;filter:none!important}
-.coin{align-content:start}
-.coin b{font:800 10.5px/1.15 var(--font);letter-spacing:-.01em;color:#0b1b2b;margin-top:3px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}
-.coin small{font:600 8.5px/1.1 var(--font);color:#6b7783;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.coin.on .disc{background:#003c68!important;color:#ffe74d;transform:translateY(-3px)!important;
-  box-shadow:0 0 0 4px #fff,0 0 0 6.5px #ffe74d,0 12px 20px -8px rgba(0,60,104,.6)!important}
-.coin.on b{color:#003c68!important}
-.coin:disabled .disc{filter:none!important;opacity:1!important;background:#e7ebef!important;color:#b7c0c8;box-shadow:none!important}
-.coin:disabled b,.coin:disabled small{color:#9aa5b0}
-@media (max-width:420px){.coin b{font-size:9.5px}.coin small{font-size:8px}.coin .disc{width:50px;height:50px}.coin .disc svg{width:22px;height:22px}}
 
 /* the name warning keeps its red, in the site's type */
 #modal .sheet[data-key="rename"]{border-radius:30px 30px 0 0!important}
@@ -105,9 +91,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
 .shr-code{font:800 26px/1.1 var(--font);letter-spacing:.04em;background:var(--surface-2);border-radius:14px;padding:14px 16px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .shr-link{font:500 14px/1.4 var(--font);color:var(--text-2);background:var(--surface-2);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 /* the team view from a league: a quiet bar with the placing above the board */
-#modal .bd-head{align-items:flex-start}
-.mgr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--text-2)}
-.mgr-top b{color:var(--text)}
 /* league tables on phones: fixed columns so the points always fit, the move under the rank, Live under the heading */
 @media (max-width:560px){
   .lgt table{width:100%;table-layout:fixed}
@@ -165,8 +148,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   .squad.ab .rc .who{font-size:12.5px}
   .squad.ab .rc .meta .sub{font-size:10.5px}
   .squad.ab .rc .price{font-size:14px}
-  .squad.ab .rc .boost{font-size:11.5px;padding-left:4px;padding-right:4px}
-  .squad.ab .rc .sw,.squad.ab .rc .rm{width:22px;height:22px}
   .squad.ab .rc.sqc-slot b{width:28px;height:28px;font-size:16px}
 }
 
@@ -223,7 +204,6 @@ select.name{appearance:none;-webkit-appearance:none;width:100%;border:1.5px soli
   .hm-img{position:absolute;inset:0;height:auto}.hm-img img{object-position:60% 78%;transform:none}
   .hm-img::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(255,255,255,.93) 30%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 66%),linear-gradient(180deg,rgba(255,255,255,0) 70%,var(--bg) 100%)}
   .hm-txt{margin-top:0;padding-top:40px;padding-bottom:56px}}
-
 
 /* Hem: the grey boxes look like the rest of the game's boxes, square with the navy corner triangle */
 #view .hm-lg,#view .hm-news{border-radius:0!important;position:relative;overflow:hidden}

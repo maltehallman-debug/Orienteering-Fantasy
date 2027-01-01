@@ -51,7 +51,8 @@ function marketBody(rows) {
   }
   return `<tr><td colspan="10" class="note mk-none"><span>${entF && !(R() < E.R && D.runners.some((x, i) => entOf(i, R()).length)) ? "Ingen är anmäld den här spelveckan än." : "Inga löpare matchar. Rensa sökningen eller ett filter."}</span></td></tr>`;
 }
-/* the columns after the level. On a phone the one you sort by comes first: it is seen without scrolling sideways
+/* the columns after the level. On a phone the one you sort by comes first, and whole columns fit beside the name (two on a
+   phone, 195-runner-list.css), so a number is never cut; the others come in by drawing the list sideways.
    The price stands under the name, and has a column of its own only when it is what you sort by
    (mkCols is set with the head of the table, and the rows follow it) */
 const MK_COL = {
@@ -65,8 +66,8 @@ const MK_COL = {
   },
   form: { td: (x) => `<td class="c-form">${fp(x.s.form)}</td>`, l: "Form", t: "Snitt de senaste 3 tävlingsveckorna" },
   last: {
-    td: (x) => `<td>${spark(x.i, pr())}</td>`,
-    h: '<th title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste 6</span></th>',
+    td: (x) => `<td class="c-last">${spark(x.i, pr())}</td>`,
+    h: '<th class="c-last" title="Poäng de senaste 6 veckorna de tävlade"><span class="th-long">Senaste 6 tävlingsveckorna</span><span class="th-short">Senaste</span></th>',
   },
 };
 const MK_ORDER = Object.keys(MK_COL).filter((c) => c !== "price");
@@ -84,7 +85,7 @@ const MK_SORTS = [
 function rowHtml(x) {
   const inS = plan.squad.includes(x.i),
     why = inS ? "" : canAddReason(x.i);
-  return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS ? "in" : ""} ${justAdded === x.i ? "pop" : ""}${revealIO ? (vSeen.has(x.i) ? " rv rv-in settled" : " rv") : ""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap"><span class="avw">${avatar(x.i, "sm")}${idleTag(x.i)}</span><div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><span class="mk-ps"><b class="mk-p">${fm(x.p)}</b> · </span>${D.runners[x.i].k}${(() => {
+  return `<tr class="tr-${TIERS[tierOf(x.i)][0]} ${inS ? "in" : ""} ${justAdded === x.i ? "pop" : ""}" data-v="${x.i}"><td><i class="glm" aria-hidden="true"></i><div class="who-wrap"><span class="avw">${avatar(x.i, "sm")}${idleTag(x.i)}</span><div><div class="nm"><button class="who" data-prof="${x.i}">${esc(x.n)}</button></div><div class="sub"><span class="mk-ps"><b class="mk-p">${fm(x.p)}</b> · </span>${D.runners[x.i].k}${(() => {
     const o = ownPct(x.i);
     return o ? ` · ägs av ${o}%` : "";
   })()}</div><div class="sub mk-club">${esc(clubOf(x.i))}</div></div></div></td><td>${tierTag(x.i)}</td>${mkCols.map((c) => MK_COL[c].td(x)).join("")}
@@ -98,10 +99,7 @@ let mRows = [],
   vB = 0,
   vH = 0,
   vHv = 0;
-/* rows fade up as they scroll into view. The list is redrawn as you scroll, so it remembers which runners have
-   already come in: those are drawn in place, and only the ones arriving at the edge of the screen fade up */
-const vSeen = new Set();
-let vFresh = true;
+let vFresh = true; /* another list than the one that is drawn: all of it is drawn again */
 const moreBtn = () => "";
 const VO = 12;
 function vWin() {
@@ -138,23 +136,15 @@ function vSlide(t, a, b) {
   if (!!top !== oa > 0 || !!bot !== n - ob > 0 || !!top !== a > 0 || !!bot !== n - b > 0) return false;
   rows.forEach((el, k) => {
     const x = oa + k;
-    if (x < a || x >= b) {
-      if (revealIO) revealIO.unobserve(el);
-      el.remove();
-    }
+    if (x < a || x >= b) el.remove();
   });
-  const kept = [...t.children].filter((el) => el.dataset.v !== undefined),
-    before = new Set(kept);
+  const kept = [...t.children].filter((el) => el.dataset.v !== undefined);
   if (a < oa) kept[0].insertAdjacentHTML("beforebegin", mRows.slice(a, oa).map(rowHtml).join(""));
   if (b > ob) kept[kept.length - 1].insertAdjacentHTML("afterend", mRows.slice(ob, b).map(rowHtml).join(""));
   if (top) top.firstElementChild.style.height = (a * (vH || 62)).toFixed(1) + "px";
   if (bot) bot.firstElementChild.style.height = ((n - b) * (vH || 62)).toFixed(1) + "px";
   vA = a;
   vB = b;
-  if (revealIO)
-    [...t.children].forEach((el) => {
-      if (el.dataset.v !== undefined && !before.has(el)) revealIO.observe(el);
-    });
   return true;
 }
 function vDraw(force) {
@@ -165,28 +155,11 @@ function vDraw(force) {
   if (!force && !vFresh && vSlide(t, a, b)) return;
   vA = a;
   vB = b;
-  if (revealIO) t.querySelectorAll("tr[data-v]").forEach((el) => revealIO.unobserve(el));
-  const arm = revealIO && vFresh,
-    root = document.documentElement;
-  if (arm) root.classList.add("rv-arm");
   /* redrawn in place: rows and photos that are the same stay the very same elements (a new image of the same photo
      can paint a frame late, and the list would blink) */
   const tmp = document.createElement("tbody");
   tmp.innerHTML = vHtml();
   morphRows(t, tmp);
-  if (arm) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("rv-arm")));
-  if (revealIO)
-    t.querySelectorAll("tr[data-v]").forEach((el) => {
-      /* a new list (a search, a filter, another page): what is on screen is simply there */
-      if (vFresh && !el.classList.contains("rv-in")) {
-        const r = el.getBoundingClientRect();
-        if (r.top < innerHeight * 0.94 && r.bottom > 0) {
-          el.classList.add("rv-in", "settled");
-          vSeen.add(+el.dataset.v);
-        }
-      }
-      revealIO.observe(el);
-    });
   vFresh = false;
   vMeasure();
 }
@@ -217,7 +190,6 @@ addEventListener(
 );
 addEventListener("resize", () => vDraw(), { passive: true });
 function vInit() {
-  vSeen.clear();
   vFresh = true;
   vDraw(true);
   mkEdge();
@@ -247,12 +219,15 @@ function mkPeek() {
       if (!t.classList.contains("mk-more") || t.scrollLeft) return;
       let stop = false;
       t.addEventListener("pointerdown", () => (stop = true), { once: true, passive: true });
+      t.style.scrollSnapType = "none"; /* it would pull the list back at once */
       const t0 = performance.now() + 500,
         go = (now) => {
           const u = (now - t0) / 1100;
+          if (stop) t.style.scrollSnapType = "";
           if (stop || !t.isConnected) return;
           t.scrollLeft = u <= 0 || u >= 1 ? 0 : 54 * Math.sin(Math.PI * u) ** 2;
           if (u < 1) requestAnimationFrame(go);
+          else t.style.scrollSnapType = "";
         };
       requestAnimationFrame(go);
     },

@@ -43,6 +43,10 @@ document.addEventListener("click", (ev) => {
     profile(+d.prof);
     return;
   }
+  if (d.cmenu !== undefined) {
+    cardMenu(+d.cmenu, !ev.detail);
+    return;
+  }
   if (d.week !== undefined) {
     weekSheet(+d.week);
     document.querySelector("#modal .sheet")?.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
@@ -325,8 +329,6 @@ document.addEventListener("click", (ev) => {
       fixLeaders();
       justAdded = i;
       save();
-      const [x, y] = centerOf(t);
-      burst(x, y, 14);
       after = tradeFrom(i, t);
     }
     render();
@@ -381,8 +383,6 @@ document.addEventListener("click", (ev) => {
       plan.vice = null;
       justBoosted = i;
       save();
-      const [x, y] = centerOf(t);
-      burst(x, y, 30);
     }
     render();
     return;
@@ -412,11 +412,6 @@ document.addEventListener("click", (ev) => {
       { once: true },
     );
     setTimeout(keep, 120);
-    const em = c && document.querySelector(".sd-chip .chi");
-    if (em) {
-      const [x, y] = centerOf(em);
-      burst(x, y);
-    }
     return;
   }
   if (d.sort) {
@@ -471,7 +466,6 @@ document.addEventListener("click", (ev) => {
   }
   if (t.id === "play") {
     try {
-      const [bx, by] = centerOf(t);
       if (isFinal(R())) {
         doPlay(plan.chip);
         viewRound = state.log.length - 1;
@@ -480,7 +474,6 @@ document.addEventListener("click", (ev) => {
         confirmAuto = false;
         render();
         toTop();
-        burst(innerWidth / 2, innerHeight * 0.3, 60);
       } else {
         const e = E.planErrors(state, { squad: ordered(plan), captain: plan.captain, chip: plan.chip });
         if (e.length) throw new Error(e.join("; "));
@@ -492,7 +485,6 @@ document.addEventListener("click", (ev) => {
         } else lock = { round: R(), squad: plan.squad.slice(), captain: plan.captain, vice: null, chip: plan.chip || null };
         save();
         justLocked = true;
-        burst(bx, by);
         render();
         const sq = document.querySelector(".squad");
         if (sq && !RM) sq.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -774,23 +766,28 @@ document.addEventListener("click", (ev) => {
     }
     return;
   }
+  if (d.newlg) {
+    leagueMsg = "";
+    newLeagueSheet();
+    return;
+  }
   if (t.id === "createLeague") {
     const n = newLeague.trim();
     if (!n) {
       leagueMsg = "Ge ligan ett namn först.";
-      render();
+      leagueFormDone();
       return;
     }
     joinLeague(mkCode(n), n).then((ok) => {
       if (ok) newLeague = "";
-      render();
+      leagueFormDone(ok);
     });
     return;
   }
   if (t.id === "joinLeague") {
     joinLeague(joinCode, "").then((ok) => {
       if (ok) joinCode = "";
-      render();
+      leagueFormDone(ok);
     });
     return;
   }

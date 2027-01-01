@@ -33,17 +33,17 @@
 .map .pc-top b i{margin-left:.04em;font-size:.56em;font-style:normal;letter-spacing:0}
 .map .pc-tags{right:9cqw;top:13cqw;display:flex;gap:1cqw}
 .map .pc-tags>:is(.idle,.entered):not(#_){position:static;width:12cqw;height:12cqw;font-size:8cqw;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(8.5px,8cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.map .pc-boost{right:9cqw;top:63cqw;display:flex;align-items:center;gap:1cqw;background:var(--gul,#ffe74d);color:#002847;font:700 max(10px,8.4cqw)/1 var(--display);border-radius:99px;padding:1.8cqw 4cqw 1.8cqw 3cqw;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .map .pc-boost svg{width:7cqw;height:7cqw;fill:currentColor}
 /* the name, the price beside points per week, and the club */
 .map .pc-name{left:7cqw;right:7cqw;top:76cqw;font:800 calc(12.6cqw*var(--fit,1))/16cqw var(--font);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .map .pc-pv{left:7cqw;right:7cqw;top:95cqw;padding-top:3cqw;display:flex;align-items:baseline;justify-content:center;gap:6.4cqw;line-height:1;white-space:nowrap}
 .map .pc-pv::before{content:"";position:absolute;top:0;left:12cqw;right:12cqw;height:max(1px,.6cqw);background:currentColor;opacity:.3}
 .map .pc-pv b{font:700 12.6cqw/14cqw var(--display);font-variant-numeric:tabular-nums}
-.map .pc-pv i{font:600 max(8.5px,7.2cqw)/1 var(--display)}
+.map .pc-pv i{font:600 max(9.5px,7.6cqw)/1 var(--display)}
 .map .pc-pv span{display:flex;align-items:baseline;gap:1.4cqw}
 .map .pc-pv>b{position:relative}.map .pc-pv>b::after{content:"";position:absolute;right:-3.4cqw;top:2.5cqw;height:9cqw;width:max(1px,.6cqw);background:currentColor;opacity:.3}
-.map .pc-club{left:10cqw;right:10cqw;top:115.5cqw;font:600 calc(max(8.5px,7.4cqw)*var(--fit,1))/max(10.2px,8.9cqw) var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map .pc-club{left:8cqw;right:8cqw;top:114.5cqw;font:600 calc(max(10.5px,8cqw)*var(--fit,1))/max(12px,10cqw) var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the shadow and the thickness follow the shape */
 .map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_){top:-12%;bottom:-12%;left:-15%;right:-15%;opacity:1;translate:none;scale:none}
 .map :is(.sqc-sh,.lc-w,.rp-fl)>.lc-shd:not(#_)::before{background:#00284a;opacity:.3;translate:0 8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -12 130 124' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='5 3.6'/%3E%3C/filter%3E%3Cpolygon points='50,0 63,3.4 87,1.4 100,8.5 100,81 89,87.5 50,100 11,87.5 0,81 0,8.5 13,1.4 37,3.4' filter='url(%23b)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -89,13 +89,12 @@
 /* ---------- moving a card between the teams (162-card-drag.js) ---------- */
 .map .sqc-sh{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:translate .42s cubic-bezier(.22,1.1,.36,1),opacity .2s,scale .3s cubic-bezier(.22,1.1,.36,1)}
 .map .sqc-sh img{-webkit-user-drag:none}
-@media (hover:hover) and (pointer:fine){.map .sqc:has(.sw:not([disabled])) .sqc-sh .lc{cursor:grab}}
+@media (hover:hover) and (pointer:fine){.map .sqc-sh .lc[data-cmenu]{cursor:grab}}
 .map .dg-card:not(#_){position:fixed;z-index:60;margin:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 22px 18px rgba(0,26,48,.34));transition:filter .3s}
 .map .dg-card.dg-down:not(#_){filter:drop-shadow(0 0 0 rgba(0,26,48,0))}
 .map .dg-card .sqc-sh:not(#_){width:100%!important;margin:0!important;animation:none}
 .map.dg-on,.map.dg-on *{cursor:grabbing!important}
 .map .dg-src .sqc-sh:not(#_){opacity:0!important;transition:none}
-.map.dg-on .sqc-ctl{opacity:.25;transition:opacity .2s}
 .map.dg-on .sqc:not(.dg-ok,.dg-card) .sqc-sh:not(#_),.map .sqc.off .sqc-sh:not(#_){opacity:.4}
 /* the places the card can go to: a yellow outline in the card's shape */
 .map .dg-ok:not(#_){position:relative}
@@ -107,3 +106,5 @@
 .map .sqc-sh .sw-tgt:not(#_){place-content:center;padding:0}.map .sqc-sh .sw-tgt:not(#_)::before{background:rgba(0,40,71,.1)}
 .map .sqc-sh .sw-tgt span:not(#_){width:38px;height:38px;padding:0;justify-content:center}.map .sqc-sh .sw-tgt svg{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){.map .sqc-sh{transition:none}}
+/* a cut-out in a round picture: the face, on a light ground */
+.map .av.ph.cut:not(#_){background:linear-gradient(180deg,#e4edf5,#b9cddd)!important}.av.ph.cut .pic{object-position:50% 0;transform:scale(1.18);transform-origin:50% 12%}

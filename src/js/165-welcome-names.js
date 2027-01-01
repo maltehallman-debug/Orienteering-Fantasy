@@ -34,7 +34,6 @@ function welcomeSheet(kind) {
     <div class="row"><button class="btn on" id="wSignIn">Logga in</button><button class="btn" data-close="1">Stäng</button></div>`;
   $("#modal").innerHTML =
     `<div class="modal" data-close="1"><div class="sheet welcome" role="dialog" aria-modal="true" aria-label="${kind === "ok" ? "E-posten är bekräftad" : "Problem med länken"}">${body}</div></div>`;
-  if (kind === "ok") setTimeout(() => burst(innerWidth / 2, innerHeight * 0.3, 70), 500);
 }
 const SB_URL = "https://hjpfmubvpvftxyyemltn.supabase.co",
   SB_KEY = "sb_publishable_Ent2RuVrh-iKyjT1or8gOw_UFdZ74ch";

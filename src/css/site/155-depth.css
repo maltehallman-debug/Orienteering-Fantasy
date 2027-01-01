@@ -16,9 +16,9 @@
 .map #modal .sheet:not(#_){box-shadow:inset 0 1px 0 var(--d-hi),0 4px 0 var(--d-card),0 40px 80px -20px rgba(0,20,40,.6)!important}
 
 /* white: buttons, tiles, round controls */
-.map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn:not(.on),.mk-pill:not(.on),.sw,.rm,.boost:not(.on),.bd-arr:disabled,.phpick .phc,.rp-act.sell,.rp-act:disabled,.shr-ic,.dxp-r,.bigpills>*):not(#_){
+.map :is(.btn:not(.on):not(.go):not(.light):not(.quiet):not(.more):not(.danger),.g-goog,.mk-fbtn:not(.on),.mk-pill:not(.on),.bd-arr:disabled,.phpick .phc,.rp-act.sell,.rp-act:disabled,.shr-ic,.dxp-r,.bigpills>*):not(#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 4px) 10px -3px var(--d-ground)!important}
-.map :is(.sw,.rm,.boost,.bd-arr,.mk-pill,.shr-ic):not(#_){--h:2px}
+.map :is(.bd-arr,.mk-pill,.shr-ic):not(#_){--h:2px}
 .map #view .side :is(.sd-tiles>div,.sd-chip:not(.on)):not(#_#_),.map #view :is(.wkbtn,.px-card):not(#_#_),.map #modal :is(.card,.kv>div,.dxp-st li):not(#_#_){
   background:var(--d-face)!important;box-shadow:inset 0 1px 0 var(--d-hi),inset 0 0 0 1px var(--d-line),0 var(--h) 0 var(--d-edge),0 calc(var(--h) + 5px) 12px -5px var(--d-ground)!important}
 @media (min-width:1280px){.map .container:has(#hero .lag-hero) .facts>div:not(#_#_){box-shadow:inset 0 1px 0 var(--d-hi),0 var(--h) 0 var(--d-card),0 10px 18px -8px var(--d-ground)!important}}
@@ -35,7 +35,7 @@
   .map :is(.gh-intro .gh-cta,.gh-end,.hm-hero,#hero .intro) .btn:not(.on):not(.go):not(.more):not(#_#_):hover{color:#fff!important;filter:brightness(1.12)}}
 
 /* yellow: what to do next, and what is chosen */
-.map :is(.btn.on,.btn.go,.btn.light,.boost.on,.lag-cd,.bd-tabs button.on,.seg button.on,#mgr.out):not(#_),.map #view .side .sd-chip[class*="sd-chip"]:not(.on):not(#_#_#_){
+.map :is(.btn.on,.btn.go,.btn.light,.lag-cd,.bd-tabs button.on,.seg button.on,#mgr.out):not(#_),.map #view .side .sd-chip[class*="sd-chip"]:not(.on):not(#_#_#_){
   background:var(--d-gold)!important;color:var(--ds-ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(150,115,0,.16),0 var(--h) 0 var(--d-gold-edge),0 calc(var(--h) + 5px) 13px -4px rgba(70,52,0,.5)!important}
 .map :is(.bd-tabs,.seg) button.on:not(#_){--h:1px}
 .map .btn.danger:not(#_){background:linear-gradient(180deg,#f25a50,#d6261c 50%,#c21b12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 var(--h) 0 #7d0f09,0 9px 14px -4px rgba(80,0,0,.45)!important}
@@ -61,7 +61,6 @@
 .map .bd-tabs small{opacity:1}
 .map .btn:disabled:not(#_){opacity:.62}
 .map .t-bronze{color:#571a06}.map .t-gold{color:#5a2a05}.map .t-silver{color:#27323f}
-.map .gh-tiers span.b:not(#_){color:#3a1804}
 .map .dxp-r em:not(.neg):not(#_){color:var(--ds-good)}
 
 /* sunk: fields, tracks and empty places */
@@ -69,8 +68,8 @@
 .map .rc.slot:not(#_){box-shadow:var(--d-sunk)!important}
 
 /* pressed: down onto its own side */
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
-.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.sw,.rm,.boost,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_):not(:disabled){transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease!important}
+.map :is(.btn:not(.quiet):not(.more),.g-goog,.mk-fbtn,.mk-pill,.bd-arr,#mgr.out,.rp-act,.shr-ic,.sd-chip,.wkbtn,.demobar-out,.dxp-r,.bigpills>*):not(#_#_#_#_):not(:disabled):active{
   transform:translateY(var(--h))!important;transition-duration:.06s!important;box-shadow:inset 0 2px 5px rgba(0,20,40,.24),inset 0 0 0 1px rgba(0,40,71,.14),0 0 0 rgba(0,0,0,0)!important}
 @media (prefers-contrast:more){:root.map{--d-line:#0b0f14;--d-edge:#0b0f14;--d-card:#5b6773}}
 @media print{:root.map{--h:0px}}
@@ -102,8 +101,8 @@
 .map .admsw:not(#_){background:#fff;color:var(--d-ink,#0b1220)}.map .admsw .sub:not(#_){color:#51606f}
 
 /* the logo: the cup and the ribbon have their own sides in the drawing (page.html), the name gets the same edge and shade */
-.map .nav .logo .mark{filter:drop-shadow(0 2px 2px rgba(0,14,30,.5))}
-.map .nav .logo b{text-shadow:0 1px 0 #6f93b0,0 3px 4px rgba(0,14,30,.55)}
+.map .nav .logo .mark{filter:drop-shadow(0 2px 2.5px rgba(0,14,30,.55))}
+.map .nav .logo b{text-shadow:0 .8px 0 #9db6c9,0 1.5px 0 #557895,0 3px 4px rgba(0,12,28,.6)}
 
 /* the picture and the menu in the header: a thin edge under the picture, and three bars with one of their own */
 @media (max-width:1099px){

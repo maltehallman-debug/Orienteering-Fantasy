@@ -24,15 +24,13 @@ function teamView() {
     pen = transferCost(plan.squad);
   const A = (show.a || []).filter((i) => show.squad.includes(i)),
     B = show.squad.filter((i) => !A.includes(i));
-  /* an empty place is as tall as a card with its buttons (an invisible copy of the buttons), so taking a runner out or
-     putting one in never moves anything else. Auto-fill always sits in the first empty place, also with an empty team, so nothing above the team comes and goes. */
+  /* an empty place is as tall as a card, so taking a runner out or putting one in never moves anything else. Auto-fill always sits in the first empty place, also with an empty team, so nothing above the team comes and goes. */
   let afDone = false;
   const slot = (k, team) => {
     const can = swapSel !== null && (team === "A" ? !plan.a.includes(swapSel) : plan.a.includes(swapSel));
     const af = !can && !afDone && !locked;
     if (af) afDone = true;
-    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b><span>${can || af ? "" : locked ? "Tom plats" : "Välj löpare"}</span>${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div>
-    <div class="sqc-ctl sqc-ghost" aria-hidden="true"><button class="boost" tabindex="-1" disabled>${BOLT}<span>Boost</span></button>${locked ? "" : `<button class="sw" tabindex="-1" disabled>${SWAP}</button><button class="rm" tabindex="-1" disabled>&times;</button>`}</div></div>`;
+    return `<div class="sqc-e" style="--i:${k}"><div class="rc slot sqc-slot"><div><b>${k + 1}</b><span>${can || af ? "" : locked ? "Tom plats" : "Välj löpare"}</span>${can ? `<button class="swapto" data-moveto="${team}">Flytta ${esc(nameOf(swapSel).split(" ")[0])} hit</button>` : af ? `<button class="swapto af" data-autofill="1" aria-label="Fyll resten automatiskt">Autofyll</button>` : locked ? "" : `<button class="slot-add" data-gomkt="1" aria-label="Välj en löpare i listan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>`}</div></div></div>`;
   };
   const teamRows = (list, n, team, off) => {
     const out = [];
@@ -54,13 +52,12 @@ function teamView() {
    <div class="squad ab sq-b">${teamRows(B, D.squad - AS, "B", AS)}</div>
    ${justLocked && locked ? '<div class="stamp" aria-hidden="true">LÅST</div>' : ""}</div>
   </div>${setsCard(locked)}</div>
-  <aside class="side">${DX ? dxMap("dxm-card") : ""}
-   ${(() => {
-     const c = comps(r);
-     return c.length && !rd.skip
-       ? `<div class="sd-blk"><span class="sd-l">${DX ? "Lopp i " + esc(rdThe(rd)) : "Lopp"}</span><div class="fixtures">${raceTags(r)}</div></div>`
-       : "";
-   })()}
+  <aside class="side">${(() => {
+    const c = comps(r);
+    return c.length && !rd.skip
+      ? `<div class="sd-blk"><span class="sd-l">${DX ? "Lopp i " + esc(rdThe(rd)) : "Lopp"}</span><div class="fixtures">${raceTags(r)}</div></div>`
+      : "";
+  })()}
    ${(() => {
      /* transfers against the free ones, the points they cost, and the chip: one row of three; the chip
      tile opens the chips menu */
@@ -84,13 +81,6 @@ function teamView() {
    }
    ${adLine()}
    ${isLive() && syncMsg ? `<p class="note" style="margin:0;color:var(--warn)">${esc(syncMsg)}</p>` : ""}
-  </aside>${(() => {
-    /* wide screens: beside the narrow panel, who scored most last week and this season */
-    const last = lastScoredRound(),
-      wk = last >= 0 ? E.roundBest(last, 5) : [],
-      yr = seasonTop(5);
-    return `<div class="side2"><div class="hm-card">${MAP ? "" : `<span class="eyebrow">${last >= 0 ? esc(rdName(D.rounds[last])) : "Veckans poäng"}</span>`}<h3>Veckans högsta poäng</h3>${topList(wk, "Inga resultat än den här veckan.")}</div>
-      <div class="hm-card"><h3>Årets högsta poäng</h3>${topList(yr, "Säsongens första poäng kommer efter första spelveckan.")}</div></div>`;
-  })()}</div>
+  </aside></div>
   ${locked ? "" : marketHtml()}`;
 }

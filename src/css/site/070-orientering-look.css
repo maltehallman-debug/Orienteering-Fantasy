@@ -79,7 +79,7 @@ nav.tabs .ind{background:var(--gul)!important;height:4px!important;bottom:0!impo
 /* buttons: pills in capitals. Yellow fills the main action, the rest are outlined in black */
 .btn{border-radius:999px!important;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:600;font-family:var(--font);
   background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 1px #000!important;padding:12px 20px}
-.btn.on,.btn.go,.btn.light,.boost.on,.bd-tabs button.on,.seg button.on{background:var(--gul)!important;color:#000!important;box-shadow:none!important}
+.btn.on,.btn.go,.btn.light,.bd-tabs button.on,.seg button.on{background:var(--gul)!important;color:#000!important;box-shadow:none!important}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:#000!important;color:#fff!important}.btn.on:hover,.btn.go:hover{background:var(--gul-2)!important;color:#000!important}}
 .btn.quiet{box-shadow:none!important;text-decoration:underline;text-underline-offset:3px}
 .btn.danger{background:#c81e1e!important;color:#fff!important}
@@ -106,6 +106,8 @@ td,th{border-color:#ededed!important}
 .factsmini{position:fixed;left:0;right:0;z-index:39;display:flex;justify-content:center;gap:0;pointer-events:none;
   padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
   visibility:hidden;transition:visibility 0s linear .34s}
+.factsmini::before{content:"";position:absolute;inset:0 0 -16px;z-index:-1;pointer-events:none;background:linear-gradient(#fff 62%,transparent);opacity:0;transition:opacity .25s}
+.factsmini.show.fade::before{opacity:1}
 .factsmini.show{pointer-events:auto;visibility:visible;transition:none}.factsmini[hidden]{display:none}
 /* it slides down from behind the menu, the three boxes one after another, and slides back up the same way */
 .factsmini>div{transform:translate3d(0,-110%,0);transition:transform .3s cubic-bezier(.65,0,.35,1)}

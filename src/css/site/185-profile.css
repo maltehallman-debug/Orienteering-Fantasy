@@ -52,3 +52,6 @@ div.pf-row{cursor:default}.pf-row>*{pointer-events:none}
 @media (max-width:640px){/* the name has the whole width: it stands below the control */
   .pf-hero:not(#_){padding-top:32px}.pf-hero h2:not(#_){font-size:27px!important}.pf-hero h2.long:not(#_){font-size:22px!important;line-height:1.12!important}}
 @media (max-width:374px){#view .pf-hero~.kv span:not(#_#_#_){font-size:9.5px!important;letter-spacing:0!important}.pf-m small{font-size:10.5px}.pf-ms{padding-inline:5px}.pf-m{padding:0 1px}}
+/* signing in: every button the whole width, one height */
+.authcard .row{display:grid;gap:12px}.authcard :is(.btn:not(.linkish),.g-goog):not(#_){width:100%;min-height:52px;justify-content:center}
+.authcard .auth-new:not(#_){display:grid;gap:12px;justify-items:stretch;text-align:center}

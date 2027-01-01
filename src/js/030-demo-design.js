@@ -324,17 +324,6 @@ function dxReplay() {
 }
 /* drawings that explain the rules, in the site's navy and yellow */
 const DX_ILL = {
-  form: `<svg class="dx-ill i-form" viewBox="0 0 160 84" aria-hidden="true"><path d="M14 66 46 50 72 57 104 30 138 16V72a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6Z" fill="#e6eef5"/><path d="M14 66 46 50 72 57 104 30 138 16" fill="none" stroke="#003c68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="16" r="8.5" fill="#ffe74d" stroke="#003c68" stroke-width="3"/></svg>`,
-  bank: `<svg class="dx-ill i-bank" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="58" width="92" height="40" rx="9" fill="#003c68"/><rect x="34" y="50" width="92" height="16" rx="7" fill="#0b4f86"/><text x="80" y="86" text-anchor="middle" fill="#ffe74d" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21">€10 000</text>${[
-    [60, 32],
-    [80, 24],
-    [100, 32],
-  ]
-    .map(
-      ([x, y], k) =>
-        `<g class="coin" style="--k:${k}"><circle cx="${x}" cy="${y}" r="12" fill="#ffe74d" stroke="#d6b400" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#003c68">€</text></g>`,
-    )
-    .join("")}</svg>`,
   teams: `<svg class="dx-ill i-teams" viewBox="0 0 160 84" aria-hidden="true">${[
     [8, "#003c68", 0],
     [48, "#cfe0ef", 4],
@@ -349,16 +338,6 @@ const DX_ILL = {
     )
     .join("")}</svg>`,
   boost: `<svg class="dx-ill i-boost" viewBox="0 0 160 84" aria-hidden="true"><circle cx="36" cy="42" r="22" fill="#e9f0f6"/><text x="36" y="50" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="24" fill="#003c68">28</text><path class="ln" d="M64 42H88" pathLength="1" fill="none" stroke="#003c68" stroke-width="3" stroke-linecap="round"/><path d="M82 35l7 7-7 7" fill="none" stroke="#003c68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="42" r="28" fill="#ffe74d"/><text x="122" y="52" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="31" fill="#003c68">56</text></svg>`,
-  entries: `<svg class="dx-ill i-ent" viewBox="0 0 160 84" aria-hidden="true">${[
-    [1, 62],
-    [1, 48],
-    [0, 56],
-  ]
-    .map(
-      ([on, w], k) =>
-        `<g><circle cx="24" cy="${16 + k * 26}" r="9" fill="#cfe0ef"/><rect x="42" y="${12 + k * 26}" width="${w}" height="8" rx="4" fill="${on ? "#003c68" : "#cfe0ef"}"/><circle cx="136" cy="${16 + k * 26}" r="9" fill="${on ? "#1f9d55" : "#eef3f8"}"/>${on ? `<path d="M131.5 ${16 + k * 26}l3.2 3.2 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}</g>`,
-    )
-    .join("")}</svg>`,
   podium: `<svg class="dx-ill i-pod" viewBox="0 0 160 110" aria-hidden="true"><rect class="st" style="--k:1" x="22" y="58" width="38" height="40" rx="4" fill="#cfe0ef"/><rect class="st" style="--k:0" x="61" y="40" width="38" height="58" rx="4" fill="#003c68"/><rect class="st" style="--k:2" x="100" y="68" width="38" height="30" rx="4" fill="#cfe0ef"/><text x="41" y="82" text-anchor="middle" font-weight="800" font-size="16" fill="#003c68">2</text><text x="80" y="76" text-anchor="middle" font-weight="800" font-size="18" fill="#ffe74d">1</text><text x="119" y="88" text-anchor="middle" font-weight="800" font-size="15" fill="#003c68">3</text><path class="cup" d="M70 14h20v8a10 10 0 0 1-20 0zM80 32v4M74 36h12" fill="#ffe74d" stroke="#003c68" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
 };
 /* the punch: buying, selling and boosting answer with a note carrying the control flag */
@@ -424,7 +403,7 @@ function dxPrice(i) {
     at = (v) => Math.min(100, (v / top) * 100).toFixed(1);
   const dp = r > LIVE ? p - E.price(i, r - 1) : 0;
   return `<div class="hm-card rp-c dx-price"><div class="dxp-top"><h3>Pris</h3>${dp ? `<span class="rp-dl ${dp > 0 ? "up" : "dn"}">${dp > 0 ? "▲" : "▼"} ${fmFull(Math.abs(dp))}</span>` : ""}<b>${fmFull(p)}</b></div>
-   <div class="dxp-g" role="slider" tabindex="0" aria-label="Priset under säsongen" aria-valuemin="0" aria-valuemax="${pts.length - 1}" aria-valuenow="${pts.length - 1}" aria-valuetext="${fmFull(p)}" data-p="${pts.map((x) => x[1])}" data-y="${pts.map((x) => ((Y(x[1]) / H) * 100).toFixed(2))}" style="--y:${((Y(p) / H) * 100).toFixed(2)}%"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i></i></div>
+   ${lo === hi ? "" : `<div class="dxp-g" role="slider" tabindex="0" aria-label="Priset under säsongen" aria-valuemin="0" aria-valuemax="${pts.length - 1}" aria-valuenow="${pts.length - 1}" aria-valuetext="${fmFull(p)}" data-p="${pts.map((x) => x[1])}" data-y="${pts.map((x) => ((Y(x[1]) / H) * 100).toFixed(2))}" style="--y:${((Y(p) / H) * 100).toFixed(2)}%"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dxPg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a6aa8" stop-opacity=".3"/><stop offset="1" stop-color="#1a6aa8" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${d}L${X(pts.length - 1)},${H}L${X(0)},${H}Z"/><path class="ln" d="${d}"/></svg><i></i></div>`}
    <div class="dxp-m" style="--b:${at(t[1])}%;--s:${at(t[0])}%"><i style="--p:${at(p)}%"></i></div>
    <div class="dxp-t" style="grid-template-columns:${at(t[1])}% ${(at(t[0]) - at(t[1])).toFixed(1)}% 1fr">${["Brons", "Silver", "Guld"].map((x, k) => `<span class="${(p >= t[0] ? 2 : p >= t[1] ? 1 : 0) === k ? "on" : ""}">${x}</span>`).join("")}</div></div>`;
 }
@@ -505,22 +484,3 @@ function dxNextBars(L) {
 }
 const dxFbIc = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${{ bug: '<rect x="7.5" y="8" width="9" height="11" rx="4.5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v7M7.5 12H4M7.5 16l-3 2M16.5 12H20M16.5 16l3 2M9.5 5.5 8 3.5M14.5 5.5l1.5-2"/>', idea: '<path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.7V17.5h5.4V16c0-.6.3-1.2.9-1.7A6 6 0 0 0 12 3.5z"/>', other: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/>' }[k]}</svg>`;
-/* what the colours in the visitor's week mean */
-function dxWeekKey(days, lock, race) {
-  return `<div class="dx-key">${days.includes(lock) ? `<span><i class="l"></i>Laget låses</span>` : ""}${days.some((d) => race.has(d)) ? `<span><i class="r"></i>Lopp</span>` : ""}</div>`;
-}
-/* a runner's price over the year, small */
-function dxSpark(i, r) {
-  const v = [];
-  for (let q = 0; q <= r; q++) {
-    const p = E.price(i, q);
-    if (p > 0) v.push(p);
-  }
-  if (v.length < 3 || Math.min(...v) === Math.max(...v)) return "";
-  const lo = Math.min(...v),
-    hi = Math.max(...v),
-    d = v
-      .map((p, k) => (k ? "L" : "M") + (4 + (k / (v.length - 1)) * 232).toFixed(1) + "," + (62 - ((p - lo) / (hi - lo)) * 50).toFixed(1))
-      .join("");
-  return `<svg class="dx-spk" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Priset över säsongen"><path d="${d}L236,70L4,70Z" fill="#003c68" opacity=".08"/><path d="${d}" fill="none" stroke="#003c68" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
-}

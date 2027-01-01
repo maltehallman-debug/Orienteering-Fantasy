@@ -17,15 +17,8 @@
 .dx .dxm-pin{fill:transparent;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .dx .dxm-pin:focus-visible{stroke:currentColor;stroke-width:1.5}
 .dx .dxm-c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-}
 .dx .lag-hero .hm-img.dx-lmap img{display:none}
 .dx .lag-hero .dxm-k{display:none}
-.dx .dxm-card{display:none}
-@media (min-width:1100px){
-  .dx .dxm-card{display:block;position:relative;height:260px;margin:0 0 10px}
-  .dx .dxm-card svg{top:22px;height:calc(100% - 22px)}
-}
 @keyframes dxGrow{from{transform:scaleY(0)}}
 .dx .rp-bars i{transform-origin:bottom}
 /* the competition sheet */
@@ -48,7 +41,6 @@
 @keyframes dxMUp{from{opacity:0;transform:translateY(8px)}}
 /* drawings */
 .dx .dx-ill{display:block;width:100%;max-height:128px;margin:0 auto}
-.dx .dx-ill .coin{animation:dxCoin .7s var(--dx-eo) both;animation-delay:calc(.3s + var(--k)*.14s)}
 @keyframes dxCoin{from{opacity:0;transform:translateY(-22px)}}
 @keyframes dxPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
 @keyframes dxNo{0%{opacity:0;transform:translateY(-12px)}40%{opacity:1;transform:none}55%{transform:translateX(-4px)}70%{transform:translateX(4px)}100%{transform:none}}
@@ -107,7 +99,7 @@
   .dx .lgl-r,.dx .lv-row,.dx .hm-top li,.dx .hm-ni,.dx .ev{transition:transform .14s var(--dx-eo),background-color .2s}
   .dx .lgl-r:active,.dx .lv-row:active,.dx .hm-top li:active{transform:scale(.985)}
 }
-@media (max-width:699px){.dx #modal .sheet::before{content:"";position:sticky;display:block;top:0;width:38px;height:4px;border-radius:4px;background:#cdd8e3;margin:-4px auto 8px;z-index:5}}
+@media (max-width:699px){.dx #modal .sheet::before{content:"";position:relative;display:block;width:38px;height:4px;border-radius:4px;background:#cdd8e3;margin:-4px auto 8px;z-index:5}}
 .dx .dx-skel{display:grid;gap:8px;padding:4px 0}
 .dx .dx-skel i{height:44px;border-radius:12px;background:linear-gradient(90deg,#e6edf4 25%,#f3f7fa 50%,#e6edf4 75%) 0 0/200% 100%;animation:dxShim 1.1s linear infinite}
 @keyframes dxShim{to{background-position:-200% 0}}
@@ -179,9 +171,6 @@
 /* rules */
 /* the visitor's page */
 .dx .gh-f .dx-ill{max-height:96px}.dx .gh-ent{min-height:0}
-.dx .dx-spk{display:block;width:100%;height:76px;margin:0 0 12px}
-.dx .dx-key{display:flex;gap:16px;margin-top:10px;font:600 12.5px/1 var(--font);color:var(--ds-ink-2,#5b6773)}.dx .dx-key span{display:flex;align-items:center;gap:6px}
-.dx .dx-key i{width:10px;height:10px;border-radius:3px;background:#ffe74d}.dx .dx-key i.l{background:#003c68}
 @media (min-width:641px) and (max-width:980px){.dx .gh-grid>.gh-f:last-child:nth-child(odd){grid-column:1/-1}}
 /* the week */
 /* the runner sheet */
@@ -189,7 +178,6 @@
 .dx .fbkind i{display:grid;place-items:center;height:26px}.dx .fbkind svg{width:24px;height:24px}
 @media (max-width:640px){.dx .gh-stats b:not(#_){font-size:clamp(20px,6.2vw,25px)}}
 /* bigger touch areas, same look */
-@media (pointer:coarse){.dx .sqc-ctl button{position:relative}.dx .sqc-ctl button::after{content:"";position:absolute;inset:-8px -1px}}
 .dx .demobar-out{position:relative}.dx .demobar-out::after{content:"";position:absolute;inset:-9px -6px}
 @media (max-width:699px){
   .dx .lc-st i:not(#_){font-size:max(7.5px,5.8cqw)}.dx .lc-club:not(#_){font-size:max(8px,6.6cqw)}.dx .lc-cap i:not(#_){font-size:max(7.5px,7cqw)}

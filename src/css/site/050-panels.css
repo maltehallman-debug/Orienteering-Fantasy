@@ -27,8 +27,6 @@
 }
 /* card buttons never overflow the card: on a narrow card the boost button drops its word and keeps the bolt */
 .sqc{container-type:inline-size}
-.sqc-ctl{min-width:0}
-@container (max-width:200px){.sqc-ctl .boost span{display:none}.sqc-ctl .boost{flex:none;width:30px;height:30px;padding:0}.sqc-ctl{gap:4px}}
 .info{margin-top:14px}.info h3{margin-top:18px}
 /* runner sheet: this week at a glance */
 .entbox{display:flex;gap:12px;align-items:center;margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}

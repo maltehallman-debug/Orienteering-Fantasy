@@ -26,25 +26,50 @@ function leaguesView() {
     )}</div>
       <div class="lg-lock"><div class="lg-lock-in"><span class="lg-lock-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span><h3>Spela mot dina kompisar</h3><p>Logga in för att se ligorna, starta en egen och bjuda in kompisarna.</p><div class="row"><button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button></div></div></div></div>`;
   }
+  const played = leagueRows.GLOBAL ? leagueRows.GLOBAL.length && standings("GLOBAL").cur !== undefined : hasStarted(LIVE),
+    n = myLeagues.length;
   return `<h2 style="margin-top:0">Ligor</h2>${inviteBanner()}
   ${isLive() ? "" : `<p class="note" style="margin:0 0 12px;color:var(--warn)">Du är i en övningsomgång. Ligor räknar bara säsongen.</p>`}
-  ${isLive() ? `<section class="rail" aria-label="Topplistor">${weekCard()}${globalCard()}</section>` : ""}
-  <h3 class="rail-h">Dina ligor</h3>
-  <section class="rail" aria-label="Dina ligor">
-  ${myLeagues
-    .map((c) => {
-      const n = (leagueRows[c] || []).length,
-        eye = DX ? "" : n ? n + " spelare" : "Liga";
-      return `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div>${eye ? `<span class="eyebrow">${eye}</span>` : ""}<h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
-    ${leagueTable(c, 5)}<div class="lg-actions lg-foot"><button class="btn more" data-sharesheet="${esc(c)}">Dela</button><button class="btn more quiet" data-leave="${esc(c)}">Lämna</button></div></div>`;
-    })
-    .join("")}
-   <div class="card lg-new"><h3>${myLeagues.length ? "Ny liga" : "Starta din första liga"}</h3>
-    <div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
-    <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
-    ${leagueMsg ? `<p class="note" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}${tips("leagues", "box")}</div>
-  </section>
+  ${isLive() && played ? `<section class="rail" aria-label="Topplistor">${weekCard()}${globalCard()}</section>` : ""}
+  ${n ? `<div class="rail-t"><h3 class="rail-h">Dina ligor</h3><button class="btn" data-newlg="1">Ny liga</button></div>` : ""}
+  ${
+    n
+      ? `<section class="rail" aria-label="Dina ligor">${myLeagues
+          .map(
+            (
+              c,
+            ) => `<div class="card lg-card"><div class="ev" style="border:0;padding:0"><div><h3 style="margin:2px 0 0">${esc(lgName(c))}</h3></div><button class="btn more" data-lgopen="${esc(c)}">Öppna →</button></div>
+    ${leagueTable(c, 5)}<div class="lg-foot"><button class="btn" data-sharesheet="${esc(c)}">Bjud in</button></div></div>`,
+          )
+          .join("")}</section>`
+      : `<div class="card lg-new"><h3>Starta din första liga</h3>${leagueForms()}</div>`
+  }
+  ${
+    isLive() && !played
+      ? `<div class="card lg-soon"><h3>Topplistor</h3><div><b>Veckans manager</b><span>från ${dshort(stoDay(lockAt(LIVE)))}</span></div><div><b>Årets manager</b><span>från ${dshort(stoDay(lockAt(LIVE)))}</span></div></div>`
+      : ""
+  }
+  ${tips("leagues", "box")}
   ${adminOn() ? `<div class="card admin" style="margin-top:12px"><div class="ev" style="border:0;padding:0;align-items:center"><div><span class="eyebrow">Admin</span><h3 style="margin:2px 0 0">Demoliga</h3></div><button class="btn on" data-demo="1">Visa demoliga</button></div></div>` : ""}`;
+}
+/* start a league or join one: on the page while you have none, then in a sheet behind "Ny liga" */
+const leagueForms =
+  () => `<div class="lg-f"><input class="name" id="newLeague" maxlength="24" placeholder="Ligans namn" value="${esc(newLeague)}" aria-label="Ligans namn"><button class="btn on" id="createLeague">Skapa</button></div>
+    <div class="lg-f"><input class="name" id="joinCode" maxlength="40" placeholder="Ligans kod" value="${esc(joinCode)}" aria-label="Ligakod" autocapitalize="characters" autocorrect="off"><button class="btn" id="joinLeague">Gå med</button></div>
+    ${leagueMsg ? `<p class="note" role="status" style="margin:8px 0 0">${esc(leagueMsg)}</p>` : ""}`;
+function newLeagueSheet() {
+  showSheet(
+    "newlg",
+    "Ny liga",
+    `<header class="ih"><div class="hd"><button class="btn" data-close="1">Stäng</button></div><h2>Ny liga</h2></header><div class="lg-sh">${leagueForms()}</div>`,
+  );
+}
+/* after the forms have answered: the page, and the sheet if they stand there */
+function leagueFormDone(ok) {
+  render();
+  if (!document.querySelector('#modal .sheet[data-key="newlg"]')) return;
+  if (ok) closeModal();
+  else newLeagueSheet();
 }
 /* the details live in small sheets so the rules page stays short */
 const INFO_IC = {

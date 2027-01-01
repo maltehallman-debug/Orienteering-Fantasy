@@ -20,14 +20,17 @@ function mapCard(i, o) {
     fit = last.length > 10 ? Math.max(0.52, 10 / last.length) : 1;
   /* the profile shows the photo that is being chosen on the card at once */
   const ph = (o.pv && phForm && phForm.i === i && phForm.url) || runnerPhoto(i);
-  const top = String(o.top || classRating(i));
+  const top = String(o.top || classRating(i)),
+    club = clubOf(i)
+      .replace(/Orienteringsklubb(en)?$/i, "OK")
+      .replace(/Orienteringsförening$/i, "OF");
   return `<span class="pc-bg">${PC_ART}</span>
     ${ph ? `<span class="pc-face ${/^data:image\/(webp|png)|\.(webp|png)$/.test(ph) ? "pc-cut" : "pc-photo"}"><img src="${esc(ph)}" alt=""></span>` : `<span class="pc-face">${pcBust(ru.k[0] === "D")}</span>`}
     <span class="pc-top"><b${top.length > 2 ? ` class="l"` : ""}>${top}${o.top ? "<i>p</i>" : ""}</b>${o.sub.map((x) => `<small>${x}</small>`).join("")}</span>
     ${o.tags ? `<span class="pc-tags">${o.tags}</span>` : ""}${o.boost ? `<span class="pc-boost">${BOLT}Boost</span>` : ""}
     <b class="pc-name" style="--fit:${fit.toFixed(2)}">${esc(last)}</b>
     <span class="pc-pv"><b>${fm(E.price(i, pr()))}</b>${s.weeks ? `<span><b>${fp(s.perWeek)}</b><i>p/vecka</i></span>` : "<span><b>0p</b></span>"}</span>
-    <span class="pc-club" style="--fit:${Math.max(0.7, Math.min(1, 20 / clubOf(i).length)).toFixed(2)}">${esc(clubOf(i))}</span>`;
+    <span class="pc-club" style="--fit:${Math.max(0.88, Math.min(1, 18 / club.length)).toFixed(2)}">${esc(club)}</span>`;
 }
 
 /* The class rating as it is shown. ru.s is how large a share of all women or men a runner beats, beginners included, so

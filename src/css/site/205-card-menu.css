@@ -1,0 +1,16 @@
+/* ---------- what you can do with a card in your team (163-card-menu.js): the card is lifted, the bar stands under it ---------- */
+:is(#cardMenu,.cm-out){position:absolute;z-index:30;display:grid;grid-template-columns:repeat(4,64px);gap:2px;padding:6px;box-sizing:border-box;border-radius:20px;background:linear-gradient(180deg,#fff,#f1f5f9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,40,71,.1),0 4px 0 #b7c4d1,0 18px 34px -10px rgba(0,22,44,.5)}
+:is(#cardMenu,.cm-out) button{display:grid;justify-items:center;align-content:center;gap:5px;height:56px;min-width:0;padding:0;border:0;border-radius:14px;background:none;color:#002847;font:650 13px/1 var(--font);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .12s,background-color .15s}
+:is(#cardMenu,.cm-out) svg{width:22px;height:22px}
+#cardMenu .cm-boost{background:var(--d-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 var(--d-gold-edge)}
+#cardMenu .cm-boost:disabled{background:#edf2f6;box-shadow:none;color:#4d5a67;cursor:default}
+#cardMenu button:active:not(:disabled){translate:0 2px;background-color:#dfe7ee}#cardMenu .cm-boost:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+#cardMenu button:focus-visible{outline:3px solid #003c68;outline-offset:-3px}
+@media (hover:hover) and (pointer:fine){#cardMenu button:not(.cm-boost):hover{background:#e6edf3}}
+.cm-out{pointer-events:none}
+.map .sqc.pick:not(#_){z-index:5;transform:none}.map .sqc.pick .sqc-sh:not(#_){filter:none;scale:1.07;translate:0 -5px}
+.map .sqc.dim .sqc-sh:not(#_){opacity:.5}
+@media (prefers-reduced-motion:no-preference){
+  #cardMenu{animation:cmIn .28s cubic-bezier(.2,1.2,.35,1) both}.cm-out{animation:cmOut .15s ease-in both}
+  @keyframes cmIn{from{opacity:0;transform:translateY(-10px) scale(.86)}}@keyframes cmOut{to{opacity:0;transform:translateY(-6px) scale(.94)}}
+}

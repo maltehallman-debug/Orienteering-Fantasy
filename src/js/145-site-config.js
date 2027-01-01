@@ -229,9 +229,7 @@ if (CFG_EDIT) {
         break;
       }
       let p = e.tagName.toLowerCase();
-      const cls = [...e.classList]
-        .filter((c) => !/^(rv|rv-in|rv-up|settled|on|in|pop|show|enter|navx|still)$/.test(c) && !/^cfg-/.test(c))
-        .slice(0, 2);
+      const cls = [...e.classList].filter((c) => !/^(on|in|pop|show|enter|navx|still)$/.test(c) && !/^cfg-/.test(c)).slice(0, 2);
       if (cls.length) p += "." + cls.map((c) => CSS.escape(c)).join(".");
       const da = ["data-tab", "data-info", "data-sort", "data-lgopen", "data-mgr"].find((a) => e.hasAttribute(a));
       if (da) p += `[${da}="${CSS.escape(e.getAttribute(da))}"]`;

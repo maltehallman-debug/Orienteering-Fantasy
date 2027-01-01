@@ -5,10 +5,8 @@
 /* buttons are raised: lit top, darker lower edge; they sink when pressed */
 .btn{box-shadow:inset 0 0 0 1.5px var(--line-2),inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(15,23,42,.08),0 4px 10px -6px rgba(15,23,42,.25)}
 [data-theme="dark"] .btn{box-shadow:inset 0 0 0 1.5px var(--line-2),inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 4px 10px -6px rgba(0,0,0,.6)}
-.btn.on,.btn.light,.btn.go,.boost.on,.bd-tabs button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff) 0%,var(--accent) 55%,var(--accent-press) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.18),0 8px 18px -8px var(--accent)}
-.btn:active:not(:disabled),.boost:active:not(:disabled),.sqc-ctl .sw:active,.sqc-ctl .rm:active{transform:translateY(1px) scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
-.sqc-ctl .sw,.sqc-ctl .rm,.boost:not(.on){background:var(--surface-grad);box-shadow:inset 0 0 0 1.5px var(--line-2),inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(15,23,42,.08),0 3px 8px -5px rgba(15,23,42,.3)}
-[data-theme="dark"] .sqc-ctl .sw,[data-theme="dark"] .sqc-ctl .rm,[data-theme="dark"] .boost:not(.on){box-shadow:inset 0 0 0 1.5px var(--line-2),inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 3px 8px -5px rgba(0,0,0,.6)}
+.btn.on,.btn.light,.btn.go,.bd-tabs button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff) 0%,var(--accent) 55%,var(--accent-press) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.18),0 8px 18px -8px var(--accent)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
 .facts>div,.kv>div,.hl{transition:transform .25s var(--ease-out),box-shadow .25s}
 @media (hover:hover) and (pointer:fine){.facts>div:hover,.kv>div:hover,.card:hover{box-shadow:var(--shadow-lift),inset 0 0 0 1px var(--line)}.facts>div:hover,.kv>div:hover{transform:translateY(-2px)}}
 /* the cards: a two-tone rim, metal lit from the top left with a shadowed lower edge, a glare where you point,
@@ -75,8 +73,6 @@ nav.tabs .ind.on{opacity:1}
   @keyframes barUp{from{transform:scaleY(0)}}
   /* heading rules draw after their heading */
   .enter #view h2::after{animation:ruleDraw .9s var(--ease-cine) .45s both}
-  #view h2.rv::after{transform:scaleX(0);transition:transform .9s var(--ease-cine) .35s}
-  #view h2.rv.rv-in::after{transform:none}
   @keyframes ruleDraw{from{transform:scaleX(0)}}
   /* the podium: medals turn in */
   @keyframes medalIn{from{opacity:0;transform:scale(.6) rotate(-90deg)}}

@@ -29,9 +29,12 @@ let profileOpen = null;
 function profile(i) {
   profileOpen = i;
   const ru = D.runners[i],
-    vis = E.visible(i, R(), LIVE),
-    s = E.stats(i, R(), LIVE),
-    wk = E.weeks(i, R(), LIVE).filter((x) => !D.rounds[x.round].skip),
+    old = !E.stats(i, R(), LIVE).starts && E.stats(i, R(), 0).starts > 0 /* no race yet this season: last year's are shown */,
+    from = old ? 0 : LIVE,
+    yr = old ? " " + D.events[E.hist[i][E.hist[i].length - 1].ev].date.slice(0, 4) : "",
+    vis = E.visible(i, R(), from),
+    s = E.stats(i, R(), from),
+    wk = E.weeks(i, R(), from).filter((x) => !D.rounds[x.round].skip),
     first = wk.findIndex((x) => x.races),
     shownW = first < 0 ? [] : wk.slice(first);
   const r = pr(),
@@ -81,7 +84,7 @@ function profile(i) {
     return `<li><span class="hm-n rp-plc">${h.kind ? `<em>${["", "DNF", "MP", "DSQ"][h.kind]}</em>` : h.rank}</span><span class="hm-who"><span class="who">${esc(nm)}</span><span class="sub">${esc(meta)}</span></span><b class="hm-p ${h.pts < 0 ? "rp-neg" : h.pts > 0 ? "rp-pos" : ""}">${sg(h.pts)}<small>p</small></b></li>`;
   };
   const races = groups.length
-    ? groups
+    ? (old ? groups.slice(0, 4) : groups)
         .map((g) => {
           const tot = g.list.reduce((a, h) => a + h.pts, 0),
             rd = g.q < 0 ? null : D.rounds[g.q];
@@ -104,8 +107,8 @@ function profile(i) {
   /* the four numbers, two on each side of the card; the card has the class rating */
   const num = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`,
     facts = [
-      `<dl class="rp-nums">${num("Poäng", fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}</dl>`,
-      `<dl class="rp-nums">${num("Form", s.weeks ? fp(s.form) : "–")}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`,
+      `<dl class="rp-nums">${num("Poäng" + yr, fp(s.total))}${num("Per vecka", fp(s.weeks ? s.perWeek : 0))}</dl>`,
+      `<dl class="rp-nums">${num("Form", fp(s.weeks ? s.form : 0))}${own !== null ? num("Ägs av", own + "%") : num("Starter", s.starts)}</dl>`,
     ];
   const X = `<button class="rp-x" data-close="1" aria-label="Stäng"></button>`;
   const idleTxt = k
@@ -128,8 +131,8 @@ function profile(i) {
    ${top}
    <div class="rp-body">
    ${DX ? dxPrice(i) : ""}
-   <div class="hm-card rp-c"><h3>Lopp</h3>${races}</div>
-   ${bars && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
+   <div class="hm-card rp-c"><h3>Lopp${yr}</h3>${races}</div>
+   ${bars && !old && !(DX && (bars.match(/<small>/g) || []).length < 2) ? `<div class="hm-card rp-c"><h3>Poäng per spelvecka</h3>${bars.replace(/^<section class="rp-sec"><h3>[^<]*<\/h3>/, "").replace(/<\/section>$/, "")}</div>` : ""}
    ${photoSection(i)}
    <p class="note rmline"><button type="button" class="linkish" data-rmfor="${i}">Be om att bli borttagen</button></p>
    </div>

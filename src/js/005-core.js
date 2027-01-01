@@ -85,13 +85,14 @@ const SIL = `<svg class="silh" viewBox="0 0 100 100" aria-hidden="true"><path cl
 })();
 const phSeen = new Set();
 function avatar(i, cls) {
-  /* small round pictures keep the photo's background; only the card has the cut-out */
-  const ph = photoPlain(i),
+  /* the cut-out, where there is one: it stands close to the person, so the face fills the circle whatever the photo was */
+  const ph = runnerPhoto(i),
+    cut = ph && photoFull.has(D.runners[i].id) ? " cut" : "",
     fig = MAP ? pcBust(D.runners[i].k[0] === "D", " silh") : SIL; /* the same figure as on the card */
   /* no photo: a plain grey silhouette, head and shoulders, filling the circle (the circle clips the shoulders).
      A photo fades in over it once it has loaded. */
   if (ph)
-    return `<div class="av sil ph ${cls || ""}" aria-hidden="true">${fig}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
+    return `<div class="av sil ph${cut} ${cls || ""}" aria-hidden="true">${fig}<img class="pic${phSeen.has(ph) ? " ok seen" : ""}" src="${esc(ph)}" alt=""${phSeen.has(ph) ? "" : ` loading="lazy" decoding="async"`}></div>`;
   return `<div class="av sil ${cls || ""}" aria-hidden="true">${fig}</div>`;
 }
 /* photos runners sent themselves (or a parent did), shown once approved */

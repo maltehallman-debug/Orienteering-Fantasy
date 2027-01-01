@@ -114,7 +114,12 @@ const GROUPS = [
     url: "/?demo=live",
     tabs: TABS,
     sheets: ["menu", "points", "runner", "chips", "week"],
-    steps: { league: `tab="leagues";lgOpen="DEMO-LIGA";render()`, manager: `managerSheet("DEMO-LIGA","b",null)`, visitor: "demoOut()" },
+    steps: {
+      card: `tab="team";render();document.querySelector("#view .sq-a [data-cmenu]").click()`,
+      league: `tab="leagues";lgOpen="DEMO-LIGA";render()`,
+      manager: `managerSheet("DEMO-LIGA","b",null)`,
+      visitor: "demoOut()",
+    },
   },
   { name: "motion", url: "/?sandbox=1", motion: true, setup: role("user"), tabs: ["home", "team", "rounds"], sheets: ["runner"] }, // with every animation on: only looked at for errors
   { name: "packs", url: "/?demo=live&packs=1", steps: { home: page("home"), packs: `tab="packs";render()`, team: page("team") } },

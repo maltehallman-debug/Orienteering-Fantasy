@@ -20,7 +20,6 @@
 .squad.ab .rc .top{justify-content:center;padding-top:6px}
 .squad.ab .rc .top>span[style]{display:none}
 .squad.ab .rc .ctrl{position:absolute;right:4px;top:4px;gap:0}
-.squad.ab .rc .sw,.squad.ab .rc .rm{width:26px;height:26px}
 .squad.ab .rc .mult{display:none}
 .squad.ab .rc .who{text-align:center;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .squad.ab .rc .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -29,12 +28,7 @@
 .squad.ab .rc .meta .sub{font-size:11.5px}
 .squad.ab .rc .price{font-size:16px}
 .squad.ab .rc .price small{font-size:9px}
-.squad.ab .rc .boost{padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
 .rc .ctrl{display:flex;gap:2px}
-.rc .sw{width:30px;height:30px;border-radius:9px;border:0;background:none;color:var(--text-3);display:grid;place-items:center;padding:0;transition:background-color .15s,color .15s,transform .12s}
-.rc .sw:active{transform:scale(.9)}
-@media (hover:hover) and (pointer:fine){.rc .sw:hover{background:var(--surface-3);color:var(--accent)}}
-.rc .sw svg{width:16px;height:16px}
 .rc.sel{box-shadow:var(--shadow),inset 0 0 0 2px var(--accent);transform:translateY(-4px)}
 .rc .tm{position:absolute;left:10px;top:10px;z-index:2;font:700 11px/1 var(--mono);padding:4px 6px;border-radius:7px;background:var(--surface-3);color:var(--text-2);transition:background-color .3s,color .3s}
 .rc .tm.hi{background:var(--accent);color:var(--accent-ink)}
@@ -83,8 +77,6 @@ tbody tr:not([class*="tr-"]) .glm{display:none}
 .rc[class*="tier-"] .sub,.rc[class*="tier-"] .meta .sub{color:color-mix(in srgb,var(--t1) 72%,var(--text-2))}
 .rc[class*="tier-"] .av:not(.ph){box-shadow:0 0 0 2.5px var(--t2),0 6px 14px -6px var(--tg)}
 .rc[class*="tier-"] .av.ph{box-shadow:0 0 0 2.5px var(--t2)}
-.rc[class*="tier-"] .boost:not(.on){background:color-mix(in srgb,var(--surface) 62%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t2) 55%,transparent);color:var(--t1);backdrop-filter:blur(4px)}
-.rc[class*="tier-"] .sw,.rc[class*="tier-"] .rm{color:color-mix(in srgb,var(--t1) 70%,transparent)}
 .rc[class*="tier-"] .who{color:var(--text)}
 [data-theme="dark"] .rc[class*="tier-"] .who{color:#fff}
 .rc[class*="tier-"]>*{position:relative;z-index:2}
@@ -130,9 +122,9 @@ tbody tr:not([class*="tr-"]) .glm{display:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* type: system font for words, Barlow Condensed for the numbers and headings people look at.
    Condensed faces need no negative tracking, so the tight -.04em the old face wanted goes */
-h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.stats b,.kv b,.bd-score b,.bd-stats b,.bd-week b,.teamhead b,.price,.score,.bd-brand,.logo b{font-family:var(--display);letter-spacing:0;font-weight:800}
-h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.bd-week b,.teamhead b,.logo b,.bd-brand{font-weight:700}
-.logo b{font-size:1.25em}.bd-brand{font-size:18px}
+h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.stats b,.kv b,.bd-score b,.bd-stats b,.bd-week b,.teamhead b,.price,.score,.logo b{font-family:var(--display);letter-spacing:0;font-weight:800}
+h1,h2,.intro h1,.welcome h2,.modal h2,#reel .t,.bd-week b,.teamhead b,.logo b{font-weight:700}
+.logo b{font-size:1.25em}
 h2{font-size:clamp(32px,4.2vw,46px);line-height:1}
 .intro h1{letter-spacing:-.005em;line-height:.9}
 .bd-score b{font-size:clamp(40px,13vw,60px);letter-spacing:-.01em}
