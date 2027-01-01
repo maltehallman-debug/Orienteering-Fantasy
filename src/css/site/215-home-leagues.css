@@ -1,14 +1,17 @@
 /* ---------- the start page and the leagues page ---------- */
-/* the own team before the first points: five and five, a face and a name */
-.tc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.tc-hd h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tc .lag-cd{flex:none;border:0;cursor:pointer;align-items:center;min-height:36px;padding:0 14px}
-.tc-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 0}.tc-t+.tc-t{border-top:1px solid var(--line)}
-.tc-r{position:relative;display:grid;justify-items:center;gap:7px;min-width:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;transition:translate .12s}.tc-r:active{translate:0 2px}
-.tc-r .av:not(#_){--s:clamp(46px,14vw,58px);width:var(--s);height:var(--s);margin:0}
-.tc-r>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13px/1.25 var(--font)}
-.tc-r>i{position:absolute;left:calc(50% + 13px);top:-3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffe74d;color:#003c68;box-shadow:0 1.5px 0 var(--d-gold-edge)}.tc-r>i svg{width:13px;height:13px}
-@media (max-width:350px){.tc-r>span{font-size:11px}}
-.tc-r.none .av{opacity:.5}.tc-r.none>span{font-size:16px;color:#7d8c9a}
+/* the own team before the first points: small cards in the metal of their level, the runner and the name (067-runner-card.js draws the big ones) */
+.tc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.tc-hd h3:not(#_){min-width:0;margin:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-cd{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:var(--ds-navy);font:700 15px/1 var(--font);cursor:pointer}.tc-cd b{font-weight:700}.tc-cd .lk{width:15px;height:15px;margin-top:-2px}
+.tc-cd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tc-l{display:flex;align-items:center;gap:6px;margin:16px 0 9px;font:600 13px/1 var(--font);color:var(--ds-ink-2)}.tc-l b{font-weight:800;color:var(--ds-navy)}
+.tc-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tc-r{position:relative;display:block;min-width:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;filter:drop-shadow(0 2px 0 #7f8c9a) drop-shadow(0 4px 4px rgba(0,34,62,.2));transition:translate .12s}.tc-r:active{translate:0 2px}
+.tc-r:has(.fifa-gold){filter:drop-shadow(0 2px 0 #7d560c) drop-shadow(0 4px 4px rgba(0,34,62,.2))}.tc-r:has(.fifa-bronze){filter:drop-shadow(0 2px 0 #65310f) drop-shadow(0 4px 4px rgba(0,34,62,.2))}
+.map .tc-r .lc.pc:not(#_){display:block;width:100%;margin:0;aspect-ratio:.82;box-shadow:none;translate:none}.map .tc-r .lc.pc:not(#_)::after{content:none}
+.map .tc-r .pc-face{left:14cqw;top:9cqw;width:72cqw;height:74cqw}.map .tc-r .pc-bust{width:72cqw;height:72cqw}.map .tc-r .pc-face img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.map .tc-r .pc-name{left:4cqw;right:4cqw;top:79cqw;font:700 calc(22cqw*var(--fit,1))/30cqw var(--display);letter-spacing:0}
+.tc-r>i{position:absolute;right:-3px;top:-4px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ffe74d;color:#003c68}.tc-r>i svg{width:12px;height:12px}
+.tc-r.none{filter:none}.tc-e{display:grid;place-items:center;aspect-ratio:.82;clip-path:var(--pc-shape);background:#e6ecf2;color:#6b7f92;font:600 22px/1 var(--font)}
 /* news: a line each, and the text when it is pressed */
 .hm-ni:not(#_){display:block;padding:0!important}
 .hm-ni summary{display:grid;grid-template-columns:58px minmax(0,1fr) 12px;align-items:center;gap:10px;min-height:50px;cursor:pointer;list-style:none}.hm-ni summary::-webkit-details-marker{display:none}
@@ -28,4 +31,4 @@
 .gh-fin.one:not(#_){grid-template-columns:1fr}
 @media (max-width:640px){.gh-grid:not(#_){grid-template-columns:1fr}}
 .lg-new .lg-f+.lg-f{margin-top:10px}.lg-new>h3{margin:0 0 14px}
-@media (min-width:1000px){.tc{display:flex;flex-direction:column}.tc-t{flex:1;align-content:center}.tc-r .av:not(#_){--s:72px}.tc-r>span{font-size:15px}}
+@media (min-width:1000px){.tc-t{gap:14px;max-width:520px}}
