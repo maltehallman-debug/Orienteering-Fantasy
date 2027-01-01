@@ -83,15 +83,17 @@ function profile(i) {
       .join(" · ");
     return `<li><span class="hm-n rp-plc">${h.kind ? `<em>${["", "DNF", "MP", "DSQ"][h.kind]}</em>` : h.rank}</span><span class="hm-who"><span class="who">${esc(nm)}</span><span class="sub">${esc(meta)}</span></span><b class="hm-p ${h.pts < 0 ? "rp-neg" : h.pts > 0 ? "rp-pos" : ""}">${sg(h.pts)}<small>p</small></b></li>`;
   };
-  const races = groups.length
-    ? (old ? groups.slice(0, 4) : groups)
-        .map((g) => {
-          const tot = g.list.reduce((a, h) => a + h.pts, 0),
-            rd = g.q < 0 ? null : D.rounds[g.q];
-          return `<div class="rp-grp"><div class="rp-gh"><span class="eyebrow">${rd ? esc(rdName(rd)) + " · " + dshort(rd.start) + " – " + dshort(rd.end) : "Utanför spelveckorna"}</span><b class="${tot < 0 ? "rp-neg" : "rp-pos"}">${sg(tot)}<small>p</small></b></div><ol class="hm-top">${g.list.map(race).join("")}</ol></div>`;
-        })
-        .join("")
-    : `<p class="note" style="margin:0">Inga lopp den här säsongen än. Säsongen startar med Sverigepremiären${D.launch && D.launch.dates ? " " + esc(launchDates()) : ""}.</p>`;
+  const races = old
+    ? `<ol class="hm-top">${vis.slice(-6).reverse().map(race).join("")}</ol>`
+    : groups.length
+      ? groups
+          .map((g) => {
+            const tot = g.list.reduce((a, h) => a + h.pts, 0),
+              rd = g.q < 0 ? null : D.rounds[g.q];
+            return `<div class="rp-grp"><div class="rp-gh"><span class="eyebrow">${rd ? esc(rdName(rd)) + " · " + dshort(rd.start) + " – " + dshort(rd.end) : "Utanför spelveckorna"}</span><b class="${tot < 0 ? "rp-neg" : "rp-pos"}">${sg(tot)}<small>p</small></b></div><ol class="hm-top">${g.list.map(race).join("")}</ol></div>`;
+          })
+          .join("")
+      : `<p class="note" style="margin:0">Inga lopp den här säsongen än. Säsongen startar med Sverigepremiären${D.launch && D.launch.dates ? " " + esc(launchDates()) : ""}.</p>`;
   const later = (ENT[i] || []).map((x) => D.upcoming[x]).filter(Boolean);
   /* entered this week, later, or not at all: one line under the name */
   const entNow = !!(ent && ent.length),

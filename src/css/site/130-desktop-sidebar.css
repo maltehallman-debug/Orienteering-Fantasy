@@ -7,12 +7,12 @@
   header.nav .nav-inner{order:1;display:flex!important;flex-direction:column;align-items:stretch;gap:22px;flex:1;max-width:none;padding:0!important;min-height:0!important;height:auto!important}
   header.nav .logo{padding:0 6px;justify-content:flex-start;gap:9px!important;flex-wrap:wrap;row-gap:8px}
   header.nav .logo .mark{width:38px!important;height:30px!important}
-  header.nav .logo b{font-size:17px!important}
+  header.nav .logo b{font-size:18px!important}
   header.nav .logo .beta{display:inline-block!important;font-size:10px!important;padding:4px 7px 3px!important;transform:rotate(-3deg);margin-left:0}
   header.nav nav.tabs{display:flex!important;flex-direction:column;gap:3px}
   header.nav nav.tabs .ind{display:none!important}
   header.nav nav.tabs{gap:6px!important}
-  header.nav nav.tabs button{display:flex;align-items:center;gap:15px;width:100%;padding:16px 16px!important;border-radius:16px;font:600 17px/1.2 var(--font)!important;color:rgba(255,255,255,.72)!important;text-align:left}
+  header.nav nav.tabs button{display:flex;align-items:center;gap:15px;width:100%;padding:16px 16px!important;border-radius:16px;font:600 18px/1.2 var(--font)!important;color:rgba(255,255,255,.72)!important;text-align:left}
   header.nav nav.tabs svg{display:block!important;width:25px;height:25px;flex:none}
   header.nav nav.tabs button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff!important;font-weight:800!important}
   header.nav nav.tabs button[aria-selected="true"]::before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#ffe74d}

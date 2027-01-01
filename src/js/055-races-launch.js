@@ -52,7 +52,7 @@ const PUBLIC_MS = Date.parse("2027-03-01T00:00:00+01:00");
 /* entries (Eventor): which runners in the game have entered a race, and which races a runner has entered this week */
 const ENT = D.entered || {};
 /* Köp and Sälj are the same width: each holds both words, the other one hidden, so the wider decides */
-const mkLbl = (t) => `<span class="mk-l"><span>${t}</span><span aria-hidden="true">${t === "Köp" ? "Sälj" : "Köp"}</span></span>`;
+const mkLbl = (t) => `<span class="mk-kb"><span>${t}</span><span aria-hidden="true">${t === "Köp" ? "Sälj" : "Köp"}</span></span>`;
 const entOf = (i, r) => {
   const rd = D.rounds[r];
   if (!rd) return [];

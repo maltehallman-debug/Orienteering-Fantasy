@@ -2,7 +2,7 @@
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:12px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:0 max(16px,env(safe-area-inset-left)) 8px;scroll-padding-left:max(16px,env(safe-area-inset-left))}
 .rail::-webkit-scrollbar{display:none}
 .rail>.card{flex:0 0 min(88%,460px);scroll-snap-align:start;margin:0!important;display:flex;flex-direction:column}
-.rail-h{margin:22px 0 0!important;font:800 17px/1.2 var(--font)}
+.rail-h{margin:22px 0 0!important;font:800 18px/1.2 var(--font)}
 .lg-card .lg-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
 .lg-card .lg-card-head h3{margin:0!important}
 .lg-new{justify-content:flex-start;gap:8px}
@@ -10,7 +10,7 @@
 @media (max-width:699px){.hm-txt h2{margin:0 0 14px!important}}
 @media (max-width:699px){
   .btn.go{padding:12px 16px!important;font-size:13px!important}
-  .kv{gap:8px!important}.kv>div{padding:10px 12px!important}.kv b{font-size:20px!important;margin-top:4px!important}
+  .kv{gap:8px!important}.kv>div{padding:10px 12px!important}.kv b{font-size:22px!important;margin-top:4px!important}
 }
 /* wide screens: the rails become a grid, nothing to swipe */
 @media (min-width:1000px){.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));overflow:visible;margin:12px 0 0;padding:0}.rail>.card{flex:none}}
@@ -37,7 +37,7 @@
 .mk-search{margin-bottom:8px!important}
 .mk-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px 0}
 .mk-bar::-webkit-scrollbar{display:none}
-.mk-pill{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;cursor:pointer;height:28px;padding:0 11px;border-radius:999px;font:700 12px/1 var(--font);white-space:nowrap;
+.mk-pill{flex:none;display:inline-flex;align-items:center;gap:3px;border:0;cursor:pointer;height:28px;padding:0 11px;border-radius:999px;font:700 13px/1 var(--font);white-space:nowrap;
   background:var(--surface,#fff);color:var(--navy,#003c68);box-shadow:inset 0 0 0 1px var(--line-2,#d6dde5);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
 .mk-pill.on{background:var(--navy,#003c68);color:#fff;box-shadow:none;padding-right:5px}
 .mk-pill i{font-style:normal;font-size:11px;line-height:1;opacity:.75}
@@ -55,7 +55,7 @@
 #view .mk-fs select:not(#_):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--navy,#003c68),0 0 0 4px color-mix(in srgb,var(--navy,#003c68) 18%,transparent)!important}
 .mk-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .mk-dot.gold{background:linear-gradient(135deg,#ffe27a,#e5a400)}.mk-dot.silver{background:linear-gradient(135deg,#f4f6f8,#a3adb8)}.mk-dot.bronze{background:linear-gradient(135deg,#f3b27a,#b85c1d)}
-.mk-done{justify-self:end;border:0;cursor:pointer;height:44px;padding:0 22px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
+.mk-done{justify-self:end;border:0;cursor:pointer;height:44px;padding:0 22px;border-radius:999px;background:var(--navy,#003c68);color:#fff;font:800 15px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation;transition:transform .12s ease-out}
 .mk-done:active,.mk-pill:active{transform:scale(.97)}
 @media (max-width:560px){.mk-done{justify-self:stretch}#view .mk-panel:not(#_){padding:14px}}
 @media (hover:hover) and (pointer:fine){.mk-pill:not(.on):hover{background:color-mix(in srgb,var(--navy,#003c68) 6%,var(--surface,#fff))}.mk-pill.on:hover i{opacity:1}.mk-done:hover{background:color-mix(in srgb,var(--navy,#003c68) 88%,#000)}#view .mk-f:not(.on) .mk-fs select:not(#_):hover{box-shadow:inset 0 0 0 1px var(--navy,#003c68)!important}}
@@ -69,7 +69,7 @@
 .sd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sd-tiles>div{border-radius:14px;background:color-mix(in srgb,var(--navy,#003c68) 6%,transparent);padding:10px 12px;display:grid;gap:4px}
 .sd-tiles span{font:800 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2,#5b6773)}
-.sd-tiles b{font:800 20px/1 var(--font);color:var(--navy,#003c68);font-variant-numeric:tabular-nums}
+.sd-tiles b{font:800 22px/1 var(--font);color:var(--navy,#003c68);font-variant-numeric:tabular-nums}
 .sd-tiles .dn b{color:#d23b3b}
 .side .fixtures{display:flex;flex-wrap:wrap;gap:6px}
 

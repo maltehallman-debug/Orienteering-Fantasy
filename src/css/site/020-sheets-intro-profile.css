@@ -2,7 +2,7 @@
 .modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px;overflow:auto;overscroll-behavior:contain}
 .modal .sheet{background:var(--surface);box-shadow:0 40px 90px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);border-radius:22px;width:100%;max-width:680px;padding:22px;margin-top:4vh}
 .modal .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.modal h2{margin:0;font-size:32px}
+.modal h2{margin:0;font-size:36px}
 @media (max-width:640px){
   .modal{align-items:flex-end;padding:0}
   .modal .sheet{max-width:none;margin:0;border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -10,7 +10,7 @@
 }
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:16px 0}
 .stats>div{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px}
-.stats b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.stats b{display:block;font-size:28px;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:4px}
 @media (prefers-reduced-motion:no-preference){
   .modal{animation:fade .2s ease-out}
   .modal .sheet{animation:sheetIn .34s var(--spring)}
@@ -32,7 +32,7 @@ ul.rules li b{color:var(--text)}
 .lb{list-style:none;padding:0;margin:8px 0 0}
 input.name{width:100%;max-width:380px}
 .field{display:grid;gap:6px;margin-bottom:10px}
-.field label{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+
 
 /* page changes: content rises in, cards one after another (only when a page opens, never on every click) */
 @media (prefers-reduced-motion:no-preference){
@@ -65,7 +65,7 @@ input.name{width:100%;max-width:380px}
 /* ---------- profile ---------- */
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 12px}
 .kv>div{background:var(--surface);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
-.kv b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1}
+.kv b{display:block;font-size:28px;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1}
 .lglist button.lgi{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:15px;font-weight:600;color:var(--text)}
 .lglist .lgi:first-child{border-top:0}
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
@@ -74,7 +74,7 @@ input.name{width:100%;max-width:380px}
 .themes button:active{transform:scale(.97)}
 .themes .sw{display:block;height:64px;position:relative}
 .themes .sw i{position:absolute;border-radius:50%}
-.themes b{display:block;padding:9px 12px 11px;font-size:14px}
+.themes b{display:block;padding:9px 12px 11px;font-size:15px}
 .sbars{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding:16px 0 2px;overscroll-behavior-x:contain}
 .sbars button{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:0;min-width:32px;color:var(--text-3);font:500 11px var(--mono)}
 .sbars i{display:block;width:22px;border-radius:6px 6px 3px 3px;background:var(--accent);transform-origin:bottom}

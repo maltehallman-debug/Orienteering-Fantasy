@@ -5,8 +5,9 @@
 .tc-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 0}.tc-t+.tc-t{border-top:1px solid var(--line)}
 .tc-r{position:relative;display:grid;justify-items:center;gap:7px;min-width:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;transition:translate .12s}.tc-r:active{translate:0 2px}
 .tc-r .av:not(#_){--s:clamp(46px,14vw,58px);width:var(--s);height:var(--s);margin:0}
-.tc-r>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px/1.25 var(--font)}
+.tc-r>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13px/1.25 var(--font)}
 .tc-r>i{position:absolute;left:calc(50% + 13px);top:-3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffe74d;color:#003c68;box-shadow:0 1.5px 0 var(--d-gold-edge)}.tc-r>i svg{width:13px;height:13px}
+@media (max-width:350px){.tc-r>span{font-size:11px}}
 .tc-r.none .av{opacity:.5}.tc-r.none>span{font-size:16px;color:#7d8c9a}
 /* news: a line each, and the text when it is pressed */
 .hm-ni:not(#_){display:block;padding:0!important}
@@ -27,4 +28,4 @@
 .gh-fin.one:not(#_){grid-template-columns:1fr}
 @media (max-width:640px){.gh-grid:not(#_){grid-template-columns:1fr}}
 .lg-new .lg-f+.lg-f{margin-top:10px}.lg-new>h3{margin:0 0 14px}
-@media (min-width:1000px){.tc{display:flex;flex-direction:column}.tc-t{flex:1;align-content:center}.tc-r .av:not(#_){--s:72px}.tc-r>span{font-size:14px}}
+@media (min-width:1000px){.tc{display:flex;flex-direction:column}.tc-t{flex:1;align-content:center}.tc-r .av:not(#_){--s:72px}.tc-r>span{font-size:15px}}

@@ -14,19 +14,19 @@
 @media (hover:hover) and (pointer:fine){.rp3 .rp-x:hover{background:color-mix(in srgb,var(--ds-navy,#003c68) 16%,transparent)}}
 /* the four numbers: two on each side of the card, below the buttons in the corners */
 .rp-nums{align-self:end;display:grid;gap:24px;width:100%;margin:0;padding-bottom:34px}
-.rp-nums div{display:flex;flex-direction:column-reverse;gap:7px}.rp-nums dt{font:500 14px/1.2 var(--font);color:#4d5a67}
+.rp-nums div{display:flex;flex-direction:column-reverse;gap:7px}.rp-nums dt{font:500 13px/1.2 var(--font);color:#4d5a67}
 .rp-nums dd{margin:0;font:700 36px/1 "Barlow Condensed",var(--font);color:#002847;font-variant-numeric:tabular-nums}
 /* the sections are slabs (155-depth.css) */
 .rp3 .hm-card.rp-c{padding:18px}
-.rp3 .hm-card h3{margin:0 0 12px!important;font-size:19px!important;color:#002847}
+.rp3 .hm-card h3{margin:0 0 12px!important;font-size:18px!important;color:#002847}
 .rp3 .rp-bars{background:none!important;box-shadow:none!important;padding:6px 0 0!important;border-radius:0!important;min-height:80px}
 .rp3 .rp-bars i{background:var(--ds-navy,#003c68);border-radius:6px 6px 2px 2px}.rp3 .rp-bars i.neg{background:var(--ds-bad,#d23b3b)}.rp3 .rp-bars i.none{background:var(--ds-line-2,#cdd5de)}
 .rp-grp+.rp-grp{margin-top:16px}
 .rp-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;border-bottom:1px solid var(--line,#e3e7ec)}
-.rp-gh b{font:700 24px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:12px;margin-left:1px;opacity:.6}
+.rp-gh b{font:700 22px/1 "Barlow Condensed",var(--font);font-variant-numeric:tabular-nums}.rp-gh b small{font-size:13px;margin-left:1px;opacity:.6}
 .rp3 .hm-top li{gap:12px}
 .rp3 .hm-who .who{font-weight:700;white-space:normal;overflow:visible}
-.rp3 .rp-plc{box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);font:700 20px/1 "Barlow Condensed",var(--font)!important;color:#002847;font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
+.rp3 .rp-plc{box-sizing:border-box;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--d-face);box-shadow:inset 0 0 0 1px var(--d-line),0 2px 0 var(--d-edge);font:700 22px/1 "Barlow Condensed",var(--font)!important;color:#002847;font-variant-numeric:tabular-nums}.rp3 .rp-plc em{font-style:normal;font-size:10px;color:var(--ds-bad,#d23b3b)}
 /* entered or not */
 .rp-en{margin-top:6px;font:600 15px/1.3 var(--font);color:#4d5a67;text-wrap:balance}.rp-en.yes{color:var(--ds-good,#117a38)}
 .rp-en i{display:inline-block;width:20px;height:20px;margin-right:7px;border-radius:50%;font:800 11px/20px var(--font);vertical-align:1px;color:#fff;background:var(--ds-good,#117a38)}

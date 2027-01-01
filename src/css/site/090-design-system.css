@@ -4,9 +4,10 @@
              fields, small tiles and buttons that sit beside a field  --ds-r-ctl 14px
              buttons, chips, tags, tabs  pill
              full-width bands (the bottom band, the edge-to-edge list on phones) stay square, on purpose
-   Buttons:  one pill in capitals; sizes sm 30 / md 40 / lg 48; kinds: primary (yellow), secondary (white, outline),
+   Buttons:  one pill, written like a sentence; sizes sm 30 / md 40 / lg 48; kinds: primary (yellow), secondary (white, outline),
              dark (navy), quiet (no frame), link (.more, small text link)
-   Type:     Montserrat; page title 28/24, card title 17, body 14, small 12, label 10 in capitals
+   Type:     Montserrat, eight sizes: 11 label in capitals, 13 small, 15 body, 16 fields and long text, 18 card title, 22, 28, 36;
+             larger only for big numbers (Barlow Condensed) and the first page's title. Text on a runner's card has its own
    Space:    4 8 12 16 24 32
    ===================================================================================================================== */
 :root,:root[data-theme]{
@@ -17,13 +18,13 @@
   --ds-r-box:20px;--ds-r-ctl:14px;--ds-r-pill:999px;
   --ds-s1:4px;--ds-s2:8px;--ds-s3:12px;--ds-s4:16px;--ds-s5:24px;--ds-s6:32px;
   --ds-h-sm:30px;--ds-h-md:40px;--ds-h-lg:48px;--ds-h-field:44px;
-  --ds-fs-label:11px;--ds-fs-small:12px;--ds-fs-body:14px;--ds-fs-h3:17px;--ds-fs-h2:28px;
+  --ds-fs-label:11px;--ds-fs-small:13px;--ds-fs-body:15px;--ds-fs-h3:18px;--ds-fs-h2:28px;
   --ds-pad:20px;
   /* the older variables point at the tokens, so everything built on them follows */
   --r:var(--ds-r-box);--r-sm:var(--ds-r-pill);--line:var(--ds-line);--line-2:var(--ds-line-2);
   --text:var(--ds-ink);--text-2:var(--ds-ink-2);--text-3:var(--ds-ink-3);--navy:var(--ds-navy);--gul:var(--ds-yellow);--accent:var(--ds-navy);
   --good:var(--ds-good);--bad:var(--ds-bad)}
-@media (max-width:699px){:root,:root[data-theme]{--ds-fs-h2:24px;--ds-pad:16px}}
+@media (max-width:699px){:root,:root[data-theme]{--ds-fs-h2:22px;--ds-pad:16px}}
 
 /* ---------- boxes ---------- */
 #view .card:not(#_),#view .panel:not(#_),#view .side:not(#_),#view .board:not(#_),#view .hm-card:not(#_),#view .mk-panel:not(#_),#view .livecard:not(#_),#view .rival:not(#_),#modal .card:not(#_),.sheet .card:not(#_){border-radius:var(--ds-r-box)!important;background-color:var(--ds-surface)!important;background-image:none!important;
@@ -42,23 +43,23 @@
 .grid2{gap:var(--ds-s3)!important}
 
 /* ---------- buttons ---------- */
-.btn{min-height:var(--ds-h-md);padding:0 18px!important;border-radius:var(--ds-r-pill)!important;font:700 var(--ds-fs-small)/1 var(--font)!important;
-  text-transform:uppercase!important;letter-spacing:.06em!important;gap:8px;border:0!important;
+.btn{min-height:var(--ds-h-md);padding:0 18px!important;border-radius:var(--ds-r-pill)!important;font:700 15px/1 var(--font)!important;
+  text-transform:none!important;letter-spacing:-.005em!important;gap:8px;border:0!important;
   background:var(--ds-surface)!important;color:var(--ds-ink)!important;box-shadow:inset 0 0 0 1.5px var(--ds-ink)!important;
   transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.4}
 .btn.on,.btn.light,.btn.go{background:var(--ds-yellow)!important;color:var(--ds-ink)!important;box-shadow:none!important}
-.btn.go{width:100%;min-height:var(--ds-h-lg)!important;font-size:13px!important}
+.btn.go{width:100%;min-height:var(--ds-h-lg)!important;font-size:16px!important}
 .btn.quiet{background:transparent!important;box-shadow:none!important;color:var(--ds-ink-2)!important}
 @media (hover:hover) and (pointer:fine){.btn:not(.more):not(:disabled):hover{background:var(--ds-ink)!important;color:#fff!important;box-shadow:none!important}
   .btn.on:not(:disabled):hover,.btn.light:not(:disabled):hover,.btn.go:not(:disabled):hover{background:var(--ds-yellow-2)!important;color:var(--ds-ink)!important}}
 /* small buttons: in table rows, beside a league, the week arrows */
-.mkt td:last-child .btn,.lgi .btn,.adm-row .btn,.phbox .btn,.mine .btn{min-height:var(--ds-h-sm)!important;padding:0 12px!important;font-size:11px!important}
+.mkt td:last-child .btn,.lgi .btn,.adm-row .btn,.phbox .btn,.mine .btn{min-height:var(--ds-h-sm)!important;padding:0 12px!important;font-size:13px!important}
 /* the text link */
 .btn.more{min-height:0!important;padding:6px 0!important;box-shadow:none!important;background:none!important;color:var(--ds-navy)!important;font:700 13px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:0!important}
 /* the bottom band's buttons: large pills */
-.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 14px/1 var(--font)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;border-radius:var(--ds-r-pill)!important}
+.bigpills>*{min-height:var(--ds-h-lg)!important;font:700 15px/1 var(--font)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;border-radius:var(--ds-r-pill)!important}
 /* round icon buttons */
 .bd-arr{border-radius:50%!important}
 /* the filter button sits beside the search field: same height and corners as the field */
@@ -75,6 +76,8 @@ input.name,select.name,textarea.name,.filters input[type=search],.filters select
   color:var(--ds-ink)!important;font:500 16px/1.2 var(--font)!important;padding:0 14px!important;min-height:var(--ds-h-field);box-sizing:border-box}
 textarea.name{padding:12px 14px!important;min-height:96px}
 input.name:focus,select.name:focus,textarea.name:focus,#view select:focus,.sheet select:focus{outline:none!important;box-shadow:inset 0 0 0 2px var(--ds-navy)!important}
+.field label{display:block;font:600 15px/1.3 var(--font);color:var(--ds-ink)}
+select.name{appearance:none;-webkit-appearance:none;padding-right:40px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23003c68' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 15px center!important}
 .mk-q{height:var(--ds-h-field)!important;border-radius:var(--ds-r-ctl)!important;box-shadow:inset 0 0 0 1.5px var(--ds-line-2)!important}
 .mk-q:focus-within{box-shadow:inset 0 0 0 2px var(--ds-navy)!important}
 .lg-f input.name{min-height:var(--ds-h-md)}.lg-f .btn{min-height:var(--ds-h-md)}
@@ -84,8 +87,8 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 #view h2:not(#hmT){font:800 var(--ds-fs-h2)/1.1 var(--font)!important;letter-spacing:-.025em!important}
 .sheet h2{font:800 22px/1.15 var(--font)!important;letter-spacing:-.02em!important}
 .card h3,.panel h3,.side h3,.hm-card h3,.sheet h3,.rail-h,.lg-card .lg-card-head h3{font:800 var(--ds-fs-h3)/1.2 var(--font)!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--ds-ink)!important}
-.eyebrow,.sd-l,.mk-l,.lgl-h,.sd-tiles span,.kv span,.field label,.hm-k,.next-k,.bd-stats span{font-weight:800!important;font-size:var(--ds-fs-label)!important;letter-spacing:.12em!important;text-transform:uppercase!important}
-.eyebrow,.sd-l,.mk-l,.lgl-h,.sd-tiles span,.kv span,.field label{color:var(--ds-ink-2)!important}
+.eyebrow,.sd-l,.mk-l,.lgl-h,.sd-tiles span,.kv span,.hm-k,.next-k,.bd-stats span{font-weight:800!important;font-size:var(--ds-fs-label)!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.eyebrow,.sd-l,.mk-l,.lgl-h,.sd-tiles span,.kv span{color:var(--ds-ink-2)!important}
 .note,.sub{color:var(--ds-ink-2)}
 .card .sub,.hm-who .sub,.lgl-r .tm .sub{font-size:var(--ds-fs-small)}
 .btn.more,.linkish{color:var(--ds-navy)!important}
@@ -111,7 +114,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 
 /* league table: the sort button (total or week) at the top right */
 .lgt-sort{display:flex;gap:2px;width:max-content;margin:0 0 8px auto;padding:3px;border-radius:999px;background:var(--ds-line,#e9edf1)}
-.lgt-sort button{border:0;background:none;min-height:32px;padding:6px 14px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lgt-sort button{border:0;background:none;min-height:32px;padding:6px 14px;border-radius:999px;font:700 13px/1 var(--font);color:var(--text-2,#5b6773);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lgt-sort button.on{background:#fff;color:#003c68;box-shadow:0 1px 3px rgba(0,30,60,.15)}
 .lgt-sort button:active{transform:scale(.96)}
 /* head to head: one line per runner name, so both teams' rows stay level */
@@ -131,7 +134,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 /* league cards: share bottom left, leave bottom right; on a league page both sit under the table */
 .lg-foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0}
 .lg-foot2 .btn.danger,#delAcc.btn.danger{border-color:#d6261c!important;box-shadow:none!important}
-.lg-foot2 .btn{min-height:0!important;height:auto!important;padding:8px 14px!important;font-size:11.5px!important;letter-spacing:.06em!important}
+.lg-foot2 .btn{min-height:0!important;height:auto!important;padding:8px 14px!important}
 
 /* My team: rings behind each team, like the board on the points page. They start at the bottom middle, reach about
    halfway up the top row of cards and fade the further out they go */
@@ -155,7 +158,7 @@ body{font-family:var(--font);font-size:var(--ds-fs-body);color:var(--ds-ink)}
 /* league page: Dela ligan in the left corner of the card's top row, the sort button on the right */
 .lgt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
 .lgt-top .lgt-sort{margin:0}
-.lgt-share{min-height:0!important;height:auto!important;padding:8px 14px!important;font-size:11.5px!important;letter-spacing:.06em!important}
+.lgt-share{min-height:0!important;height:auto!important;padding:8px 14px!important}
 
 /* photo form: the round preview is the button that picks the photo */
 .phbox .phpick{display:flex!important;align-items:center!important;gap:14px;cursor:pointer;width:max-content;max-width:100%;-webkit-tap-highlight-color:transparent}

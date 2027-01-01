@@ -1,10 +1,10 @@
 /* ===== Polish 2026-11: one heading style, one "more" button, calm initials, compact league rows ===== */
 /* 1: card headings read like the page headings: bold sentence case, not thin capitals */
-.card h3,.side .eyebrow:first-child,.hm-card h3{font:800 19px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:-.015em!important;color:var(--text,#0b0f14)!important;margin:2px 0 12px}
+.card h3,.side .eyebrow:first-child,.hm-card h3{font:800 18px/1.2 var(--font)!important;text-transform:none!important;letter-spacing:-.015em!important;color:var(--text,#0b0f14)!important;margin:2px 0 12px}
 .ev .card h3,.card .ev h3{margin:2px 0 0}
 .card .eyebrow+h3{margin-top:4px}
 /* 2: the one "see more" button */
-.btn.more{background:transparent!important;color:var(--navy,#003c68)!important;box-shadow:inset 0 0 0 1.5px currentColor!important;padding:9px 16px;font-size:12px}
+.btn.more{background:transparent!important;color:var(--navy,#003c68)!important;box-shadow:inset 0 0 0 1.5px currentColor!important;padding:9px 16px;font-size:13px}
 @media (hover:hover) and (pointer:fine){.btn.more:hover{background:color-mix(in srgb,var(--navy,#003c68) 7%,transparent)!important}}
 .hm-news .btn.more{margin-top:12px}
 /* 4: the lists on the home page in one rail: side by side on wide screens, swiped through on phones */
@@ -29,7 +29,7 @@
 .lgl-h{padding:0 6px 6px;border-bottom:1px solid var(--line)}
 /* 9: the week placing beside the overall one, as a small labelled pill */
 .lgl-r .pl{display:flex;align-items:center;gap:5px}
-.lgl-r .pl small{font:700 10.5px/1 var(--font)!important;color:var(--text-2)!important;background:color-mix(in srgb,var(--navy,#003c68) 8%,transparent);padding:3px 5px;border-radius:6px;margin:0!important;letter-spacing:.02em}
+.lgl-r .pl small{font:700 11px/1 var(--font)!important;color:var(--text-2)!important;background:color-mix(in srgb,var(--navy,#003c68) 8%,transparent);padding:3px 5px;border-radius:6px;margin:0!important;letter-spacing:.02em}
 /* 10: initials in four calm brand tones */
 .mdot.t0{background:#dfe8f1;color:#003c68}.mdot.t1{background:#fff2a8;color:#5c4b00}.mdot.t2{background:#f5dcea;color:#8a0059}.mdot.t3{background:#e4e8ec;color:#36424e}
 [data-theme="dark"] .mdot.t0{background:#1d3550;color:#cfe0f2}[data-theme="dark"] .mdot.t1{background:#4a4210;color:#fff2a8}[data-theme="dark"] .mdot.t2{background:#4a1d38;color:#f5cfe3}[data-theme="dark"] .mdot.t3{background:#2c343d;color:#d9dee3}
@@ -38,8 +38,8 @@
 
 /* ===== Runner list: smaller names with the price under them; the stats swipe sideways while the name and the
    buy/sell button stay put ===== */
-.mkt .who{font-size:14px!important;font-weight:700}
-.mkt td .sub{font-size:12px}.mkt td .sub .mk-p{font-weight:800;color:var(--text,#0b0f14)}
+.mkt .who{font-size:15px!important;font-weight:700}
+.mkt td .sub{font-size:13px}.mkt td .sub .mk-p{font-weight:800;color:var(--text,#0b0f14)}
 .mkt th.mk-who{white-space:nowrap}.mkt th.mk-who button{display:inline!important;white-space:nowrap!important}
 /* the runner list: the phone layout at every width */
 @media all{
@@ -60,7 +60,7 @@
   .mkt .who-wrap>div{max-width:calc(min(40vw,180px) - 34px)!important}
   .mkt .who{font-size:13px!important}.mkt td .sub{font-size:11px!important}
   .mkt td:last-child,.mkt th:last-child{padding-left:4px!important;padding-right:6px!important}
-  .mkt td:last-child .btn{padding:6px 9px!important;font-size:12px!important}
+  .mkt td:last-child .btn{padding:6px 9px!important;font-size:13px!important}
   .mkt th:not(:first-child):not(:last-child),.mkt td:not(:first-child):not(:last-child){padding-left:8px!important;padding-right:8px!important}
   .mkt .glm{display:none}
 }
@@ -88,8 +88,8 @@
   .mkt td:last-child,.mkt th:last-child{position:sticky!important;right:0!important}
   .mkt td:first-child,.mkt th:first-child{padding-left:max(14px,env(safe-area-inset-left))!important}
   .mkt .who-wrap{gap:9px!important}.mkt .who-wrap .av{width:32px!important;height:32px!important}
-  .mkt .who{font-size:13.5px!important;letter-spacing:-.015em;padding:6px 0;margin:-6px 0}
-  .mkt td .sub{font-size:12px!important;line-height:1.35}
+  .mkt .who{font-size:13px!important;letter-spacing:-.015em;padding:6px 0;margin:-6px 0}
+  .mkt td .sub{font-size:13px!important;line-height:1.35}
   .mkt :is(th,td):nth-child(2):not(:last-child){display:none!important}
   .mkt td .sub.mk-club{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)}
   .mkt td:last-child,.mkt th:last-child{padding-right:max(12px,env(safe-area-inset-right))!important}
@@ -110,7 +110,7 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
   .mkt th{font-size:11px!important;letter-spacing:.02em!important}.mkt th button{padding:9px 0;margin:-9px 0}
 }
 .mk-act{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
-.mk-l{display:inline-grid;justify-items:center}.mk-l>span{grid-area:1/1}.mk-l>span+span{visibility:hidden}
+.mk-kb{display:inline-grid;justify-items:center}.mk-kb>span{grid-area:1/1}.mk-kb>span+span{visibility:hidden}
 .mk-mark{display:inline-flex;flex-direction:column;gap:3px}.mk-mark:empty{display:none}
 /* the entered (and idle) mark sits on the buy button's right corner, so it takes no width from the list */
 .mk-act{position:relative}
@@ -122,23 +122,23 @@ th.c-total,th.c-form,th.c-avg,th.c-starts{transition:background-color .15s}
 @media (hover:hover) and (pointer:fine){.btn.more:hover{text-decoration:underline;text-underline-offset:3px}}
 .btn.more:focus-visible{outline:2px solid var(--navy,#003c68);outline-offset:2px;border-radius:4px}
 #view p.note:empty,#view p:empty{display:none}
-@media (max-width:699px){.hm-cta{flex-wrap:nowrap!important;gap:8px}.hm-cta .btn{padding-left:16px!important;padding-right:16px!important;white-space:nowrap;font-size:12px}}
+@media (max-width:699px){.hm-cta{flex-wrap:nowrap!important;gap:8px}.hm-cta .btn{padding-left:16px!important;padding-right:16px!important;white-space:nowrap;font-size:13px}}
 .hm-txt h2{margin-bottom:18px!important}
 
 /* ===== Smaller everywhere on phones: a phone screen is not that small ===== */
 @media (max-width:699px){
-  h2{font-size:24px!important;margin:20px 0 10px!important}
+  h2{font-size:22px!important;margin:20px 0 10px!important}
   .hm-txt h2{font-size:36px!important}
   .eyebrow{font-size:11px!important}
   .card{padding:14px 14px!important;margin-bottom:10px}
   .card h3,.hm-card h3,.side .eyebrow:first-child{font-size:16px!important;margin-bottom:8px}
-  .btn{font-size:12px;padding:9px 14px}
+  .btn{font-size:13px;padding:9px 14px}
   input.name,.filters input[type=search],.filters select{padding:9px 12px!important;font-size:16px}
   .lgl-r{padding:7px 4px!important}
   .lgl-r .tm b{font-size:13px!important}.lgl-r .tm .sub{font-size:11px!important}
-  .lgl-r .tm .mdot{width:24px!important;height:24px!important;font-size:10.5px!important}
+  .lgl-r .tm .mdot{width:24px!important;height:24px!important;font-size:11px!important}
   .lgl-r .pl,.lgl-r .n{font-size:13px!important}
   .lgl-h{font-size:9.5px}
-  .hm-top li{padding:6px 0!important}.hm-who .who{font-size:13.5px!important}.hm-p{font-size:19px!important}
-  .hm-ni{padding:9px 0!important;gap:12px!important}.hm-ni b{font-size:14px!important}.hm-ni p{font-size:13px!important}
+  .hm-top li{padding:6px 0!important}.hm-who .who{font-size:13px!important}.hm-p{font-size:18px!important}
+  .hm-ni{padding:9px 0!important;gap:12px!important}.hm-ni b{font-size:15px!important}.hm-ni p{font-size:13px!important}
 }

@@ -3,8 +3,8 @@
 .sheet[data-key^="prof|"]{overflow-x:hidden;position:relative}
 .rp{display:grid;gap:14px}
 .rp-id{display:grid;gap:6px;min-width:0;padding-right:36px}
-.rp-id h2{margin:0;color:#fff;font:800 26px/1.08 var(--display,var(--font))!important;letter-spacing:-.02em;text-wrap:balance}
-.rp-idle{font:800 10.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px 4px;border-radius:999px}
+.rp-id h2{margin:0;color:#fff;font:800 28px/1.08 var(--display,var(--font))!important;letter-spacing:-.02em;text-wrap:balance}
+.rp-idle{font:800 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px 4px;border-radius:999px}
 .rp-idle.y{background:rgba(255,231,77,.18);color:#ffe74d}.rp-idle.r{background:rgba(255,120,110,.2);color:#ffb3ab}
 .rp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
   background:rgba(255,255,255,.14);color:#fff;transition:background .15s ease,transform .12s ease}

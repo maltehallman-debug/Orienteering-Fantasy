@@ -2,14 +2,14 @@
    filters are chips, the level has a column on a computer only, and the sorted column is marked ---- */
 /* sorting, and the filters in use */
 .map .mk-bar:not(#_){gap:6px;padding:2px 2px 12px;margin:-2px -2px 0}
-.map .mk-bar .mk-pill:not(#_){height:28px;padding:0 11px;gap:5px;font-size:12px}
+.map .mk-bar .mk-pill:not(#_){height:28px;padding:0 11px;gap:5px;font-size:13px}
 .map .mk-srt:not(#_){position:relative}
 .mk-srt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .map .mk-srt select:not(#_#_){position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:16px;cursor:pointer;appearance:none}
 @media (hover:hover){.map .mk-srt:not(#_):has(select:focus-visible){outline:2px solid var(--ds-navy);outline-offset:-2px}}
 /* filters */
 .map #view .mk-panel:not(#_){gap:18px;padding:18px 16px 20px;background:#f3f7fa!important;box-shadow:inset 0 2px 4px rgba(0,40,71,.09),inset 0 0 0 1px rgba(0,60,104,.07)!important}
-.mk-ph b{font-size:17px}
+.mk-ph b{font-size:18px}
 .mk-grid{display:grid;gap:18px}
 .map .mk-f:not(#_){gap:8px;cursor:default}
 .map .mk-panel .mk-l:not(#_){display:block;text-align:left}
@@ -39,7 +39,7 @@
 .map #mrows tr[data-v] td:not(#_#_){border:0!important;box-shadow:inset 0 -1px 0 #e4eaf0!important}
 .map #mrows tr.in td:not(#_){background:#edf4fa!important}
 /* the change of price */
-.mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 12px/1 var(--font);font-variant-numeric:tabular-nums}
+.mk-d{display:inline-block;padding:5px 8px;border-radius:99px;font:700 13px/1 var(--font);font-variant-numeric:tabular-nums}
 .up .mk-d{background:#e2f4e8;color:#0b6b31}.dn .mk-d{background:#fce8e6;color:#b3261e}
 /* what can't be bought lies flat */
 .map #mrows .mk-act .btn:disabled:not(#_#_#_){background:#eef2f6!important;box-shadow:none!important;color:#64748b!important;opacity:1}

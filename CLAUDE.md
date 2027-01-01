@@ -36,6 +36,7 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
   be used from anywhere; a top-level `const` or statement only from later files. Keep the numbers in the order.
 - **Order is the cascade in `src/css/site`**: later files win. `090-design-system.css` has the tokens (`--ds-*`); use
   them. Change the rule that wins today instead of adding another override at the end.
+- **Eight text sizes**: 11 (labels in capitals), 13, 15, 16, 18, 22, 28, 36; only big numbers, page titles and the runner cards have their own. Buttons are written like a sentence, never in capitals. A field is grey and sunk with its label above (`.field`, `.name`).
 - **The map theme** (`MAP` in `030-demo-design.js`) is the whole site's look. Every rule is under `.map` (`150-map-stage.css`, `142-map-stage.js`): each page is a control on one course (the week's competitions are the first ones, however many, west to east: `dxCourse()`; a competition's place goes in `DX_PLACES`, without it the week has no map of Sweden), its title stands
   on the navy map, which fades into the white page from its first box down (`STAGE_BOX`); the contours go on over the white (`#paper`), drawn from the same lines. A new page needs a control in `STAGE_TAB`. What stands
   on the map uses `--map-*`. `155-depth.css` gives every element its thickness (`--d-*`, pressed = down by `--h`). Scroll motion uses view timelines: inside `overflow:hidden` they never run, use `clip`.
@@ -51,31 +52,31 @@ Useful addresses: `?sandbox=1` (nothing saved, no login), `?demo=live` (made-up 
 ## Where things are
 
 `src/page.html` is the skeleton: head scripts, beta gate, header, footer, `{{includes}}`. `src/boot.html` + `src/css/boot.css` is the loading screen (gone as soon as
-the game is drawn, `bootOff()`); `icons/start/` holds the same logo per iPhone and iPad size, shown before the page is there. `src/js`, in order:
+the game is drawn, `bootOff()`); `icons/start/` holds the same flat logo (also the one in the header) per iPhone and iPad size, shown before the page is there. `src/js`, in order:
 
 | File | Contents |
 |---|---|
 | 005-core | `$`, `esc`, number and date formats, avatars |
-| 010-theme-terrain, 020-motion | contour background, scroll and press effects |
+| 010-theme-terrain, 020-motion | contour background, press effects |
 | 022-spring | `spring()`, the weight of what a finger moves; cards that lean (look in `175-touch-motion.css`) |
 | 025-state | saved game, `state`/`plan`/`picks`, round names and locks, prices, tiers |
 | 030-demo-design | the `DX` look, the week's course and its places |
 | 035-plan | A/B order, boost, auto-save |
 | 036-chips | the chips: names, emblems (`chipSvg()`) and cards (`chipCard()`, look in `197-chip-cards.css`) |
 | 040-chrome | tabs and their icons (`TAB_ICON`: lines and filled, look in `190-tab-icons.css`), number tiles, glass effect |
-| 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list with its sorting and filters (look in `195-runner-list.css`), the team page |
+| 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list with its sorting and filters (look in `195-runner-list.css`; on a phone only whole columns are shown, the rest by scrolling), the team page |
 | 055-races-launch | races of a week, launch and legal constants |
 | 058-week-calendar | the week calendar: the days on a wheel that stops on whole weeks (`wkWheel()`), races, coming rounds (look in `170-week-calendar.css`) |
-| 060-home | start page (visitor and player), news |
+| 060-home | start page (visitor and player): the team card, the week's favourites, news (look in `215-home-leagues.css`, also for the leagues page) |
 | 062-ads, 063-ad-boxes, 064-app-rival | the tips that take turns in the boxes (`tips(place, "box"/"line")`: photo, rival, app); installing the game, choosing a rival; the demo can show CourseCraft instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |
 | 070-rounds-board, 075-share-image | points page, share picture |
 | 080-packs | challenges and card packs (demo only) |
 | 085-profile, 165-welcome-names | profile page (look in `185-profile.css`; its lists are `pfRow()`), names and Google sign-up sheets |
-| 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu |
+| 090-season-sheets | opening, closing and redrawing sheets, big card, chips menu; `sheetBar()` keeps a sheet's title and ✕ at the top while it scrolls (look in `210-sheets.css`) |
 | 096-league-edit | the pen on a league you made: rename it, take a member out, delete it (the rules are in `supabase/migrations/20261222_league_owner.sql`) |
-| 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues, medals, live card, head to head, rules, terms and info sheets |
+| 095-leagues, 100-badges, 105-live-rivals-week, 110-leagues-rules-info | leagues (starting and joining: `leagueForms()`, in the sheet `newLeagueSheet()` once you have a league), medals, live card, head to head, rules, terms and info sheets |
 | 112-rules-page | the rules page as a course, and the points calculator (look in `180-rules.css`, also for the rules and terms sheets in 110) |
 | 117-card-flight | the card that flies into the team or the bank when a runner is bought or sold (`tradeFrom()`) |
 | 116-price-scrub | drawing a finger along the price curve in the profile to read the price there |
@@ -87,6 +88,7 @@ the game is drawn, `bootOff()`); `icons/start/` holds the same logo per iPhone a
 | 150-haptics-eggs-menu, 155-demo-live | header menu, easter eggs, demo league |
 | 160-events | the page's main click, key and input handlers (`data-*` attributes) |
 | 162-card-drag | dragging a runner's card between the A and the B team (map theme) |
+| 163-card-menu | the menu at a card you tap: profile, boost, other team, sell (look in `205-card-menu.css`) |
 | 170-cloud, 175-gate, 180-auth-feedback | Supabase sync, beta gate, sign-in, passwords, feedback, joining leagues |
 | 183-tour | "Så spelar du": the walk-through on the real pages, one lit thing at a time (`TOUR`), once for a new manager (`tourMaybe()`), from the header menu and from the i in the corner of "Din trupp" (look in `200-tour.css`) |
 | 185-boot | start |
