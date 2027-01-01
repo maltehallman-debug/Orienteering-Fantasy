@@ -4116,19 +4116,6 @@ html.dg-on .tr-box{opacity:0}
 /* the week board: the round first */
 .board .bd-week{margin:0 0 12px}.board .bd-week b{font-size:18px;letter-spacing:-.02em}
 /* ---------- the start page and the leagues page ---------- */
-/* the own team before the first points: small cards in the metal of their level, the runner and the name (067-runner-card.js draws the big ones) */
-.tc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.tc-hd h3:not(#_){min-width:0;margin:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tc-cd{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:var(--ds-navy);font:700 15px/1 var(--font);cursor:pointer}.tc-cd b{font-weight:700}.tc-cd .lk{width:15px;height:15px;margin-top:-2px}
-.tc-cd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tc-l{display:flex;align-items:center;gap:6px;margin:16px 0 9px;font:600 13px/1 var(--font);color:var(--ds-ink-2)}.tc-l b{font-weight:800;color:var(--ds-navy)}
-.tc-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.tc-r{position:relative;display:block;min-width:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;filter:drop-shadow(0 2px 0 #7f8c9a) drop-shadow(0 4px 4px rgba(0,34,62,.2));transition:translate .12s}.tc-r:active{translate:0 2px}
-.tc-r:has(.fifa-gold){filter:drop-shadow(0 2px 0 #7d560c) drop-shadow(0 4px 4px rgba(0,34,62,.2))}.tc-r:has(.fifa-bronze){filter:drop-shadow(0 2px 0 #65310f) drop-shadow(0 4px 4px rgba(0,34,62,.2))}
-.map .tc-r .lc.pc:not(#_){display:block;width:100%;margin:0;aspect-ratio:.82;box-shadow:none;translate:none}.map .tc-r .lc.pc:not(#_)::after{content:none}
-.map .tc-r .pc-face{left:14cqw;top:9cqw;width:72cqw;height:74cqw}.map .tc-r .pc-bust{width:72cqw;height:72cqw}.map .tc-r .pc-face img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.map .tc-r .pc-name{left:4cqw;right:4cqw;top:79cqw;font:700 calc(22cqw*var(--fit,1))/30cqw var(--display);letter-spacing:0}
-.tc-r>i{position:absolute;right:-3px;top:-4px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ffe74d;color:#003c68}.tc-r>i svg{width:12px;height:12px}
-.tc-r.none{filter:none}.tc-e{display:grid;place-items:center;aspect-ratio:.82;clip-path:var(--pc-shape);background:#e6ecf2;color:#6b7f92;font:600 22px/1 var(--font)}
 /* news: a line each, and the text when it is pressed */
 .hm-ni:not(#_){display:block;padding:0!important}
 .hm-ni summary{display:grid;grid-template-columns:58px minmax(0,1fr) 12px;align-items:center;gap:10px;min-height:50px;cursor:pointer;list-style:none}.hm-ni summary::-webkit-details-marker{display:none}
@@ -4148,7 +4135,6 @@ html.dg-on .tr-box{opacity:0}
 .gh-fin.one:not(#_){grid-template-columns:1fr}
 @media (max-width:640px){.gh-grid:not(#_){grid-template-columns:1fr}}
 .lg-new .lg-f+.lg-f{margin-top:10px}.lg-new>h3{margin:0 0 14px}
-@media (min-width:1000px){.tc-t{gap:14px;max-width:520px}}
 </style>
 <style id="dx-css">
 /* ===== demo design pass (?demo=live only): every rule starts with .dx ===== */
@@ -7739,19 +7725,6 @@ function guestHome() {
    <div class="gh-end"><h3>${pre ? "Var med från start" : "Var med i år"}</h3><div class="hm-cta">${up("Skapa konto", 1)}${inB}</div></div>
   </section>`;
 }
-/* before the first points of the season: the own team and how long it is to the lock, where the live card stands later */
-function teamCard(r) {
-  const q = plan.squad,
-    one = (i) => {
-      if (i === undefined) return `<button class="tc-r none" data-tab="team" aria-label="Tom plats"><span class="tc-e">+</span></button>`;
-      const last = surname(nameOf(i)),
-        ph = runnerPhoto(i);
-      return `<button class="tc-r" data-prof="${i}" aria-label="${esc(nameOf(i))}${i === plan.captain ? ", boostad" : ""}"><span class="lc pc fifa-${TIERS[tierOf(i, pr())][0]}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${ph ? `<img src="${esc(ph)}" alt="">` : pcBust(D.runners[i].k[0] === "D")}</span><b class="pc-name" style="--fit:${Math.max(0.68, Math.min(1, 9 / last.length)).toFixed(2)}">${esc(last)}</b></span>${i === plan.captain ? `<i>${BOLT}</i>` : ""}</button>`;
-    },
-    team = (l, x, a, b) =>
-      `<div class="tc-l">${l}<b>×${x}</b></div><div class="tc-t">${[...Array(b - a).keys()].map((k) => one(q[a + k])).join("")}</div>`;
-  return `<div class="card livecard tc"><div class="tc-hd"><h3>${esc(myTeam || "Ditt lag")}</h3><button class="tc-cd" data-week="${r}">${lockLeft(r)}</button></div>${team("Förstalag", 2, 0, AS)}${q.length > AS ? team("Andralag", 1, AS, D.squad) : ""}</div>`;
-}
 /* the runners entered in the coming round who cost the most; before any entries are in, the most expensive of all */
 function weekStars(r, n) {
   const all = [...Array(E.N).keys()].filter((i) => D.runners[i].p),
@@ -7789,7 +7762,7 @@ function homeView() {
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
    <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT" style="--hn:${(first || "").length + 1}">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
-  ${liveCard() || (done() ? "" : teamCard(nx))}
+  ${liveCard()}
   ${
     top.length
       ? `<div class="card hm-lg"><div class="ev" style="border:0;padding:0 0 10px;align-items:center"><div><h3 style="margin:0">Årets manager</h3></div><button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button></div>

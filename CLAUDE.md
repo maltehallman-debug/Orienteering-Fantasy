@@ -67,7 +67,7 @@ the game is drawn, `bootOff()`); `icons/start/` holds the same flat logo (also t
 | 045-squad-autofill, 050-market, 065-team-view | runner cards, fill the team, runner list with its sorting and filters (look in `195-runner-list.css`; on a phone only whole columns are shown, the rest by scrolling), the team page |
 | 055-races-launch | races of a week, launch and legal constants |
 | 058-week-calendar | the week calendar: the days on a wheel that stops on whole weeks (`wkWheel()`), races, coming rounds (look in `170-week-calendar.css`) |
-| 060-home | start page (visitor and player): the team card, the week's favourites, news (look in `215-home-leagues.css`, also for the leagues page) |
+| 060-home | start page (visitor and player): the live card, the week's favourites, news (look in `215-home-leagues.css`, also for the leagues page) |
 | 062-ads, 063-ad-boxes, 064-app-rival | the tips that take turns in the boxes (`tips(place, "box"/"line")`: photo, rival, app); installing the game, choosing a rival; the demo can show CourseCraft instead (`?demo=live&reklam=1`) |
 | 066-saved-teams | named squads under the team (saved with the game, `sets` in `blob()`): save, load, rename |
 | 067-runner-card | the runner's card on the map theme (`mapCard()`, look in `160-runner-cards.css`) |

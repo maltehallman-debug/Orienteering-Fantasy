@@ -236,19 +236,6 @@ function guestHome() {
    <div class="gh-end"><h3>${pre ? "Var med från start" : "Var med i år"}</h3><div class="hm-cta">${up("Skapa konto", 1)}${inB}</div></div>
   </section>`;
 }
-/* before the first points of the season: the own team and how long it is to the lock, where the live card stands later */
-function teamCard(r) {
-  const q = plan.squad,
-    one = (i) => {
-      if (i === undefined) return `<button class="tc-r none" data-tab="team" aria-label="Tom plats"><span class="tc-e">+</span></button>`;
-      const last = surname(nameOf(i)),
-        ph = runnerPhoto(i);
-      return `<button class="tc-r" data-prof="${i}" aria-label="${esc(nameOf(i))}${i === plan.captain ? ", boostad" : ""}"><span class="lc pc fifa-${TIERS[tierOf(i, pr())][0]}"><span class="pc-bg">${PC_ART}</span><span class="pc-face">${ph ? `<img src="${esc(ph)}" alt="">` : pcBust(D.runners[i].k[0] === "D")}</span><b class="pc-name" style="--fit:${Math.max(0.68, Math.min(1, 9 / last.length)).toFixed(2)}">${esc(last)}</b></span>${i === plan.captain ? `<i>${BOLT}</i>` : ""}</button>`;
-    },
-    team = (l, x, a, b) =>
-      `<div class="tc-l">${l}<b>×${x}</b></div><div class="tc-t">${[...Array(b - a).keys()].map((k) => one(q[a + k])).join("")}</div>`;
-  return `<div class="card livecard tc"><div class="tc-hd"><h3>${esc(myTeam || "Ditt lag")}</h3><button class="tc-cd" data-week="${r}">${lockLeft(r)}</button></div>${team("Förstalag", 2, 0, AS)}${q.length > AS ? team("Andralag", 1, AS, D.squad) : ""}</div>`;
-}
 /* the runners entered in the coming round who cost the most; before any entries are in, the most expensive of all */
 function weekStars(r, n) {
   const all = [...Array(E.N).keys()].filter((i) => D.runners[i].p),
@@ -286,7 +273,7 @@ function homeView() {
   return `<section class="hm-hero" aria-labelledby="hmT">${MAP ? "" : `<picture class="hm-img"><source media="(min-width:700px)" srcset="img/hem-kontroll-2000.jpg"><img src="img/hem-kontroll-1100.jpg" alt="" decoding="async" fetchpriority="high"></picture>`}
    <div class="hm-txt"><span class="hm-k">${done() || rd.skip ? "Säsong 2027" : esc(rdName(rd)) + " · " + esc(dspan(rd.start, rd.end))}</span><h2 id="hmT" style="--hn:${(first || "").length + 1}">${DX && first === "Du" ? hiWord() + "!" : first ? hiWord() + " " + esc(first) + "!" : "Välkommen!"}</h2>
     <div class="hm-cta">${inUI() ? `<button class="btn on" data-tab="team">${n < D.squad ? (rd.skip ? "Förbered din trupp" : "Välj din trupp") : "Till ditt lag"}</button><button class="btn" data-tab="rounds">Dina poäng</button>` : `<button class="btn on" data-tab="profile" data-authmode="in">Logga in</button><button class="btn" data-tab="profile" data-authmode="up">Skapa konto</button>`}</div></div></section>
-  ${liveCard() || (done() ? "" : teamCard(nx))}
+  ${liveCard()}
   ${
     top.length
       ? `<div class="card hm-lg"><div class="ev" style="border:0;padding:0 0 10px;align-items:center"><div><h3 style="margin:0">Årets manager</h3></div><button class="btn more" data-lgopen="GLOBAL">Hela tabellen →</button></div>
